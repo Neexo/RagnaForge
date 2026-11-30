@@ -278,6 +278,37 @@ export interface RawData {
   sprites: SpritesJson;
   /** nomes das habilidades autoconjuradas (literais do bundle oficial; ver scripts/autocast-names.mjs) */
   autocast: { skills: Record<string, { nomePt?: string; nome?: string; tipo?: string | null; elemento?: string | null; categoria?: string }> };
+  /** sistema de gemas (scripts/gems.mjs) */
+  gems: GemsJson;
+}
+
+// ---------------------------------------------------------------------------
+// Gemas (estrutura do jogo: equip[slot].gemas = [{ r, l: [{ s, v }] }])
+// ---------------------------------------------------------------------------
+export type GemRarity = 'rare' | 'epic' | 'legendary' | 'mythic';
+/** posição da gema (= posição da peça): arma, escudo, armadura, capa, calcado, topo, meio, base, acessorio */
+export type GemType = string;
+export interface GemLine { s: string; v: number }
+export interface Gem { r: GemRarity; l: GemLine[] }
+export interface GemStatus {
+  s: string; nome: string; un: string; grupo: string; tipos: GemType[];
+  /** chave do motor (null = sem efeito no combate; "-x" = valor negativo em x) */
+  motor: string | null;
+  faixa: Partial<Record<GemRarity, [number, number]>>;
+  passo: number; sensivel?: boolean; unico: boolean;
+}
+export interface GemsJson {
+  fonte: { gamedata: string; jogo: string | null };
+  tipos: { id: GemType; nome: string; de: string }[];
+  locParaTipo: Record<string, GemType>;
+  raridades: { id: GemRarity; nome: string; cor: string | null; linhas: number | null; rolagens: number | null; obtida: boolean }[];
+  casasPorRaridadeDaPeca: Partial<Record<string, number>>;
+  status: GemStatus[];
+  somaLinhas: number;
+  familias: { id: string; membros: string[]; linhas: number }[];
+  tetoExtra: { cdr: number; pierce: number; reflect: number; crit: number };
+  itens: Record<string, { nome: string; tipo: GemType; raridade: GemRarity; icone: string }>;
+  probabilidades: null;
 }
 
 export interface SpritesJson {
@@ -302,6 +333,8 @@ export interface EquipPiece {
   awaken: number;
   cards: string[];
   awakenTraits?: string[];
+  /** gemas engastadas (ordem = casa 1, 2) */
+  gemas?: Gem[];
 }
 
 export interface Companion {

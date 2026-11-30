@@ -23,6 +23,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { writeDataVersion } from './data-version.mjs';
 import { writeAutocastNames } from './autocast-names.mjs';
+import { writeGems, downloadGemIcons } from './gems.mjs';
 import { parseBundle, createEvaluator, NotStatic } from './lib/static-eval.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -113,7 +114,10 @@ async function getBundles() {
   const gamedata = jogo.match(/gamedata-[\w-]+\.js/)?.[0];
   if (!gamedata) throw new Error('Não achei o chunk gamedata.');
   await download(`${ORIGIN}/assets/${gamedata}`, path.join(CACHE, gamedata));
-  const m = { gamedata, entry, downloadedAt: new Date().toISOString() };
+  // tela do jogo (Guia das gemas: linhas por raridade da gema)
+  const game = jogo.match(/Game-[w-]+.js/)?.[0] ?? null;
+  if (game) await download(`${ORIGIN}/assets/${game}`, path.join(CACHE, game));
+  const m = { gamedata, entry, game, downloadedAt: new Date().toISOString() };
   fs.writeFileSync(manifest, JSON.stringify(m, null, 2));
   return m;
 }
@@ -633,12 +637,19 @@ async function main() {
 
   if (g.report.length) console.log('• tabelas relocalizadas (atualize NAMES):\n' + g.report.join('\n'));
   console.log(`• ${Object.keys(equip).length} equipamentos, ${Object.keys(cards).length} cartas.`);
+  const gameChunk = manifest.game ?? fs.readdirSync(CACHE).find((x) => /^Game-[w-]+.js$/.test(x));
+  const gems = writeGems({ gamedataFile: file, gameChunkFile: gameChunk ? path.join(CACHE, gameChunk) : null, outDir: OUT, meta });
+  console.log(`• gemas: ${gems.status.length} status, ${Object.keys(gems.itens).length} gemas (public/data/gems.json)`);
   const ac = writeAutocastNames();
   console.log(`• autoconjurações: ${ac.named} de ${ac.total} com nome (public/data/autocast.json)`);
   const ver = writeDataVersion();
   console.log(`• versão dos dados: ${ver.dados.id} (public/data/version.json)`);
 
-  if (args.has('--icons')) await downloadIcons(equip, cards);
+  if (args.has('--icons')) {
+    await downloadIcons(equip, cards);
+    const gi = await downloadGemIcons({ origin: ORIGIN, data: gems, destDir: path.join(ROOT, 'public', 'assets', 'gems'), download });
+    console.log(`  ✓ ${gi.ok} ícones de gemas em public/assets/gems${gi.falhas.length ? ' · faltando: ' + gi.falhas.join(', ') : ''}`);
+  }
   if (args.has('--sprites')) await downloadSprites();
 }
 
