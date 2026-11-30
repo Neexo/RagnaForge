@@ -303,7 +303,12 @@ export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<Par
   if (total > 400) {
     const K = free.length <= 1 ? Infinity : free.length === 3 ? 14 : Math.max(5, Math.floor(Math.pow(MAX_COMBOS, 1 / free.length)));
     for (const i of free) {
-      const scored = cands[i].map((c) => ({ c, s: evalParty([...fixedBuilds(), buildOf(i, c)], cfg.objective).score }));
+      const scored: { c: { chave: string; role: FixedRole }; s: number }[] = [];
+      let t0 = performance.now();
+      for (const c of cands[i]) {
+        scored.push({ c, s: evalParty([...fixedBuilds(), buildOf(i, c)], cfg.objective).score });
+        if (performance.now() - t0 > 30) { await new Promise((r) => setTimeout(r, 0)); t0 = performance.now(); }
+      }
       evaluations += scored.length;
       cands[i] = scored.sort((a, b) => b.s - a.s).slice(0, K).map((x) => x.c);
     }
@@ -311,7 +316,9 @@ export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<Par
   const best: { pick: { chave: string; role: FixedRole }[]; score: number }[] = [];
   const pick: ({ chave: string; role: FixedRole } | null)[] = cfg.members.map(() => null);
   const seen = new Set<string>();
-  let since = 0;
+  // devolve o controle ao navegador a cada ~30 ms (por tempo, não por contagem: com 4 heróis e gemas
+  // cada avaliação pesa mais; medido no Edge, a contagem fixa gerava tarefas de até 157 ms)
+  let slice0 = performance.now();
   const walk = async (d: number): Promise<void> => {
     if (deps.cancelled?.()) return;
     if (d === free.length) {
@@ -324,9 +331,9 @@ export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<Par
       best.push({ pick: cfg.members.map((m, i) => (m.keep ? { chave: m.keep.chave, role: (m.role === 'auto' ? 'dps' : m.role) as FixedRole } : pick[i]!)), score: s });
       best.sort((a, b) => b.score - a.score);
       best.length = Math.min(best.length, 4);
-      if (++since >= 25) {
-        since = 0;
+      if (performance.now() - slice0 > 30) {
         await new Promise((r) => setTimeout(r, 0));
+        slice0 = performance.now();
       }
       return;
     }

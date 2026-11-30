@@ -273,15 +273,17 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
         if (probs.length) out.push({ level: 'problema', title: `${SLOT_PT[slot]}: gema ${i + 1} impossível no jogo`, what: probs.map((x) => x.msg).join('; ') + '.', why: 'A combinação não existe no jogo (posição, raridade, número de linhas, faixa ou status repetido).', locked: lockedGem(slot, i) });
       });
       if (gt && nGem > gemas.length && useGems) {
+        await yieldNow();
         gemSlotsFree += nGem - gemas.length;
         const best = gemAlternatives(b, slot, gemas.length, c, 1).list[0];
         if (best && best.rel >= 1.01) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: casa de gema livre`, what: `${itemName(p.aegis)} tem ${nGem - gemas.length} casa(s) vazia(s). Gema ideal sugerida: ${gemName(gt, best.gem.r)} (${best.gem.l.map(gemLineText).join(', ')}).`, why: 'Casa vazia é bônus que fica de fora. A sugestão usa o máximo de cada faixa: no jogo os valores são sorteados (chance não publicada).', impact: pctTxt(best.rel), fix: { label: 'Engastar a gema ideal', build: best.build }, gain: best.rel });
       }
-      if (gt && useGems) gemas.slice(0, nGem).forEach((g, i) => {
-        if (lockedGem(slot, i)) return;
+      if (gt && useGems) for (const [i, g] of gemas.slice(0, nGem).entries()) {
+        await yieldNow(); // uma gema por vez: a tela não trava (medido no Edge)
+        if (lockedGem(slot, i)) continue;
         const best = gemAlternatives(b, slot, i, c, 1).list[0];
         if (best && best.rel >= 1.02) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: gema ${i + 1} pouco eficiente`, what: `Gema ideal com ${best.gem.l.map(gemLineText).join(', ')} no lugar de ${g.l.map(gemLineText).join(', ') || 'linhas vazias'}.`, why: 'Outras linhas para esta posição rendem mais para este objetivo (build inteira). Configuração ideal: no jogo é sorteada.', impact: pctTxt(best.rel), fix: { label: 'Usar a gema ideal', build: best.build }, gain: best.rel });
-      });
+      }
     }
     if (opt.cancelled?.()) return null;
     await yieldNow();
