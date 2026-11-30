@@ -3,14 +3,171 @@
 Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
 
 **Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo e do ícone; não é servida pelo app) e `docs/` (este documento e as capturas do README).
-Última atualização: 30/11/2026, depois da etapa "Revisão final de precisão, validação e desempenho" (§0).
+Última atualização: 30/11/2026, etapa "Sistema de gemas e party dinâmica" (§G, versão local ainda não publicada). A etapa anterior está em §0.
 
 Legenda: **✅ completo** · **◐ parcial** (funciona, com lacunas descritas) · **✗ não implementado**.
 Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23 dizem o que foi e o que não foi.
 
 ---
 
-## 0. Revisão final de precisão, validação e desempenho (resumo desta etapa)
+## G. Gemas e party dinâmica (versão local, aguardando aprovação para publicar)
+
+Desenvolvido na branch local `feature/gems-and-dynamic-party`. Nada desta seção foi publicado no GitHub nem no GitHub Pages.
+
+### G.1 Origem dos dados e das imagens
+- **Código lido (estático, nunca executado):**
+  - `gamedata-31piAdbb.js`, o mesmo bundle dos dados atuais, e `Game-R12Fux3Q.js`, a tela de gemas do jogo, com o "Guia das gemas".
+  - O site tem uma versão mais nova (`gamedata-UlOtmGF4.js`). Comparando as duas com os nomes curtos normalizados, a única diferença real é um item consumível novo (`Martelo_Ferreiro_Mitico_20`). **O sistema de gemas e as fórmulas são idênticos**, então a extração segue no bundle validado.
+- **Extração:** `scripts/gems.mjs` → `public/data/gems.json`. Roda junto com `npm run extract`, e os ícones vêm com `--icons`. Cada tabela é localizada pela forma do código, não pelo nome minificado. `gems.json` entra na versão dos dados (`version.json`).
+- **Imagens:**
+  - 36 ícones originais, um por posição × raridade (`Gema_<Posição>_<Raridade>`), em `public/assets/gems/`.
+  - Origem: `www.ragnaidle.com.br/item-icons/…`, o mesmo caminho que o jogo usa (no CDN de arquivos dão 404).
+  - Formato: PNG 48×48 com transparência, e os 36 são diferentes entre si.
+  - **Cobertura visual: 36 de 36 (100%).** As Raras (9 ícones) existem, mas não aparecem na interface porque não são obtidas no jogo (G.2).
+
+### G.2 Regras confirmadas no código do jogo
+| Regra | Valor | Origem |
+|---|---|---|
+| Posições | arma, escudo, armadura, capa, calçado, topo, meio, base, acessório (a gema só entra numa peça da mesma posição) | `i4s`, tela de engastar |
+| Casas por raridade da **peça** | Épica 1, Lendária 2, Mítica 2 (Rara e abaixo: 0) | `W0.engastes` (padrão do cliente) |
+| Linhas por raridade da **gema** | Épica 2, Lendária 3, Mítica 4 | Guia das gemas (`Oie`) |
+| Rolagens de Transmutar | Épica 12, Lendária 15, Mítica 20 (+50% uma vez com "Mais rolagens") | `W0.limite` |
+| Raridades obtidas | Épica, Lendária, Mítica (Rara existe na tabela de faixas, mas nenhuma fonte dá gema Rara) | Guia, filtros e fontes de obtenção do jogo |
+| Status | 70; cada um com posições, faixa [mín., máx.] por raridade e passo | tabela de status (`X6s`) |
+| Passo | inteiro; Dano crítico, Dano de combo, Dano de invocação/pet e Dano por HP só na Mítica, de 0,1 em 0,1 | campo `passo`, Guia |
+| Repetição | um status não se repete dentro da gema; duas gemas da mesma peça podem repetir (somam); Velocidade no PvP: uma linha por peça | Guia, tela de engastar (`unico`) |
+| Teto da soma no herói | o mesmo status, somado em todas as gemas, rende no máximo 1 linha Mítica cheia; os 6 atributos juntos, 2 linhas; HP, HP% e VIT juntos, 1 linha; passou disso, cada linha rende proporcionalmente menos | `y1`, Guia |
+| Quebra de teto | recarga +3 p.p. (60% → 63%), perfuração +3 p.p. (70% → 73%; a mágica soma DEF e MDEF), reflexão +5 p.p., crítico +5 p.p. (÷2 para quem não tem crítico cheio). **Só a parte que vem das gemas passa do teto**; carta, item, atributo e buff param no teto normal | `f1`, `n4s`, Guia |
+| Efeito no combate | cada linha vira um bônus pelo campo `motor` e entra pelo **mesmo aplicador das cartas** (`_e`), na ficha (`zps`) e em `b1` | `a4s`, `z5`, D0 |
+| Linhas sem efeito no motor | 10 de motor nulo (redução por raça/tamanho/chefe, resistência a elemento, acerto, HP/SP por segundo, resistência e duração de status, cura causada e recebida), "Dano de veneno e sangramento" (`dotDmg`: nenhuma parte do motor lê essa chave; a carta Poison Toad também não rende nada) e "Velocidade no PvP" (só PvP) | leitura do motor |
+| "Conjuração mais rápida" | vira **recarga pela metade** (motor `-cast`; `_e` soma `cast × 0,5` à recarga) | `a4s`, `_e` |
+
+- **Não confirmado (não existe no cliente):** as **probabilidades** de sortear raridade, status e valor. O sorteio é no servidor (`gema_caixa_abrir`, `gema_transmutar`, `gema_destravar_linha`). O RagnaForge **não calcula chance de obtenção** e diz isso em toda sugestão.
+- **Gema que nasce com uma linha a menos** (`b`) e **linha fixa** do Destravar (`f`): existem no jogo. O RagnaForge aceita gemas com menos linhas, mas não simula esses sorteios.
+- **Casas e rolagens** são a configuração padrão do cliente; o servidor pode mandar outra (`Pil(cfg)`), e isso não dá para conferir de fora.
+
+### G.3 Motor (`src/engine/gems.ts` e `calculator.ts`)
+- **Porte fiel** de `a4s` (linha → bônus), `z5` (bônus da peça), `y1` (teto da soma), `f1` (aumento de teto) e `Ril` (status no teto).
+- **Ficha (`zps`):** atributos, HP, SP, ATK, MATK, DEF, MDEF, crítico, esquiva, velocidade.
+- **`b1`:** potência de buff, dano de invocação, reflexão.
+- **Ficha de combate (D0):** depois das cartas, como no jogo.
+- **Tetos:** `teto_gema` (recarga e crítico) e o teto de perfuração por Core (rotação e skill fora da rotação), reflexão, e o corte final de recarga.
+- **Valores brutos (`raw`):** `cdrCap` e `critCap` já incluem a parte das gemas; `gemCaps` dá o aumento e `baseCaps` dá o teto padrão. Isso aparece na Ficha ("⇡" com explicação) e no Analisar build ("63,0% (60,0% do jogo + 3,0 p.p. das gemas)").
+- **Build sem gemas: idêntica.** As 86 comparações individuais e as referências de party continuam iguais. Um caminho rápido pula todo o sistema de gemas quando não há gema; o custo medido é o mesmo do `main` (dentro da variação).
+- **Conferência:** o simulador oficial **não tem gemas**, então não dá para comparar com ele. O teste mais forte é a equivalência com cartas: as **60 linhas com efeito, nas 9 posições, em 14 builds de referência**, dão ficha idêntica à de uma carta com o mesmo bônus (mesmo caminho `_e` do jogo). Além disso:
+  - teto da soma e das famílias;
+  - aumento de teto (recarga, crítico com ÷2, perfuração física e mágica);
+  - "Conjuração mais rápida" → recarga ×0,5.
+
+### G.4 Gerador, comparações e análise
+- **Forja:** "Gemas (raridade máxima)" logo abaixo de Cartas, com Sem / Épicas / Lendárias / Míticas, cumulativo e "Sem" por padrão. Com "Sem", o gerador se comporta como antes: mesma nota nas 18 configurações do benchmark.
+- **Escolha das gemas:**
+  - **Raridade e valor:** a raridade máxima permitida e o **valor máximo** da faixa. É a **configuração ideal**: mais raridade nunca é pior (mais linhas e faixas maiores) e o teto da soma só corta o excesso.
+  - **Status de cada linha:** guloso, linha a linha, cada opção avaliada pelo motor na **build inteira** (tetos, teto da soma, famílias, sinergias). Depois uma troca linha a linha.
+  - **Linha que não rende nada:** fica **livre** (ex.: todos os status úteis já no teto da soma), em vez de um status inútil.
+  - **Junto com o resto:** as gemas vão junto quando o gerador troca a peça da mesma posição, e depois das gemas há uma rodada de atributos e peças.
+- **Cadeados:** gema inteira (`slot:casa`) e linha (`slot:casa:linha`). O gerador não troca gema nem linha travada, e "Sem" tira só as não travadas.
+- **Edição (editor de peça):**
+  - casas com o ícone original, raridade, linhas e valores **só dentro das regras** (status já usado sai da lista, valores de passo em passo);
+  - cadeado da gema e de cada linha;
+  - "Melhores gemas": até 5 gemas ideais diferentes, com comparação completa;
+  - "alternativas" de cada linha;
+  - avisos de teto da soma.
+- **Analisar build:**
+  - gemas impossíveis e gemas a mais;
+  - casa livre (só com ganho confirmado ≥ 1%);
+  - gema pouco eficiente (≥ 2%);
+  - status acima do teto da soma;
+  - linhas sem efeito;
+  - aumento de teto não aproveitado;
+  - gemas como fonte no desperdício por teto.
+- **Comparação de builds e PNG:** gemas na diferença de peças. A PNG resumida mostra selos; a completa tem uma linha por gema com ícone, raridade e valores. As imagens carregam antes de desenhar.
+- **Link e JSON:** campo `gm` (extensão do RagnaForge que o oficial ignora). Na importação, cada gema passa pelas regras do jogo e gemas inválidas são **avisadas**, nunca descartadas em silêncio. Ao copiar o link, o RagnaForge avisa que o simulador oficial abre a build sem as gemas.
+- **Prioridade de aprimoramento:** **não** inclui gemas. Transmutar, Mais rolagens e Destravar existem no jogo, mas todos são sorteios com chance não publicada; não dá para avaliar o resultado sem inventar probabilidade.
+
+### G.5 Party dinâmica (de 1 a 4 heróis)
+- **Regra:** até 4 personagens (no jogo o 4º exige o nó "Legião" da Ascensão), sem repetir classe; funções podem repetir.
+- **Confirmado no código oficial:** o modo GRUPO do simulador oficial vai até `ho = 4`.
+- **Interface:**
+  - contador "3/4", "+ Adicionar personagem" (desativado no 4º) e "×" em cada vaga (desativado com 1);
+  - **remover tira aquele herói**: a party, os interruptores de buff e o principal são renumerados, e os buffs dele saem na hora;
+  - classe já usada aparece bloqueada nas outras vagas;
+  - "★ principal" e "DPS principal" no resultado (automático = o de maior DPS);
+  - colunas se adaptam à quantidade (variável `--cols`);
+  - adicionar e remover entra no desfazer/refazer da party.
+- **Gerador:**
+  - gera exatamente a quantidade configurada e respeita o principal escolhido;
+  - recusa classe repetida com mensagem;
+  - pré-seleção de candidatas proporcional ao número de vagas automáticas (1 → todas; 2 → 38; 3 → 14, como antes; 4 → 6), para não explodir a busca;
+  - gemas da party com raridade máxima própria.
+- **Persistência e formatos:**
+  - vagas, principal e interruptores ficam no LocalStorage e voltam ao recarregar;
+  - o JSON da party leva o `principal`, e parties antigas de 3 abrem iguais;
+  - a importação avisa quando há mais de 4 heróis (abre os 4 primeiros) e recusa classe repetida;
+  - o link da party vai em **modo GRUPO** com o tamanho da party (`g` = número de heróis, até 4).
+- **Conferência contra o oficial (modo GRUPO):**
+  - 2 composições novas de **4 heróis**: Rune Knight + Arch Bishop + Sorcerer + Sura, e Ranger + Warlock + Arch Bishop + Genetic. **8 de 8 heróis idênticos** ("com o grupo" e "sozinho seria").
+  - Somadas às anteriores: **23 heróis em 8 composições, todos idênticos.**
+  - `party_size` continua fora do combate, como no modo GRUPO do oficial.
+
+### G.6 Desempenho
+- **Benchmark do gerador** (18 configurações, Node):
+
+  | | Nota | Avaliações | Tempo |
+  |---|---|---|---|
+  | Sem gemas contra `main` | igual em 18 de 18 | 189.038 em ambos | 103,0 → 100,6 s (com o caminho rápido; antes dele, 111,1 s) |
+  | Com gemas Míticas contra sem | +11% a +13% (suporte, cura, tanque); DPS das classes de dano +66% a +168% | +18% | +18% |
+
+- **Party** (Node, sem paralelismo, Rune Knight mantido e classes fixas):
+
+  | Heróis | Sem gemas | Com gemas Míticas |
+  |---|---|---|
+  | 1 | 0,01 s | 0,003 s |
+  | 2 | 24 s | 28 s |
+  | 3 | 46 s | 59 s |
+  | 4 | 75 s | 101 s |
+
+  O tempo cresce com o número de heróis gerados (2, 5 e 8 gerações), sem explosão combinatória.
+- **Edge (instância de teste, Long Tasks), depois das correções:**
+
+  | Operação | Tempo | Long Tasks (maior) |
+  |---|---|---|
+  | Gerar sem / com gemas (worker) | 6,0 / 6,5 s | nenhuma |
+  | Imagens das gemas nos slots | 1 ms | nenhuma |
+  | Melhores gemas (casa 1) | 252 ms | 1 (123 ms) |
+  | Alternativas de uma linha | 141 ms | nenhuma |
+  | Analisar build com gemas | 2,1 s | **11 (167 ms) → 6 (72 ms)** |
+  | Party de 4 com gemas (1 mantido + 3 automáticos) | 47 s | **15 (157 ms) → 2 (63 ms)** |
+  | Simulação da party, 4 interruptores | 0,9 s | 5 (80 ms) |
+
+  Correção: a busca de composições e o Analisar build devolvem o controle ao navegador a cada ~30 ms (por tempo). "Melhores gemas" ainda roda uma tarefa de ~120 ms ao clicar, com "Calculando…" na tela.
+- **Layout:** nas 6 resoluções desktop não há rolagem da página, painel transbordando nem imagem quebrada (igual ao publicado). A linha de gemas na Forja aumenta em 58 px a rolagem **interna** do painel da Forja a 1366×768 (207 → 265 px) e 1600×900 (10 → 68 px).
+
+### G.7 Testes desta etapa
+- **Unitários:** **244 aprovados em 26 arquivos** (+4 suítes sob demanda: benchmarks e geração de candidatas).
+  - **Novos:**
+    - `gems.test.ts` (dados, 36 ícones, regras, teto da soma e famílias, equivalência com cartas em todas as posições, tetos);
+    - `gems-generator.test.ts` (4 objetivos, Épica, cadeados, "Sem");
+    - `gems-share.test.ts` (link, JSON, gemas inválidas avisadas);
+    - `gems-diagnose.test.ts`;
+    - `party-dynamic.test.ts` (1, 2 e 4 heróis, classe repetida, 5 heróis, buffs do removido, principal, gemas na party, JSON e link em grupo, parties antigas);
+    - `party-official.test.ts` com as composições de 4.
+  - **Regressão:** 86 comparações individuais, 23 heróis de party e 1070 itens, todos idênticos.
+- **Navegador (Edge, instância de teste):** **9 de 9 roteiros** em `npm run test:e2e`. Novos: `gemas` (20 verificações) e `party-dinamica` (19). `gemas`, `party-dinamica` e `publicacao` também passam no **build de produção servido em `/RagnaForge/`** (simulação local do GitHub Pages).
+- **Correções que os testes de navegador acharam:**
+  - cadeados das gemas sobrepostos (posição absoluta herdada);
+  - seletor de raridade das cartas ambíguo num roteiro antigo, porque as gemas usam os mesmos rótulos.
+
+### G.8 Limitações
+- Probabilidades de sorteio desconhecidas (servidor): sem chance de obtenção nem integração com a Prioridade de aprimoramento.
+- Gemas não conferidas no simulador oficial, porque ele não tem gemas. A conferência é pelo código do jogo (G.3).
+- Casas e rolagens: configuração padrão do cliente; o servidor pode mudar.
+- "Melhores gemas": uma tarefa de ~120 ms ao clicar.
+- Uma gema que nasce com uma linha a menos e as linhas fixas do Destravar não são simuladas como sorteio; a gema pode ser montada à mão com menos linhas.
+
+---
+
+## 0. Revisão final de precisão, validação e desempenho (etapa anterior)
 
 | Tema | Antes | Agora | Como foi validado |
 |---|---|---|---|
@@ -138,7 +295,7 @@ RagnaForge é uma aplicação **100% local** (React 18 + TypeScript + Vite, sem 
 - **Novas ferramentas:**
   - Prioridade de Aprimoramento (`upgrades.ts`);
   - Analisar Build (`diagnose.ts`).
-- **Party de até 3 heróis:**
+- **Party de 1 a 4 heróis, sem repetir classe (§G.5):**
   - gerador com suportes especializados para o DPS principal;
   - simulação ao vivo, análise e desfazer/refazer próprio (`party.ts`, `partySim.ts`).
 - **Importar/exportar:** link compatível com o oficial, JSON e PNG.
@@ -359,9 +516,9 @@ Sem mudança de comportamento. O selo agora diz "Eficiência para o objetivo (B 
 
 ---
 
-## 13. Gerador de party (✅, até 3 heróis)
+## 13. Gerador de party (✅, de 1 a 4 heróis — ver §G.5)
 
-**Regra do RagnaIdle:** uma party tem até três personagens e **não pode repetir classe**. A geração automática do RagnaForge segue essa regra (os heróis automáticos nunca repetem a classe de outro membro). A escolha manual de classe ainda não bloqueia uma classe repetida (§24).
+**Regra do RagnaIdle:** uma party tem de 1 a 4 personagens (o 4º exige o nó "Legião" da Ascensão no jogo) e **não pode repetir classe**. O RagnaForge aplica a regra na escolha manual (classe já usada fica bloqueada), na geração e na importação (§G.5).
 
 - **Base:** 3 vagas, objetivo sempre DPS. As funções automáticas são DPS e Suporte; Cura, Tanque e Híbrido só escolhendo à mão.
 - **Geração:** candidatos em paralelo (até 4 Web Workers); avaliação conjunta das combinações com classes diferentes; refaz quem causa dano já com os buffs da equipe.
@@ -560,7 +717,6 @@ As 66 classes, cada uma com uma combinação diferente de:
    - o tempo de geração subiu 26%.
 2. **Party:**
    - a simulação de masmorra do jogo (que usa `party_size`) não é reproduzida; o RagnaForge segue o simulador de builds oficial (§0.1);
-   - a regra do RagnaIdle é que a party não repete classe; a geração automática respeita, mas a escolha manual ainda permite selecionar a mesma classe em dois espaços.
 3. **Precisão:**
    - **Mecânicas sem referência dedicada:** dano baseado em SP, em DEF e em MDEF não aparece nas 24 builds geradas. As rotações escolhidas pelo gerador não usam essas Core, e não forcei builds artificiais.
    - **Teto de penetração (70%):** validado pela party, não por build individual.
@@ -583,6 +739,9 @@ As 66 classes, cada uma com uma combinação diferente de:
 | Comparação e alternativas de habilidades, ordem das Core | ✅ |
 | Analisar build | ✅ com desperdício por teto (sem bônus de conjunto, que não existe nos dados) |
 | Party: suportes contextuais e conjuntos, análise, histórico | ✅ |
+| Party dinâmica de 1 a 4 heróis (sem repetir classe, principal escolhível) | ✅ (§G.5) · 4 heróis conferidos no oficial |
+| Gemas: dados, ícones (36/36), motor, gerador, edição, comparação, análise, PNG, links | ✅ (§G) · sem conferência no oficial (ele não tem gemas) |
+| Gemas na Prioridade de aprimoramento | ✗ (sorteios com chance não publicada) |
 | Versão dos dados / Sobre | ✅ |
 | Logo e favicons otimizados | ✅ |
 | Sprites sob demanda e indicador | ✅ |
