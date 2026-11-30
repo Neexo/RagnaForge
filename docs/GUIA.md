@@ -62,7 +62,7 @@ depois de carregar logo, ícones e sprites. Tem prévia antes de salvar; nada sa
 
 ### Party
 
-**Party** monta até 3 heróis (o jogo permite 3; o nó "Legião" da Ascensão libera o 4º). O objetivo da party é sempre o DPS da equipe (sem escolha). Cada vaga pode ser automática ou ter classe, função
+**Party** monta de 1 a 4 heróis, sem repetir classe (regra do RagnaIdle; no jogo o 4º exige o nó "Legião" da Ascensão). Começa com 3 vagas; "+ Adicionar personagem" e o "×" de cada vaga mudam a quantidade (o contador mostra, por exemplo, 3/4), e o "★ principal" escolhe o DPS principal (sem escolher, é o de maior DPS). O objetivo da party é sempre o DPS da equipe (sem escolha). Cada vaga pode ser automática ou ter classe, função
 (DPS, Suporte, Cura, Tanque, Híbrido), nível e habilidade principal; o 1º herói pode ser a build atual (mantida ou
 otimizada junto). O gerador:
 

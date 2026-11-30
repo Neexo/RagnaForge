@@ -22,12 +22,13 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 
 ## Funcionalidades
 
-- **Gerador automático de builds** por classe, nível e objetivo (DPS, Suporte, Cura ou Tanque). Respeita a raridade máxima de equipamentos e cartas, o refino e despertar máximos, e as peças, habilidades e atributos que você travar.
+- **Gerador automático de builds** por classe, nível e objetivo (DPS, Suporte, Cura ou Tanque). Respeita a raridade máxima de equipamentos, cartas e gemas, o refino e despertar máximos, e as peças, gemas, habilidades e atributos que você travar.
+- **Gemas:** casas de gema por peça (Épica 1, Lendária e Mítica 2), linhas e valores dentro das regras do jogo, ícones originais, teto da soma por status no herói e os tetos de recarga, crítico, perfuração e reflexão que só a parte das gemas ultrapassa. O gerador escolhe a configuração **ideal** (valores no máximo da faixa); no jogo as linhas são sorteadas e a chance não é publicada.
 - **Simulador completo:** os 10 equipamentos com cartas, refino, despertar e marcos ★3/★6/★9, atributos, arquétipo, Core, Support e Passivas, e o personagem desenhado com os sprites do jogo.
 - **Comparações:** troca de peça, carta ou habilidade simulada na build inteira, melhores alternativas por slot, ordem das Core e duas builds lado a lado.
 - **Prioridade de aprimoramento:** qual refino ou despertar rende mais para o objetivo, com simulação acumulada.
-- **Analisar build:** problemas, oportunidades de melhoria e atributos acima do teto do jogo (recarga, redução de dano, crítico e penetração), mostrando a contribuição de cada fonte.
-- **Party de até 3 personagens, sem repetir classe:** gerador com suportes especializados para o DPS principal, simulação ao vivo dos buffs e análise da composição.
+- **Analisar build:** problemas, oportunidades de melhoria e atributos acima do teto do jogo (recarga, redução de dano, crítico e penetração, com o aumento das gemas), mostrando a contribuição de cada fonte, inclusive gemas.
+- **Party de 1 a 4 personagens, sem repetir classe:** adicionar e remover personagens, DPS principal escolhível, gerador com suportes especializados para o DPS principal (com gemas), simulação ao vivo dos buffs e análise da composição.
 - **Importar e exportar:** link compatível com o simulador oficial, JSON, imagem PNG e builds salvas no navegador. Também tem desfazer e refazer.
 
 | Party gerada | Simulação ao vivo dos buffs | Analisar build |
@@ -39,7 +40,8 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 O motor de cálculo é um porte do motor que o próprio simulador oficial usa. Ele foi conferido contra o oficial:
 
 - **Builds individuais:** 86 comparações idênticas (ficha, DPS, crítico, arquétipos e buffs) e os 1070 equipamentos e 118 cartas idênticos.
-- **Party:** 15 personagens em 6 composições com o mesmo DPS do modo grupo do oficial.
+- **Party:** 23 personagens em 8 composições (de 2, 3 e 4 heróis) com o mesmo DPS do modo grupo do oficial.
+- **Gemas:** o simulador oficial não tem gemas. O efeito delas segue o código do próprio jogo: cada linha entra pelo mesmo caminho das cartas (conferido linha a linha em todas as posições), com o teto da soma e o aumento de teto do jogo.
 
 Algumas coisas são **estimativas do RagnaForge**, marcadas como "est." na tela: as notas dos objetivos, a cura por segundo, a sobrevivência da party e o desempenho médio da simulação. O gerador faz uma busca local; ele entrega a melhor combinação que encontrou, sem garantia de ser a melhor possível.
 

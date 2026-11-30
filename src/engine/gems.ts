@@ -96,6 +96,13 @@ export function gemProblems(gem: Gem, t: GemType, others: Gem[] = []): GemProble
   return out;
 }
 
+/** o herói tem alguma gema? (caminho rápido: sem gemas, nada do sistema de gemas roda) */
+export function heroHasGems(e: Hero): boolean {
+  for (const p of Object.values(e.equip)) if (p?.gemas?.length) return true;
+  return false;
+}
+const NO_CAPS: GemCapExtra = { cdr: 0, pierce: 0, pierceMag: 0, reflect: 0, crit: 0 };
+
 /** soma bruta de cada status em todas as gemas do herói */
 export function gemSums(e: Hero): Record<string, number> {
   const t: Record<string, number> = {};
@@ -105,6 +112,7 @@ export function gemSums(e: Hero): Record<string, number> {
 
 /** y1: fator de rendimento por status quando a soma passa do teto (null = tudo rende 100%) */
 export function gemScale(e: Hero): Record<string, number> | null {
+  if (!heroHasGems(e)) return null;
   const t = G().somaLinhas;
   if (t == null) return null;
   const n = gemSums(e);
@@ -160,6 +168,7 @@ export function pieceGemBonuses(p: EquipPiece | undefined, scale: Record<string,
 export interface GemCapExtra { cdr: number; pierce: number; pierceMag: number; reflect: number; crit: number }
 /** f1: quanto as gemas sobem os tetos do herói (frações; crítico ÷2 para quem não tem crítico cheio) */
 export function gemCapExtra(e: Hero, critFull: boolean): GemCapExtra {
+  if (!heroHasGems(e)) return NO_CAPS;
   const t = gemSums(e);
   const r = G().tetoExtra;
   const s = (l: number, i: number | undefined) => Math.min(l, i ?? 0) / 100;

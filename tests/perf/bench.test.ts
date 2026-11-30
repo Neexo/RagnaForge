@@ -1,5 +1,6 @@
 // Benchmark do gerador (qualidade × tempo). Só roda com RF_BENCH=<rótulo>:
 //   RF_BENCH=antes npx vitest run tests/perf/bench.test.ts
+//   RF_BENCH=gemas RF_BENCH_GEMS=mythic …  (gerador com gemas até essa raridade)
 // Grava tests/perf/bench-<rótulo>.json com nota, métricas, avaliações e tempo de cada configuração,
 // todas nas mesmas condições (mesma classe, nível, objetivo, alvo, limites e orçamento).
 import fs from 'node:fs';
@@ -24,7 +25,7 @@ describe.skipIf(!label)('benchmark do gerador', () => {
       for (const [chave, objective, lv] of BENCH) {
         const o: GenOptions = {
           chave, gender: 'm', lv, objective, picks: undefined as never, allowMythicEquip: true, allowMythicCards: true,
-          maxRefine: 20, maxAwaken: 10, speedPriority: 1, depth, fresh: true,
+          maxRefine: 20, maxAwaken: 10, speedPriority: 1, depth, fresh: true, gemMax: (process.env.RF_BENCH_GEMS ?? 'none') as GenOptions['gemMax'],
         } as GenOptions;
         const r = await generate(o);
         const sp = Object.entries(r.build.skillLv).reduce((s, [id, l]) => s + skillTotalCost(id, l), 0);
