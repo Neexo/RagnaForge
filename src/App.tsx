@@ -38,7 +38,7 @@ const writeStored = (key: string, v: string | null) => {
   }
 };
 type Locks = Required<GenLocks>;
-const NO_LOCKS: Locks = { slots: [], cards: [], skills: [], stats: [], archetype: false };
+const NO_LOCKS: Locks = { slots: [], cards: [], skills: [], stats: [], archetype: false, gems: [] };
 
 function readPrefs(): { gen: GenSettings; locks: Locks } {
   try {
@@ -49,6 +49,7 @@ function readPrefs(): { gen: GenSettings; locks: Locks } {
     if (!['legendary', 'mythic'].includes(gen.eqMax)) gen.eqMax = legacy.mythEq === false ? 'legendary' : 'mythic';
     if (!['none', 'epic', 'legendary', 'mythic'].includes(gen.cardMax))
       gen.cardMax = legacy.useCards === false ? 'none' : legacy.cardsEpic ? 'epic' : legacy.mythCard === false ? 'legendary' : 'mythic';
+    if (!['none', 'epic', 'legendary', 'mythic'].includes(gen.gemMax)) gen.gemMax = 'none';
     return { gen, locks: { ...NO_LOCKS, ...(p.locks ?? {}) } };
   } catch {
     return { gen: DEFAULT_GEN, locks: NO_LOCKS };
@@ -244,8 +245,8 @@ export default function App() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [party]);
-  const cmp = useMemo<CompareCtx>(() => ({ objective: gen.objective, speedPriority: gen.speed, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken, eqMax: gen.eqMax, cardMax: gen.cardMax }),
-    [gen.objective, gen.speed, gen.maxRefine, gen.maxAwaken, gen.eqMax, gen.cardMax]);
+  const cmp = useMemo<CompareCtx>(() => ({ objective: gen.objective, speedPriority: gen.speed, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken, eqMax: gen.eqMax, cardMax: gen.cardMax, gemMax: gen.gemMax }),
+    [gen.objective, gen.speed, gen.maxRefine, gen.maxAwaken, gen.eqMax, gen.cardMax, gen.gemMax]);
 
   const set = useCallback((fn: (x: BuildState) => BuildState) => setB((x) => fn(x)), []);
   const setGenCb = useCallback((fn: (g: GenSettings) => GenSettings) => setGen((g) => fn(g)), []);

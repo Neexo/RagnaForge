@@ -2,7 +2,8 @@ import { createContext, useContext, useState, type ReactNode } from 'react';
 import { gd } from '../engine/data';
 import { bonusLines, RARITY, skillLines, KIND_LABEL, ELEMENT, ARCHETYPE_LABEL } from '../utils/format';
 import { autocastInfo, autocastPct, canEquip, traitScale } from '../engine/rules';
-import type { Hero } from '../types/game';
+import type { Gem, Hero } from '../types/game';
+import { gemAegis, gemLineText, gemTypeOfItem } from '../engine/gems';
 
 // ---------------------------------------------------------------------------
 // Ícones originais: só usam arquivo local se ele foi baixado (manifestos gerados
@@ -23,7 +24,7 @@ export function UiIcon({ name, size, alt = '' }: { name: string; size?: number; 
   return <img src={`${BASE}assets/ui/${name}.png`} alt={alt} style={size ? { width: size, height: size } : undefined} draggable={false} />;
 }
 
-export function ItemIcon({ aegis, sm, refine, awaken, cards }: { aegis?: string; sm?: boolean; refine?: number; awaken?: number; cards?: number }) {
+export function ItemIcon({ aegis, sm, refine, awaken, cards, gems }: { aegis?: string; sm?: boolean; refine?: number; awaken?: number; cards?: number; gems?: Gem[] }) {
   const m = useContext(IconCtx);
   if (!aegis) return <div className={`icon empty ${sm ? 'sm' : ''}`} />;
   const it = gd().items.equip[aegis];
@@ -39,6 +40,11 @@ export function ItemIcon({ aegis, sm, refine, awaken, cards }: { aegis?: string;
       {!!cards && <span className="b-card" title={`${cards} carta(s)`}>▣{cards}</span>}
       {!!refine && <span className="b-ref">+{refine}</span>}
       {!!awaken && <span className="b-star">★{awaken}</span>}
+      {!!gems?.length && it && gemTypeOfItem(aegis) && (
+        <span className="b-gems" aria-label={`${gems.length} gema(s)`}>
+          {gems.map((g, i) => <span key={i} className={`gem-ico xs r-${g.r}`}><img src={`${BASE}assets/gems/${gemAegis(gemTypeOfItem(aegis)!, g.r)}.png`} alt="" draggable={false} /></span>)}
+        </span>
+      )}
     </div>
   );
 }
@@ -104,7 +110,7 @@ export function Tip({ content, children }: { content: () => ReactNode; children:
   );
 }
 
-export function ItemTip({ aegis, hero, refine, awaken, cards }: { aegis: string; hero?: Hero; refine?: number; awaken?: number; cards?: string[] }) {
+export function ItemTip({ aegis, hero, refine, awaken, cards, gems }: { aegis: string; hero?: Hero; refine?: number; awaken?: number; cards?: string[]; gems?: Gem[] }) {
   const it = gd().items.equip[aegis];
   const card = gd().items.cards[aegis];
   if (card) {
@@ -147,6 +153,13 @@ export function ItemTip({ aegis, hero, refine, awaken, cards }: { aegis: string;
       )}
       {marks.length > 0 && <div className="t-sec">{marks.slice(0, 5).map(([i, b]) => <div key={i}>✦ No +{i}: {bonusLines(b).join(' · ')}</div>)}</div>}
       {cards && cards.length > 0 && <div className="t-sec">Cartas: {cards.map((c) => gd().items.cards[c]?.name ?? c).join(', ')}</div>}
+      {gems && gems.length > 0 && (
+        <div className="t-sec">
+          {gems.map((g, i) => (
+            <div key={i}><span className={`rtext r-${g.r}`}>◆ Gema {i + 1} ({RARITY[g.r]})</span>: {g.l.map(gemLineText).join(' · ')}</div>
+          ))}
+        </div>
+      )}
       {it.proc?.autocast?.map((a) => <AutocastLine key={a.skill} a={a} />)}
       <div className="t-sec faint">
         Marcos do despertar ★3/★6/★9 · escala ×{traitScale(it.rarity).toFixed(2)}

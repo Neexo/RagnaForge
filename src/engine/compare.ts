@@ -3,9 +3,10 @@
 // nenhuma build real é alterada aqui.
 import { gd } from './data';
 import { classOf, evaluate, toHero, type BuildPiece, type BuildState, type Evaluation } from './build';
+import { gemHasEffect, gemLineCount, gemProblems, gemSockets, gemStatus, gemStatusFor, gemTypeOfItem } from './gems';
 import { measure, score, type Metrics, type Objective } from './optimizer';
 import { autocastInfo, canEquip, cardFits, equipped, isTwoHanded, learnWithPrereqs, skillTotalCost, skillTree, totalSkillPoints, traitOptions } from './rules';
-import type { EquipSlot, LoadoutKind } from '../types/game';
+import type { EquipSlot, LoadoutKind, Gem, GemLine, GemRarity } from '../types/game';
 
 export const RARITY_ORDER = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'];
 const rank = (r: string) => RARITY_ORDER.indexOf(r);
@@ -18,6 +19,7 @@ export interface CompareCtx {
   maxAwaken?: number;
   eqMax?: 'legendary' | 'mythic';
   cardMax?: 'none' | 'epic' | 'legendary' | 'mythic';
+  gemMax?: 'none' | 'epic' | 'legendary' | 'mythic';
 }
 
 export interface Snap {
@@ -67,6 +69,9 @@ export const METRICS: MetricDef[] = [
   { k: 'pierceMag', label: 'Penetração de MDEF', kind: 'rate', get: (s) => s.ev.extra.pierceMag },
   { k: 'cdr', label: 'Redução de recarga', kind: 'rate', get: (s) => s.ev.ind.com.cdr },
   { k: 'dmgRed', label: 'Redução de dano', kind: 'rate', get: (s) => s.ev.extra.dmgRed },
+  { k: 'cdrCap', label: 'Teto de recarga', kind: 'rate', get: (s) => s.ev.fight.sheet.raw?.cdrCap ?? 0 },
+  { k: 'critCap', label: 'Teto de crítico', kind: 'rate', get: (s) => s.ev.fight.sheet.raw?.critCap ?? 0 },
+  { k: 'pierceCap', label: 'Teto de penetração', kind: 'rate', get: (s) => Math.max(0, ...(s.ev.fight.sheet.raw?.pierce ?? []).map((p) => p.cap)) },
   { k: 'ehp', label: 'Vida efetiva (dano físico)', kind: 'num', get: (s) => s.m.ehp },
   { k: 'ehpMag', label: 'Vida efetiva (dano mágico)', kind: 'num', get: (s) => s.m.ehpMag },
   { k: 'pot', label: 'Potência de buff', kind: 'mult', get: (s) => s.ev.extra.potency },
@@ -169,7 +174,12 @@ export function swapPiece(b: BuildState, slot: EquipSlot, aegis: string, c?: Pic
   const marcos = prev?.marcos?.map((m) => (m && opts.has(m) ? m : ''));
   const lostMarks = (prev?.marcos ?? []).filter((m) => m && !opts.has(m));
   if (lostMarks.length) notes.push(`Marco(s) de despertar sem equivalente nesta peça: ${lostMarks.map((m) => gd().game.awaken.traits[m]?.label ?? m).join(', ')}.`);
-  const piece: BuildPiece = { aegis, refino, estrelas, cards: keptCards, ...(marcos?.some(Boolean) ? { marcos } : {}) };
+  // gemas: vão junto quando a posição é a mesma, até as casas da nova peça
+  const gemT = gemTypeOfItem(aegis);
+  const prevGems = prev?.gemas ?? [];
+  const keptGems = prev && gemT && gemT === gemTypeOfItem(prev.aegis) ? prevGems.slice(0, gemSockets(aegis)) : [];
+  if (prevGems.length > keptGems.length) notes.push(`${prevGems.length - keptGems.length} gema(s) não cabe(m) nesta peça (${gemT && prev && gemT === gemTypeOfItem(prev.aegis) ? 'menos casas' : 'outra posição'}).`);
+  const piece: BuildPiece = { aegis, refino, estrelas, cards: keptCards, ...(marcos?.some(Boolean) ? { marcos } : {}), ...(keptGems.length ? { gemas: keptGems } : {}) };
   const eq = { ...b.eq, [slot]: piece };
   if (slot === 'rightHand' && isTwoHanded(aegis) && eq.leftHand) {
     notes.push(`Arma de duas mãos: tira ${items.equip[eq.leftHand.aegis]?.name ?? 'a mão esquerda'}.`);
@@ -371,4 +381,116 @@ export function skillAlternatives(b: BuildState, kind: LoadoutKind, index: numbe
   }
   list.sort((x, y) => (y.feasible ? 1 : 0) - (x.feasible ? 1 : 0) || y.score - x.score);
   return { current, list };
+}
+
+// ---------------------------------------------------------------------------
+// Gemas: trocar, comparar e melhores alternativas (build inteira, pelo motor)
+// ---------------------------------------------------------------------------
+/** coloca (ou tira, com null) a gema da casa i da peça */
+export function setGem(b: BuildState, slot: EquipSlot, i: number, gem: Gem | null): BuildState {
+  const p = b.eq[slot];
+  if (!p) return b;
+  const gemas = [...(p.gemas ?? [])];
+  if (gem) gemas[i] = gem; else gemas.splice(i, 1);
+  const list = gemas.filter(Boolean);
+  const { gemas: _g, ...rest } = p;
+  void _g;
+  return { ...b, eq: { ...b.eq, [slot]: list.length ? { ...rest, gemas: list } : rest } };
+}
+/** raridade usada nas comparações: a máxima da forja ou, com "Sem", a Mítica (só para comparar) */
+export const gemCompareRarity = (c: Pick<CompareCtx, 'gemMax'>): GemRarity => (c.gemMax && c.gemMax !== 'none' ? c.gemMax : 'mythic');
+const gemScoreFn = (c: CompareCtx) => {
+  const memo = new Map<string, number>();
+  return (x: BuildState) => {
+    const k = JSON.stringify(x.eq);
+    let v = memo.get(k);
+    if (v === undefined) memo.set(k, (v = score(measure(x, { objective: c.objective, alvo: x.alvo, speedPriority: c.speedPriority }), c)));
+    return v;
+  };
+};
+/**
+ * Gema ideal (valores no máximo da faixa) para a casa i, completada linha a linha pelo status que mais rende
+ * na build inteira; `seed` fixa o primeiro status e `keep` mantém linhas já escolhidas.
+ */
+function completeGem(b: BuildState, slot: EquipSlot, i: number, r: GemRarity, evalS: (x: BuildState) => number, pool: string[], keep: GemLine[] = []): Gem {
+  const t = gemTypeOfItem(b.eq[slot]!.aegis)!;
+  const others = (b.eq[slot]!.gemas ?? []).filter((_, k) => k !== i);
+  const g: Gem = { r, l: [...keep] };
+  const maxOf = (st: string) => gemStatus(st)!.faixa[r]![1];
+  // desempate (mesmo ganho): o status com a menor parte do teto da soma já ocupada no herói
+  const usage = (st: string) => {
+    let tot = 0;
+    for (const [sl, pc] of Object.entries(b.eq)) (pc?.gemas ?? []).forEach((gg, k) => { if (sl === slot && k === i) return; for (const l of gg.l) if (l.s === st) tot += l.v; });
+    for (const l of g.l) if (l.s === st) tot += l.v;
+    return tot / (gemStatus(st)!.faixa.mythic?.[1] ?? 1);
+  };
+  while (g.l.length < gemLineCount(r)) {
+    const now = evalS(setGem(b, slot, i, g.l.length ? g : null));
+    let best: string | null = null, bestS = -Infinity, bestU = Infinity;
+    for (const st of pool) {
+      const trial: Gem = { r, l: [...g.l, { s: st, v: maxOf(st) }] };
+      if (gemProblems(trial, t, others).length) continue;
+      const v = evalS(setGem(b, slot, i, trial));
+      const u = usage(st);
+      if (v > bestS + 1e-12 || (Math.abs(v - bestS) <= 1e-12 && u < bestU)) { bestS = v; best = st; bestU = u; }
+    }
+    if (!best || bestS <= now + 1e-12) break; // nada mais rende: a linha fica livre
+    g.l.push({ s: best, v: maxOf(best) });
+  }
+  return g;
+}
+/** status da posição ranqueados pelo ganho de uma linha sozinha na casa i (build inteira) */
+function rankGemStatus(b: BuildState, slot: EquipSlot, i: number, r: GemRarity, evalS: (x: BuildState) => number) {
+  const t = gemTypeOfItem(b.eq[slot]!.aegis)!;
+  const empty = setGem(b, slot, i, null);
+  const s0 = evalS(empty);
+  const others = (b.eq[slot]!.gemas ?? []).filter((_, k) => k !== i);
+  return gemStatusFor(t, r).filter((x) => gemHasEffect(x.s)).map((st) => {
+    const g: Gem = { r, l: [{ s: st.s, v: st.faixa[r]![1] }] };
+    if (gemProblems(g, t, others).length) return { s: st.s, gain: -Infinity };
+    return { s: st.s, gain: evalS(setGem(b, slot, i, g)) - s0 };
+  }).filter((x) => Number.isFinite(x.gain)).sort((u, v) => v.gain - u.gain);
+}
+export interface GemAlternative { gem: Gem; rel: number; build: BuildState; ideal: true }
+/**
+ * Até `n` gemas ideais diferentes para a casa i: cada uma começa por um dos melhores status e é completada
+ * pelo que mais rende junto (os tetos, o teto da soma por status e as outras gemas entram na conta).
+ */
+export function gemAlternatives(b: BuildState, slot: EquipSlot, i: number, c: CompareCtx, n = 5): { rarity: GemRarity; current: number; list: GemAlternative[] } {
+  const r = gemCompareRarity(c);
+  const evalS = gemScoreFn(c);
+  const cur = evalS(b);
+  const ranked = rankGemStatus(b, slot, i, r, evalS);
+  const pool = ranked.slice(0, 12).map((x) => x.s);
+  const seen = new Set<string>();
+  const list: GemAlternative[] = [];
+  for (const seed of pool.slice(0, n + 3)) {
+    const g = completeGem(b, slot, i, r, evalS, pool, [{ s: seed, v: gemStatus(seed)!.faixa[r]![1] }]);
+    const key = g.l.map((l) => l.s).sort().join('|');
+    if (seen.has(key)) continue;
+    seen.add(key);
+    const build = setGem(b, slot, i, g);
+    list.push({ gem: g, rel: relative(cur, evalS(build)), build, ideal: true });
+  }
+  list.sort((u, v) => v.rel - u.rel);
+  return { rarity: r, current: cur, list: list.slice(0, n) };
+}
+/** Alternativas para a linha j da gema i: outros status (valor máximo) e o valor máximo do status atual. */
+export function gemLineAlternatives(b: BuildState, slot: EquipSlot, i: number, j: number, c: CompareCtx, n = 5) {
+  const p = b.eq[slot]!;
+  const g = p.gemas![i];
+  const t = gemTypeOfItem(p.aegis)!;
+  const evalS = gemScoreFn(c);
+  const cur = evalS(b);
+  const others = (p.gemas ?? []).filter((_, k) => k !== i);
+  const out: { line: GemLine; rel: number; build: BuildState }[] = [];
+  for (const st of gemStatusFor(t, g.r).filter((x) => gemHasEffect(x.s))) {
+    const line = { s: st.s, v: st.faixa[g.r]![1] };
+    if (st.s === g.l[j].s && line.v === g.l[j].v) continue;
+    const ng: Gem = { r: g.r, l: g.l.map((l, q) => (q === j ? line : l)) };
+    if (gemProblems(ng, t, others).length) continue;
+    const build = setGem(b, slot, i, ng);
+    out.push({ line, rel: relative(cur, evalS(build)), build });
+  }
+  return out.sort((u, v) => v.rel - u.rel).slice(0, n);
 }

@@ -187,3 +187,22 @@ export function gemLineText(x: { s: string; v: number }): string {
   const v = Number.isInteger(x.v) ? String(x.v) : x.v.toFixed(1).replace('.', ',');
   return `${st.nome} +${v}${st.un}`;
 }
+
+/**
+ * A linha muda algum número do motor de combate (PvE)? Não mudam: as de motor nulo (redução por raça,
+ * resistências, acerto, regeneração, cura…), "dotDmg" (nenhuma parte do motor oficial lê essa chave;
+ * a carta Poison Toad também não rende nada) e "pvpSpd" (só vale no PvP).
+ */
+export function gemHasEffect(s: string): boolean {
+  const m = gemStatus(s)?.motor;
+  return !!m && m !== 'dotDmg' && m !== 'pvpSpd';
+}
+/** status que passam do teto normal do herói com a parte das gemas (f1) e o tamanho do aumento */
+export function gemCapBreak(s: string): { teto: 'cdr' | 'pierce' | 'reflect' | 'crit'; extra: number } | null {
+  const t = G().tetoExtra;
+  if (s === 'cdr') return { teto: 'cdr', extra: t.cdr };
+  if (s === 'def_pierce' || s === 'mdef_pierce') return { teto: 'pierce', extra: t.pierce };
+  if (s === 'refletir') return { teto: 'reflect', extra: t.reflect };
+  if (s === 'crit') return { teto: 'crit', extra: t.crit };
+  return null;
+}
