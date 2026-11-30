@@ -1,4 +1,4 @@
-// Party contra o simulador OFICIAL: no modo GRUPO (3 heróis) o builder oficial mostra o DPS de
+// Party contra o simulador OFICIAL: no modo GRUPO (2, 3 e 4 heróis) o builder oficial mostra o DPS de
 // cada herói "com o grupo" e "sozinho seria". Valores capturados em fixtures/official-party.json.
 // Regra do oficial (Builder-*.js): com o grupo = combat(herói, alvo, [...m6l(grupo, herói), ...comidas]),
 // sem party_size; "sozinho seria" = mesmo combate sem buff de Support nenhum (nem os próprios).
@@ -8,6 +8,7 @@
 // vinham do teto de penetração de COMBATE: o extrator gravava 30 (teto por item) em vez de 0,7 (Fe).
 import { describe, expect, it } from 'vitest';
 import fixture from './fixtures/official-party.json';
+import fixture4 from './fixtures/official-party4.json';
 import { loadData } from './helpers';
 import { decodeHashAll } from '../src/utils/share';
 import { evaluate, targetOf, toHero } from '../src/engine/build';
@@ -18,7 +19,8 @@ loadData();
 const num = (s: string) => Number(s.replace(/\./g, ''));
 
 describe('party = simulador oficial (DPS com o grupo e sozinho)', () => {
-  for (const p of fixture.parties) {
+  // 3 heróis (e pares) e 4 heróis (modo GRUPO do oficial vai até 4)
+  for (const p of [...fixture.parties, ...fixture4.parties]) {
     it(p.nome, async () => {
       const builds = (await decodeHashAll(p.hash)).map((r) => r.build);
       expect(builds.length).toBe(p.heroes.length);
