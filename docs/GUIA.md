@@ -196,7 +196,7 @@ npx playwright cli --raw run-code --filename=tests/e2e/avancado.js              
 public/data/          dados do jogo (gerados pelo extrator)
 public/assets/        ícones, sprites e fundo usados pelo app
 public/brand/         logo e ícones do RagnaForge usados pelo app
-assets/originais/     arte original da logo, ícone e fundo (não é servida) e referências visuais
+assets/originais/     arte original da logo e do ícone (não é servida pelo app)
 scripts/              extrator, versão dos dados, nomes de autoconjuração, captura no oficial, testes de navegador, benchmark
 src/engine/           data, rules, calculator (motor), build, optimizer (gerador), compare, upgrades, diagnose, party, partySim, pool (workers), estimates, sprites, worker
 src/components/       ForgePanel, CharacterPanel, SlotEditor, Character (sprites), ResultPanel, CompareModal, PartyModal, UpgradeModal, DiagnoseModal, common
