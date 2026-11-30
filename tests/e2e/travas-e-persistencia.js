@@ -36,7 +36,7 @@ async page => {
   log.push('   arma mantida? ' + (a.weapon === b.weapon) + ' · core1 mantida? ' + (a.core1 === b.core1) + ' · FOR mantida? ' + (a.str === b.str));
   // limites sem míticos, +7, ★3 (soltando as travas)
   while (await page.locator('.lock.on').count()) await page.locator('.lock.on').first().click();
-  await page.getByRole('radio', { name: 'Até lendários' }).click(); await page.getByRole('radio', { name: 'Lendárias' }).click();
+  await page.getByRole('radio', { name: 'Até lendários' }).click(); await page.getByRole('radiogroup', { name: 'raridade máxima das cartas' }).getByRole('radio', { name: 'Lendárias' }).click();
   await page.getByLabel('Refino máximo').selectOption('7'); await page.getByLabel('Despertar máximo').selectOption('3');
   await gen(); const d = await snap(); log.push('4 sem míticos, +7, ★3: ' + JSON.stringify({ refs: d.refs, stars: d.stars, mythic: d.mythic, groups: d.groups, status: d.status }));
   // persistência
