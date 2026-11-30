@@ -1,0 +1,1841 @@
+{
+  "raridade": "legendary",
+  "raridadePt": "Lendaria",
+  "total": 36,
+  "itens": [
+    {
+      "aegis": "Mechaspider_Card",
+      "nome": "Carta da Aranha Mecânica",
+      "raridade": "legendary",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano de invocação +20% · alimenta Invocador",
+            "Dano vs Grande +12%"
+          ],
+          "atributos": {
+            "summonDmg": 20,
+            "size": {
+              "LARGE": 12
+            }
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 27180,
+        "aegis": "Mechaspider_Card",
+        "name": "Carta da Aranha Mecânica",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Left_Accessory",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "AngerMoonlight_Card",
+      "nome": "Carta da Flor do Luar",
+      "raridade": "legendary",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP +25% · alimenta Guardião (pela metade)",
+            "Redução de dano +8%"
+          ],
+          "atributos": {
+            "hpPct": 25,
+            "dmgRed": 8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 27081,
+        "aegis": "AngerMoonlight_Card",
+        "name": "Carta da Flor do Luar",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Anacondaq_Card",
+      "nome": "Carta de Anacondaq",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +25%",
+            "Ignora 30% de DEF e MDEF"
+          ],
+          "atributos": {
+            "atkPct": 25,
+            "defPierce": 30
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4062,
+        "aegis": "Anacondaq_Card",
+        "name": "Carta de Anacondaq",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Anacondaq_Card_Selada",
+      "nome": "Carta de Anacondaq (Selada)",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +25%",
+            "Ignora 30% de DEF e MDEF"
+          ],
+          "atributos": {
+            "atkPct": 25,
+            "defPierce": 30
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4062,
+        "aegis": "Anacondaq_Card_Selada",
+        "name": "Carta de Anacondaq (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Banshee_Card",
+      "nome": "Carta de Banshee",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +10%",
+            "Dano vs Sombrio +20% · alimenta Elemental"
+          ],
+          "atributos": {
+            "vsEle": {
+              "SHADOW": 20
+            },
+            "matkPct": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4438,
+        "aegis": "Banshee_Card",
+        "name": "Carta de Banshee",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Banshee_Card_Selada",
+      "nome": "Carta de Banshee (Selada)",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +10%",
+            "Dano vs Sombrio +20% · alimenta Elemental"
+          ],
+          "atributos": {
+            "vsEle": {
+              "SHADOW": 20
+            },
+            "matkPct": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4438,
+        "aegis": "Banshee_Card_Selada",
+        "name": "Carta de Banshee (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Baphomet__Card",
+      "nome": "Carta de Bapho Jr.",
+      "raridade": "legendary",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano crítico +12% · alimenta Letalidade",
+            "Dano de combo +18% · alimenta Combo"
+          ],
+          "atributos": {
+            "critDmg": 12,
+            "comboDmg": 18
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4129,
+        "aegis": "Baphomet__Card",
+        "name": "Carta de Bapho Jr.",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Baphomet__Card_Selada",
+      "nome": "Carta de Bapho Jr. (Selada)",
+      "raridade": "legendary",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano crítico +12% · alimenta Letalidade",
+            "Dano de combo +18% · alimenta Combo"
+          ],
+          "atributos": {
+            "critDmg": 12,
+            "comboDmg": 18
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4129,
+        "aegis": "Baphomet__Card_Selada",
+        "name": "Carta de Bapho Jr. (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Bloody_Knight_Card",
+      "nome": "Carta de Bloody Knight",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +22%",
+            "Dano crítico +20% · alimenta Letalidade",
+            "ao atacar: 4% de conjurar Chuva de Meteoros nv 3"
+          ],
+          "atributos": {
+            "matkPct": 22,
+            "critDmg": 20
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4320,
+        "aegis": "Bloody_Knight_Card",
+        "name": "Carta de Bloody Knight",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Bloody_Knight_Card_Selada",
+      "nome": "Carta de Bloody Knight (Selada)",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +22%",
+            "Dano crítico +20% · alimenta Letalidade",
+            "ao atacar: 4% de conjurar Chuva de Meteoros nv 3"
+          ],
+          "atributos": {
+            "matkPct": 22,
+            "critDmg": 20
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4320,
+        "aegis": "Bloody_Knight_Card_Selada",
+        "name": "Carta de Bloody Knight (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Dark_Illusion_Card",
+      "nome": "Carta de Dark Illusion",
+      "raridade": "legendary",
+      "subtipo": "headgear",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +8%",
+            "MATK +8%",
+            "Recarga -8%"
+          ],
+          "atributos": {
+            "cdr": 8,
+            "atkPct": 8,
+            "matkPct": 8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4169,
+        "aegis": "Dark_Illusion_Card",
+        "name": "Carta de Dark Illusion",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Dark_Illusion_Card_Selada",
+      "nome": "Carta de Dark Illusion (Selada)",
+      "raridade": "legendary",
+      "subtipo": "headgear",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +8%",
+            "MATK +8%",
+            "Recarga -8%"
+          ],
+          "atributos": {
+            "cdr": 8,
+            "atkPct": 8,
+            "matkPct": 8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4169,
+        "aegis": "Dark_Illusion_Card_Selada",
+        "name": "Carta de Dark Illusion (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Dragon_Tail_Card",
+      "nome": "Carta de Dragon Tail",
+      "raridade": "legendary",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +12%",
+            "HP +20% · alimenta Guardião (pela metade)",
+            "SP +25%",
+            "Recarga -5%"
+          ],
+          "atributos": {
+            "hpPct": 20,
+            "maxSpPct": 25,
+            "cdr": 5,
+            "matkPct": 12
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4178,
+        "aegis": "Dragon_Tail_Card",
+        "name": "Carta de Dragon Tail",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Dragon_Tail_Card_Selada",
+      "nome": "Carta de Dragon Tail (Selada)",
+      "raridade": "legendary",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +12%",
+            "HP +20% · alimenta Guardião (pela metade)",
+            "SP +25%",
+            "Recarga -5%"
+          ],
+          "atributos": {
+            "hpPct": 20,
+            "maxSpPct": 25,
+            "cdr": 5,
+            "matkPct": 12
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4178,
+        "aegis": "Dragon_Tail_Card_Selada",
+        "name": "Carta de Dragon Tail (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Eddga_Card",
+      "nome": "Carta de Eddga",
+      "raridade": "legendary",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +12%",
+            "HP +20% · alimenta Guardião (pela metade)",
+            "ASPD +15%"
+          ],
+          "atributos": {
+            "hpPct": 20,
+            "aspdPct": 15,
+            "atkPct": 12
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4123,
+        "aegis": "Eddga_Card",
+        "name": "Carta de Eddga",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "B_Ygnizem_Card",
+      "nome": "Carta de Egnigem Cenia",
+      "raridade": "legendary",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano de combo +10% · alimenta Combo",
+            "Maestria de Combo +20% · alimenta Combo",
+            "Dano vs Humano +12%"
+          ],
+          "atributos": {
+            "comboMastery": 20,
+            "comboDmg": 10,
+            "race": {
+              "DEMIHUMAN": 12
+            }
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4352,
+        "aegis": "B_Ygnizem_Card",
+        "name": "Carta de Egnigem Cenia",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Flame_Skull_Card",
+      "nome": "Carta de Flame Skull",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +8%",
+            "MATK +8%",
+            "Dano vs Fogo +20% · alimenta Elemental",
+            "ao atacar: 6% de conjurar Lanças de Fogo nv 5"
+          ],
+          "atributos": {
+            "vsEle": {
+              "FIRE": 20
+            },
+            "atkPct": 8,
+            "matkPct": 8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4439,
+        "aegis": "Flame_Skull_Card",
+        "name": "Carta de Flame Skull",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Left_Hand",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Flame_Skull_Card_Selada",
+      "nome": "Carta de Flame Skull (Selada)",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +8%",
+            "MATK +8%",
+            "Dano vs Fogo +20% · alimenta Elemental",
+            "ao atacar: 6% de conjurar Lanças de Fogo nv 5"
+          ],
+          "atributos": {
+            "vsEle": {
+              "FIRE": 20
+            },
+            "atkPct": 8,
+            "matkPct": 8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4439,
+        "aegis": "Flame_Skull_Card_Selada",
+        "name": "Carta de Flame Skull (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Left_Hand",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Mini_Demon_Card",
+      "nome": "Carta de Mini Demon",
+      "raridade": "legendary",
+      "subtipo": "shield",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano vs Boss +25%",
+            "Reflete 20% do dano recebido"
+          ],
+          "atributos": {
+            "reflect": 20,
+            "bossDmg": 25
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4204,
+        "aegis": "Mini_Demon_Card",
+        "name": "Carta de Mini Demon",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Mini_Demon_Card_Selada",
+      "nome": "Carta de Mini Demon (Selada)",
+      "raridade": "legendary",
+      "subtipo": "shield",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano vs Boss +25%",
+            "Reflete 20% do dano recebido"
+          ],
+          "atributos": {
+            "reflect": 20,
+            "bossDmg": 25
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4204,
+        "aegis": "Mini_Demon_Card_Selada",
+        "name": "Carta de Mini Demon (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Necromancer_Card",
+      "nome": "Carta de Necromancer",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "INT +5",
+            "Dano de invocação +30% · alimenta Invocador"
+          ],
+          "atributos": {
+            "summonDmg": 30,
+            "int": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4440,
+        "aegis": "Necromancer_Card",
+        "name": "Carta de Necromancer",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Necromancer_Card_Selada",
+      "nome": "Carta de Necromancer (Selada)",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "INT +5",
+            "Dano de invocação +30% · alimenta Invocador"
+          ],
+          "atributos": {
+            "summonDmg": 30,
+            "int": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4440,
+        "aegis": "Necromancer_Card_Selada",
+        "name": "Carta de Necromancer (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Poison_Toad_Card",
+      "nome": "Carta de Poison Toad",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +8%",
+            "Dano de DoT +50%",
+            "Dano vs Veneno +30% · alimenta Elemental",
+            "ao atacar: 8% de conjurar Frasco Venenoso nv 5"
+          ],
+          "atributos": {
+            "dotDmg": 50,
+            "atkPct": 8,
+            "vsEle": {
+              "POISON": 30
+            }
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4175,
+        "aegis": "Poison_Toad_Card",
+        "name": "Carta de Poison Toad",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Poison_Toad_Card_Selada",
+      "nome": "Carta de Poison Toad (Selada)",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +8%",
+            "Dano de DoT +50%",
+            "Dano vs Veneno +30% · alimenta Elemental",
+            "ao atacar: 8% de conjurar Frasco Venenoso nv 5"
+          ],
+          "atributos": {
+            "dotDmg": 50,
+            "atkPct": 8,
+            "vsEle": {
+              "POISON": 30
+            }
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4175,
+        "aegis": "Poison_Toad_Card_Selada",
+        "name": "Carta de Poison Toad (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Wander_Man_Card",
+      "nome": "Carta de Wander Man",
+      "raridade": "legendary",
+      "subtipo": "garment",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +10%",
+            "Esquiva +25"
+          ],
+          "atributos": {
+            "flee": 25,
+            "atkPct": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4210,
+        "aegis": "Wander_Man_Card",
+        "name": "Carta de Wander Man",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Wander_Man_Card_Selada",
+      "nome": "Carta de Wander Man (Selada)",
+      "raridade": "legendary",
+      "subtipo": "garment",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +10%",
+            "Esquiva +25"
+          ],
+          "atributos": {
+            "flee": 25,
+            "atkPct": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4210,
+        "aegis": "Wander_Man_Card_Selada",
+        "name": "Carta de Wander Man (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Wind_Ghost_Card",
+      "nome": "Carta de Wind Ghost",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano mágico +10% (golpe mágico)",
+            "Dano vs Vento +20% · alimenta Elemental",
+            "⚠️ Dano mágico não acumula com outra Carta de Wind Ghost (nem com a Selada) — a segunda cópia dá todo o resto, menos essa linha.",
+            "ao atacar: 5% de conjurar Trovão de Júpiter nv 5"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WIND": 20
+            },
+            "magicDmg": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4264,
+        "aegis": "Wind_Ghost_Card",
+        "name": "Carta de Wind Ghost",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Wind_Ghost_Card_Selada",
+      "nome": "Carta de Wind Ghost (Selada)",
+      "raridade": "legendary",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano mágico +10% (golpe mágico)",
+            "Dano vs Vento +20% · alimenta Elemental",
+            "⚠️ Dano mágico não acumula com outra Carta de Wind Ghost (nem com a Selada) — a segunda cópia dá todo o resto, menos essa linha.",
+            "ao atacar: 5% de conjurar Trovão de Júpiter nv 5"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WIND": 20
+            },
+            "magicDmg": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4264,
+        "aegis": "Wind_Ghost_Card_Selada",
+        "name": "Carta de Wind Ghost (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Big_Eggring_Card",
+      "nome": "Carta do Big Eggring",
+      "raridade": "legendary",
+      "subtipo": "garment",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MDEF +20",
+            "HP +15% · alimenta Guardião (pela metade)",
+            "Redução de dano +5%"
+          ],
+          "atributos": {
+            "hpPct": 15,
+            "dmgRed": 5,
+            "mdef": 20
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4662,
+        "aegis": "Big_Eggring_Card",
+        "name": "Carta do Big Eggring",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Lost_Dragon_Card",
+      "nome": "Carta do Dragão Perdido",
+      "raridade": "legendary",
+      "subtipo": "shield",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Maestria do Guardião +40% · alimenta Guardião",
+            "Dano por HP +10% · alimenta Guardião",
+            "Dano vs Dragão +15%"
+          ],
+          "atributos": {
+            "guardMastery": 40,
+            "hpDmg": 10,
+            "race": {
+              "DRAGON": 15
+            }
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "aegis": "Lost_Dragon_Card",
+        "id": 0,
+        "name": "Carta do Dragão Perdido",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "rarity": "legendary",
+        "reqLv": 0,
+        "loc": null
+      }
+    },
+    {
+      "aegis": "Pharaoh_Card",
+      "nome": "Carta do Faraó",
+      "raridade": "legendary",
+      "subtipo": "headgear",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +15%",
+            "Dano mágico +8% (golpe mágico)",
+            "⚠️ Dano mágico não acumula com outra Carta do Faraó (nem com a Selada) — a segunda cópia dá todo o resto, menos essa linha."
+          ],
+          "atributos": {
+            "maxSpPct": 0,
+            "matkPct": 15,
+            "magicDmg": 8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4148,
+        "aegis": "Pharaoh_Card",
+        "name": "Carta do Faraó",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Kraken_Card",
+      "nome": "Carta do Kraken",
+      "raridade": "legendary",
+      "subtipo": "garment",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano mágico +8% (golpe mágico)",
+            "Dano vs Fogo +20% · alimenta Elemental",
+            "⚠️ Dano mágico não acumula com outra Carta do Kraken (nem com a Selada) — a segunda cópia dá todo o resto, menos essa linha."
+          ],
+          "atributos": {
+            "magicDmg": 8,
+            "vsEle": {
+              "FIRE": 20
+            }
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4525,
+        "aegis": "Kraken_Card",
+        "name": "Carta do Kraken",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Orc_Load_Card",
+      "nome": "Carta do Lorde Orc",
+      "raridade": "legendary",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DEF +30",
+            "HP +30% · alimenta Guardião (pela metade)",
+            "Reflete 20% do dano recebido"
+          ],
+          "atributos": {
+            "hpPct": 30,
+            "def": 30,
+            "reflect": 20
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4135,
+        "aegis": "Orc_Load_Card",
+        "name": "Carta do Lorde Orc",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Orc_Hero_Card",
+      "nome": "Carta do Orc Hero",
+      "raridade": "legendary",
+      "subtipo": "headgear",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Potência de buffs +15% · alimenta Regência",
+            "Dano vs Médio +10%"
+          ],
+          "atributos": {
+            "buffPotency": 15,
+            "size": {
+              "MEDIUM": 10
+            }
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4143,
+        "aegis": "Orc_Hero_Card",
+        "name": "Carta do Orc Hero",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Kingporing_Card",
+      "nome": "Carta do Rei Poring",
+      "raridade": "legendary",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "SOR +10",
+            "Dano crítico +15% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "luk": 10,
+            "critDmg": 15
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "aegis": "Kingporing_Card",
+        "id": 0,
+        "name": "Carta do Rei Poring",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "rarity": "legendary",
+        "reqLv": 0,
+        "loc": null
+      }
+    },
+    {
+      "aegis": "Dark_Lord_Card",
+      "nome": "Carta do Senhor das Trevas",
+      "raridade": "legendary",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +10%",
+            "Dano vs Sombrio +20% · alimenta Elemental",
+            "Rouba 10% do dano como HP"
+          ],
+          "atributos": {
+            "vsEle": {
+              "SHADOW": 20
+            },
+            "atkPct": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4168,
+        "aegis": "Dark_Lord_Card",
+        "name": "Carta do Senhor das Trevas",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "legendary"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1322 @@
+{
+  "classe": "★ Exclusivo: Rune Knight",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Harden_Breastplate_Cobica",
+      "nome": "Escamas do Dragão Rúnico",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "★ Exclusivo: Rune Knight",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Um peitoral resistente que emana uma força inabalável. Esta armadura está perpetuamente encantada com a Propriedade Terra.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 180",
+            "[2]"
+          ],
+          "efeitos": [
+            "ATK +25%",
+            "DEF +40",
+            "HP +40% · alimenta Guardião (pela metade)",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Redução de dano +20%",
+            "Dano por HP +12% · alimenta Guardião",
+            "✦ No +5: HP +10% · alimenta Guardião (pela metade), Dano crítico +8% · alimenta Letalidade, Dano por HP +3% · alimenta Guardião",
+            "✦ No +20 (máximo): HP +40% · alimenta Guardião (pela metade), Dano crítico +32% · alimenta Letalidade, Dano por HP +11% · alimenta Guardião no total",
+            "★ Conjura Crescimento Colossal automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "hpPct": 40,
+            "atkPct": 25,
+            "dmgRed": 20,
+            "def": 40,
+            "critDmg": 45,
+            "hpDmg": 12
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 180,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 180",
+            "[2]",
+            "✦ Refino +10: DEF +135"
+          ],
+          "efeitos": [
+            "ATK +25%",
+            "DEF +40",
+            "HP +60% · alimenta Guardião (pela metade)",
+            "Dano crítico +61% · alimenta Letalidade",
+            "Redução de dano +20%",
+            "Dano por HP +18% · alimenta Guardião",
+            "✦ Já incluso do refino +10: HP +20% · alimenta Guardião (pela metade), Dano crítico +16% · alimenta Letalidade, Dano por HP +6% · alimenta Guardião",
+            "✦ No +15: HP +10% · alimenta Guardião (pela metade), Dano crítico +8% · alimenta Letalidade, Dano por HP +2% · alimenta Guardião",
+            "✦ No +20: HP +10% · alimenta Guardião (pela metade), Dano crítico +8% · alimenta Letalidade, Dano por HP +3% · alimenta Guardião",
+            "★ Conjura Crescimento Colossal automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "hpPct": 60,
+            "atkPct": 25,
+            "dmgRed": 20,
+            "def": 40,
+            "critDmg": 61,
+            "hpDmg": 18
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 180,
+            "bonusRefino": 135,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 180",
+            "[2]",
+            "✦ Refino +10: DEF +135",
+            "★10 Despertar: DEF +567 (+180%)"
+          ],
+          "efeitos": [
+            "ATK +70%",
+            "DEF +112",
+            "HP +168% · alimenta Guardião (pela metade)",
+            "Dano crítico +170.8% · alimenta Letalidade",
+            "Redução de dano +56%",
+            "Dano por HP +50.4% · alimenta Guardião",
+            "✦ Já incluso do refino +10: HP +20% · alimenta Guardião (pela metade), Dano crítico +16% · alimenta Letalidade, Dano por HP +6% · alimenta Guardião",
+            "✦ No +15: HP +10% · alimenta Guardião (pela metade), Dano crítico +8% · alimenta Letalidade, Dano por HP +2% · alimenta Guardião",
+            "✦ No +20: HP +10% · alimenta Guardião (pela metade), Dano crítico +8% · alimenta Letalidade, Dano por HP +3% · alimenta Guardião",
+            "★ Conjura Crescimento Colossal automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "hpPct": 168,
+            "atkPct": 70,
+            "dmgRed": 56,
+            "def": 112,
+            "critDmg": 170.8,
+            "hpDmg": 50.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 180,
+            "bonusRefino": 135,
+            "bonusDespertar": 567,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rune Knight",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 15101,
+        "aegis": "Harden_Breastplate_Cobica",
+        "name": "Escamas do Dragão Rúnico",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 180,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Armor",
+        "weight": 1500,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Ep172_Bh_Spear_Cobica",
+      "nome": "Lança da Luxúria",
+      "raridade": "mythic",
+      "subtipo": "2hSpear",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rune Knight",
+      "reqLv": 150,
+      "tipo": "Weapon · 2hSpear",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 420",
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +10",
+            "ATK +30%",
+            "Crítico +30",
+            "Dano crítico +110% · alimenta Letalidade",
+            "Ignora 25% de DEF e MDEF",
+            "Dano vs Boss +30%",
+            "Dano de Lança das Mil Pontas +100%",
+            "✦ No +5: ATK +5%, Dano crítico +28% · alimenta Letalidade, Dano de Lança das Mil Pontas +40%",
+            "✦ No +20 (máximo): ATK +20%, Dano crítico +110% · alimenta Letalidade, Dano de Lança das Mil Pontas +320% no total"
+          ],
+          "atributos": {
+            "str": 10,
+            "atkPct": 30,
+            "crit": 30,
+            "critDmg": 110,
+            "defPierce": 25,
+            "bossDmg": 30,
+            "skillAtk": {
+              "RK_HUNDREDSPEAR": 100
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.297,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "Piso da arma mítica (+10): ATK/MATK +218 (+30%)"
+          ],
+          "efeitos": [
+            "FOR +13",
+            "ATK +51.9%",
+            "Crítico +38.9",
+            "Dano crítico +213.9% · alimenta Letalidade",
+            "Ignora 32.4% de DEF e MDEF",
+            "Dano vs Boss +38.9%",
+            "Dano de Lança das Mil Pontas +233.4%",
+            "✦ Já incluso do refino +10: ATK +10%, Dano crítico +55% · alimenta Letalidade, Dano de Lança das Mil Pontas +80%",
+            "✦ No +15: ATK +5%, Dano crítico +27% · alimenta Letalidade, Dano de Lança das Mil Pontas +80%",
+            "✦ No +20: ATK +5%, Dano crítico +28% · alimenta Letalidade, Dano de Lança das Mil Pontas +160%"
+          ],
+          "atributos": {
+            "str": 13,
+            "atkPct": 51.9,
+            "crit": 38.9,
+            "critDmg": 213.9,
+            "defPierce": 32.4,
+            "bossDmg": 38.9,
+            "skillAtk": {
+              "RK_HUNDREDSPEAR": 233.4
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 218,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "★10 Despertar + piso do refino: ATK/MATK +1323 (+180%)"
+          ],
+          "efeitos": [
+            "FOR +28",
+            "ATK +112%",
+            "Crítico +84",
+            "Dano crítico +462% · alimenta Letalidade",
+            "Ignora 70% de DEF e MDEF",
+            "Dano vs Boss +84%",
+            "Dano de Lança das Mil Pontas +504%",
+            "✦ Já incluso do refino +10: ATK +10%, Dano crítico +55% · alimenta Letalidade, Dano de Lança das Mil Pontas +80%",
+            "✦ No +15: ATK +5%, Dano crítico +27% · alimenta Letalidade, Dano de Lança das Mil Pontas +80%",
+            "✦ No +20: ATK +5%, Dano crítico +28% · alimenta Letalidade, Dano de Lança das Mil Pontas +160%"
+          ],
+          "atributos": {
+            "str": 28,
+            "atkPct": 112,
+            "crit": 84,
+            "critDmg": 462,
+            "defPierce": 70,
+            "bossDmg": 84,
+            "skillAtk": {
+              "RK_HUNDREDSPEAR": 504
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 1323,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rune Knight",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 630003,
+        "aegis": "Ep172_Bh_Spear_Cobica",
+        "name": "Lança da Luxúria",
+        "type": "Weapon",
+        "subType": "2hSpear",
+        "atk": 420,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Both_Hand",
+        "weight": 3300,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Giant_Blade_Cobica",
+      "nome": "Espada do Dragão Ancião",
+      "raridade": "legendary",
+      "subtipo": "1hSword",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rune Knight",
+      "reqLv": 130,
+      "tipo": "Weapon · 1hSword",
+      "descricao": "Uma espada gigante com uma empunhadura feita à mão. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[2]"
+          ],
+          "efeitos": [
+            "HP +50% · alimenta Guardião (pela metade)",
+            "Crítico +15",
+            "Dano crítico +32% · alimenta Letalidade",
+            "Dano de Sopro do Dragão +20%",
+            "✦ No +5: HP +12% · alimenta Guardião (pela metade), Dano crítico +6% · alimenta Letalidade, Dano de Sopro do Dragão +15%",
+            "✦ No +20 (máximo): HP +50% · alimenta Guardião (pela metade), Dano crítico +25% · alimenta Letalidade, Dano de Sopro do Dragão +60% no total"
+          ],
+          "atributos": {
+            "hpPct": 50,
+            "skillAtk": {
+              "RK_DRAGONBREATH": 20
+            },
+            "critDmg": 32,
+            "crit": 15
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "HP +75% · alimenta Guardião (pela metade)",
+            "Crítico +15",
+            "Dano crítico +44% · alimenta Letalidade",
+            "Dano de Sopro do Dragão +50%",
+            "✦ Já incluso do refino +10: HP +25% · alimenta Guardião (pela metade), Dano crítico +12% · alimenta Letalidade, Dano de Sopro do Dragão +30%",
+            "✦ No +15: HP +12% · alimenta Guardião (pela metade), Dano crítico +6% · alimenta Letalidade, Dano de Sopro do Dragão +15%",
+            "✦ No +20: HP +13% · alimenta Guardião (pela metade), Dano crítico +7% · alimenta Letalidade, Dano de Sopro do Dragão +15%"
+          ],
+          "atributos": {
+            "hpPct": 75,
+            "skillAtk": {
+              "RK_DRAGONBREATH": 50
+            },
+            "critDmg": 44,
+            "crit": 15
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +504 (+120%)"
+          ],
+          "efeitos": [
+            "HP +165% · alimenta Guardião (pela metade)",
+            "Crítico +33",
+            "Dano crítico +96.8% · alimenta Letalidade",
+            "Dano de Sopro do Dragão +110%",
+            "✦ Já incluso do refino +10: HP +25% · alimenta Guardião (pela metade), Dano crítico +12% · alimenta Letalidade, Dano de Sopro do Dragão +30%",
+            "✦ No +15: HP +12% · alimenta Guardião (pela metade), Dano crítico +6% · alimenta Letalidade, Dano de Sopro do Dragão +15%",
+            "✦ No +20: HP +13% · alimenta Guardião (pela metade), Dano crítico +7% · alimenta Letalidade, Dano de Sopro do Dragão +15%"
+          ],
+          "atributos": {
+            "hpPct": 165,
+            "skillAtk": {
+              "RK_DRAGONBREATH": 110
+            },
+            "critDmg": 96.8,
+            "crit": 33
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 504,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rune Knight",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 21011,
+        "aegis": "Giant_Blade_Cobica",
+        "name": "Espada do Dragão Ancião",
+        "type": "Weapon",
+        "subType": "1hSword",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 5000,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Velum_Claymore_Cobica",
+      "nome": "Montante do Vazio",
+      "raridade": "legendary",
+      "subtipo": "2hSword",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rune Knight",
+      "reqLv": 130,
+      "tipo": "Weapon · 2hSword",
+      "descricao": "Aparato bélico usado em guerras.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +15%",
+            "Crítico +15",
+            "Dano crítico +32% · alimenta Letalidade",
+            "Ignora 20% de DEF e MDEF",
+            "Dano vs Boss +20%",
+            "Dano de Impacto Flamejante +20%",
+            "✦ No +5: Dano corpo-a-corpo +5%, Dano crítico +6% · alimenta Letalidade, Dano de Impacto Flamejante +15%",
+            "✦ No +20 (máximo): Dano corpo-a-corpo +20%, Dano crítico +25% · alimenta Letalidade, Dano de Impacto Flamejante +60% no total"
+          ],
+          "atributos": {
+            "defPierce": 20,
+            "bossDmg": 20,
+            "shortAtk": 15,
+            "skillAtk": {
+              "RK_IGNITIONBREAK": 20
+            },
+            "critDmg": 32,
+            "crit": 15
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +25%",
+            "Crítico +15",
+            "Dano crítico +44% · alimenta Letalidade",
+            "Ignora 20% de DEF e MDEF",
+            "Dano vs Boss +20%",
+            "Dano de Impacto Flamejante +50%",
+            "✦ Já incluso do refino +10: Dano corpo-a-corpo +10%, Dano crítico +12% · alimenta Letalidade, Dano de Impacto Flamejante +30%",
+            "✦ No +15: Dano corpo-a-corpo +5%, Dano crítico +6% · alimenta Letalidade, Dano de Impacto Flamejante +15%",
+            "✦ No +20: Dano corpo-a-corpo +5%, Dano crítico +7% · alimenta Letalidade, Dano de Impacto Flamejante +15%"
+          ],
+          "atributos": {
+            "defPierce": 20,
+            "bossDmg": 20,
+            "shortAtk": 25,
+            "skillAtk": {
+              "RK_IGNITIONBREAK": 50
+            },
+            "critDmg": 44,
+            "crit": 15
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +55%",
+            "Crítico +33",
+            "Dano crítico +96.8% · alimenta Letalidade",
+            "Ignora 44% de DEF e MDEF",
+            "Dano vs Boss +44%",
+            "Dano de Impacto Flamejante +110%",
+            "✦ Já incluso do refino +10: Dano corpo-a-corpo +10%, Dano crítico +12% · alimenta Letalidade, Dano de Impacto Flamejante +30%",
+            "✦ No +15: Dano corpo-a-corpo +5%, Dano crítico +6% · alimenta Letalidade, Dano de Impacto Flamejante +15%",
+            "✦ No +20: Dano corpo-a-corpo +5%, Dano crítico +7% · alimenta Letalidade, Dano de Impacto Flamejante +15%"
+          ],
+          "atributos": {
+            "defPierce": 44,
+            "bossDmg": 44,
+            "shortAtk": 55,
+            "skillAtk": {
+              "RK_IGNITIONBREAK": 110
+            },
+            "critDmg": 96.8,
+            "crit": 33
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rune Knight",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 21001,
+        "aegis": "Velum_Claymore_Cobica",
+        "name": "Montante do Vazio",
+        "type": "Weapon",
+        "subType": "2hSword",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 3500,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Sinister_Twohand_Sword",
+      "nome": "Espada Sombria",
+      "raridade": "epic",
+      "subtipo": "1hSword",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rune Knight",
+      "reqLv": 100,
+      "tipo": "Weapon · 1hSword",
+      "descricao": "Arma sinistra que vicia a mente do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +22% · alimenta Letalidade",
+            "ASPD +8%",
+            "Maestria do Guardião +7% · alimenta Guardião",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "aspdPct": 8,
+            "critDmg": 22,
+            "guardMastery": 7,
+            "crit": 10
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +28% · alimenta Letalidade",
+            "ASPD +8%",
+            "Maestria do Guardião +7% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "aspdPct": 8,
+            "critDmg": 28,
+            "guardMastery": 7,
+            "crit": 10
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +210 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +18",
+            "Dano crítico +50.4% · alimenta Letalidade",
+            "ASPD +14.4%",
+            "Maestria do Guardião +12.6% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "aspdPct": 14.4,
+            "critDmg": 50.4,
+            "guardMastery": 12.6,
+            "crit": 18
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 210,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rune Knight",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Crusader",
+        "Knight",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 21016,
+        "aegis": "Sinister_Twohand_Sword",
+        "name": "Espada Sombria",
+        "type": "Weapon",
+        "subType": "1hSword",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 2200,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sinister_Lance",
+      "nome": "Lança Sinistra",
+      "raridade": "epic",
+      "subtipo": "2hSpear",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rune Knight",
+      "reqLv": 100,
+      "tipo": "Weapon · 2hSpear",
+      "descricao": "Arma sinistra que vicia a mente do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +22% · alimenta Letalidade",
+            "Dano vs Boss +10%",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "bossDmg": 10,
+            "critDmg": 22,
+            "crit": 10
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +28% · alimenta Letalidade",
+            "Dano vs Boss +10%",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "bossDmg": 10,
+            "critDmg": 28,
+            "crit": 10
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +18",
+            "Dano crítico +50.4% · alimenta Letalidade",
+            "Dano vs Boss +18%",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "bossDmg": 18,
+            "critDmg": 50.4,
+            "crit": 18
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rune Knight",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Crusader",
+        "Knight",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 1450,
+        "aegis": "Sinister_Lance",
+        "name": "Lança Sinistra",
+        "type": "Weapon",
+        "subType": "2hSpear",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 2250,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

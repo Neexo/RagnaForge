@@ -1,0 +1,22 @@
+{
+  "ragnaforge": "0.1.0",
+  "dados": {
+    "fonte": "https://www.ragnaidle.com.br/wiki/builder",
+    "bundle": "gamedata-31piAdbb.js",
+    "extraidoEm": "2026-11-30T12:45:28.213Z",
+    "id": "ed70a5738356",
+    "arquivos": {
+      "items": 571499,
+      "skills": 169266,
+      "classes": 58133,
+      "game": 126182,
+      "ascension": 6114,
+      "foods": 2249,
+      "companions": 8852,
+      "targets": 11761,
+      "sprites": 12083,
+      "autocast": 7338
+    }
+  },
+  "geradoEm": "2026-11-30T13:05:01.778Z"
+}

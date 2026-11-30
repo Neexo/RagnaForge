@@ -1,0 +1,1154 @@
+{
+  "classe": "Linha Justiceiro",
+  "total": 7,
+  "itens": [
+    {
+      "aegis": "S_Circlet_Of_Time_RL",
+      "nome": "Tiara do Tempo",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Linha Justiceiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +4",
+            "Crítico +8",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ No +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "dex": 4,
+            "crit": 8,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +4",
+            "Crítico +10",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ Já incluso do refino +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "dex": 4,
+            "crit": 10,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +26 (+80%)"
+          ],
+          "efeitos": [
+            "DES +7.2",
+            "Crítico +18",
+            "Maestria de Combo +30.6% · alimenta Combo",
+            "✦ Já incluso do refino +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "dex": 7.2,
+            "crit": 18,
+            "comboMastery": 30.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 26,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Gunslinger"
+      },
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 19488,
+        "aegis": "S_Circlet_Of_Time_RL",
+        "name": "Tiara do Tempo",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Head_Top",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Grace_Firerain_Suit_Cobica",
+      "nome": "Traje da Chuva de Fogo",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Justiceiro",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "MDEF +12",
+            "Redução de dano +8%",
+            "Maestria de Combo +34% · alimenta Combo",
+            "✦ No +5: HP +6% · alimenta Guardião (pela metade), Redução de dano +2%",
+            "✦ No +20 (máximo): HP +25% · alimenta Guardião (pela metade), Redução de dano +8% no total"
+          ],
+          "atributos": {
+            "mdef": 12,
+            "dmgRed": 8,
+            "comboMastery": 34
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105"
+          ],
+          "efeitos": [
+            "MDEF +12",
+            "HP +12% · alimenta Guardião (pela metade)",
+            "Redução de dano +12%",
+            "Maestria de Combo +34% · alimenta Combo",
+            "✦ Já incluso do refino +10: HP +12% · alimenta Guardião (pela metade), Redução de dano +4%",
+            "✦ No +15: HP +6% · alimenta Guardião (pela metade), Redução de dano +2%",
+            "✦ No +20: HP +7% · alimenta Guardião (pela metade), Redução de dano +2%"
+          ],
+          "atributos": {
+            "mdef": 12,
+            "dmgRed": 12,
+            "comboMastery": 34,
+            "hpPct": 12
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105",
+            "★10 Despertar: DEF +294 (+120%)"
+          ],
+          "efeitos": [
+            "MDEF +26.4",
+            "HP +26.4% · alimenta Guardião (pela metade)",
+            "Redução de dano +26.4%",
+            "Maestria de Combo +74.8% · alimenta Combo",
+            "✦ Já incluso do refino +10: HP +12% · alimenta Guardião (pela metade), Redução de dano +4%",
+            "✦ No +15: HP +6% · alimenta Guardião (pela metade), Redução de dano +2%",
+            "✦ No +20: HP +7% · alimenta Guardião (pela metade), Redução de dano +2%"
+          ],
+          "atributos": {
+            "mdef": 26.4,
+            "dmgRed": 26.4,
+            "comboMastery": 74.8,
+            "hpPct": 26.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 294,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Gunslinger"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 450109,
+        "aegis": "Grace_Firerain_Suit_Cobica",
+        "name": "Traje da Chuva de Fogo",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 140,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Armor",
+        "weight": 0,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Elite_Shooter_Suit",
+      "nome": "Traje de Atirador de Elite",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Justiceiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +4",
+            "Esquiva +10",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ No +10: Esquiva +3",
+            "✦ No +15: Esquiva +1",
+            "✦ No +20: Esquiva +1"
+          ],
+          "atributos": {
+            "dex": 4,
+            "flee": 10,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75"
+          ],
+          "efeitos": [
+            "DES +4",
+            "Esquiva +13",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ Já incluso do refino +10: Esquiva +3",
+            "✦ No +15: Esquiva +1",
+            "✦ No +20: Esquiva +1"
+          ],
+          "atributos": {
+            "dex": 4,
+            "flee": 13,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75",
+            "★10 Despertar: DEF +140 (+80%)"
+          ],
+          "efeitos": [
+            "DES +7.2",
+            "Esquiva +23.4",
+            "Maestria de Combo +30.6% · alimenta Combo",
+            "✦ Já incluso do refino +10: Esquiva +3",
+            "✦ No +15: Esquiva +1",
+            "✦ No +20: Esquiva +1"
+          ],
+          "atributos": {
+            "dex": 7.2,
+            "flee": 23.4,
+            "comboMastery": 30.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 140,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Gunslinger"
+      },
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 2382,
+        "aegis": "Elite_Shooter_Suit",
+        "name": "Traje de Atirador de Elite",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 100,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sheriff_Manteau",
+      "nome": "Manto do Xerife",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Linha Justiceiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "Esquiva +15",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ No +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "flee": 15,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "MDEF +8",
+            "Esquiva +15",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 8,
+            "flee": 15,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "MDEF +14.4",
+            "Esquiva +27",
+            "Maestria de Combo +30.6% · alimenta Combo",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 14.4,
+            "flee": 27,
+            "comboMastery": 30.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Gunslinger"
+      },
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 2540,
+        "aegis": "Sheriff_Manteau",
+        "name": "Manto do Xerife",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Garment",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Battle_Boots",
+      "nome": "Botas de Batalha",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Linha Justiceiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "Maestria de Combo +22% · alimenta Combo",
+            "✦ No +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "comboMastery": 22
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "MDEF +8",
+            "Maestria de Combo +22% · alimenta Combo",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 8,
+            "comboMastery": 22
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "MDEF +14.4",
+            "Maestria de Combo +39.6% · alimenta Combo",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 14.4,
+            "comboMastery": 39.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Gunslinger"
+      },
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 2437,
+        "aegis": "Battle_Boots",
+        "name": "Botas de Batalha",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Shoes",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Hero_Token_NW_Cobica",
+      "nome": "Insígnia do Vigia Noturno",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Justiceiro",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "DES +6",
+            "ATK +12%",
+            "Dano à distância +15%",
+            "Maestria de Combo +26% · alimenta Combo",
+            "✦ No +5: ATK +3%",
+            "✦ No +20 (máximo): ATK +12% no total"
+          ],
+          "atributos": {
+            "dex": 6,
+            "atkPct": 12,
+            "longAtk": 15,
+            "comboMastery": 26
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +6",
+            "ATK +18%",
+            "Dano à distância +15%",
+            "Maestria de Combo +26% · alimenta Combo",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "dex": 6,
+            "atkPct": 18,
+            "longAtk": 15,
+            "comboMastery": 26
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +24 (+120%)"
+          ],
+          "efeitos": [
+            "DES +13.2",
+            "ATK +39.6%",
+            "Dano à distância +33%",
+            "Maestria de Combo +57.2% · alimenta Combo",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "dex": 13.2,
+            "atkPct": 39.6,
+            "longAtk": 33,
+            "comboMastery": 57.2
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Gunslinger"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 490185,
+        "aegis": "Hero_Token_NW_Cobica",
+        "name": "Insígnia do Vigia Noturno",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Medal_Gunner",
+      "nome": "Distintivo do Xerife",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Justiceiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +4",
+            "ATK +5%",
+            "Maestria de Combo +22% · alimenta Combo",
+            "✦ No +10: ATK +1%",
+            "✦ No +15: ATK +1%",
+            "✦ No +20: ATK +1%"
+          ],
+          "atributos": {
+            "atkPct": 5,
+            "comboMastery": 22,
+            "dex": 4
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +4",
+            "ATK +6%",
+            "Maestria de Combo +22% · alimenta Combo",
+            "✦ Já incluso do refino +10: ATK +1%",
+            "✦ No +15: ATK +1%",
+            "✦ No +20: ATK +1%"
+          ],
+          "atributos": {
+            "atkPct": 6,
+            "comboMastery": 22,
+            "dex": 4
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +16 (+80%)"
+          ],
+          "efeitos": [
+            "DES +7.2",
+            "ATK +10.8%",
+            "Maestria de Combo +39.6% · alimenta Combo",
+            "✦ Já incluso do refino +10: ATK +1%",
+            "✦ No +15: ATK +1%",
+            "✦ No +20: ATK +1%"
+          ],
+          "atributos": {
+            "atkPct": 10.8,
+            "comboMastery": 39.6,
+            "dex": 7.2
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Gunslinger"
+      },
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 2733,
+        "aegis": "Medal_Gunner",
+        "name": "Distintivo do Xerife",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Both_Accessory",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

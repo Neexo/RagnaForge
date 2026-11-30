@@ -1,0 +1,1238 @@
+{
+  "classe": "Linha Mago",
+  "total": 7,
+  "itens": [
+    {
+      "aegis": "Mandragora_Cap",
+      "nome": "Chapéu de Mago",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Linha Mago",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Uma mandrágora nasceu em sua cabeça. Nem pense em arrancar essa flor!",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +4",
+            "Crítico +8",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ No +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1",
+            "ao ser atingido: 3% de conjurar Grito nv 5"
+          ],
+          "atributos": {
+            "int": 4,
+            "maxSpPct": 0,
+            "elemMastery": 17,
+            "crit": 8,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "INT +4",
+            "Crítico +10",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1",
+            "ao ser atingido: 3% de conjurar Grito nv 5"
+          ],
+          "atributos": {
+            "int": 4,
+            "maxSpPct": 0,
+            "elemMastery": 17,
+            "crit": 10,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +26 (+80%)"
+          ],
+          "efeitos": [
+            "INT +7.2",
+            "Crítico +18",
+            "Ignora 5.4% de MDEF (golpe mágico)",
+            "Maestria Elemental +30.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1",
+            "ao ser atingido: 3% de conjurar Grito nv 5"
+          ],
+          "atributos": {
+            "int": 7.2,
+            "maxSpPct": 0,
+            "elemMastery": 30.6,
+            "crit": 18,
+            "mdefPierce": 5.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 26,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Mage"
+      },
+      "jobsOriginais": [
+        "Alchemist",
+        "Assassin",
+        "BardDancer",
+        "Blacksmith",
+        "Crusader",
+        "Hunter",
+        "Knight",
+        "Monk",
+        "Priest",
+        "Rogue",
+        "Sage",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 5399,
+        "aegis": "Mandragora_Cap",
+        "name": "Chapéu de Mago",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Head_Top",
+        "weight": 300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Crimson_Robe_Cobica",
+      "nome": "Túnica Arcana",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Mago",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Vestimenta que inflama o poder do fogo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +6",
+            "MATK +15%",
+            "Recarga -10%",
+            "Maestria Elemental +26% · alimenta Elemental",
+            "✦ No +5: MATK +5%",
+            "✦ No +20 (máximo): MATK +20% no total"
+          ],
+          "atributos": {
+            "matkPct": 15,
+            "int": 6,
+            "cdr": 10,
+            "elemMastery": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105"
+          ],
+          "efeitos": [
+            "INT +6",
+            "MATK +25%",
+            "Recarga -10%",
+            "Maestria Elemental +26% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +10%",
+            "✦ No +15: MATK +5%",
+            "✦ No +20: MATK +5%"
+          ],
+          "atributos": {
+            "matkPct": 25,
+            "int": 6,
+            "cdr": 10,
+            "elemMastery": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105",
+            "★10 Despertar: DEF +294 (+120%)"
+          ],
+          "efeitos": [
+            "INT +13.2",
+            "MATK +55%",
+            "Recarga -22%",
+            "Maestria Elemental +57.2% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +10%",
+            "✦ No +15: MATK +5%",
+            "✦ No +20: MATK +5%"
+          ],
+          "atributos": {
+            "matkPct": 55,
+            "int": 13.2,
+            "cdr": 22,
+            "elemMastery": 57.2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 294,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Mage"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 15027,
+        "aegis": "Crimson_Robe_Cobica",
+        "name": "Túnica Arcana",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 140,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Armor",
+        "weight": 500,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Golden_Rod_Robe",
+      "nome": "Robe do Mago",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Mago",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Manto feito em ouro com um açoite amarrado em seu tecido. Emana o poder do vento.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +4",
+            "MATK +5%",
+            "MDEF +6",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ No +10: MATK +1%",
+            "✦ No +15: MATK +1%",
+            "✦ No +20: MATK +1%"
+          ],
+          "atributos": {
+            "int": 4,
+            "mdef": 6,
+            "matkPct": 5,
+            "elemMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75"
+          ],
+          "efeitos": [
+            "INT +4",
+            "MATK +6%",
+            "MDEF +6",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +1%",
+            "✦ No +15: MATK +1%",
+            "✦ No +20: MATK +1%"
+          ],
+          "atributos": {
+            "int": 4,
+            "mdef": 6,
+            "matkPct": 6,
+            "elemMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75",
+            "★10 Despertar: DEF +140 (+80%)"
+          ],
+          "efeitos": [
+            "INT +7.2",
+            "MATK +10.8%",
+            "MDEF +10.8",
+            "Maestria Elemental +30.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +1%",
+            "✦ No +15: MATK +1%",
+            "✦ No +20: MATK +1%"
+          ],
+          "atributos": {
+            "int": 7.2,
+            "mdef": 10.8,
+            "matkPct": 10.8,
+            "elemMastery": 30.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 140,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Mage"
+      },
+      "jobsOriginais": [
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 15025,
+        "aegis": "Golden_Rod_Robe",
+        "name": "Robe do Mago",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 100,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Clack_Of_Servival",
+      "nome": "Manto Élfico",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Linha Mago",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Capa fina e macia, feita de tecido verde extremamente resistente. Diz a lenda que elas foram feitas pelos elfos de Alfheim, que usavam apenas as capas como proteção.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "SP +15%",
+            "Dano crítico +17% · alimenta Letalidade",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "maxSpPct": 15,
+            "critDmg": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "SP +15%",
+            "Dano crítico +21% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "maxSpPct": 15,
+            "critDmg": 21
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "MDEF +10.8",
+            "SP +27%",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "mdef": 10.8,
+            "maxSpPct": 27,
+            "critDmg": 37.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Mage"
+      },
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2509,
+        "aegis": "Clack_Of_Servival",
+        "name": "Manto Élfico",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Garment",
+        "weight": 550,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Siege_Shoes",
+      "nome": "Sandálias Arcanas",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Linha Mago",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Calçado ideal para usar em conflitos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ No +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "maxSpPct": 0,
+            "elemMastery": 17,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "MDEF +8",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 8,
+            "maxSpPct": 0,
+            "elemMastery": 17,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "MDEF +14.4",
+            "Ignora 5.4% de MDEF (golpe mágico)",
+            "Maestria Elemental +30.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 14.4,
+            "maxSpPct": 0,
+            "elemMastery": 30.6,
+            "mdefPierce": 5.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Mage"
+      },
+      "jobsOriginais": [
+        "Acolyte",
+        "Mage",
+        "Monk",
+        "Novice",
+        "Priest",
+        "Sage",
+        "SoulLinker",
+        "SuperNovice",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2485,
+        "aegis": "Siege_Shoes",
+        "name": "Sandálias Arcanas",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Shoes",
+        "weight": 350,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Pendant_Of_Maelstorm_Cobica",
+      "nome": "Pingente do Caos",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Mago",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +6",
+            "MATK +15%",
+            "Crítico +15",
+            "Dano crítico +26% · alimenta Letalidade",
+            "Recarga -8%",
+            "✦ No +5: MATK +4%",
+            "✦ No +20 (máximo): MATK +15% no total"
+          ],
+          "atributos": {
+            "matkPct": 15,
+            "int": 6,
+            "crit": 15,
+            "cdr": 8,
+            "critDmg": 26
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "INT +6",
+            "MATK +23%",
+            "Crítico +15",
+            "Dano crítico +26% · alimenta Letalidade",
+            "Recarga -8%",
+            "✦ Já incluso do refino +10: MATK +8%",
+            "✦ No +15: MATK +3%",
+            "✦ No +20: MATK +4%"
+          ],
+          "atributos": {
+            "matkPct": 23,
+            "int": 6,
+            "crit": 15,
+            "cdr": 8,
+            "critDmg": 26
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +24 (+120%)"
+          ],
+          "efeitos": [
+            "INT +13.2",
+            "MATK +50.6%",
+            "Crítico +33",
+            "Dano crítico +57.2% · alimenta Letalidade",
+            "Recarga -17.6%",
+            "✦ Já incluso do refino +10: MATK +8%",
+            "✦ No +15: MATK +3%",
+            "✦ No +20: MATK +4%"
+          ],
+          "atributos": {
+            "matkPct": 50.6,
+            "int": 13.2,
+            "crit": 33,
+            "cdr": 17.6,
+            "critDmg": 57.2
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Mage"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2992,
+        "aegis": "Pendant_Of_Maelstorm_Cobica",
+        "name": "Pingente do Caos",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Alchemy_Glove",
+      "nome": "Anel da Sabedoria",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Mago",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Um par de luvas brancas criadas pelo Alquimista Federal, Roy Ford, especialmente para magias de fogo. Dizem que com elas você será capaz de lançar bolas de fogo com um simples estalar de dedos!",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +4",
+            "ATK +8%",
+            "MATK +10%",
+            "Crítico +8",
+            "Dano crítico +17% · alimenta Letalidade",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade",
+            "ao atacar: 3% de conjurar Bolas de Fogo nv 5",
+            "ao atacar: 3% de conjurar Bolas de Fogo nv 5"
+          ],
+          "atributos": {
+            "matkPct": 10,
+            "int": 4,
+            "atkPct": 8,
+            "critDmg": 17,
+            "crit": 8
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "INT +4",
+            "ATK +8%",
+            "MATK +10%",
+            "Crítico +8",
+            "Dano crítico +21% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade",
+            "ao atacar: 3% de conjurar Bolas de Fogo nv 5",
+            "ao atacar: 3% de conjurar Bolas de Fogo nv 5"
+          ],
+          "atributos": {
+            "matkPct": 10,
+            "int": 4,
+            "atkPct": 8,
+            "critDmg": 21,
+            "crit": 8
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +16 (+80%)"
+          ],
+          "efeitos": [
+            "INT +7.2",
+            "ATK +14.4%",
+            "MATK +18%",
+            "Crítico +14.4",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade",
+            "ao atacar: 3% de conjurar Bolas de Fogo nv 5",
+            "ao atacar: 3% de conjurar Bolas de Fogo nv 5"
+          ],
+          "atributos": {
+            "matkPct": 18,
+            "int": 7.2,
+            "atkPct": 14.4,
+            "critDmg": 37.8,
+            "crit": 14.4
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Mage"
+      },
+      "jobsOriginais": [
+        "Alchemist",
+        "Assassin",
+        "BardDancer",
+        "Blacksmith",
+        "Crusader",
+        "Hunter",
+        "Knight",
+        "Monk",
+        "Priest",
+        "Rogue",
+        "Sage",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2854,
+        "aegis": "Alchemy_Glove",
+        "name": "Anel da Sabedoria",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

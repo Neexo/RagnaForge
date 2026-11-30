@@ -1,0 +1,7379 @@
+{
+  "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+  "total": 40,
+  "itens": [
+    {
+      "aegis": "Sea_Witch_Foot",
+      "nome": "Botas da Bruxa do Mar",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um chicote feito com a pata de uma notória bruxa que vivia nos mares do oeste absorvendo energia dos seus alvos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[1]"
+          ],
+          "efeitos": [
+            "ao ser atingido: 5% de conjurar Congelar nv 3",
+            "ao atacar: 10% de conjurar Silêncio Amplo nv 2"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [
+            "ao ser atingido: 5% de conjurar Congelar nv 3",
+            "ao atacar: 10% de conjurar Silêncio Amplo nv 2"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 110",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +154 (+80%)"
+          ],
+          "efeitos": [
+            "ao ser atingido: 5% de conjurar Congelar nv 3",
+            "ao atacar: 10% de conjurar Silêncio Amplo nv 2"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 154,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1973,
+        "aegis": "Sea_Witch_Foot",
+        "name": "Sea Witch's Foot",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 1500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Chemeti",
+      "nome": "Chemeti",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 44,
+      "tipo": "Weapon · Whip",
+      "descricao": "Chicote poderoso feito de correntes de aço.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 135"
+          ],
+          "efeitos": [
+            "Crítico +5",
+            "Esquiva +12"
+          ],
+          "atributos": {
+            "crit": 5,
+            "flee": 12
+          },
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 135",
+            "✦ Refino +10: ATK/MATK +101"
+          ],
+          "efeitos": [
+            "Crítico +5",
+            "Esquiva +12"
+          ],
+          "atributos": {
+            "crit": 5,
+            "flee": 12
+          },
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 101,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 135",
+            "✦ Refino +10: ATK/MATK +101",
+            "★10 Despertar: ATK/MATK +189 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +9",
+            "Esquiva +21.6"
+          ],
+          "atributos": {
+            "crit": 9,
+            "flee": 21.6
+          },
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 101,
+            "bonusDespertar": 189,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1964,
+        "aegis": "Chemeti",
+        "name": "Chemeti Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 135,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 44,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Rosebine",
+      "nome": "Chicote Caule de Rosa",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 110,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um chicote que possui uma fragrância sedutora vinda do caule de uma rosa mágica.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 130"
+          ],
+          "efeitos": [
+            "AGI -2",
+            "INT +2",
+            "ao atacar: 2% de conjurar Canto da Sereia nv 1"
+          ],
+          "atributos": {
+            "int": 2,
+            "agi": -2
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 130,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 130",
+            "✦ Refino +10: ATK/MATK +173"
+          ],
+          "efeitos": [
+            "AGI -2",
+            "INT +2",
+            "ao atacar: 2% de conjurar Canto da Sereia nv 1"
+          ],
+          "atributos": {
+            "int": 2,
+            "agi": -2
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 130,
+            "def": 0,
+            "bonusRefino": 173,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 100",
+            "MATK 130",
+            "✦ Refino +10: ATK/MATK +173",
+            "★10 Despertar: ATK/MATK +322 (+80%)"
+          ],
+          "efeitos": [
+            "AGI -2",
+            "INT +3.6",
+            "ao atacar: 2% de conjurar Canto da Sereia nv 1"
+          ],
+          "atributos": {
+            "int": 3.6,
+            "agi": -2
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 130,
+            "def": 0,
+            "bonusRefino": 173,
+            "bonusDespertar": 322,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1985,
+        "aegis": "Rosebine",
+        "name": "Rosebine",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 100,
+        "matk": 130,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 110,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Carrot_Whip",
+      "nome": "Chicote de Cenoura",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um chicote para recompensar quem se esforça ao máximo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 185"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 185,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 185",
+            "✦ Refino +10: ATK/MATK +139"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 185,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 139,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 185",
+            "✦ Refino +10: ATK/MATK +139",
+            "★10 Despertar: ATK/MATK +259 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 185,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 139,
+            "bonusDespertar": 259,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1974,
+        "aegis": "Carrot_Whip",
+        "name": "Carrot Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 185,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 1300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Stem_Whip",
+      "nome": "Chicote de Raiz",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 102,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um chicote muito flexível feito de uma grossa raiz.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 170",
+            "MATK 50",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 170,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 170",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +165"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 170,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 170",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +165",
+            "★10 Despertar: ATK/MATK +308 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 170,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 308,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1984,
+        "aegis": "Stem_Whip",
+        "name": "Stem Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 170,
+        "matk": 50,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 102,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Whip_Of_Balance",
+      "nome": "Chicote do Desequilíbrio",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Whip",
+      "descricao": "A ponta deste chicote tem um contrapeso que cria um desequilíbrio.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[3]"
+          ],
+          "efeitos": [
+            "AGI +2",
+            "DES +3"
+          ],
+          "atributos": {
+            "agi": 2,
+            "dex": 3
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [
+            "AGI +2",
+            "DES +3"
+          ],
+          "atributos": {
+            "agi": 2,
+            "dex": 3
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 110",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +154 (+80%)"
+          ],
+          "efeitos": [
+            "AGI +3.6",
+            "DES +5.4"
+          ],
+          "atributos": {
+            "agi": 3.6,
+            "dex": 5.4
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 154,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1980,
+        "aegis": "Whip_Of_Balance",
+        "name": "Whip of Balance",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sinister_Wire",
+      "nome": "Chicote Sobrenatural",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 160,
+      "tipo": "Weapon · Whip",
+      "descricao": "Arma sinistra que vicia a mente do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "MATK 50",
+            "[1]"
+          ],
+          "efeitos": [
+            "✦ No +1: ATK +1, MATK +1",
+            "✦ No +15 (máximo): ATK +225, MATK +113 no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 130,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +135"
+          ],
+          "efeitos": [
+            "ATK +100",
+            "MATK +50",
+            "✦ Já incluso do refino +10: ATK +100, MATK +50",
+            "✦ No +11: ATK +21, MATK +11",
+            "✦ No +15 (máximo): ATK +125, MATK +63 no total"
+          ],
+          "atributos": {
+            "atk": 100,
+            "matk": 50
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 135,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 130",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +135",
+            "★10 Despertar: ATK/MATK +252 (+80%)"
+          ],
+          "efeitos": [
+            "ATK +180",
+            "MATK +90",
+            "✦ Já incluso do refino +10: ATK +100, MATK +50",
+            "✦ No +11: ATK +21, MATK +11",
+            "✦ No +15 (máximo): ATK +125, MATK +63 no total"
+          ],
+          "atributos": {
+            "atk": 180,
+            "matk": 90
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 135,
+            "bonusDespertar": 252,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1996,
+        "aegis": "Sinister_Wire",
+        "name": "Vicious Mind Wire",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 130,
+        "matk": 50,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 160,
+        "loc": "Right_Hand",
+        "weight": 1300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Base_Guitar",
+      "nome": "Contra-Baixo",
+      "raridade": "epic",
+      "subtipo": "Musical",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Musical",
+      "descricao": "Um instrumento usado para liberar um som grave. Produz Generosidade, Sabedoria e Sensibilidade.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "[1]"
+          ],
+          "efeitos": [
+            "ao ser atingido: 3% de conjurar Fúria da Terra nv 3",
+            "ao atacar: 10% de conjurar Confusão Ampla nv 2"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +98"
+          ],
+          "efeitos": [
+            "ao ser atingido: 3% de conjurar Fúria da Terra nv 3",
+            "ao atacar: 10% de conjurar Confusão Ampla nv 2"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 130",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +98",
+            "★10 Despertar: ATK/MATK +182 (+80%)"
+          ],
+          "efeitos": [
+            "ao ser atingido: 3% de conjurar Fúria da Terra nv 3",
+            "ao atacar: 10% de conjurar Confusão Ampla nv 2"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 182,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1919,
+        "aegis": "Base_Guitar",
+        "name": "Bass Guitar",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 130,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 1500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Jump_Rope",
+      "nome": "Corda de Pular",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 30,
+      "tipo": "Weapon · Whip",
+      "descricao": "Uma corda de pular com cabos de madeira.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120"
+          ],
+          "efeitos": [
+            "Crítico +20"
+          ],
+          "atributos": {
+            "crit": 20
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "✦ Refino +10: ATK/MATK +90"
+          ],
+          "efeitos": [
+            "Crítico +20"
+          ],
+          "atributos": {
+            "crit": 20
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 120",
+            "✦ Refino +10: ATK/MATK +90",
+            "★10 Despertar: ATK/MATK +168 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +36"
+          ],
+          "atributos": {
+            "crit": 36
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 168,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1968,
+        "aegis": "Jump_Rope",
+        "name": "Skipping Rope",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 120,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 400,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Hippie_Rope",
+      "nome": "Corda Hippie",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 100,
+      "tipo": "Weapon · Whip",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "ASPD +10%",
+            "✦ No +7: ATK +50",
+            "✦ No +9: ASPD +1"
+          ],
+          "atributos": {
+            "aspdPct": 10
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +105"
+          ],
+          "efeitos": [
+            "ATK +50",
+            "ASPD +1",
+            "ASPD +10%",
+            "✦ Já incluso do refino +10: ATK +50, ASPD +1"
+          ],
+          "atributos": {
+            "aspdPct": 10,
+            "atk": 50,
+            "aspd": 1
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 140",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +105",
+            "★10 Despertar: ATK/MATK +196 (+80%)"
+          ],
+          "efeitos": [
+            "ATK +90",
+            "ASPD +1.8",
+            "ASPD +18%",
+            "✦ Já incluso do refino +10: ATK +50, ASPD +1"
+          ],
+          "atributos": {
+            "aspdPct": 18,
+            "atk": 90,
+            "aspd": 1.8
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 196,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 26200,
+        "aegis": "Hippie_Rope",
+        "name": "Hippie Rope",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 140,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Electric_Eel",
+      "nome": "Enguia Elétrica",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Whip",
+      "descricao": "Feita com uma criatura que libera energia elétrica. Sua superfície é escorregadia.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "[2]"
+          ],
+          "efeitos": [
+            "AGI +2",
+            "INT +2",
+            "ao atacar: 2% de conjurar Trovão de Júpiter nv 3"
+          ],
+          "atributos": {
+            "int": 2,
+            "agi": 2
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +75"
+          ],
+          "efeitos": [
+            "AGI +2",
+            "INT +2",
+            "ao atacar: 2% de conjurar Trovão de Júpiter nv 3"
+          ],
+          "atributos": {
+            "int": 2,
+            "agi": 2
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +75",
+            "★10 Despertar: ATK/MATK +140 (+80%)"
+          ],
+          "efeitos": [
+            "AGI +3.6",
+            "INT +3.6",
+            "ao atacar: 2% de conjurar Trovão de Júpiter nv 3"
+          ],
+          "atributos": {
+            "int": 3.6,
+            "agi": 3.6
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 140,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1972,
+        "aegis": "Electric_Eel",
+        "name": "Electric Eel",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 100,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 2000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Green_Whistle",
+      "nome": "Flauta de Raiz",
+      "raridade": "epic",
+      "subtipo": "Musical",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 102,
+      "tipo": "Weapon · Musical",
+      "descricao": "Uma flauta feita a partir de uma grossa raiz.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 170",
+            "MATK 50",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 170,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 170",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +165"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 170,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 170",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +165",
+            "★10 Despertar: ATK/MATK +308 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 170,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 308,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1930,
+        "aegis": "Green_Whistle",
+        "name": "Green Whistle",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 170,
+        "matk": 50,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 102,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Hippie_Guitar",
+      "nome": "Guitarra Hippie",
+      "raridade": "epic",
+      "subtipo": "Musical",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 100,
+      "tipo": "Weapon · Musical",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "ASPD +10%",
+            "✦ No +7: ATK +50",
+            "✦ No +9: ASPD +1"
+          ],
+          "atributos": {
+            "aspdPct": 10
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +105"
+          ],
+          "efeitos": [
+            "ATK +50",
+            "ASPD +1",
+            "ASPD +10%",
+            "✦ Já incluso do refino +10: ATK +50, ASPD +1"
+          ],
+          "atributos": {
+            "aspdPct": 10,
+            "atk": 50,
+            "aspd": 1
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 140",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +105",
+            "★10 Despertar: ATK/MATK +196 (+80%)"
+          ],
+          "efeitos": [
+            "ATK +90",
+            "ASPD +1.8",
+            "ASPD +18%",
+            "✦ Já incluso do refino +10: ATK +50, ASPD +1"
+          ],
+          "atributos": {
+            "aspdPct": 18,
+            "atk": 90,
+            "aspd": 1.8
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 196,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1944,
+        "aegis": "Hippie_Guitar",
+        "name": "Hippie Guitar",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 140,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sinister_Viollin",
+      "nome": "Violino Sobrenatural",
+      "raridade": "epic",
+      "subtipo": "Musical",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 160,
+      "tipo": "Weapon · Musical",
+      "descricao": "Arma sinistra que vicia a mente do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "MATK 50",
+            "[1]"
+          ],
+          "efeitos": [
+            "✦ No +1: ATK +1, MATK +1",
+            "✦ No +15 (máximo): ATK +225, MATK +113 no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 130,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +135"
+          ],
+          "efeitos": [
+            "ATK +100",
+            "MATK +50",
+            "✦ Já incluso do refino +10: ATK +100, MATK +50",
+            "✦ No +11: ATK +21, MATK +11",
+            "✦ No +15 (máximo): ATK +125, MATK +63 no total"
+          ],
+          "atributos": {
+            "atk": 100,
+            "matk": 50
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 135,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 130",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +135",
+            "★10 Despertar: ATK/MATK +252 (+80%)"
+          ],
+          "efeitos": [
+            "ATK +180",
+            "MATK +90",
+            "✦ Já incluso do refino +10: ATK +100, MATK +50",
+            "✦ No +11: ATK +21, MATK +11",
+            "✦ No +15 (máximo): ATK +125, MATK +63 no total"
+          ],
+          "atributos": {
+            "atk": 180,
+            "matk": 90
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 135,
+            "bonusDespertar": 252,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1900,
+        "aegis": "Sinister_Viollin",
+        "name": "Vicious Mind Violin",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 130,
+        "matk": 50,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 160,
+        "loc": "Right_Hand",
+        "weight": 1300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Cello",
+      "nome": "Violoncelo",
+      "raridade": "epic",
+      "subtipo": "Musical",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Musical",
+      "descricao": "Uma rabeca de tom grave. Suas 4 cordas emitem um som calmante, o que torna este instrumento bom tanto para uma apresentação solo quanto para concertos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[3]"
+          ],
+          "efeitos": [
+            "AGI +2",
+            "DES +3"
+          ],
+          "atributos": {
+            "agi": 2,
+            "dex": 3
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [
+            "AGI +2",
+            "DES +3"
+          ],
+          "atributos": {
+            "agi": 2,
+            "dex": 3
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 110",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +154 (+80%)"
+          ],
+          "efeitos": [
+            "AGI +3.6",
+            "DES +5.4"
+          ],
+          "atributos": {
+            "agi": 3.6,
+            "dex": 5.4
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 154,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1925,
+        "aegis": "Cello",
+        "name": "Cello",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Oriental_Lute",
+      "nome": "Alaúde Oriental",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 65,
+      "tipo": "Weapon · Musical",
+      "descricao": "Um antigo alaúde visto em exibição em cidades orientais como Payon, Amatsu ou Kunlun. Hoje em dia, ninguém sabe realmente como tocá-lo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150"
+          ],
+          "efeitos": [
+            "Dano de Vulcão de Flechas +10%",
+            "Dano de Flecha Melódica +10%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "CG_ARROWVULCAN": 10,
+              "BA_MUSICALSTRIKE": 10
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Dano de Vulcão de Flechas +10%",
+            "Dano de Flecha Melódica +10%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "CG_ARROWVULCAN": 10,
+              "BA_MUSICALSTRIKE": 10
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 150",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +132 (+50%)"
+          ],
+          "efeitos": [
+            "Dano de Vulcão de Flechas +15%",
+            "Dano de Flecha Melódica +15%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "CG_ARROWVULCAN": 15,
+              "BA_MUSICALSTRIKE": 15
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 132,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1918,
+        "aegis": "Oriental_Lute",
+        "name": "Oriental Lute",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 65,
+        "loc": "Right_Hand",
+        "weight": 1200,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Rante_",
+      "nome": "Azorrague",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 30,
+      "tipo": "Weapon · Whip",
+      "descricao": "Chicote eficiente com uma pequena estrela de ferro presa na ponta.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 135",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 135",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +101"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 101,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 135",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +101",
+            "★10 Despertar: ATK/MATK +118 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 101,
+            "bonusDespertar": 118,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1957,
+        "aegis": "Rante_",
+        "name": "Rante Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 135,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Stem_Of_Nepenthes",
+      "nome": "Caule de Nepenthes",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 60,
+      "tipo": "Weapon · Whip",
+      "descricao": "Chicote forte e flexível, feito com um tentáculo de Nepenthes.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +2"
+          ],
+          "atributos": {
+            "int": 2
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +90"
+          ],
+          "efeitos": [
+            "INT +2"
+          ],
+          "atributos": {
+            "int": 2
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +90",
+            "★10 Despertar: ATK/MATK +105 (+50%)"
+          ],
+          "efeitos": [
+            "INT +3"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 105,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1979,
+        "aegis": "Stem_Of_Nepenthes",
+        "name": "Stem of Nepenthes",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 120,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 60,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Tail_",
+      "nome": "Chibata",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 30,
+      "tipo": "Weapon · Whip",
+      "descricao": "Chicote excepcional feito da cauda de um animal. Dizem que traz muita sorte ao seu usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 105",
+            "[2]"
+          ],
+          "efeitos": [
+            "SOR +3"
+          ],
+          "atributos": {
+            "luk": 3
+          },
+          "basico": {
+            "atk": 105,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 105",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +79"
+          ],
+          "efeitos": [
+            "SOR +3"
+          ],
+          "atributos": {
+            "luk": 3
+          },
+          "basico": {
+            "atk": 105,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 79,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 105",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +79",
+            "★10 Despertar: ATK/MATK +92 (+50%)"
+          ],
+          "efeitos": [
+            "SOR +4.5"
+          ],
+          "atributos": {
+            "luk": 4.5
+          },
+          "basico": {
+            "atk": 105,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 79,
+            "bonusDespertar": 92,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1959,
+        "aegis": "Tail_",
+        "name": "Tail Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 105,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Whip_Of_Red_Flame",
+      "nome": "Chicote da Labareda Vermelha",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 30,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um chicote feito com couro duro de um monstro com a propriedade Fogo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1965,
+        "aegis": "Whip_Of_Red_Flame",
+        "name": "Red Flame Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Queen's_Whip",
+      "nome": "Chicote da Rainha",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 65,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um chicote usado por uma rainha. É considerado o melhor de todos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150"
+          ],
+          "efeitos": [
+            "Dano de Vulcão de Flechas +10%",
+            "Dano de Slinging Arrow +10%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "CG_ARROWVULCAN": 10,
+              "DC_THROWARROW": 10
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Dano de Vulcão de Flechas +10%",
+            "Dano de Slinging Arrow +10%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "CG_ARROWVULCAN": 10,
+              "DC_THROWARROW": 10
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 150",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +132 (+50%)"
+          ],
+          "efeitos": [
+            "Dano de Vulcão de Flechas +15%",
+            "Dano de Slinging Arrow +15%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "CG_ARROWVULCAN": 15,
+              "DC_THROWARROW": 15
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 132,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1970,
+        "aegis": "Queen's_Whip",
+        "name": "Queen's Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 65,
+        "loc": "Right_Hand",
+        "weight": 1100,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Whip_Of_Earth",
+      "nome": "Chicote de Gaia",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 30,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um chicote feito com fortes raízes de árvore que foram trançadas juntas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1967,
+        "aegis": "Whip_Of_Earth",
+        "name": "Gaia Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Whip_Of_Ice_Piece",
+      "nome": "Chicote de Gelo",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 30,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um chicote criado com pontas de gelo encantadas que ficam eternamente congeladas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1966,
+        "aegis": "Whip_Of_Ice_Piece",
+        "name": "Icicle Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Bladed_Whip",
+      "nome": "Chicote Lâmina",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 30,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um fio que tem fragmentos de lâminas entrelaçados, fazendo esse chicote tão afiado quanto uma espada.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "✦ Refino +10: ATK/MATK +105"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 140",
+            "✦ Refino +10: ATK/MATK +105",
+            "★10 Despertar: ATK/MATK +123 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 123,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1969,
+        "aegis": "Bladed_Whip",
+        "name": "Blade Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 140,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 1200,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Scarlet_Wire",
+      "nome": "Chicote Rubi",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Whip",
+      "descricao": "Corte o vento com golpes poderosos desse chicote reforçado.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]"
+          ],
+          "efeitos": [
+            "✦ No +1: ATK +1",
+            "✦ No +15 (máximo): ATK +225 no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "ATK +100",
+            "✦ Já incluso do refino +10: ATK +100",
+            "✦ No +11: ATK +21",
+            "✦ No +15 (máximo): ATK +125 no total"
+          ],
+          "atributos": {
+            "atk": 100
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +70 (+50%)"
+          ],
+          "efeitos": [
+            "ATK +150",
+            "✦ Já incluso do refino +10: ATK +100",
+            "✦ No +11: ATK +21",
+            "✦ No +15 (máximo): ATK +125 no total"
+          ],
+          "atributos": {
+            "atk": 150
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 70,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1995,
+        "aegis": "Scarlet_Wire",
+        "name": "Crimson Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Electric_Wire",
+      "nome": "Fio Elétrico",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 30,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um fio elétrico. Cuidado para não levar um choque.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1971,
+        "aegis": "Electric_Wire",
+        "name": "Electric Wire",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Electronic_Guitar",
+      "nome": "Guitarra Elétrica",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Musical",
+      "descricao": "Guitarra usada em músicas eletrizantes.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [
+            "AGI +1",
+            "INT +2",
+            "ao atacar: 10% de conjurar Trovão de Júpiter nv 1"
+          ],
+          "atributos": {
+            "int": 2,
+            "agi": 1
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [
+            "AGI +1",
+            "INT +2",
+            "ao atacar: 10% de conjurar Trovão de Júpiter nv 1"
+          ],
+          "atributos": {
+            "int": 2,
+            "agi": 1
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [
+            "AGI +1.5",
+            "INT +3",
+            "ao atacar: 10% de conjurar Trovão de Júpiter nv 1"
+          ],
+          "atributos": {
+            "int": 3,
+            "agi": 1.5
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1913,
+        "aegis": "Electronic_Guitar",
+        "name": "Electric Guitar",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 1800,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Harp_",
+      "nome": "Harpa",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 27,
+      "tipo": "Weapon · Musical",
+      "descricao": "Instrumento musical de muitas cordas, tocado com os dedos. Aumenta a inteligência do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 114",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +2"
+          ],
+          "atributos": {
+            "int": 2
+          },
+          "basico": {
+            "atk": 114,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 114",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +85"
+          ],
+          "efeitos": [
+            "INT +2"
+          ],
+          "atributos": {
+            "int": 2
+          },
+          "basico": {
+            "atk": 114,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 85,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 114",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +85",
+            "★10 Despertar: ATK/MATK +100 (+50%)"
+          ],
+          "efeitos": [
+            "INT +3"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 114,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 85,
+            "bonusDespertar": 100,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1910,
+        "aegis": "Harp_",
+        "name": "Harp",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 114,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Harp_Of_Nepenthes",
+      "nome": "Harpa de Nepenthes",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 60,
+      "tipo": "Weapon · Musical",
+      "descricao": "Uma harpa cujas cordas foram feitas com tentáculos de Nepenthes.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +2"
+          ],
+          "atributos": {
+            "int": 2
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +90"
+          ],
+          "efeitos": [
+            "INT +2"
+          ],
+          "atributos": {
+            "int": 2
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +90",
+            "★10 Despertar: ATK/MATK +105 (+50%)"
+          ],
+          "efeitos": [
+            "INT +3"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 105,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1926,
+        "aegis": "Harp_Of_Nepenthes",
+        "name": "Harp of Nepenthes",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 120,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 60,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Rapture_Rose",
+      "nome": "Rosa Fustigante",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 44,
+      "tipo": "Weapon · Whip",
+      "descricao": "Chicote feito de galhos de roseira. Causa ferimentos graves com seus espinhos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 115"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 115,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 115",
+            "✦ Refino +10: ATK/MATK +86"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 115,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 86,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 115",
+            "✦ Refino +10: ATK/MATK +86",
+            "★10 Despertar: ATK/MATK +101 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 115,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 86,
+            "bonusDespertar": 101,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1963,
+        "aegis": "Rapture_Rose",
+        "name": "Rapture Rose",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 115,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 44,
+        "loc": "Right_Hand",
+        "weight": 300,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Lariat",
+      "nome": "Serpente",
+      "raridade": "rare",
+      "subtipo": "Whip",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 44,
+      "tipo": "Weapon · Whip",
+      "descricao": "Chicote pesado, feito de pele de cobra. Suas tiras de couro grosso trançadas deixam cicatrizes profundas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100"
+          ],
+          "efeitos": [
+            "AGI +1",
+            "DES +5"
+          ],
+          "atributos": {
+            "dex": 5,
+            "agi": 1
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "✦ Refino +10: ATK/MATK +75"
+          ],
+          "efeitos": [
+            "AGI +1",
+            "DES +5"
+          ],
+          "atributos": {
+            "dex": 5,
+            "agi": 1
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 100",
+            "✦ Refino +10: ATK/MATK +75",
+            "★10 Despertar: ATK/MATK +88 (+50%)"
+          ],
+          "efeitos": [
+            "AGI +1.5",
+            "DES +7.5"
+          ],
+          "atributos": {
+            "dex": 7.5,
+            "agi": 1.5
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 88,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1962,
+        "aegis": "Lariat",
+        "name": "Lariat Whip",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 100,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 44,
+        "loc": "Right_Hand",
+        "weight": 400,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Guitar_",
+      "nome": "Violão",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 27,
+      "tipo": "Weapon · Musical",
+      "descricao": "Instrumento musical de 6 cordas tocado com os dedos ou com uma palheta.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 142",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 142,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 142",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +107"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 142,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 107,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 142",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +107",
+            "★10 Despertar: ATK/MATK +125 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 142,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 107,
+            "bonusDespertar": 125,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1908,
+        "aegis": "Guitar_",
+        "name": "Guitar",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 142,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Guitar_Of_Gentle_Breeze",
+      "nome": "Violão da Brisa Gentil",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 27,
+      "tipo": "Weapon · Musical",
+      "descricao": "Um violão mágico que enche aquele que o toca com um grande desejo de viajar.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1917,
+        "aegis": "Guitar_Of_Gentle_Breeze",
+        "name": "Gentle Breeze Guitar",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Guitar_Of_Vast_Land",
+      "nome": "Violão da Mãe Terra",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 27,
+      "tipo": "Weapon · Musical",
+      "descricao": "De acordo com a lenda, esse estranho violão pode ser usado para se comunicar com as pedras e até mesmo com a própria terra.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1916,
+        "aegis": "Guitar_Of_Vast_Land",
+        "name": "Green Acre Guitar",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Guitar_Of_Passion",
+      "nome": "Violão da Paixão Ardente",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 27,
+      "tipo": "Weapon · Musical",
+      "descricao": "Um estonteante violão mágico que enfeitiça seu usuário para tocar músicas com paixão assim que ele o segura nas mãos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1914,
+        "aegis": "Guitar_Of_Passion",
+        "name": "Burning Passion Guitar",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Guitar_Of_Blue_Solo",
+      "nome": "Violão do Solitário",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 27,
+      "tipo": "Weapon · Musical",
+      "descricao": "Um violão que faz um som deprimente quando dedilhado, e acredita-se que foi tocado por um bardo que passou a vida inteira em completa solidão.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1915,
+        "aegis": "Guitar_Of_Blue_Solo",
+        "name": "Loner's Guitar",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Scarlet_Viollin",
+      "nome": "Violino Rubi",
+      "raridade": "rare",
+      "subtipo": "Musical",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Musical",
+      "descricao": "Madeira dos arredores de Geffen e cordas de fibra de rubi fazem deste violino um instrumento duradouro que poderá ser usado por uma vida inteira.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]"
+          ],
+          "efeitos": [
+            "✦ No +1: ATK +1",
+            "✦ No +15 (máximo): ATK +225 no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "ATK +100",
+            "✦ Já incluso do refino +10: ATK +100",
+            "✦ No +11: ATK +21",
+            "✦ No +15 (máximo): ATK +125 no total"
+          ],
+          "atributos": {
+            "atk": 100
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +70 (+50%)"
+          ],
+          "efeitos": [
+            "ATK +150",
+            "✦ Já incluso do refino +10: ATK +100",
+            "✦ No +11: ATK +21",
+            "✦ No +15 (máximo): ATK +125 no total"
+          ],
+          "atributos": {
+            "atk": 150
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 70,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1939,
+        "aegis": "Scarlet_Viollin",
+        "name": "Crimson Violin",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Berserk_Guitar",
+      "nome": "Guitarra Frenética",
+      "raridade": "uncommon",
+      "subtipo": "Musical",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 70,
+      "tipo": "Weapon · Musical",
+      "descricao": "Drena 50 de HP do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 10"
+          ],
+          "efeitos": [
+            "DES -99",
+            "ASPD +100%"
+          ],
+          "atributos": {
+            "aspdPct": 100,
+            "dex": -99
+          },
+          "basico": {
+            "atk": 10,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 10",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "DES -99",
+            "ASPD +100%"
+          ],
+          "atributos": {
+            "aspdPct": 100,
+            "dex": -99
+          },
+          "basico": {
+            "atk": 10,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "ATK 10",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +28 (+40%)"
+          ],
+          "efeitos": [
+            "DES -99",
+            "ASPD +140%"
+          ],
+          "atributos": {
+            "aspdPct": 140,
+            "dex": -99
+          },
+          "basico": {
+            "atk": 10,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 28,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1920,
+        "aegis": "Berserk_Guitar",
+        "name": "Berserk Guitar",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 10,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 1800,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Dance_Shoes",
+      "nome": "Sapatos de Dança",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 105,
+      "tipo": "Armor",
+      "descricao": "Sapatos confeccionados para dançar.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 15",
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +1",
+            "ASPD +2%"
+          ],
+          "atributos": {
+            "agi": 1,
+            "aspdPct": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 15,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 15",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "AGI +1",
+            "ASPD +2%"
+          ],
+          "atributos": {
+            "agi": 1,
+            "aspdPct": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 15,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 15",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +18 (+50%)"
+          ],
+          "efeitos": [
+            "AGI +1.5",
+            "ASPD +3%"
+          ],
+          "atributos": {
+            "agi": 1.5,
+            "aspdPct": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 15,
+            "bonusRefino": 20,
+            "bonusDespertar": 18,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 2465,
+        "aegis": "Dance_Shoes",
+        "name": "Dance Shoes",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 15,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 105,
+        "loc": "Shoes",
+        "weight": 300,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Winged_Ring_Of_Newoz",
+      "nome": "Anel do Novo Oz",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Anel decorado com asas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "Recarga -12% (Conjuração -25%)"
+          ],
+          "atributos": {
+            "cast": -25
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Recarga -12% (Conjuração -25%)"
+          ],
+          "atributos": {
+            "cast": -25
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +10 (+50%)"
+          ],
+          "efeitos": [
+            "Recarga -12% (Conjuração -25%)"
+          ],
+          "atributos": {
+            "cast": -25
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 2988,
+        "aegis": "Winged_Ring_Of_Newoz",
+        "name": "Oz's New Wing Ring",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

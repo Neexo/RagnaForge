@@ -1,0 +1,159 @@
+{
+  "classe": "Espadachim, Mago, Acólito, Mercador",
+  "total": 1,
+  "itens": [
+    {
+      "aegis": "Silk_Robe_",
+      "nome": "Manto de Seda",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Espadachim, Mago, Acólito, Mercador",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Manto feito da mais pura seda, encantado magicamente.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 20",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +10"
+          ],
+          "atributos": {
+            "mdef": 10
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 20,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 20",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MDEF +10"
+          ],
+          "atributos": {
+            "mdef": 10
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 20,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 20",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +16 (+40%)"
+          ],
+          "efeitos": [
+            "MDEF +14"
+          ],
+          "atributos": {
+            "mdef": 14
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 20,
+            "bonusRefino": 20,
+            "bonusDespertar": 16,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Mage",
+        "Merchant",
+        "Monk",
+        "Priest",
+        "Sage",
+        "SoulLinker",
+        "Swordman",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2322,
+        "aegis": "Silk_Robe_",
+        "name": "Silk Robe",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 20,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 400,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

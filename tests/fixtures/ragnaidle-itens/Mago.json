@@ -1,0 +1,2995 @@
+{
+  "classe": "Mago",
+  "total": 17,
+  "itens": [
+    {
+      "aegis": "Star_Sparkling",
+      "nome": "Chapéu de Bathory",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Mago",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Chapéu pontudo, exclusivo para Magos. Amplifica o poder psíquico do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 7"
+          ],
+          "efeitos": [
+            "SP +100"
+          ],
+          "atributos": {
+            "maxSp": 100
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 7,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 7",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "SP +100"
+          ],
+          "atributos": {
+            "maxSp": 100
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 7,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 7",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+30%)"
+          ],
+          "efeitos": [
+            "SP +130"
+          ],
+          "atributos": {
+            "maxSp": 130
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 7,
+            "bonusRefino": 20,
+            "bonusDespertar": 8,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2252,
+        "aegis": "Star_Sparkling",
+        "name": "Wizard Hat",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 7,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Top",
+        "weight": 300,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Mage_Coat_",
+      "nome": "Vestimenta Arcana",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Mago",
+      "reqLv": 50,
+      "tipo": "Armor",
+      "descricao": "Uma vestimenta mágica exclusiva para Magos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 40",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +1",
+            "MDEF +5"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "int": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 40,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 40",
+            "[1]",
+            "✦ Refino +10: DEF +30"
+          ],
+          "efeitos": [
+            "INT +1",
+            "MDEF +5"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "int": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 40,
+            "bonusRefino": 30,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 40",
+            "[1]",
+            "✦ Refino +10: DEF +30",
+            "★10 Despertar: DEF +28 (+40%)"
+          ],
+          "efeitos": [
+            "INT +1.4",
+            "MDEF +7"
+          ],
+          "atributos": {
+            "mdef": 7,
+            "int": 1.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 40,
+            "bonusRefino": 30,
+            "bonusDespertar": 28,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2372,
+        "aegis": "Mage_Coat_",
+        "name": "Mage Coat",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 40,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 50,
+        "loc": "Armor",
+        "weight": 600,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Silver_Robe_",
+      "nome": "Manto Prateado",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Mago",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Manto tecido com fios de prata.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 23",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 23,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 23",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 23,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 23",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +13 (+30%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 23,
+            "bonusRefino": 20,
+            "bonusDespertar": 13,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2333,
+        "aegis": "Silver_Robe_",
+        "name": "Silver Robe",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 23,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 700,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "La'cryma_Stick",
+      "nome": "Bastão de Lágrimas",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 50,
+      "tipo": "Weapon · Staff",
+      "descricao": "Cajado de mago decorado com penas elegantes. É tratado especialmente com o feitiço elemental de gelo 'Nevasca'. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 180",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +4",
+            "✦ No +1: MDEF +1, Dano de Nevasca +1%",
+            "✦ No +20 (máximo): MDEF +20, Dano de Nevasca +20% no total"
+          ],
+          "atributos": {
+            "int": 4
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 180,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 180",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +158"
+          ],
+          "efeitos": [
+            "INT +4",
+            "MDEF +10",
+            "Dano de Nevasca +10%",
+            "✦ Já incluso do refino +10: MDEF +10, Dano de Nevasca +10%",
+            "✦ No +11: MDEF +1, Dano de Nevasca +1%",
+            "✦ No +20 (máximo): MDEF +10, Dano de Nevasca +10% no total"
+          ],
+          "atributos": {
+            "int": 4,
+            "mdef": 10,
+            "skillAtk": {
+              "WZ_STORMGUST": 10
+            }
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 180,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "MATK 180",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +158",
+            "★10 Despertar: ATK/MATK +294 (+80%)"
+          ],
+          "efeitos": [
+            "INT +7.2",
+            "MDEF +18",
+            "Dano de Nevasca +18%",
+            "✦ Já incluso do refino +10: MDEF +10, Dano de Nevasca +10%",
+            "✦ No +11: MDEF +1, Dano de Nevasca +1%",
+            "✦ No +20 (máximo): MDEF +10, Dano de Nevasca +10% no total"
+          ],
+          "atributos": {
+            "int": 7.2,
+            "mdef": 18,
+            "skillAtk": {
+              "WZ_STORMGUST": 18
+            }
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 180,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 294,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 1646,
+        "aegis": "La'cryma_Stick",
+        "name": "La'cryma Stick",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 30,
+        "matk": 180,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 50,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sword_Stick",
+      "nome": "Bengala",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 80,
+      "tipo": "Weapon · Staff",
+      "descricao": "Uma bengala utilizada por diversos cavalheiros. Uma lâmina secreta dentro do cabo pode ser usada para proteção, caso necessário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "MATK 150",
+            "[2]"
+          ],
+          "efeitos": [
+            "ASPD +10%"
+          ],
+          "atributos": {
+            "aspdPct": 10
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "MATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +203"
+          ],
+          "efeitos": [
+            "ASPD +10%"
+          ],
+          "atributos": {
+            "aspdPct": 10
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 120",
+            "MATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +203",
+            "★10 Despertar: ATK/MATK +378 (+80%)"
+          ],
+          "efeitos": [
+            "ASPD +18%"
+          ],
+          "atributos": {
+            "aspdPct": 18
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 378,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 1668,
+        "aegis": "Sword_Stick",
+        "name": "Sword Stick",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 120,
+        "matk": 150,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 80,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Staff_Of_Soul",
+      "nome": "Cajado Cabalístico",
+      "raridade": "epic",
+      "subtipo": "2hStaff",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 73,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Excelente cajado empunhado com as duas mãos que amplifica o poder psíquico. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 25",
+            "MATK 200"
+          ],
+          "efeitos": [
+            "AGI +2",
+            "INT +5"
+          ],
+          "atributos": {
+            "int": 5,
+            "agi": 2
+          },
+          "basico": {
+            "atk": 25,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 25",
+            "MATK 200",
+            "✦ Refino +10: ATK/MATK +169"
+          ],
+          "efeitos": [
+            "AGI +2",
+            "INT +5"
+          ],
+          "atributos": {
+            "int": 5,
+            "agi": 2
+          },
+          "basico": {
+            "atk": 25,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 169,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 25",
+            "MATK 200",
+            "✦ Refino +10: ATK/MATK +169",
+            "★10 Despertar: ATK/MATK +315 (+80%)"
+          ],
+          "efeitos": [
+            "AGI +3.6",
+            "INT +9"
+          ],
+          "atributos": {
+            "int": 9,
+            "agi": 3.6
+          },
+          "basico": {
+            "atk": 25,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 169,
+            "bonusDespertar": 315,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 1472,
+        "aegis": "Staff_Of_Soul",
+        "name": "Soul Staff",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 25,
+        "matk": 200,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 73,
+        "loc": "Both_Hand",
+        "weight": 1400,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Staff_Of_Bordeaux",
+      "nome": "Cajado do Maestro",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 50,
+      "tipo": "Weapon · Staff",
+      "descricao": "Um cajado simples e curto, como um bastão. Nele está incrustada uma pedra com o poder da justiça. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 170"
+          ],
+          "efeitos": [
+            "INT +2",
+            "DES +1"
+          ],
+          "atributos": {
+            "int": 2,
+            "dex": 1
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 170,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 170",
+            "✦ Refino +10: ATK/MATK +150"
+          ],
+          "efeitos": [
+            "INT +2",
+            "DES +1"
+          ],
+          "atributos": {
+            "int": 2,
+            "dex": 1
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 170,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "MATK 170",
+            "✦ Refino +10: ATK/MATK +150",
+            "★10 Despertar: ATK/MATK +280 (+80%)"
+          ],
+          "efeitos": [
+            "INT +3.6",
+            "DES +1.8"
+          ],
+          "atributos": {
+            "int": 3.6,
+            "dex": 1.8
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 170,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 280,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 1648,
+        "aegis": "Staff_Of_Bordeaux",
+        "name": "Staff Of Bordeaux",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 30,
+        "matk": 170,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 50,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Staff_Of_Wing",
+      "nome": "Cajado do Vento",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 40,
+      "tipo": "Weapon · Staff",
+      "descricao": "Um cajado contendo uma fada do vento, que dá ao usuário a essência da velocidade. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 60",
+            "MATK 115"
+          ],
+          "efeitos": [
+            "Recarga -2% (Conjuração -5%)"
+          ],
+          "atributos": {
+            "cast": -5
+          },
+          "basico": {
+            "atk": 60,
+            "matk": 115,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 60",
+            "MATK 115",
+            "✦ Refino +10: ATK/MATK +131"
+          ],
+          "efeitos": [
+            "Recarga -2% (Conjuração -5%)"
+          ],
+          "atributos": {
+            "cast": -5
+          },
+          "basico": {
+            "atk": 60,
+            "matk": 115,
+            "def": 0,
+            "bonusRefino": 131,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 60",
+            "MATK 115",
+            "✦ Refino +10: ATK/MATK +131",
+            "★10 Despertar: ATK/MATK +245 (+80%)"
+          ],
+          "efeitos": [
+            "Recarga -2% (Conjuração -5%)"
+          ],
+          "atributos": {
+            "cast": -5
+          },
+          "basico": {
+            "atk": 60,
+            "matk": 115,
+            "def": 0,
+            "bonusRefino": 131,
+            "bonusDespertar": 245,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 1616,
+        "aegis": "Staff_Of_Wing",
+        "name": "Wing Staff",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 60,
+        "matk": 115,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 40,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Wizardy_Staff",
+      "nome": "Cajado Esfíngico",
+      "raridade": "epic",
+      "subtipo": "2hStaff",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 90,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Cajado criado por um antigo e poderoso Sábio. Diz-se que carrega a essência de um deus. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "MATK 200"
+          ],
+          "efeitos": [
+            "INT +6",
+            "DES +2"
+          ],
+          "atributos": {
+            "int": 6,
+            "dex": 2
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "MATK 200",
+            "✦ Refino +10: ATK/MATK +240"
+          ],
+          "efeitos": [
+            "INT +6",
+            "DES +2"
+          ],
+          "atributos": {
+            "int": 6,
+            "dex": 2
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 240,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 120",
+            "MATK 200",
+            "✦ Refino +10: ATK/MATK +240",
+            "★10 Despertar: ATK/MATK +448 (+80%)"
+          ],
+          "efeitos": [
+            "INT +10.8",
+            "DES +3.6"
+          ],
+          "atributos": {
+            "int": 10.8,
+            "dex": 3.6
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 240,
+            "bonusDespertar": 448,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 1473,
+        "aegis": "Wizardy_Staff",
+        "name": "Wizardry Staff",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 120,
+        "matk": 200,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 90,
+        "loc": "Both_Hand",
+        "weight": 2400,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Scarlet_Staff",
+      "nome": "Cetro Rubi",
+      "raridade": "epic",
+      "subtipo": "2hStaff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 70,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Um poder de proporção imensurável se esconde nesse cetro, mas só pode ser controlado por verdadeiros mestres na arte da magia. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 150",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +5",
+            "✦ No +1: MATK +1",
+            "✦ No +15 (máximo): MATK +225 no total"
+          ],
+          "atributos": {
+            "int": 5
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +188"
+          ],
+          "efeitos": [
+            "INT +5",
+            "MATK +100",
+            "✦ Já incluso do refino +10: MATK +100",
+            "✦ No +11: MATK +21",
+            "✦ No +15 (máximo): MATK +125 no total"
+          ],
+          "atributos": {
+            "int": 5,
+            "matk": 100
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 188,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 100",
+            "MATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +188",
+            "★10 Despertar: ATK/MATK +350 (+80%)"
+          ],
+          "efeitos": [
+            "INT +9",
+            "MATK +180",
+            "✦ Já incluso do refino +10: MATK +100",
+            "✦ No +11: MATK +21",
+            "✦ No +15 (máximo): MATK +125 no total"
+          ],
+          "atributos": {
+            "int": 9,
+            "matk": 180
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 188,
+            "bonusDespertar": 350,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2025,
+        "aegis": "Scarlet_Staff",
+        "name": "Crimson Two-Handed Staff",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 100,
+        "matk": 150,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Both_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sinister_Staff",
+      "nome": "Cetro Sobrenatural",
+      "raridade": "epic",
+      "subtipo": "2hStaff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 160,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Arma sinistra que vicia a mente do usuário. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 200",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +6",
+            "✦ No +1: MATK +1",
+            "✦ No +15 (máximo): MATK +225 no total"
+          ],
+          "atributos": {
+            "int": 6
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 200",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "INT +6",
+            "MATK +100",
+            "✦ Já incluso do refino +10: MATK +100",
+            "✦ No +11: MATK +21",
+            "✦ No +15 (máximo): MATK +125 no total"
+          ],
+          "atributos": {
+            "int": 6,
+            "matk": 100
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 100",
+            "MATK 200",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +420 (+80%)"
+          ],
+          "efeitos": [
+            "INT +10.8",
+            "MATK +180",
+            "✦ Já incluso do refino +10: MATK +100",
+            "✦ No +11: MATK +21",
+            "✦ No +15 (máximo): MATK +125 no total"
+          ],
+          "atributos": {
+            "int": 10.8,
+            "matk": 180
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 420,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2026,
+        "aegis": "Sinister_Staff",
+        "name": "Vicious Mind Staff",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 100,
+        "matk": 200,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 160,
+        "loc": "Both_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Cursed_Dagger",
+      "nome": "Adaga Profana",
+      "raridade": "rare",
+      "subtipo": "Dagger",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 85,
+      "tipo": "Weapon · Dagger",
+      "descricao": "Faca criada por arquimagos poderosos, resultado de infindáveis experiências com magia negra. Dizem que um corte feito por esta faca jamais cicatriza.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 55"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 55,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 55",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 55,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 55",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +58 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 55,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 58,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 1241,
+        "aegis": "Cursed_Dagger",
+        "name": "Cursed Dagger",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 55,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 85,
+        "loc": "Right_Hand",
+        "weight": 400,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Release_Of_Wish",
+      "nome": "Liberação da Sabedoria",
+      "raridade": "rare",
+      "subtipo": "Staff",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 50,
+      "tipo": "Weapon · Staff",
+      "descricao": "Um cajado feito de cristal. Ele brilha de forma magnífica. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 125"
+          ],
+          "efeitos": [
+            "INT +3",
+            "Poder de cura +5%"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 125,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 125",
+            "✦ Refino +10: ATK/MATK +116"
+          ],
+          "efeitos": [
+            "INT +3",
+            "Poder de cura +5%"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 125,
+            "def": 0,
+            "bonusRefino": 116,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 30",
+            "MATK 125",
+            "✦ Refino +10: ATK/MATK +116",
+            "★10 Despertar: ATK/MATK +136 (+50%)"
+          ],
+          "efeitos": [
+            "INT +4.5",
+            "Poder de cura +5%"
+          ],
+          "atributos": {
+            "int": 4.5
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 125,
+            "def": 0,
+            "bonusRefino": 116,
+            "bonusDespertar": 136,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 1630,
+        "aegis": "Release_Of_Wish",
+        "name": "Release of Wish",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 30,
+        "matk": 125,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 50,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Magic_Study_Vol1",
+      "nome": "Bíblia da Magia, Vol. 1",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": "Livro pesado com mensagens obscuras.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 18",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +2",
+            "MDEF +3"
+          ],
+          "atributos": {
+            "mdef": 3,
+            "int": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 18,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 18",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "INT +2",
+            "MDEF +3"
+          ],
+          "atributos": {
+            "mdef": 3,
+            "int": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 18,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 18",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +15 (+40%)"
+          ],
+          "efeitos": [
+            "INT +2.8",
+            "MDEF +4.2"
+          ],
+          "atributos": {
+            "mdef": 4.2,
+            "int": 2.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 18,
+            "bonusRefino": 20,
+            "bonusDespertar": 15,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2131,
+        "aegis": "Magic_Study_Vol1",
+        "name": "Magic Bible Vol1",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 18,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Left_Hand",
+        "weight": 1000,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Memorize_Book_",
+      "nome": "Grimório",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Mago",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Livro de magia tão grosso que pode ser usado como escudo por Magos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 25",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +1",
+            "MDEF +2"
+          ],
+          "atributos": {
+            "int": 1,
+            "mdef": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 25,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 25",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "INT +1",
+            "MDEF +2"
+          ],
+          "atributos": {
+            "int": 1,
+            "mdef": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 25,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 25",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +18 (+40%)"
+          ],
+          "efeitos": [
+            "INT +1.4",
+            "MDEF +2.8"
+          ],
+          "atributos": {
+            "int": 1.4,
+            "mdef": 2.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 25,
+            "bonusRefino": 20,
+            "bonusDespertar": 18,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2121,
+        "aegis": "Memorize_Book_",
+        "name": "Memory Book",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 25,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Left_Hand",
+        "weight": 1000,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Wing_Of_Eagle",
+      "nome": "Asa de Águia",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Mago",
+      "reqLv": 85,
+      "tipo": "Armor",
+      "descricao": "Um robe que um dia ajudou o deus Odin a escapar de uma ameaça fatal.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +13 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 13,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2515,
+        "aegis": "Wing_Of_Eagle",
+        "name": "Eagle Wing",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 85,
+        "loc": "Garment",
+        "weight": 300,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Pocket_Watch_",
+      "nome": "Relógio de Bolso",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Mago",
+      "reqLv": 80,
+      "tipo": "Armor",
+      "descricao": "Um relógico prateado com uma longa corrente.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 1"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 1",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 1",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 20,
+            "bonusDespertar": 8,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Mage",
+        "Sage",
+        "SoulLinker",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2717,
+        "aegis": "Pocket_Watch_",
+        "name": "Pocket Watch",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 1,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 80,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

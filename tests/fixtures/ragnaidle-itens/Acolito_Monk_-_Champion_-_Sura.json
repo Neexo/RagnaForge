@@ -1,0 +1,568 @@
+{
+  "classe": "Acólito: Monk → Champion → Sura",
+  "total": 3,
+  "itens": [
+    {
+      "aegis": "Horn_Of_Hilthrion",
+      "nome": "Espírito do Leão da Montanha",
+      "raridade": "epic",
+      "subtipo": "Knuckle",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito: Monk → Champion → Sura",
+      "reqLv": 60,
+      "tipo": "Weapon · Knuckle",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 95",
+            "[3]"
+          ],
+          "efeitos": [
+            "ao atacar: 3% de conjurar Ferida Crítica nv 1",
+            "★ Mantém Invocar Esfera Espiritual nv 5 ativa: ATK +15"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 95,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 95",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +71"
+          ],
+          "efeitos": [
+            "ao atacar: 3% de conjurar Ferida Crítica nv 1",
+            "★ Mantém Invocar Esfera Espiritual nv 5 ativa: ATK +15"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 95,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 71,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 95",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +71",
+            "★10 Despertar: ATK/MATK +133 (+80%)"
+          ],
+          "efeitos": [
+            "ao atacar: 3% de conjurar Ferida Crítica nv 1",
+            "★ Mantém Invocar Esfera Espiritual nv 5 ativa: ATK +15"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 95,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 71,
+            "bonusDespertar": 133,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk"
+      ],
+      "dadosItem": {
+        "id": 1825,
+        "aegis": "Horn_Of_Hilthrion",
+        "name": "Horn of Hillslion",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 95,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 60,
+        "loc": "Right_Hand",
+        "weight": 600,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sura_Rampage",
+      "nome": "Punho Violento",
+      "raridade": "rare",
+      "subtipo": "Knuckle",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito: Monk → Champion → Sura",
+      "reqLv": 102,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Um punho muito bonito com dragões de bronze gravados em seu corpo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 142",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano de Earth Shaker +20%",
+            "Dano de Sky Net Blow +20%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SR_EARTHSHAKER": 20,
+              "SR_SKYNETBLOW": 20
+            }
+          },
+          "basico": {
+            "atk": 142,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 142",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +107"
+          ],
+          "efeitos": [
+            "Dano de Earth Shaker +20%",
+            "Dano de Sky Net Blow +20%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SR_EARTHSHAKER": 20,
+              "SR_SKYNETBLOW": 20
+            }
+          },
+          "basico": {
+            "atk": 142,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 107,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 142",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +107",
+            "★10 Despertar: ATK/MATK +125 (+50%)"
+          ],
+          "efeitos": [
+            "Dano de Earth Shaker +30%",
+            "Dano de Sky Net Blow +30%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SR_EARTHSHAKER": 30,
+              "SR_SKYNETBLOW": 30
+            }
+          },
+          "basico": {
+            "atk": 142,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 107,
+            "bonusDespertar": 125,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk"
+      ],
+      "dadosItem": {
+        "id": 1830,
+        "aegis": "Sura_Rampage",
+        "name": "Sura Rampage",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 142,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 102,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Glove_Of_Shura",
+      "nome": "Luva de Shura",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Acólito: Monk → Champion → Sura",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Uma luva feita à imagem de Shiva, feita em metal.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 1"
+          ],
+          "efeitos": [
+            "FOR +5",
+            "HP -6% · alimenta Guardião (pela metade)",
+            "SP +6%"
+          ],
+          "atributos": {
+            "str": 5,
+            "maxSpPct": 6,
+            "hpPct": -6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 1",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +5",
+            "HP -6% · alimenta Guardião (pela metade)",
+            "SP +6%"
+          ],
+          "atributos": {
+            "str": 5,
+            "maxSpPct": 6,
+            "hpPct": -6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 1",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +11 (+50%)"
+          ],
+          "efeitos": [
+            "FOR +7.5",
+            "HP -6% · alimenta Guardião (pela metade)",
+            "SP +9%"
+          ],
+          "atributos": {
+            "str": 7.5,
+            "maxSpPct": 9,
+            "hpPct": -6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 20,
+            "bonusDespertar": 11,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk"
+      ],
+      "dadosItem": {
+        "id": 2894,
+        "aegis": "Glove_Of_Shura",
+        "name": "Sura Gauntlet",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 1,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 400,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

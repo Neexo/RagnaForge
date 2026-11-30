@@ -1,0 +1,437 @@
+{
+  "classe": "Mago: Sage → Scholar → Sorcerer",
+  "total": 2,
+  "itens": [
+    {
+      "aegis": "Origin_Of_Elemental",
+      "nome": "Origem dos Elementos",
+      "raridade": "epic",
+      "subtipo": "Book",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer",
+      "reqLv": 100,
+      "tipo": "Weapon · Book",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "MATK 150",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +4",
+            "Dano de Lanças de Fogo +10%",
+            "Dano de Lanças de Gelo +10%",
+            "Dano de Relâmpago +10%",
+            "Dano de Coluna de Pedra +10%",
+            "✦ No +7: Dano de Lanças de Fogo +10%, Dano de Lanças de Gelo +10%, Dano de Relâmpago +10%, Dano de Coluna de Pedra +10%",
+            "✦ No +9: Dano de Lanças de Fogo +10%, Dano de Lanças de Gelo +10%, Dano de Relâmpago +10%, Dano de Coluna de Pedra +10%"
+          ],
+          "atributos": {
+            "int": 4,
+            "skillAtk": {
+              "MG_FIREBOLT": 10,
+              "MG_COLDBOLT": 10,
+              "MG_LIGHTNINGBOLT": 10,
+              "WZ_EARTHSPIKE": 10
+            }
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "MATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +203"
+          ],
+          "efeitos": [
+            "INT +4",
+            "Dano de Lanças de Fogo +30%",
+            "Dano de Lanças de Gelo +30%",
+            "Dano de Relâmpago +30%",
+            "Dano de Coluna de Pedra +30%",
+            "✦ Já incluso do refino +10: Dano de Lanças de Fogo +20%, Dano de Lanças de Gelo +20%, Dano de Relâmpago +20%, Dano de Coluna de Pedra +20%"
+          ],
+          "atributos": {
+            "int": 4,
+            "skillAtk": {
+              "MG_FIREBOLT": 30,
+              "MG_COLDBOLT": 30,
+              "MG_LIGHTNINGBOLT": 30,
+              "WZ_EARTHSPIKE": 30
+            }
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 120",
+            "MATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +203",
+            "★10 Despertar: ATK/MATK +378 (+80%)"
+          ],
+          "efeitos": [
+            "INT +7.2",
+            "Dano de Lanças de Fogo +54%",
+            "Dano de Lanças de Gelo +54%",
+            "Dano de Relâmpago +54%",
+            "Dano de Coluna de Pedra +54%",
+            "✦ Já incluso do refino +10: Dano de Lanças de Fogo +20%, Dano de Lanças de Gelo +20%, Dano de Relâmpago +20%, Dano de Coluna de Pedra +20%"
+          ],
+          "atributos": {
+            "int": 7.2,
+            "skillAtk": {
+              "MG_FIREBOLT": 54,
+              "MG_COLDBOLT": 54,
+              "MG_LIGHTNINGBOLT": 54,
+              "WZ_EARTHSPIKE": 54
+            }
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 378,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Sage"
+      ],
+      "dadosItem": {
+        "id": 28608,
+        "aegis": "Origin_Of_Elemental",
+        "name": "Elemental Origin",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 120,
+        "matk": 150,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Mental_Stick",
+      "nome": "Cajado de Uma Mão",
+      "raridade": "rare",
+      "subtipo": "Staff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer",
+      "reqLv": 102,
+      "tipo": "Weapon · Staff",
+      "descricao": "Um cajado que converte energia elemental em força psíquica.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 40",
+            "MATK 170",
+            "[1]"
+          ],
+          "efeitos": [
+            "✦ No +6: HP -2% · alimenta Guardião (pela metade), Dano de Onda Psíquica +2%",
+            "✦ No +20 (máximo): HP -30% · alimenta Guardião (pela metade), Dano de Onda Psíquica +30% no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 40,
+            "matk": 170,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 40",
+            "MATK 170",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +158"
+          ],
+          "efeitos": [
+            "HP -10% · alimenta Guardião (pela metade)",
+            "Dano de Onda Psíquica +10%",
+            "✦ Já incluso do refino +10: HP -10% · alimenta Guardião (pela metade), Dano de Onda Psíquica +10%",
+            "✦ No +11: HP -2% · alimenta Guardião (pela metade), Dano de Onda Psíquica +2%",
+            "✦ No +20 (máximo): HP -20% · alimenta Guardião (pela metade), Dano de Onda Psíquica +20% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SO_PSYCHIC_WAVE": 10
+            },
+            "hpPct": -10
+          },
+          "basico": {
+            "atk": 40,
+            "matk": 170,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 40",
+            "MATK 170",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +158",
+            "★10 Despertar: ATK/MATK +184 (+50%)"
+          ],
+          "efeitos": [
+            "HP -10% · alimenta Guardião (pela metade)",
+            "Dano de Onda Psíquica +15%",
+            "✦ Já incluso do refino +10: HP -10% · alimenta Guardião (pela metade), Dano de Onda Psíquica +10%",
+            "✦ No +11: HP -2% · alimenta Guardião (pela metade), Dano de Onda Psíquica +2%",
+            "✦ No +20 (máximo): HP -20% · alimenta Guardião (pela metade), Dano de Onda Psíquica +20% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SO_PSYCHIC_WAVE": 15
+            },
+            "hpPct": -10
+          },
+          "basico": {
+            "atk": 40,
+            "matk": 170,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 184,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Sage"
+      ],
+      "dadosItem": {
+        "id": 1654,
+        "aegis": "Mental_Stick",
+        "name": "Mental Stick",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 40,
+        "matk": 170,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 102,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

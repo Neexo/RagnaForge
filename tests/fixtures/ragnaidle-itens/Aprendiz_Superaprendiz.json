@@ -1,0 +1,1591 @@
+{
+  "classe": "Aprendiz / Superaprendiz (no simulador aparece como —)",
+  "total": 10,
+  "itens": [
+    {
+      "aegis": "Kiss_Of_Angel",
+      "nome": "Beijo do Anjo",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "—",
+      "reqLv": 50,
+      "tipo": "Armor",
+      "descricao": "Um ornamento para os cabelos que foi beijado pelo Anjo Guardião do Super Aprendiz.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 6",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 6,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 6",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 6,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 6",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+30%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 6,
+            "bonusRefino": 20,
+            "bonusDespertar": 8,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 5125,
+        "aegis": "Kiss_Of_Angel",
+        "name": "Angel's Kiss",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 6,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 50,
+        "loc": "Head_Top",
+        "weight": 300,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Super_Novice_Hat_",
+      "nome": "Chapéu do Superaprendiz",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "—",
+      "reqLv": 40,
+      "tipo": "Armor",
+      "descricao": "Um chapéu que combina com o traje do Super Aprendiz... Absolutamente perfeito.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 8",
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "AGI +1",
+            "VIT +1",
+            "INT +1",
+            "DES +1",
+            "SOR +1"
+          ],
+          "atributos": {
+            "str": 1,
+            "agi": 1,
+            "vit": 1,
+            "int": 1,
+            "dex": 1,
+            "luk": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 8,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 8",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "AGI +1",
+            "VIT +1",
+            "INT +1",
+            "DES +1",
+            "SOR +1"
+          ],
+          "atributos": {
+            "str": 1,
+            "agi": 1,
+            "vit": 1,
+            "int": 1,
+            "dex": 1,
+            "luk": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 8,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 8",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+30%)"
+          ],
+          "efeitos": [
+            "FOR +1.3",
+            "AGI +1.3",
+            "VIT +1.3",
+            "INT +1.3",
+            "DES +1.3",
+            "SOR +1.3"
+          ],
+          "atributos": {
+            "str": 1.3,
+            "agi": 1.3,
+            "vit": 1.3,
+            "int": 1.3,
+            "dex": 1.3,
+            "luk": 1.3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 8,
+            "bonusRefino": 20,
+            "bonusDespertar": 8,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 5119,
+        "aegis": "Super_Novice_Hat_",
+        "name": "Super Novice Hat",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 8,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 40,
+        "loc": "Head_Top",
+        "weight": 400,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Angel's_Protection",
+      "nome": "Proteção Angelical",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "—",
+      "reqLv": 40,
+      "tipo": "Armor",
+      "descricao": "Robe do Anjo Guardião do Superaprendiz.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 25",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +20"
+          ],
+          "atributos": {
+            "mdef": 20
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 25,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 25",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MDEF +20"
+          ],
+          "atributos": {
+            "mdef": 20
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 25,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 25",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +18 (+40%)"
+          ],
+          "efeitos": [
+            "MDEF +28"
+          ],
+          "atributos": {
+            "mdef": 28
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 25,
+            "bonusRefino": 20,
+            "bonusDespertar": 18,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 2355,
+        "aegis": "Angel's_Protection",
+        "name": "Angelic Protection",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 25,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 40,
+        "loc": "Armor",
+        "weight": 600,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Hypnotist's_Staff_",
+      "nome": "Cajado do Hipnotizador",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "—",
+      "reqLv": 30,
+      "tipo": "Weapon · Staff",
+      "descricao": "Um cajado com um efeito hipnotizante que pode fazer até mesmo um Aprendiz se sentir como um Arquimago. Mais ou menos. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 70",
+            "MATK 120",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +1"
+          ],
+          "atributos": {
+            "int": 1
+          },
+          "basico": {
+            "atk": 70,
+            "matk": 120,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 70",
+            "MATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +143"
+          ],
+          "efeitos": [
+            "INT +1"
+          ],
+          "atributos": {
+            "int": 1
+          },
+          "basico": {
+            "atk": 70,
+            "matk": 120,
+            "def": 0,
+            "bonusRefino": 143,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 70",
+            "MATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +143",
+            "★10 Despertar: ATK/MATK +266 (+80%)"
+          ],
+          "efeitos": [
+            "INT +1.8"
+          ],
+          "atributos": {
+            "int": 1.8
+          },
+          "basico": {
+            "atk": 70,
+            "matk": 120,
+            "def": 0,
+            "bonusRefino": 143,
+            "bonusDespertar": 266,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 1622,
+        "aegis": "Hypnotist's_Staff_",
+        "name": "Hypnotist's Staff",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 70,
+        "matk": 120,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Cinquedea_",
+      "nome": "Cinquedea",
+      "raridade": "rare",
+      "subtipo": "Dagger",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "—",
+      "reqLv": 30,
+      "tipo": "Weapon · Dagger",
+      "descricao": "Uma espada curta com lâmina larga que foi produzida em um país ocidental.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[2]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 1246,
+        "aegis": "Cinquedea_",
+        "name": "Cinquedea",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Town_Sword_",
+      "nome": "Espada Citadina",
+      "raridade": "rare",
+      "subtipo": "1hSword",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "—",
+      "reqLv": 30,
+      "tipo": "Weapon · 1hSword",
+      "descricao": "Uma espada comum e humilde que serve para uso daqueles sem perícia com espadas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "[2]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +75"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +75",
+            "★10 Despertar: ATK/MATK +88 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 88,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 1147,
+        "aegis": "Town_Sword_",
+        "name": "Town Sword",
+        "type": "Weapon",
+        "subType": "1hSword",
+        "atk": 100,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Star_Dust_Blade",
+      "nome": "Lâmina de Poeira Estelar",
+      "raridade": "rare",
+      "subtipo": "1hSword",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "—",
+      "reqLv": 45,
+      "tipo": "Weapon · 1hSword",
+      "descricao": "Uma espada espetacular com uma lâmina forjada dos meteoritos que brilham com a luz das estrelas durante a noite.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +105"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 140",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +105",
+            "★10 Despertar: ATK/MATK +123 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 123,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 1148,
+        "aegis": "Star_Dust_Blade",
+        "name": "Star Dust Blade",
+        "type": "Weapon",
+        "subType": "1hSword",
+        "atk": 140,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 45,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Angel's_Safeguard",
+      "nome": "Guardião Angelical",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "—",
+      "reqLv": 20,
+      "tipo": "Armor",
+      "descricao": "Anjo Guardião do Superaprendiz. Escudo que contém poder sagrado, anulando o mal.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "Redução de dano +1%"
+          ],
+          "atributos": {
+            "dmgRed": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "Redução de dano +1%"
+          ],
+          "atributos": {
+            "dmgRed": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +21 (+40%)"
+          ],
+          "efeitos": [
+            "Redução de dano +1.4%"
+          ],
+          "atributos": {
+            "dmgRed": 1.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 21,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 2116,
+        "aegis": "Angel's_Safeguard",
+        "name": "Angelic Guard",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 20,
+        "loc": "Left_Hand",
+        "weight": 400,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Angel's_Warmth",
+      "nome": "Cardigã Angelical",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "—",
+      "reqLv": 20,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 6",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 6,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 6",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 6,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 6",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+30%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 6,
+            "bonusRefino": 20,
+            "bonusDespertar": 8,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 2521,
+        "aegis": "Angel's_Warmth",
+        "name": "Angelic Cardigan",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 6,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 20,
+        "loc": "Garment",
+        "weight": 400,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Angel's_Arrival",
+      "nome": "Reencarnação do Anjo",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "—",
+      "reqLv": 25,
+      "tipo": "Armor",
+      "descricao": "Sandálias divinas usadas pelo Anjo Guardião dos Super Aprendizes.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 8",
+            "[1]"
+          ],
+          "efeitos": [
+            "HP +100"
+          ],
+          "atributos": {
+            "hp": 100
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 8,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 8",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "HP +100"
+          ],
+          "atributos": {
+            "hp": 100
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 8,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 8",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+30%)"
+          ],
+          "efeitos": [
+            "HP +130"
+          ],
+          "atributos": {
+            "hp": 130
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 8,
+            "bonusRefino": 20,
+            "bonusDespertar": 8,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Novice",
+        "SuperNovice"
+      ],
+      "dadosItem": {
+        "id": 2420,
+        "aegis": "Angel's_Arrival",
+        "name": "Angel's Reincarnation",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 8,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 25,
+        "loc": "Shoes",
+        "weight": 300,
+        "rarity": "common"
+      }
+    }
+  ]
+}

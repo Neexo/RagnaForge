@@ -1,0 +1,1818 @@
+{
+  "classe": "Arqueiro: Hunter → Sniper → Ranger",
+  "total": 11,
+  "itens": [
+    {
+      "aegis": "White_Wing_Suits",
+      "nome": "Malha das Asas da Luz",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Vestimenta decorada com plumas brancas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 45",
+            "[1]"
+          ],
+          "efeitos": [
+            "✦ No +1: Dano à distância +2%, Esquiva +1",
+            "✦ No +20 (máximo): Dano à distância +40%, Esquiva +20 no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 45,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 45",
+            "[1]",
+            "✦ Refino +10: DEF +34"
+          ],
+          "efeitos": [
+            "Dano à distância +20%",
+            "Esquiva +10",
+            "✦ Já incluso do refino +10: Dano à distância +20%, Esquiva +10",
+            "✦ No +11: Dano à distância +2%, Esquiva +1",
+            "✦ No +20 (máximo): Dano à distância +20%, Esquiva +10 no total"
+          ],
+          "atributos": {
+            "longAtk": 20,
+            "flee": 10
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 45,
+            "bonusRefino": 34,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 45",
+            "[1]",
+            "✦ Refino +10: DEF +34",
+            "★10 Despertar: DEF +40 (+50%)"
+          ],
+          "efeitos": [
+            "Dano à distância +30%",
+            "Esquiva +15",
+            "✦ Já incluso do refino +10: Dano à distância +20%, Esquiva +10",
+            "✦ No +11: Dano à distância +2%, Esquiva +1",
+            "✦ No +20 (máximo): Dano à distância +20%, Esquiva +10 no total"
+          ],
+          "atributos": {
+            "longAtk": 30,
+            "flee": 15
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 45,
+            "bonusRefino": 34,
+            "bonusDespertar": 40,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 15042,
+        "aegis": "White_Wing_Suits",
+        "name": "White Wing Suits",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 45,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 100,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Sniping_Suit",
+      "nome": "Traje de Atirador",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 50,
+      "tipo": "Armor",
+      "descricao": "A roupa de artilharia facilita o uso dos músculos usados para atirar flechas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 42",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "Crítico +16",
+            "Recarga -23%"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "crit": 16,
+            "cdr": 23
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 42,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 42",
+            "[1]",
+            "✦ Refino +10: DEF +32"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "Crítico +16",
+            "Recarga -23%"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "crit": 16,
+            "cdr": 23
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 42,
+            "bonusRefino": 32,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 42",
+            "[1]",
+            "✦ Refino +10: DEF +32",
+            "★10 Despertar: DEF +37 (+50%)"
+          ],
+          "efeitos": [
+            "MDEF +7.5",
+            "Crítico +24",
+            "Recarga -34.5%"
+          ],
+          "atributos": {
+            "mdef": 7.5,
+            "crit": 24,
+            "cdr": 34.5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 42,
+            "bonusRefino": 32,
+            "bonusDespertar": 37,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2367,
+        "aegis": "Sniping_Suit",
+        "name": "Sniping Suit",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 42,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 50,
+        "loc": "Armor",
+        "weight": 750,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Big_CrossBow",
+      "nome": "Besta Grande",
+      "raridade": "epic",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 110,
+      "tipo": "Weapon · Bow",
+      "descricao": "Um arco bastante sensível, voltado para fuzilaria.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 160",
+            "[2]"
+          ],
+          "efeitos": [
+            "✦ No +1: Dano de Tempestade de Flechas +5%",
+            "✦ No +20 (máximo): Dano de Tempestade de Flechas +100% no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 160,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 160",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +120"
+          ],
+          "efeitos": [
+            "Dano de Tempestade de Flechas +50%",
+            "✦ Já incluso do refino +10: Dano de Tempestade de Flechas +50%",
+            "✦ No +11: Dano de Tempestade de Flechas +5%",
+            "✦ No +20 (máximo): Dano de Tempestade de Flechas +50% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "RA_ARROWSTORM": 50
+            }
+          },
+          "basico": {
+            "atk": 160,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 120,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 160",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +120",
+            "★10 Despertar: ATK/MATK +224 (+80%)"
+          ],
+          "efeitos": [
+            "Dano de Tempestade de Flechas +90%",
+            "✦ Já incluso do refino +10: Dano de Tempestade de Flechas +50%",
+            "✦ No +11: Dano de Tempestade de Flechas +5%",
+            "✦ No +20 (máximo): Dano de Tempestade de Flechas +50% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "RA_ARROWSTORM": 90
+            }
+          },
+          "basico": {
+            "atk": 160,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 120,
+            "bonusDespertar": 224,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 18110,
+        "aegis": "Big_CrossBow",
+        "name": "Giant Crossbow",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 160,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 110,
+        "loc": "Both_Hand",
+        "weight": 900,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Hunter_Bow",
+      "nome": "Arco de Caça",
+      "raridade": "rare",
+      "subtipo": "Bow",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 33,
+      "tipo": "Weapon · Bow",
+      "descricao": "Arco exclusivo para Caçadores.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 125"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 125",
+            "✦ Refino +10: ATK/MATK +94"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 94,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 125",
+            "✦ Refino +10: ATK/MATK +94",
+            "★10 Despertar: ATK/MATK +110 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 94,
+            "bonusDespertar": 110,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 1718,
+        "aegis": "Hunter_Bow",
+        "name": "Hunter Bow",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 125,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 33,
+        "loc": "Both_Hand",
+        "weight": 1500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Nepenthes_Bow",
+      "nome": "Arco de Nepenthes",
+      "raridade": "rare",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 60,
+      "tipo": "Weapon · Bow",
+      "descricao": "Um arco muito flexível, feito com os tentáculos de Nepenthes.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 105",
+            "[2]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 105,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 105",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +79"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 105,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 79,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 105",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +79",
+            "★10 Despertar: ATK/MATK +92 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 105,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 79,
+            "bonusDespertar": 92,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 1740,
+        "aegis": "Nepenthes_Bow",
+        "name": "Nepenthes Bow",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 105,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 60,
+        "loc": "Both_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Ixion_Wing",
+      "nome": "Asas de Ixion",
+      "raridade": "rare",
+      "subtipo": "Bow",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 70,
+      "tipo": "Weapon · Bow",
+      "descricao": "Um belo arco com a forma de belas asas brancas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 135",
+            "[1]"
+          ],
+          "efeitos": [
+            "ASPD +7%"
+          ],
+          "atributos": {
+            "aspdPct": 7
+          },
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 135",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +101"
+          ],
+          "efeitos": [
+            "ASPD +7%"
+          ],
+          "atributos": {
+            "aspdPct": 7
+          },
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 101,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 135",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +101",
+            "★10 Despertar: ATK/MATK +118 (+50%)"
+          ],
+          "efeitos": [
+            "ASPD +10.5%"
+          ],
+          "atributos": {
+            "aspdPct": 10.5
+          },
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 101,
+            "bonusDespertar": 118,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 1737,
+        "aegis": "Ixion_Wing",
+        "name": "Ixion Wings",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 135,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Both_Hand",
+        "weight": 300,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Falken_Blitz",
+      "nome": "Assalto do Falcão",
+      "raridade": "rare",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 50,
+      "tipo": "Weapon · Bow",
+      "descricao": "Um arco vermelho que lembra um falcão em vôo. É elegante e bonito. Adaptado para usar habilidades.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano de Focused Arrow Strike +10%",
+            "Dano de Rajada de Flechas +10%",
+            "Dano de Disparo Violento +10%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SN_SHARPSHOOTING": 10,
+              "AC_DOUBLE": 10,
+              "AC_CHARGEARROW": 10
+            }
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +75"
+          ],
+          "efeitos": [
+            "Dano de Focused Arrow Strike +10%",
+            "Dano de Rajada de Flechas +10%",
+            "Dano de Disparo Violento +10%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SN_SHARPSHOOTING": 10,
+              "AC_DOUBLE": 10,
+              "AC_CHARGEARROW": 10
+            }
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +75",
+            "★10 Despertar: ATK/MATK +88 (+50%)"
+          ],
+          "efeitos": [
+            "Dano de Focused Arrow Strike +15%",
+            "Dano de Rajada de Flechas +15%",
+            "Dano de Disparo Violento +15%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SN_SHARPSHOOTING": 15,
+              "AC_DOUBLE": 15,
+              "AC_CHARGEARROW": 15
+            }
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 88,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 1745,
+        "aegis": "Falken_Blitz",
+        "name": "Falken Blitz",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 100,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 50,
+        "loc": "Both_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "White_Wing_Brooch",
+      "nome": "Broche das Asas da Luz",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Broche decorado com plumas brancas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DES +2",
+            "Dano à distância +3%"
+          ],
+          "atributos": {
+            "dex": 2,
+            "longAtk": 3
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +2",
+            "Dano à distância +3%"
+          ],
+          "atributos": {
+            "dex": 2,
+            "longAtk": 3
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +10 (+50%)"
+          ],
+          "efeitos": [
+            "DES +3",
+            "Dano à distância +4.5%"
+          ],
+          "atributos": {
+            "dex": 3,
+            "longAtk": 4.5
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2890,
+        "aegis": "White_Wing_Brooch",
+        "name": "White Wing Brooch",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Black_wing_Brooch",
+      "nome": "Broche das Asas das Sombras",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Broche decorado com plumas pretas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "INT +2",
+            "Esquiva +3"
+          ],
+          "atributos": {
+            "int": 2,
+            "flee": 3
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "INT +2",
+            "Esquiva +3"
+          ],
+          "atributos": {
+            "int": 2,
+            "flee": 3
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +10 (+50%)"
+          ],
+          "efeitos": [
+            "INT +3",
+            "Esquiva +4.5"
+          ],
+          "atributos": {
+            "int": 3,
+            "flee": 4.5
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2891,
+        "aegis": "Black_wing_Brooch",
+        "name": "Black Wing Brooch",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Icarus_Wing",
+      "nome": "Asas de Ícaro",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": "Broche no formato de belas asas concedido a membros da Ícaro.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DES +3",
+            "SP +50"
+          ],
+          "atributos": {
+            "maxSp": 50,
+            "dex": 3
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +3",
+            "SP +50"
+          ],
+          "atributos": {
+            "maxSp": 50,
+            "dex": 3
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "DES +4.2",
+            "SP +70"
+          ],
+          "atributos": {
+            "maxSp": 70,
+            "dex": 4.2
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2726,
+        "aegis": "Icarus_Wing",
+        "name": "Icarus Wings",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Bowman_Scarf",
+      "nome": "Xale do Arqueiro",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DES +3",
+            "SP +50"
+          ],
+          "atributos": {
+            "maxSp": 50,
+            "dex": 3
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +3",
+            "SP +50"
+          ],
+          "atributos": {
+            "maxSp": 50,
+            "dex": 3
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "DES +4.2",
+            "SP +70"
+          ],
+          "atributos": {
+            "maxSp": 70,
+            "dex": 4.2
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2727,
+        "aegis": "Bowman_Scarf",
+        "name": "Bowman Scarf",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

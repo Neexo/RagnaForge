@@ -1,0 +1,1468 @@
+{
+  "raridade": "rare",
+  "raridadePt": "Rara",
+  "total": 30,
+  "itens": [
+    {
+      "aegis": "Alice_Card",
+      "nome": "Carta de Alice",
+      "raridade": "rare",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DES +5"
+          ],
+          "atributos": {
+            "dex": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4253,
+        "aegis": "Alice_Card",
+        "name": "Carta de Alice",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Left_Hand",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Andre_Card",
+      "nome": "Carta de Andre",
+      "raridade": "rare",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +20",
+            "Dano corpo-a-corpo +5%"
+          ],
+          "atributos": {
+            "atk": 20,
+            "shortAtk": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4043,
+        "aegis": "Andre_Card",
+        "name": "Carta de Andre",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Carat_Card",
+      "nome": "Carta de Carat",
+      "raridade": "rare",
+      "subtipo": "headgear",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "INT +5"
+          ],
+          "atributos": {
+            "int": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4288,
+        "aegis": "Carat_Card",
+        "name": "Carta de Carat",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Dark_Priest_Card",
+      "nome": "Carta de Dark Priest",
+      "raridade": "rare",
+      "subtipo": "headgear",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Recarga -3%",
+            "Dano mágico +5% (golpe mágico)",
+            "⚠️ Dano mágico não acumula com outra Carta de Dark Priest (nem com a Selada) — a segunda cópia dá todo o resto, menos essa linha."
+          ],
+          "atributos": {
+            "cdr": 3,
+            "magicDmg": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4171,
+        "aegis": "Dark_Priest_Card",
+        "name": "Carta de Dark Priest",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Drops_Card",
+      "nome": "Carta de Drops",
+      "raridade": "rare",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DES +1",
+            "Dano à distância +5%"
+          ],
+          "atributos": {
+            "dex": 1,
+            "longAtk": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4004,
+        "aegis": "Drops_Card",
+        "name": "Carta de Drops",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Evil_Druid_Card",
+      "nome": "Carta de Evil Druid",
+      "raridade": "rare",
+      "subtipo": "shield",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MDEF +12",
+            "Reflete 5% do dano recebido"
+          ],
+          "atributos": {
+            "mdef": 12,
+            "reflect": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4141,
+        "aegis": "Evil_Druid_Card",
+        "name": "Carta de Evil Druid",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Fabre_Card",
+      "nome": "Carta de Fabre",
+      "raridade": "rare",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "VIT +1",
+            "HP +100"
+          ],
+          "atributos": {
+            "vit": 1,
+            "hp": 100
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4002,
+        "aegis": "Fabre_Card",
+        "name": "Carta de Fabre",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Ghoul_Card",
+      "nome": "Carta de Ghoul",
+      "raridade": "rare",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP +8% · alimenta Guardião (pela metade)"
+          ],
+          "atributos": {
+            "hpPct": 8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4110,
+        "aegis": "Ghoul_Card",
+        "name": "Carta de Ghoul",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Les_Card",
+      "nome": "Carta de Les",
+      "raridade": "rare",
+      "subtipo": "shield",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Redução de dano +6%"
+          ],
+          "atributos": {
+            "dmgRed": 6
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 27158,
+        "aegis": "Les_Card",
+        "name": "Carta de Les",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Left_Hand",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Mantis_Card",
+      "nome": "Carta de Mantis",
+      "raridade": "rare",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "FOR +3",
+            "Dano crítico +6% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "str": 3,
+            "critDmg": 6
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4079,
+        "aegis": "Mantis_Card",
+        "name": "Carta de Mantis",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Marc_Card",
+      "nome": "Carta de Marc",
+      "raridade": "rare",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Redução de dano +2%"
+          ],
+          "atributos": {
+            "dmgRed": 2
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4105,
+        "aegis": "Marc_Card",
+        "name": "Carta de Marc",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Marionette_Card",
+      "nome": "Carta de Marionette",
+      "raridade": "rare",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ASPD +4%"
+          ],
+          "atributos": {
+            "maxSpPct": 0,
+            "aspdPct": 4
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4113,
+        "aegis": "Marionette_Card",
+        "name": "Carta de Marionette",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Matyr_Card",
+      "nome": "Carta de Matyr",
+      "raridade": "rare",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "AGI +1",
+            "HP +10% · alimenta Guardião (pela metade)"
+          ],
+          "atributos": {
+            "hpPct": 10,
+            "agi": 1
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4097,
+        "aegis": "Matyr_Card",
+        "name": "Carta de Matyr",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Nightmare_Card",
+      "nome": "Carta de Nightmare",
+      "raridade": "rare",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP +8% · alimenta Guardião (pela metade)"
+          ],
+          "atributos": {
+            "hpPct": 8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4127,
+        "aegis": "Nightmare_Card",
+        "name": "Carta de Nightmare",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Pecopeco_Card",
+      "nome": "Carta de Pecopeco",
+      "raridade": "rare",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP +10% · alimenta Guardião (pela metade)"
+          ],
+          "atributos": {
+            "hpPct": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4031,
+        "aegis": "Pecopeco_Card",
+        "name": "Carta de Pecopeco",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Picky_Card",
+      "nome": "Carta de Picky",
+      "raridade": "rare",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "FOR +1",
+            "ATK +10",
+            "Dano vs Morto-vivo +10%"
+          ],
+          "atributos": {
+            "str": 1,
+            "atk": 10,
+            "race": {
+              "UNDEAD": 10
+            }
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4008,
+        "aegis": "Picky_Card",
+        "name": "Carta de Picky",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Poring_Card",
+      "nome": "Carta de Poring",
+      "raridade": "rare",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "SOR +2",
+            "HP +5% · alimenta Guardião (pela metade)",
+            "Esquiva +1"
+          ],
+          "atributos": {
+            "luk": 2,
+            "flee": 1,
+            "hpPct": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4001,
+        "aegis": "Poring_Card",
+        "name": "Carta de Poring",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Pupa_Card",
+      "nome": "Carta de Pupa",
+      "raridade": "rare",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP +700"
+          ],
+          "atributos": {
+            "hp": 700
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4003,
+        "aegis": "Pupa_Card",
+        "name": "Carta de Pupa",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Raydric_Archer_Card",
+      "nome": "Carta de Raydric Archer",
+      "raridade": "rare",
+      "subtipo": "garment",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DES +3",
+            "Esquiva +12"
+          ],
+          "atributos": {
+            "flee": 12,
+            "dex": 3
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4187,
+        "aegis": "Raydric_Archer_Card",
+        "name": "Carta de Raydric Archer",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Roda_Frog_Card",
+      "nome": "Carta de Roda Frog",
+      "raridade": "rare",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP +400",
+            "SP +50"
+          ],
+          "atributos": {
+            "hp": 400,
+            "maxSp": 50
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4014,
+        "aegis": "Roda_Frog_Card",
+        "name": "Carta de Roda Frog",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Sohee_Card",
+      "nome": "Carta de Sohee",
+      "raridade": "rare",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP +6% · alimenta Guardião (pela metade)",
+            "Recarga -2%"
+          ],
+          "atributos": {
+            "maxSpPct": 0,
+            "hpPct": 6,
+            "cdr": 2
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4100,
+        "aegis": "Sohee_Card",
+        "name": "Carta de Sohee",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Steel_Chonchon_Card",
+      "nome": "Carta de Steel Chonchon",
+      "raridade": "rare",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DEF +2",
+            "Redução de dano +3%"
+          ],
+          "atributos": {
+            "dmgRed": 3,
+            "def": 2
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4042,
+        "aegis": "Steel_Chonchon_Card",
+        "name": "Carta de Steel Chonchon",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Stem_Worm_Card",
+      "nome": "Carta de Stem Worm",
+      "raridade": "rare",
+      "subtipo": "garment",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "AGI +2",
+            "Esquiva +12",
+            "Redução de dano +2%"
+          ],
+          "atributos": {
+            "flee": 12,
+            "agi": 2,
+            "dmgRed": 2
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4224,
+        "aegis": "Stem_Worm_Card",
+        "name": "Carta de Stem Worm",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Thara_Frog_Card",
+      "nome": "Carta de Thara Frog",
+      "raridade": "rare",
+      "subtipo": "shield",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Redução de dano +10%"
+          ],
+          "atributos": {
+            "dmgRed": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4058,
+        "aegis": "Thara_Frog_Card",
+        "name": "Carta de Thara Frog",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Left_Hand",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Verit_Card",
+      "nome": "Carta de Verit",
+      "raridade": "rare",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP +8% · alimenta Guardião (pela metade)",
+            "SP +8%"
+          ],
+          "atributos": {
+            "hpPct": 8,
+            "maxSpPct": 8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4107,
+        "aegis": "Verit_Card",
+        "name": "Carta de Verit",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Whisper_Card",
+      "nome": "Carta de Whisper",
+      "raridade": "rare",
+      "subtipo": "garment",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Esquiva +20",
+            "Reflete 5% do dano recebido"
+          ],
+          "atributos": {
+            "flee": 20,
+            "reflect": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4102,
+        "aegis": "Whisper_Card",
+        "name": "Carta de Whisper",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Wood_Goblin_Card",
+      "nome": "Carta de Wood Goblin",
+      "raridade": "rare",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DEF +12",
+            "Reflete 6% do dano recebido"
+          ],
+          "atributos": {
+            "def": 12,
+            "reflect": 6
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 27157,
+        "aegis": "Wood_Goblin_Card",
+        "name": "Carta de Wood Goblin",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Wraith_Card",
+      "nome": "Carta de Wraith",
+      "raridade": "rare",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "VIT +5"
+          ],
+          "atributos": {
+            "vit": 5
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4190,
+        "aegis": "Wraith_Card",
+        "name": "Carta de Wraith",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Yoyo_Card",
+      "nome": "Carta de Yoyo",
+      "raridade": "rare",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "AGI +1",
+            "Esquiva +5",
+            "Dano de invocação +10% · alimenta Invocador"
+          ],
+          "atributos": {
+            "flee": 5,
+            "agi": 1,
+            "summonDmg": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4051,
+        "aegis": "Yoyo_Card",
+        "name": "Carta de Yoyo",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Zerom_Card",
+      "nome": "Carta de Zerom",
+      "raridade": "rare",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DES +3",
+            "Dano à distância +3%"
+          ],
+          "atributos": {
+            "dex": 3,
+            "longAtk": 3
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4064,
+        "aegis": "Zerom_Card",
+        "name": "Carta de Zerom",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

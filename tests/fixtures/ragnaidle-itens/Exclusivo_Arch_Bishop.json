@@ -1,0 +1,1382 @@
+{
+  "classe": "★ Exclusivo: Arch Bishop",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Velum_Bible_Cobica",
+      "nome": "Bíblia da Graça",
+      "raridade": "mythic",
+      "subtipo": "Book",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Arch Bishop",
+      "reqLv": 150,
+      "tipo": "Weapon · Book",
+      "descricao": "Aparato bélico usado em guerras.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "MATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +10",
+            "MATK +25%",
+            "Recarga -15%",
+            "Potência de buffs +40% · alimenta Regência",
+            "Maestria Elemental +25% · alimenta Elemental",
+            "Dano vs Morto-vivo +60% · alimenta Elemental",
+            "Dano vs Sombrio +60% · alimenta Elemental",
+            "Dano de Judex +30%",
+            "✦ No +5: Potência de buffs +10% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Judex +20%",
+            "✦ No +20 (máximo): Potência de buffs +40% · alimenta Regência, Dano vs Morto-vivo +40% · alimenta Elemental, Dano vs Sombrio +40% · alimenta Elemental, Dano de Judex +160% no total",
+            "Poder de cura +30%"
+          ],
+          "atributos": {
+            "int": 10,
+            "matkPct": 25,
+            "buffPotency": 40,
+            "cdr": 15,
+            "skillAtk": {
+              "AB_JUDEX": 30
+            },
+            "elemMastery": 25,
+            "vsEle": {
+              "UNDEAD": 60,
+              "SHADOW": 60
+            }
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.021,
+          "base": [
+            "ATK 110",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +308",
+            "Piso da arma mítica (+10): ATK/MATK +15 (+2%)"
+          ],
+          "efeitos": [
+            "INT +10.2",
+            "MATK +25.5%",
+            "Recarga -15.3%",
+            "Potência de buffs +61.2% · alimenta Regência",
+            "Maestria Elemental +25.5% · alimenta Elemental",
+            "Dano vs Morto-vivo +81.6% · alimenta Elemental",
+            "Dano vs Sombrio +81.6% · alimenta Elemental",
+            "Dano de Judex +71.4%",
+            "✦ Já incluso do refino +10: Potência de buffs +20% · alimenta Regência, Dano vs Morto-vivo +20% · alimenta Elemental, Dano vs Sombrio +20% · alimenta Elemental, Dano de Judex +40%",
+            "✦ No +15: Potência de buffs +10% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Judex +40%",
+            "✦ No +20: Potência de buffs +10% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Judex +80%",
+            "Poder de cura +30%"
+          ],
+          "atributos": {
+            "int": 10.2,
+            "matkPct": 25.5,
+            "buffPotency": 61.2,
+            "cdr": 15.3,
+            "skillAtk": {
+              "AB_JUDEX": 71.4
+            },
+            "elemMastery": 25.5,
+            "vsEle": {
+              "UNDEAD": 81.6,
+              "SHADOW": 81.6
+            }
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 308,
+            "bonusDespertar": 15,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 110",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +308",
+            "★10 Despertar + piso do refino: ATK/MATK +1292 (+180%)"
+          ],
+          "efeitos": [
+            "INT +28",
+            "MATK +70%",
+            "Recarga -42%",
+            "Potência de buffs +168% · alimenta Regência",
+            "Maestria Elemental +70% · alimenta Elemental",
+            "Dano vs Morto-vivo +224% · alimenta Elemental",
+            "Dano vs Sombrio +224% · alimenta Elemental",
+            "Dano de Judex +196%",
+            "✦ Já incluso do refino +10: Potência de buffs +20% · alimenta Regência, Dano vs Morto-vivo +20% · alimenta Elemental, Dano vs Sombrio +20% · alimenta Elemental, Dano de Judex +40%",
+            "✦ No +15: Potência de buffs +10% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Judex +40%",
+            "✦ No +20: Potência de buffs +10% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Judex +80%",
+            "Poder de cura +30%"
+          ],
+          "atributos": {
+            "int": 28,
+            "matkPct": 70,
+            "buffPotency": 168,
+            "cdr": 42,
+            "skillAtk": {
+              "AB_JUDEX": 196
+            },
+            "elemMastery": 70,
+            "vsEle": {
+              "UNDEAD": 224,
+              "SHADOW": 224
+            }
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 308,
+            "bonusDespertar": 1292,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Arch Bishop",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1586,
+        "aegis": "Velum_Bible_Cobica",
+        "name": "Bíblia da Graça",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 110,
+        "matk": 300,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Right_Hand",
+        "weight": 600,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Ancient_Magic_Cobica",
+      "nome": "Códice da Bênção",
+      "raridade": "legendary",
+      "subtipo": "Book",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Arch Bishop",
+      "reqLv": 130,
+      "tipo": "Weapon · Book",
+      "descricao": "Um livro com as seguintes frases sábias: \"Não há caminho determinado para o conhecimento. A prática leva à perfeição. Se você continuar tentando, você se tornará um profissional.\"",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +8",
+            "MATK +15%",
+            "Potência de buffs +32% · alimenta Regência",
+            "Dano vs Morto-vivo +30% · alimenta Elemental",
+            "Dano vs Sombrio +30% · alimenta Elemental",
+            "Dano de Adoramus +20%",
+            "✦ No +5: Potência de buffs +6% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Adoramus +15%",
+            "✦ No +20 (máximo): Potência de buffs +25% · alimenta Regência, Dano vs Morto-vivo +40% · alimenta Elemental, Dano vs Sombrio +40% · alimenta Elemental, Dano de Adoramus +60% no total",
+            "Poder de cura +20%"
+          ],
+          "atributos": {
+            "int": 8,
+            "matkPct": 15,
+            "buffPotency": 32,
+            "skillAtk": {
+              "AB_ADORAMUS": 20
+            },
+            "vsEle": {
+              "UNDEAD": 30,
+              "SHADOW": 30
+            }
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +203"
+          ],
+          "efeitos": [
+            "INT +8",
+            "MATK +15%",
+            "Potência de buffs +44% · alimenta Regência",
+            "Dano vs Morto-vivo +50% · alimenta Elemental",
+            "Dano vs Sombrio +50% · alimenta Elemental",
+            "Dano de Adoramus +50%",
+            "✦ Já incluso do refino +10: Potência de buffs +12% · alimenta Regência, Dano vs Morto-vivo +20% · alimenta Elemental, Dano vs Sombrio +20% · alimenta Elemental, Dano de Adoramus +30%",
+            "✦ No +15: Potência de buffs +6% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Adoramus +15%",
+            "✦ No +20: Potência de buffs +7% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Adoramus +15%",
+            "Poder de cura +20%"
+          ],
+          "atributos": {
+            "int": 8,
+            "matkPct": 15,
+            "buffPotency": 44,
+            "skillAtk": {
+              "AB_ADORAMUS": 50
+            },
+            "vsEle": {
+              "UNDEAD": 50,
+              "SHADOW": 50
+            }
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +203",
+            "★10 Despertar: ATK/MATK +568 (+120%)"
+          ],
+          "efeitos": [
+            "INT +17.6",
+            "MATK +33%",
+            "Potência de buffs +96.8% · alimenta Regência",
+            "Dano vs Morto-vivo +110% · alimenta Elemental",
+            "Dano vs Sombrio +110% · alimenta Elemental",
+            "Dano de Adoramus +110%",
+            "✦ Já incluso do refino +10: Potência de buffs +12% · alimenta Regência, Dano vs Morto-vivo +20% · alimenta Elemental, Dano vs Sombrio +20% · alimenta Elemental, Dano de Adoramus +30%",
+            "✦ No +15: Potência de buffs +6% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Adoramus +15%",
+            "✦ No +20: Potência de buffs +7% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano de Adoramus +15%",
+            "Poder de cura +20%"
+          ],
+          "atributos": {
+            "int": 17.6,
+            "matkPct": 33,
+            "buffPotency": 96.8,
+            "skillAtk": {
+              "AB_ADORAMUS": 110
+            },
+            "vsEle": {
+              "UNDEAD": 110,
+              "SHADOW": 110
+            }
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 568,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Arch Bishop",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1573,
+        "aegis": "Ancient_Magic_Cobica",
+        "name": "Códice da Bênção",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 30,
+        "matk": 240,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Krieger_Book1_Cobica",
+      "nome": "Tábua Sagrada",
+      "raridade": "legendary",
+      "subtipo": "Book",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Arch Bishop",
+      "reqLv": 130,
+      "tipo": "Weapon · Book",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "MATK 240",
+            "[2]"
+          ],
+          "efeitos": [
+            "MATK +30",
+            "Recarga -3%",
+            "Potência de buffs +32% · alimenta Regência",
+            "Maestria Elemental +15% · alimenta Elemental",
+            "Dano de Santuário +25%",
+            "✦ No +5: MATK +10, Dano de Santuário +15%",
+            "✦ No +20 (máximo): MATK +40, Dano de Santuário +60% no total",
+            "Poder de cura +20%"
+          ],
+          "atributos": {
+            "maxSpPct": 0,
+            "matk": 30,
+            "skillAtk": {
+              "PR_SANCTUARY": 25
+            },
+            "buffPotency": 32,
+            "elemMastery": 15,
+            "cdr": 3
+          },
+          "basico": {
+            "atk": 90,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +248"
+          ],
+          "efeitos": [
+            "MATK +50",
+            "Recarga -3%",
+            "Potência de buffs +32% · alimenta Regência",
+            "Maestria Elemental +15% · alimenta Elemental",
+            "Dano de Santuário +55%",
+            "✦ Já incluso do refino +10: MATK +20, Dano de Santuário +30%",
+            "✦ No +15: MATK +10, Dano de Santuário +15%",
+            "✦ No +20: MATK +10, Dano de Santuário +15%",
+            "Poder de cura +20%"
+          ],
+          "atributos": {
+            "maxSpPct": 0,
+            "matk": 50,
+            "skillAtk": {
+              "PR_SANCTUARY": 55
+            },
+            "buffPotency": 32,
+            "elemMastery": 15,
+            "cdr": 3
+          },
+          "basico": {
+            "atk": 90,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 248,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 90",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +248",
+            "★10 Despertar: ATK/MATK +694 (+120%)"
+          ],
+          "efeitos": [
+            "MATK +110",
+            "Recarga -6.6%",
+            "Potência de buffs +70.4% · alimenta Regência",
+            "Maestria Elemental +33% · alimenta Elemental",
+            "Dano de Santuário +121%",
+            "✦ Já incluso do refino +10: MATK +20, Dano de Santuário +30%",
+            "✦ No +15: MATK +10, Dano de Santuário +15%",
+            "✦ No +20: MATK +10, Dano de Santuário +15%",
+            "Poder de cura +20%"
+          ],
+          "atributos": {
+            "maxSpPct": 0,
+            "matk": 110,
+            "skillAtk": {
+              "PR_SANCTUARY": 121
+            },
+            "buffPotency": 70.4,
+            "elemMastery": 33,
+            "cdr": 6.6
+          },
+          "basico": {
+            "atk": 90,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 248,
+            "bonusDespertar": 694,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Arch Bishop",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1576,
+        "aegis": "Krieger_Book1_Cobica",
+        "name": "Tábua Sagrada",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 90,
+        "matk": 240,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 0,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Scarlet_Bible",
+      "nome": "Bíblia Escarlate",
+      "raridade": "epic",
+      "subtipo": "Book",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Arch Bishop",
+      "reqLv": 100,
+      "tipo": "Weapon · Book",
+      "descricao": "Guarda ensinamentos e histórias sobre o meteorismo: uma esquecida religião que profetizava a chegada de um meteoro de proporções monumentais ao mundo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 45",
+            "MATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "MATK +15%",
+            "Potência de buffs +22% · alimenta Regência",
+            "✦ No +10: MATK +4%",
+            "✦ No +15: MATK +2%",
+            "✦ No +20: MATK +2%"
+          ],
+          "atributos": {
+            "matkPct": 15,
+            "buffPotency": 22
+          },
+          "basico": {
+            "atk": 45,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 45",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +146"
+          ],
+          "efeitos": [
+            "MATK +19%",
+            "Potência de buffs +22% · alimenta Regência",
+            "✦ Já incluso do refino +10: MATK +4%",
+            "✦ No +15: MATK +2%",
+            "✦ No +20: MATK +2%"
+          ],
+          "atributos": {
+            "matkPct": 19,
+            "buffPotency": 22
+          },
+          "basico": {
+            "atk": 45,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 146,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 45",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +146",
+            "★10 Despertar: ATK/MATK +273 (+80%)"
+          ],
+          "efeitos": [
+            "MATK +34.2%",
+            "Potência de buffs +39.6% · alimenta Regência",
+            "✦ Já incluso do refino +10: MATK +4%",
+            "✦ No +15: MATK +2%",
+            "✦ No +20: MATK +2%"
+          ],
+          "atributos": {
+            "matkPct": 34.2,
+            "buffPotency": 39.6
+          },
+          "basico": {
+            "atk": 45,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 146,
+            "bonusDespertar": 273,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Arch Bishop",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 28604,
+        "aegis": "Scarlet_Bible",
+        "name": "Bíblia Escarlate",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 45,
+        "matk": 150,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 450,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sinister_Book",
+      "nome": "Livro Sinistro",
+      "raridade": "epic",
+      "subtipo": "Book",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Arch Bishop",
+      "reqLv": 100,
+      "tipo": "Weapon · Book",
+      "descricao": "Arma sinistra que vicia a mente do usuário. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 95",
+            "MATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +4",
+            "Recarga -3%",
+            "Potência de buffs +22% · alimenta Regência",
+            "Maestria Elemental +10% · alimenta Elemental",
+            "✦ No +10: INT +1",
+            "✦ No +20: INT +1"
+          ],
+          "atributos": {
+            "int": 4,
+            "maxSpPct": 0,
+            "buffPotency": 22,
+            "elemMastery": 10,
+            "cdr": 3
+          },
+          "basico": {
+            "atk": 95,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 95",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +184"
+          ],
+          "efeitos": [
+            "INT +5",
+            "Recarga -3%",
+            "Potência de buffs +22% · alimenta Regência",
+            "Maestria Elemental +10% · alimenta Elemental",
+            "✦ Já incluso do refino +10: INT +1",
+            "✦ No +20: INT +1"
+          ],
+          "atributos": {
+            "int": 5,
+            "maxSpPct": 0,
+            "buffPotency": 22,
+            "elemMastery": 10,
+            "cdr": 3
+          },
+          "basico": {
+            "atk": 95,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 184,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 95",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +184",
+            "★10 Despertar: ATK/MATK +343 (+80%)"
+          ],
+          "efeitos": [
+            "INT +9",
+            "Recarga -5.4%",
+            "Potência de buffs +39.6% · alimenta Regência",
+            "Maestria Elemental +18% · alimenta Elemental",
+            "✦ Já incluso do refino +10: INT +1",
+            "✦ No +20: INT +1"
+          ],
+          "atributos": {
+            "int": 9,
+            "maxSpPct": 0,
+            "buffPotency": 39.6,
+            "elemMastery": 18,
+            "cdr": 5.4
+          },
+          "basico": {
+            "atk": 95,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 184,
+            "bonusDespertar": 343,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Arch Bishop",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 28605,
+        "aegis": "Sinister_Book",
+        "name": "Livro Sinistro",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 95,
+        "matk": 150,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 950,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Bible_Of_Promise2_Cobica",
+      "nome": "Escrituras Sagradas",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "★ Exclusivo: Arch Bishop",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Um livro antigo de músicas sacras cantadas na catedral.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 150",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +10",
+            "MATK +20%",
+            "MDEF +20",
+            "Redução de dano +10%",
+            "Potência de buffs +50% · alimenta Regência",
+            "Maestria Elemental +25% · alimenta Elemental",
+            "Dano vs Morto-vivo +60% · alimenta Elemental",
+            "Dano vs Sombrio +60% · alimenta Elemental",
+            "✦ No +5: Potência de buffs +12% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental",
+            "✦ No +20 (máximo): Potência de buffs +50% · alimenta Regência, Dano vs Morto-vivo +40% · alimenta Elemental, Dano vs Sombrio +40% · alimenta Elemental no total"
+          ],
+          "atributos": {
+            "int": 10,
+            "mdef": 20,
+            "buffPotency": 50,
+            "matkPct": 20,
+            "dmgRed": 10,
+            "elemMastery": 25,
+            "vsEle": {
+              "UNDEAD": 60,
+              "SHADOW": 60
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 150,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 150",
+            "[2]",
+            "✦ Refino +10: DEF +113"
+          ],
+          "efeitos": [
+            "INT +10",
+            "MATK +20%",
+            "MDEF +20",
+            "Redução de dano +10%",
+            "Potência de buffs +75% · alimenta Regência",
+            "Maestria Elemental +25% · alimenta Elemental",
+            "Dano vs Morto-vivo +80% · alimenta Elemental",
+            "Dano vs Sombrio +80% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Potência de buffs +25% · alimenta Regência, Dano vs Morto-vivo +20% · alimenta Elemental, Dano vs Sombrio +20% · alimenta Elemental",
+            "✦ No +15: Potência de buffs +12% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental",
+            "✦ No +20: Potência de buffs +13% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental"
+          ],
+          "atributos": {
+            "int": 10,
+            "mdef": 20,
+            "buffPotency": 75,
+            "matkPct": 20,
+            "dmgRed": 10,
+            "elemMastery": 25,
+            "vsEle": {
+              "UNDEAD": 80,
+              "SHADOW": 80
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 150,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 150",
+            "[2]",
+            "✦ Refino +10: DEF +113",
+            "★10 Despertar: DEF +473 (+180%)"
+          ],
+          "efeitos": [
+            "INT +28",
+            "MATK +56%",
+            "MDEF +56",
+            "Redução de dano +28%",
+            "Potência de buffs +210% · alimenta Regência",
+            "Maestria Elemental +70% · alimenta Elemental",
+            "Dano vs Morto-vivo +224% · alimenta Elemental",
+            "Dano vs Sombrio +224% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Potência de buffs +25% · alimenta Regência, Dano vs Morto-vivo +20% · alimenta Elemental, Dano vs Sombrio +20% · alimenta Elemental",
+            "✦ No +15: Potência de buffs +12% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental",
+            "✦ No +20: Potência de buffs +13% · alimenta Regência, Dano vs Morto-vivo +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental"
+          ],
+          "atributos": {
+            "int": 28,
+            "mdef": 56,
+            "buffPotency": 210,
+            "matkPct": 56,
+            "dmgRed": 28,
+            "elemMastery": 70,
+            "vsEle": {
+              "UNDEAD": 224,
+              "SHADOW": 224
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 150,
+            "bonusRefino": 113,
+            "bonusDespertar": 473,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Arch Bishop",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2162,
+        "aegis": "Bible_Of_Promise2_Cobica",
+        "name": "Escrituras Sagradas",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 150,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Left_Hand",
+        "weight": 500,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

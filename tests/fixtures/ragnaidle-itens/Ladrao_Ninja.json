@@ -1,0 +1,825 @@
+{
+  "classe": "Ladrão, Ninja",
+  "total": 5,
+  "itens": [
+    {
+      "aegis": "Ninja_Suit_",
+      "nome": "Indumentária Ninja",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Ladrão, Ninja",
+      "reqLv": 50,
+      "tipo": "Armor",
+      "descricao": "Vestimenta típica dos antigos assassinos japoneses. Fabricada para facilitar os movimentos do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 58",
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +1",
+            "MDEF +3"
+          ],
+          "atributos": {
+            "agi": 1,
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 58,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 58",
+            "[1]",
+            "✦ Refino +10: DEF +44"
+          ],
+          "efeitos": [
+            "AGI +1",
+            "MDEF +3"
+          ],
+          "atributos": {
+            "agi": 1,
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 58,
+            "bonusRefino": 44,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 58",
+            "[1]",
+            "✦ Refino +10: DEF +44",
+            "★10 Despertar: DEF +41 (+40%)"
+          ],
+          "efeitos": [
+            "AGI +1.4",
+            "MDEF +4.2"
+          ],
+          "atributos": {
+            "agi": 1.4,
+            "mdef": 4.2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 58,
+            "bonusRefino": 44,
+            "bonusDespertar": 41,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Assassin",
+        "KagerouOboro",
+        "Ninja",
+        "Rogue",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2359,
+        "aegis": "Ninja_Suit_",
+        "name": "Ninja Suit",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 58,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 50,
+        "loc": "Armor",
+        "weight": 1500,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Thief_Clothes_",
+      "nome": "Traje de Gatuno",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Ladrão, Ninja",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Vestimenta de \"trabalho\" para Gatunos. Feita de tecido muito leve.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 40",
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +1"
+          ],
+          "atributos": {
+            "agi": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 40,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 40",
+            "[1]",
+            "✦ Refino +10: DEF +30"
+          ],
+          "efeitos": [
+            "AGI +1"
+          ],
+          "atributos": {
+            "agi": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 40,
+            "bonusRefino": 30,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 40",
+            "[1]",
+            "✦ Refino +10: DEF +30",
+            "★10 Despertar: DEF +28 (+40%)"
+          ],
+          "efeitos": [
+            "AGI +1.4"
+          ],
+          "atributos": {
+            "agi": 1.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 40,
+            "bonusRefino": 30,
+            "bonusDespertar": 28,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Assassin",
+        "KagerouOboro",
+        "Ninja",
+        "Rogue",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2336,
+        "aegis": "Thief_Clothes_",
+        "name": "Thief Clothes",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 40,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 100,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Coward_",
+      "nome": "Lâmina da Covardia",
+      "raridade": "rare",
+      "subtipo": "Dagger",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Ladrão, Ninja",
+      "reqLv": 55,
+      "tipo": "Weapon · Dagger",
+      "descricao": "Uma adaga inventada por um Assassino covarde que sempre guardou ressentimentos por não poder equipar um escudo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]"
+          ],
+          "efeitos": [
+            "DEF +5"
+          ],
+          "atributos": {
+            "def": 5
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "DEF +5"
+          ],
+          "atributos": {
+            "def": 5
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +70 (+50%)"
+          ],
+          "efeitos": [
+            "DEF +7.5"
+          ],
+          "atributos": {
+            "def": 7.5
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 70,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Assassin",
+        "KagerouOboro",
+        "Ninja",
+        "Rogue",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 13004,
+        "aegis": "Coward_",
+        "name": "Cowardice Blade",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 55,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Ring_Of_Rogue",
+      "nome": "Anel dos Gatunos",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Ladrão, Ninja",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": "Anel exclusivo para Gatunos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +10",
+            "Crítico +10",
+            "Esquiva +10"
+          ],
+          "atributos": {
+            "flee": 10,
+            "atk": 10,
+            "crit": 10
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "ATK +10",
+            "Crítico +10",
+            "Esquiva +10"
+          ],
+          "atributos": {
+            "flee": 10,
+            "atk": 10,
+            "crit": 10
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "ATK +14",
+            "Crítico +14",
+            "Esquiva +14"
+          ],
+          "atributos": {
+            "flee": 14,
+            "atk": 14,
+            "crit": 14
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Assassin",
+        "KagerouOboro",
+        "Ninja",
+        "Rogue",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2620,
+        "aegis": "Ring_Of_Rogue",
+        "name": "Rogue's Treasure",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Shinobi's_Sash",
+      "nome": "Cinto Shinobi",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Ladrão, Ninja",
+      "reqLv": 30,
+      "tipo": "Armor",
+      "descricao": "Um cinto que teria pertencido a um famoso ninja. Com seu emblema de nobreza bordado, ele parece conter algum estranho e misterioso poder.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 1"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "AGI +1",
+            "MDEF +1"
+          ],
+          "atributos": {
+            "str": 1,
+            "agi": 1,
+            "mdef": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 1",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "AGI +1",
+            "MDEF +1"
+          ],
+          "atributos": {
+            "str": 1,
+            "agi": 1,
+            "mdef": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 1",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +6 (+30%)"
+          ],
+          "efeitos": [
+            "FOR +1.3",
+            "AGI +1.3",
+            "MDEF +1.3"
+          ],
+          "atributos": {
+            "str": 1.3,
+            "agi": 1.3,
+            "mdef": 1.3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 20,
+            "bonusDespertar": 6,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Assassin",
+        "KagerouOboro",
+        "Ninja",
+        "Rogue",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2654,
+        "aegis": "Shinobi's_Sash",
+        "name": "Shinobi Sash",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 1,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 30,
+        "loc": "Both_Accessory",
+        "weight": 300,
+        "rarity": "common"
+      }
+    }
+  ]
+}

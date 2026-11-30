@@ -1,0 +1,1086 @@
+{
+  "classe": "Acólito: Priest → High Priest → Arch Bishop",
+  "total": 7,
+  "itens": [
+    {
+      "aegis": "Robe_Of_Affection",
+      "nome": "Túnica da Afeição",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Túnica criada para simbolizar a preocupação com o próximo. Abençoa o usuário com a propriedade Sagrada.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 22"
+          ],
+          "efeitos": [
+            "INT +1",
+            "MDEF +10"
+          ],
+          "atributos": {
+            "mdef": 10,
+            "int": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 22,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 22",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "INT +1",
+            "MDEF +10"
+          ],
+          "atributos": {
+            "mdef": 10,
+            "int": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 22,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 22",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +21 (+50%)"
+          ],
+          "efeitos": [
+            "INT +1.5",
+            "MDEF +15"
+          ],
+          "atributos": {
+            "mdef": 15,
+            "int": 1.5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 22,
+            "bonusRefino": 20,
+            "bonusDespertar": 21,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 15029,
+        "aegis": "Robe_Of_Affection",
+        "name": "Robe Of Affection",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 22,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 300,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Wand_Of_Affection2",
+      "nome": "Cajado da Afeição Fortalecido",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 130,
+      "tipo": "Weapon · Staff",
+      "descricao": "Poderoso cajado criado para simbolizar a preocupação com o próximo. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 180",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +4",
+            "Poder de cura +20%"
+          ],
+          "atributos": {
+            "int": 4
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 180,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 180",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +158"
+          ],
+          "efeitos": [
+            "INT +4",
+            "Poder de cura +20%"
+          ],
+          "atributos": {
+            "int": 4
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 180,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "MATK 180",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +158",
+            "★10 Despertar: ATK/MATK +294 (+80%)"
+          ],
+          "efeitos": [
+            "INT +7.2",
+            "Poder de cura +20%"
+          ],
+          "atributos": {
+            "int": 7.2
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 180,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 294,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1660,
+        "aegis": "Wand_Of_Affection2",
+        "name": "Empowered Wand Of Affection",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 30,
+        "matk": 180,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Recovery_Light",
+      "nome": "Luz da Recuperação",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 110,
+      "tipo": "Weapon · Staff",
+      "descricao": "Um cajado que serve somente para cura. Seu poder é grande, mas o desgaste de usuário também é. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 160",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 160,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 160",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +143"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 160,
+            "def": 0,
+            "bonusRefino": 143,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "MATK 160",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +143",
+            "★10 Despertar: ATK/MATK +266 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 160,
+            "def": 0,
+            "bonusRefino": 143,
+            "bonusDespertar": 266,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1659,
+        "aegis": "Recovery_Light",
+        "name": "Light of Recovery",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 30,
+        "matk": 160,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 110,
+        "loc": "Right_Hand",
+        "weight": 400,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Bible_Of_Promise2",
+      "nome": "Bíblia da Promessa (Volume 2)",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 140,
+      "tipo": "Armor",
+      "descricao": "Um livro antigo de músicas sacras cantadas na catedral.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 20",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "Poder de cura +5%"
+          ],
+          "atributos": {
+            "mdef": 5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 20,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 20",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "Poder de cura +5%"
+          ],
+          "atributos": {
+            "mdef": 5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 20,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 20",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +20 (+50%)"
+          ],
+          "efeitos": [
+            "MDEF +7.5",
+            "Poder de cura +5%"
+          ],
+          "atributos": {
+            "mdef": 7.5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 20,
+            "bonusRefino": 20,
+            "bonusDespertar": 20,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 2162,
+        "aegis": "Bible_Of_Promise2",
+        "name": "Bible of Promise(2nd Vol.)",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 20,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 140,
+        "loc": "Left_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Musika",
+      "nome": "Mushika",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": "Um traje clerical para proteger os exorcistas da Igreja de Prontera.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 10",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +3"
+          ],
+          "atributos": {
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 10,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 10",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MDEF +3"
+          ],
+          "atributos": {
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 10,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 10",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +12 (+40%)"
+          ],
+          "efeitos": [
+            "MDEF +4.2"
+          ],
+          "atributos": {
+            "mdef": 4.2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 10,
+            "bonusRefino": 20,
+            "bonusDespertar": 12,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 2545,
+        "aegis": "Musika",
+        "name": "Musika",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 10,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Garment",
+        "weight": 500,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Ring_Of_Archbishop",
+      "nome": "Anel do Arcebispo",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 110,
+      "tipo": "Armor",
+      "descricao": "Um anel espesso com uma pedra roxa dado a um sacerdote treinador.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DES +2",
+            "Poder de cura +2%"
+          ],
+          "atributos": {
+            "dex": 2
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +2",
+            "Poder de cura +2%"
+          ],
+          "atributos": {
+            "dex": 2
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +10 (+50%)"
+          ],
+          "efeitos": [
+            "DES +3",
+            "Poder de cura +2%"
+          ],
+          "atributos": {
+            "dex": 3
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 2866,
+        "aegis": "Ring_Of_Archbishop",
+        "name": "Ring Of Archbishop",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 110,
+        "loc": "Both_Accessory",
+        "weight": 0,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Light_Of_Cure",
+      "nome": "Luz da Cura",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 110,
+      "tipo": "Armor",
+      "descricao": "Um anel de ouro antigo, mas brilhante, rodeado por outros anéis. Dizem que é a relíquia de um santo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "VIT +2",
+            "Poder de cura +2%"
+          ],
+          "atributos": {
+            "vit": 2
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "VIT +2",
+            "Poder de cura +2%"
+          ],
+          "atributos": {
+            "vit": 2
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +10 (+50%)"
+          ],
+          "efeitos": [
+            "VIT +3",
+            "Poder de cura +2%"
+          ],
+          "atributos": {
+            "vit": 3
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 2864,
+        "aegis": "Light_Of_Cure",
+        "name": "Light Of Cure",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 110,
+        "loc": "Both_Accessory",
+        "weight": 0,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

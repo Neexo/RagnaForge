@@ -1,0 +1,1262 @@
+{
+  "classe": "Ladrão: Rogue → Stalker → Shadow Chaser",
+  "total": 7,
+  "itens": [
+    {
+      "aegis": "Racing_C_Chaser",
+      "nome": "Boné de Corrida (Shadow Chaser)",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Ladrão: Rogue → Stalker → Shadow Chaser",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 10",
+            "[1]"
+          ],
+          "efeitos": [
+            "✦ No +1: MATK +5, ASPD +1%",
+            "✦ No +20 (máximo): MATK +150, ASPD +13% no total",
+            "ao atacar: 3% de conjurar Amplificação Mística nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 10,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 10",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MATK +100",
+            "ASPD +7%",
+            "✦ Já incluso do refino +10: MATK +100, ASPD +7%",
+            "✦ No +11: MATK +5",
+            "✦ No +20 (máximo): MATK +50, ASPD +6% no total",
+            "ao atacar: 3% de conjurar Amplificação Mística nv 5"
+          ],
+          "atributos": {
+            "matk": 100,
+            "aspdPct": 7
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 10,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 10",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +15 (+50%)"
+          ],
+          "efeitos": [
+            "MATK +150",
+            "ASPD +10.5%",
+            "✦ Já incluso do refino +10: MATK +100, ASPD +7%",
+            "✦ No +11: MATK +5",
+            "✦ No +20 (máximo): MATK +50, ASPD +6% no total",
+            "ao atacar: 3% de conjurar Amplificação Mística nv 5"
+          ],
+          "atributos": {
+            "matk": 150,
+            "aspdPct": 10.5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 10,
+            "bonusRefino": 20,
+            "bonusDespertar": 15,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 19192,
+        "aegis": "Racing_C_Chaser",
+        "name": "Racing Cap (Shadow Chaser)",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 10,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Head_Top",
+        "weight": 0,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Dagger_Of_Hunter",
+      "nome": "Adaga do Perseguidor",
+      "raridade": "epic",
+      "subtipo": "Dagger",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Ladrão: Rogue → Stalker → Shadow Chaser",
+      "reqLv": 70,
+      "tipo": "Weapon · Dagger",
+      "descricao": "Especializada para ataques pelas costas. Esta adaga é personalizada para Desordeiros.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "[3]"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "AGI +2",
+            "DES +1",
+            "Dano de Apunhalar +20%"
+          ],
+          "atributos": {
+            "str": 1,
+            "agi": 2,
+            "dex": 1,
+            "skillAtk": {
+              "RG_BACKSTAP": 20
+            }
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +90"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "AGI +2",
+            "DES +1",
+            "Dano de Apunhalar +20%"
+          ],
+          "atributos": {
+            "str": 1,
+            "agi": 2,
+            "dex": 1,
+            "skillAtk": {
+              "RG_BACKSTAP": 20
+            }
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 120",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +90",
+            "★10 Despertar: ATK/MATK +168 (+80%)"
+          ],
+          "efeitos": [
+            "FOR +1.8",
+            "AGI +3.6",
+            "DES +1.8",
+            "Dano de Apunhalar +36%"
+          ],
+          "atributos": {
+            "str": 1.8,
+            "agi": 3.6,
+            "dex": 1.8,
+            "skillAtk": {
+              "RG_BACKSTAP": 36
+            }
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 168,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 13038,
+        "aegis": "Dagger_Of_Hunter",
+        "name": "Dagger of Hunter",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 120,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Black_Wing",
+      "nome": "Adaga Negra",
+      "raridade": "epic",
+      "subtipo": "Dagger",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Ladrão: Rogue → Stalker → Shadow Chaser",
+      "reqLv": 102,
+      "tipo": "Weapon · Dagger",
+      "descricao": "Uma adaga serrilhada forjada na Guilda dos Arruaceiros.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 142",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano de Ofensiva Fatal +30%",
+            "✦ No +6: MATK +3, Dano de Ofensiva Fatal +2%",
+            "✦ No +20 (máximo): MATK +45, Dano de Ofensiva Fatal +30% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SC_FATALMENACE": 30
+            }
+          },
+          "basico": {
+            "atk": 142,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 142",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +107"
+          ],
+          "efeitos": [
+            "MATK +15",
+            "Dano de Ofensiva Fatal +40%",
+            "✦ Já incluso do refino +10: MATK +15, Dano de Ofensiva Fatal +10%",
+            "✦ No +11: MATK +3, Dano de Ofensiva Fatal +2%",
+            "✦ No +20 (máximo): MATK +30, Dano de Ofensiva Fatal +20% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SC_FATALMENACE": 40
+            },
+            "matk": 15
+          },
+          "basico": {
+            "atk": 142,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 107,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 142",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +107",
+            "★10 Despertar: ATK/MATK +199 (+80%)"
+          ],
+          "efeitos": [
+            "MATK +27",
+            "Dano de Ofensiva Fatal +72%",
+            "✦ Já incluso do refino +10: MATK +15, Dano de Ofensiva Fatal +10%",
+            "✦ No +11: MATK +3, Dano de Ofensiva Fatal +2%",
+            "✦ No +20 (máximo): MATK +30, Dano de Ofensiva Fatal +20% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SC_FATALMENACE": 72
+            },
+            "matk": 27
+          },
+          "basico": {
+            "atk": 142,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 107,
+            "bonusDespertar": 199,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 13061,
+        "aegis": "Black_Wing",
+        "name": "Black Wing",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 142,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 102,
+        "loc": "Right_Hand",
+        "weight": 600,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Catapult",
+      "nome": "Catapulta",
+      "raridade": "epic",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Ladrão: Rogue → Stalker → Shadow Chaser",
+      "reqLv": 100,
+      "tipo": "Weapon · Bow",
+      "descricao": "Arco criado por Renegados para facilitar o lançamento de flechas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[2]"
+          ],
+          "efeitos": [
+            "✦ No +1: Dano de Disparo Triplo +2%",
+            "✦ No +20 (máximo): Dano de Disparo Triplo +40% no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Dano de Disparo Triplo +20%",
+            "✦ Já incluso do refino +10: Dano de Disparo Triplo +20%",
+            "✦ No +11: Dano de Disparo Triplo +2%",
+            "✦ No +20 (máximo): Dano de Disparo Triplo +20% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SC_TRIANGLESHOT": 20
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +210 (+80%)"
+          ],
+          "efeitos": [
+            "Dano de Disparo Triplo +36%",
+            "✦ Já incluso do refino +10: Dano de Disparo Triplo +20%",
+            "✦ No +11: Dano de Disparo Triplo +2%",
+            "✦ No +20 (máximo): Dano de Disparo Triplo +20% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SC_TRIANGLESHOT": 36
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 210,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 18109,
+        "aegis": "Catapult",
+        "name": "Thief Crossbow",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 1100,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Vigilante_Bow",
+      "nome": "Arco do Vigilante",
+      "raridade": "rare",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Ladrão: Rogue → Stalker → Shadow Chaser",
+      "reqLv": 100,
+      "tipo": "Weapon · Bow",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "✦ No +9: Dano de Rajada de Flechas +50%"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +105"
+          ],
+          "efeitos": [
+            "Dano de Rajada de Flechas +50%",
+            "✦ Já incluso do refino +10: Dano de Rajada de Flechas +50%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "AC_DOUBLE": 50
+            }
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 140",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +105",
+            "★10 Despertar: ATK/MATK +123 (+50%)"
+          ],
+          "efeitos": [
+            "Dano de Rajada de Flechas +75%",
+            "✦ Já incluso do refino +10: Dano de Rajada de Flechas +50%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "AC_DOUBLE": 75
+            }
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 123,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 18145,
+        "aegis": "Vigilante_Bow",
+        "name": "Vigilante Bow",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 140,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Shadow_Guard",
+      "nome": "Escudo das Sombras",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Ladrão: Rogue → Stalker → Shadow Chaser",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": "Um escudo pequeno e preto que pode ser usado no braço.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 52",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 52,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 52",
+            "[1]",
+            "✦ Refino +10: DEF +39"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 52,
+            "bonusRefino": 39,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 52",
+            "[1]",
+            "✦ Refino +10: DEF +39",
+            "★10 Despertar: DEF +36 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 52,
+            "bonusRefino": 39,
+            "bonusDespertar": 36,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2135,
+        "aegis": "Shadow_Guard",
+        "name": "Shadow Guard",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 52,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Left_Hand",
+        "weight": 800,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Black_Cat",
+      "nome": "Gato Preto",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Ladrão: Rogue → Stalker → Shadow Chaser",
+      "reqLv": 80,
+      "tipo": "Armor",
+      "descricao": "Um pingente que simboliza a Guilda dos Gatunos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 1"
+          ],
+          "efeitos": [
+            "DES +3"
+          ],
+          "atributos": {
+            "dex": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 1",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +3"
+          ],
+          "atributos": {
+            "dex": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 1",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "DES +4.2"
+          ],
+          "atributos": {
+            "dex": 4.2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 1,
+            "bonusRefino": 20,
+            "bonusDespertar": 8,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2747,
+        "aegis": "Black_Cat",
+        "name": "Black Cat",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 1,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 80,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

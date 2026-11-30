@@ -1,0 +1,1430 @@
+{
+  "classe": "Taekwon",
+  "total": 8,
+  "itens": [
+    {
+      "aegis": "Caneleira_Carmesim",
+      "nome": "Caneleira Carmesim",
+      "raridade": "epic",
+      "subtipo": "Caneleira",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Taekwon",
+      "reqLv": 100,
+      "tipo": "Weapon · Caneleira",
+      "descricao": "Tingida de vermelho-sangue. Dizem que só um mestre consegue chutar com ela sem mancar.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 210",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 210,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 210",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +158"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 210,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 210",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +158",
+            "★10 Despertar: ATK/MATK +294 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 210,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 294,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Taekwon",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 960009,
+        "aegis": "Caneleira_Carmesim",
+        "name": "Caneleira Carmesim",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 210,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 240,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Caneleira_Peuz",
+      "nome": "Caneleira de Peuz",
+      "raridade": "epic",
+      "subtipo": "Caneleira",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Taekwon",
+      "reqLv": 85,
+      "tipo": "Weapon · Caneleira",
+      "descricao": "O par gêmeo da de Ur, com runas de Peuz gravadas na canela.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 195",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 195,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 195",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +146"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 195,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 146,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 195",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +146",
+            "★10 Despertar: ATK/MATK +273 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 195,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 146,
+            "bonusDespertar": 273,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Taekwon",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 960008,
+        "aegis": "Caneleira_Peuz",
+        "name": "Caneleira de Peuz",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 195,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 85,
+        "loc": "Both_Hand",
+        "weight": 210,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Caneleira_Ur",
+      "nome": "Caneleira de Ur",
+      "raridade": "epic",
+      "subtipo": "Caneleira",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Taekwon",
+      "reqLv": 70,
+      "tipo": "Weapon · Caneleira",
+      "descricao": "Relíquia dos cavaleiros de Ur, ajustada ao pé de quem luta descalço.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 185",
+            "[2]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 185,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 185",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +139"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 185,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 139,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 185",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +139",
+            "★10 Despertar: ATK/MATK +259 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 185,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 139,
+            "bonusDespertar": 259,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Taekwon",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 960007,
+        "aegis": "Caneleira_Ur",
+        "name": "Caneleira de Ur",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 185,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Both_Hand",
+        "weight": 180,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Caneleira_Sombria",
+      "nome": "Caneleira Sombria",
+      "raridade": "epic",
+      "subtipo": "Caneleira",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Taekwon",
+      "reqLv": 60,
+      "tipo": "Weapon · Caneleira",
+      "descricao": "Forjada à noite, com o metal esfriado em água de poço. Não reflete luz nenhuma.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 175",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 175,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 175",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +131"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 175,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 131,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 175",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +131",
+            "★10 Despertar: ATK/MATK +245 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 175,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 131,
+            "bonusDespertar": 245,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Taekwon",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 960006,
+        "aegis": "Caneleira_Sombria",
+        "name": "Caneleira Sombria",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 175,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 60,
+        "loc": "Both_Hand",
+        "weight": 160,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Caneleira_Ferro",
+      "nome": "Caneleira de Ferro",
+      "raridade": "rare",
+      "subtipo": "Caneleira",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Taekwon",
+      "reqLv": 15,
+      "tipo": "Weapon · Caneleira",
+      "descricao": "Placas de ferro batido presas por tiras de couro. Cada chute soa como um sino.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 115",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 115,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 115",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +86"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 115,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 86,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 115",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +86",
+            "★10 Despertar: ATK/MATK +101 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 115,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 86,
+            "bonusDespertar": 101,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Taekwon",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 960003,
+        "aegis": "Caneleira_Ferro",
+        "name": "Caneleira de Ferro",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 115,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 2,
+        "reqLv": 15,
+        "loc": "Both_Hand",
+        "weight": 70,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Caneleira_Dojo",
+      "nome": "Caneleira do Dojô",
+      "raridade": "rare",
+      "subtipo": "Caneleira",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Taekwon",
+      "reqLv": 30,
+      "tipo": "Weapon · Caneleira",
+      "descricao": "Peça cerimonial dos mestres de Payon, entregue a quem vence o torneio do dojô.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[2]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +132 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 132,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Taekwon",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 960004,
+        "aegis": "Caneleira_Dojo",
+        "name": "Caneleira do Dojô",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 30,
+        "loc": "Both_Hand",
+        "weight": 100,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Caneleira_Reforcada",
+      "nome": "Caneleira Reforçada",
+      "raridade": "rare",
+      "subtipo": "Caneleira",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Taekwon",
+      "reqLv": 45,
+      "tipo": "Weapon · Caneleira",
+      "descricao": "Aço temperado sobre cobre. Aguenta o impacto de um Chute do Tornado sem entortar.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 165",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 165,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 165",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +124"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 165,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 124,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 165",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +124",
+            "★10 Despertar: ATK/MATK +145 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 165,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 124,
+            "bonusDespertar": 145,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Taekwon",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 960005,
+        "aegis": "Caneleira_Reforcada",
+        "name": "Caneleira Reforçada",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 165,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 45,
+        "loc": "Both_Hand",
+        "weight": 130,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Caneleira_Acolchoada",
+      "nome": "Caneleira Acolchoada",
+      "raridade": "uncommon",
+      "subtipo": "Caneleira",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Taekwon",
+      "reqLv": 1,
+      "tipo": "Weapon · Caneleira",
+      "descricao": "Couro grosso com enchimento de palha de arroz. O primeiro par de quem sai do dojô.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 70",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 70,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 70",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +53"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 70,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 53,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "ATK 70",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +53",
+            "★10 Despertar: ATK/MATK +49 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 70,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 53,
+            "bonusDespertar": 49,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Taekwon",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 960002,
+        "aegis": "Caneleira_Acolchoada",
+        "name": "Caneleira Acolchoada",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 70,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 1,
+        "reqLv": 1,
+        "loc": "Both_Hand",
+        "weight": 42,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

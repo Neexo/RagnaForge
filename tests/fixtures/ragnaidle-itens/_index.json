@@ -1,0 +1,434 @@
+{
+  "fonte": "https://www.ragnaidle.com.br/wiki/builder",
+  "extraidoEm": "2026-11-29T19:41:28.598Z",
+  "totalItens": 1188,
+  "arquivos": [
+    {
+      "classe": "Todas as classes",
+      "arquivo": "Todas_as_classes.json",
+      "total": 481
+    },
+    {
+      "classe": "Espadachim",
+      "arquivo": "Espadachim.json",
+      "total": 54
+    },
+    {
+      "classe": "Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer",
+      "arquivo": "Arqueiro_Bard_Dancer_-_Clown_Gypsy_-_Minstrel_Wanderer.json",
+      "total": 40
+    },
+    {
+      "classe": "Espadachim, Ladrão, Mercador",
+      "arquivo": "Espadachim_Ladrao_Mercador.json",
+      "total": 37
+    },
+    {
+      "classe": "Ladrão: Assassin → Assassin Cross → Guillotine Cross",
+      "arquivo": "Ladrao_Assassin_-_Assassin_Cross_-_Guillotine_Cross.json",
+      "total": 32
+    },
+    {
+      "classe": "Espadachim, Mercador",
+      "arquivo": "Espadachim_Mercador.json",
+      "total": 29
+    },
+    {
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador (2ª classe ou superior)",
+      "arquivo": "Espadachim_Mago_Arqueiro_Acolito_Ladrao_Mercador_2_classe_ou_superior.json",
+      "total": 26
+    },
+    {
+      "classe": "Espadachim, Mago, Arqueiro, Ladrão, Mercador, Ninja",
+      "arquivo": "Espadachim_Mago_Arqueiro_Ladrao_Mercador_Ninja.json",
+      "total": 24
+    },
+    {
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "arquivo": "Espadachim_Mago_Arqueiro_Acolito_Ladrao_Mercador.json",
+      "total": 23
+    },
+    {
+      "classe": "Mago, Acólito",
+      "arquivo": "Mago_Acolito.json",
+      "total": 21
+    },
+    {
+      "classe": "Acólito",
+      "arquivo": "Acolito.json",
+      "total": 18
+    },
+    {
+      "classe": "Mago",
+      "arquivo": "Mago.json",
+      "total": 17
+    },
+    {
+      "classe": "Acólito (2ª classe ou superior)",
+      "arquivo": "Acolito_2_classe_ou_superior.json",
+      "total": 17
+    },
+    {
+      "classe": "Ninja",
+      "arquivo": "Ninja.json",
+      "total": 16
+    },
+    {
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "arquivo": "Mago_Sage_-_Scholar_-_Sorcerer_Acolito_Priest_-_High_Priest_-_Arch_Bishop.json",
+      "total": 15
+    },
+    {
+      "classe": "Justiceiro",
+      "arquivo": "Justiceiro.json",
+      "total": 12
+    },
+    {
+      "classe": "Arqueiro: Hunter → Sniper → Ranger",
+      "arquivo": "Arqueiro_Hunter_-_Sniper_-_Ranger.json",
+      "total": 11
+    },
+    {
+      "classe": "Espadachim, Acólito, Mercador",
+      "arquivo": "Espadachim_Acolito_Mercador.json",
+      "total": 11
+    },
+    {
+      "classe": "Aprendiz / Superaprendiz (no simulador aparece como —)",
+      "arquivo": "Aprendiz_Superaprendiz.json",
+      "total": 10
+    },
+    {
+      "classe": "Espadachim (2ª classe ou superior)",
+      "arquivo": "Espadachim_2_classe_ou_superior.json",
+      "total": 10
+    },
+    {
+      "classe": "Mago: Wizard → High Wizard → Warlock",
+      "arquivo": "Mago_Wizard_-_High_Wizard_-_Warlock.json",
+      "total": 9
+    },
+    {
+      "classe": "Arqueiro, Ladrão: Rogue → Stalker → Shadow Chaser",
+      "arquivo": "Arqueiro_Ladrao_Rogue_-_Stalker_-_Shadow_Chaser.json",
+      "total": 9
+    },
+    {
+      "classe": "Arqueiro, Ladrão",
+      "arquivo": "Arqueiro_Ladrao.json",
+      "total": 9
+    },
+    {
+      "classe": "Linha Taekwon",
+      "arquivo": "Linha_Taekwon.json",
+      "total": 8
+    },
+    {
+      "classe": "Linha Espadachim",
+      "arquivo": "Linha_Espadachim.json",
+      "total": 8
+    },
+    {
+      "classe": "★ Exclusivo: Warlock",
+      "arquivo": "Exclusivo_Warlock.json",
+      "total": 8
+    },
+    {
+      "classe": "Taekwon",
+      "arquivo": "Taekwon.json",
+      "total": 8
+    },
+    {
+      "classe": "Linha Mercador",
+      "arquivo": "Linha_Mercador.json",
+      "total": 7
+    },
+    {
+      "classe": "Linha Mago",
+      "arquivo": "Linha_Mago.json",
+      "total": 7
+    },
+    {
+      "classe": "Linha Acólito",
+      "arquivo": "Linha_Acolito.json",
+      "total": 7
+    },
+    {
+      "classe": "Linha Justiceiro",
+      "arquivo": "Linha_Justiceiro.json",
+      "total": 7
+    },
+    {
+      "classe": "Ladrão: Rogue → Stalker → Shadow Chaser",
+      "arquivo": "Ladrao_Rogue_-_Stalker_-_Shadow_Chaser.json",
+      "total": 7
+    },
+    {
+      "classe": "Linha Ladrão",
+      "arquivo": "Linha_Ladrao.json",
+      "total": 7
+    },
+    {
+      "classe": "Linha Arqueiro",
+      "arquivo": "Linha_Arqueiro.json",
+      "total": 7
+    },
+    {
+      "classe": "Acólito: Priest → High Priest → Arch Bishop",
+      "arquivo": "Acolito_Priest_-_High_Priest_-_Arch_Bishop.json",
+      "total": 7
+    },
+    {
+      "classe": "Espadachim: Crusader → Paladin → Royal Guard",
+      "arquivo": "Espadachim_Crusader_-_Paladin_-_Royal_Guard.json",
+      "total": 7
+    },
+    {
+      "classe": "★ Exclusivo: Genetic",
+      "arquivo": "Exclusivo_Genetic.json",
+      "total": 7
+    },
+    {
+      "classe": "★ Exclusivo: Minstrel",
+      "arquivo": "Exclusivo_Minstrel.json",
+      "total": 6
+    },
+    {
+      "classe": "Linha Ninja",
+      "arquivo": "Linha_Ninja.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Mechanic",
+      "arquivo": "Exclusivo_Mechanic.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Wanderer",
+      "arquivo": "Exclusivo_Wanderer.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Royal Guard",
+      "arquivo": "Exclusivo_Royal_Guard.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Rune Knight",
+      "arquivo": "Exclusivo_Rune_Knight.json",
+      "total": 6
+    },
+    {
+      "classe": "Arqueiro",
+      "arquivo": "Arqueiro.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Ranger",
+      "arquivo": "Exclusivo_Ranger.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Arch Bishop",
+      "arquivo": "Exclusivo_Arch_Bishop.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Star Emperor",
+      "arquivo": "Exclusivo_Star_Emperor.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Sorcerer",
+      "arquivo": "Exclusivo_Sorcerer.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Kagerou/Oboro",
+      "arquivo": "Exclusivo_Kagerou_Oboro.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Guillotine Cross",
+      "arquivo": "Exclusivo_Guillotine_Cross.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Rebellion",
+      "arquivo": "Exclusivo_Rebellion.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Shadow Chaser",
+      "arquivo": "Exclusivo_Shadow_Chaser.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Sura",
+      "arquivo": "Exclusivo_Sura.json",
+      "total": 6
+    },
+    {
+      "classe": "★ Exclusivo: Soul Reaper",
+      "arquivo": "Exclusivo_Soul_Reaper.json",
+      "total": 6
+    },
+    {
+      "classe": "Ladrão, Ninja",
+      "arquivo": "Ladrao_Ninja.json",
+      "total": 5
+    },
+    {
+      "classe": "Espadachim: Knight → Lord Knight → Rune Knight",
+      "arquivo": "Espadachim_Knight_-_Lord_Knight_-_Rune_Knight.json",
+      "total": 4
+    },
+    {
+      "classe": "Espadachim, Mago, Arqueiro, Ladrão, Mercador",
+      "arquivo": "Espadachim_Mago_Arqueiro_Ladrao_Mercador.json",
+      "total": 4
+    },
+    {
+      "classe": "Arqueiro (2ª classe ou superior)",
+      "arquivo": "Arqueiro_2_classe_ou_superior.json",
+      "total": 4
+    },
+    {
+      "classe": "Mercador",
+      "arquivo": "Mercador.json",
+      "total": 3
+    },
+    {
+      "classe": "Acólito: Monk → Champion → Sura",
+      "arquivo": "Acolito_Monk_-_Champion_-_Sura.json",
+      "total": 3
+    },
+    {
+      "classe": "Espadachim, Ladrão: Assassin → Assassin Cross → Guillotine Cross, Mercador",
+      "arquivo": "Espadachim_Ladrao_Assassin_-_Assassin_Cross_-_Guillotine_Cross_Mercador.json",
+      "total": 3
+    },
+    {
+      "classe": "Espadachim, Arqueiro, Ladrão, Mercador",
+      "arquivo": "Espadachim_Arqueiro_Ladrao_Mercador.json",
+      "total": 2
+    },
+    {
+      "classe": "Espadachim, Mercador, Taekwon",
+      "arquivo": "Espadachim_Mercador_Taekwon.json",
+      "total": 2
+    },
+    {
+      "classe": "Mercador: Alchemist → Creator → Genetic",
+      "arquivo": "Mercador_Alchemist_-_Creator_-_Genetic.json",
+      "total": 2
+    },
+    {
+      "classe": "Mago, Arqueiro, Acólito",
+      "arquivo": "Mago_Arqueiro_Acolito.json",
+      "total": 2
+    },
+    {
+      "classe": "Mago (2ª classe ou superior)",
+      "arquivo": "Mago_2_classe_ou_superior.json",
+      "total": 2
+    },
+    {
+      "classe": "Mercador: Blacksmith → Whitesmith → Mechanic",
+      "arquivo": "Mercador_Blacksmith_-_Whitesmith_-_Mechanic.json",
+      "total": 2
+    },
+    {
+      "classe": "Mago: Sage → Scholar → Sorcerer",
+      "arquivo": "Mago_Sage_-_Scholar_-_Sorcerer.json",
+      "total": 2
+    },
+    {
+      "classe": "Ladrão",
+      "arquivo": "Ladrao.json",
+      "total": 2
+    },
+    {
+      "classe": "Espadachim, Acólito, Ladrão, Mercador, Taekwon",
+      "arquivo": "Espadachim_Acolito_Ladrao_Mercador_Taekwon.json",
+      "total": 1
+    },
+    {
+      "classe": "Acólito: Priest → High Priest → Arch Bishop, Ladrão: Assassin → Assassin Cross → Guillotine Cross",
+      "arquivo": "Acolito_Priest_-_High_Priest_-_Arch_Bishop_Ladrao_Assassin_-_Assassin_Cross_-_Guillotine_Cross.json",
+      "total": 1
+    },
+    {
+      "classe": "Espadachim, Mago, Acólito, Mercador",
+      "arquivo": "Espadachim_Mago_Acolito_Mercador.json",
+      "total": 1
+    },
+    {
+      "classe": "Acólito, Mercador",
+      "arquivo": "Acolito_Mercador.json",
+      "total": 1
+    },
+    {
+      "classe": "Espadachim, Acólito, Mercador (2ª classe ou superior)",
+      "arquivo": "Espadachim_Acolito_Mercador_2_classe_ou_superior.json",
+      "total": 1
+    },
+    {
+      "classe": "Mago, Acólito (2ª classe ou superior)",
+      "arquivo": "Mago_Acolito_2_classe_ou_superior.json",
+      "total": 1
+    },
+    {
+      "classe": "Arqueiro: Hunter → Sniper → Ranger, Ladrão",
+      "arquivo": "Arqueiro_Hunter_-_Sniper_-_Ranger_Ladrao.json",
+      "total": 1
+    },
+    {
+      "classe": "Mercador (2ª classe ou superior)",
+      "arquivo": "Mercador_2_classe_ou_superior.json",
+      "total": 1
+    },
+    {
+      "classe": "Espadachim, Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer, Acólito, Ladrão, Mercador",
+      "arquivo": "Espadachim_Arqueiro_Bard_Dancer_-_Clown_Gypsy_-_Minstrel_Wanderer_Acolito_Ladrao_Mercador.json",
+      "total": 1
+    },
+    {
+      "classe": "Espadachim, Ladrão, Mercador, Taekwon",
+      "arquivo": "Espadachim_Ladrao_Mercador_Taekwon.json",
+      "total": 1
+    },
+    {
+      "classe": "Espadachim, Arqueiro, Ladrão, Mercador, Justiceiro, Taekwon",
+      "arquivo": "Espadachim_Arqueiro_Ladrao_Mercador_Justiceiro_Taekwon.json",
+      "total": 1
+    }
+  ],
+  "cenarios": {
+    "+0": "refino 0, sem despertar",
+    "+10": "refino +10, sem despertar",
+    "+10 ★10": "refino +10, despertar ★10 (sem marcos escolhidos)"
+  },
+  "cartas": [
+    {
+      "raridade": "mythic",
+      "arquivo": "Cartas_Mitica.json",
+      "total": 27
+    },
+    {
+      "raridade": "legendary",
+      "arquivo": "Cartas_Lendaria.json",
+      "total": 36
+    },
+    {
+      "raridade": "epic",
+      "arquivo": "Cartas_Epica.json",
+      "total": 25
+    },
+    {
+      "raridade": "rare",
+      "arquivo": "Cartas_Rara.json",
+      "total": 30
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "classe": "Espadachim, Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer, Acólito, Ladrão, Mercador",
+  "total": 1,
+  "itens": [
+    {
+      "aegis": "Buckler_",
+      "nome": "Broquel",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Espadachim, Arqueiro: Bard/Dancer → Clown/Gypsy → Minstrel/Wanderer, Acólito, Ladrão, Mercador",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Escudo redondo com uma alça para segurar.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 40",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 40,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 40",
+            "[1]",
+            "✦ Refino +10: DEF +30"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 40,
+            "bonusRefino": 30,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 40",
+            "[1]",
+            "✦ Refino +10: DEF +30",
+            "★10 Despertar: DEF +28 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 40,
+            "bonusRefino": 30,
+            "bonusDespertar": 28,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Assassin",
+        "BardDancer",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Priest",
+        "Rogue",
+        "Swordman",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2104,
+        "aegis": "Buckler_",
+        "name": "Buckler",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 40,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Left_Hand",
+        "weight": 600,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

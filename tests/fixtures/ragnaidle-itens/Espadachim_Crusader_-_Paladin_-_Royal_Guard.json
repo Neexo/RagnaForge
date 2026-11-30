@@ -1,0 +1,1147 @@
+{
+  "classe": "Espadachim: Crusader → Paladin → Royal Guard",
+  "total": 7,
+  "itens": [
+    {
+      "aegis": "Full_Plate_Armor_",
+      "nome": "Armadura Legionária",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Espadachim: Crusader → Paladin → Royal Guard",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": "Armadura feita por monges e ungida pela igreja. Cada uma dessas leva anos para ser forjada nos monastérios. Dizem ser impenetrável como a vontade divina, para proteger a legião sagrada.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 79",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 79,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 79",
+            "[1]",
+            "✦ Refino +10: DEF +59"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 79,
+            "bonusRefino": 59,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 79",
+            "[1]",
+            "✦ Refino +10: DEF +59",
+            "★10 Despertar: DEF +55 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 79,
+            "bonusRefino": 59,
+            "bonusDespertar": 55,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Crusader"
+      ],
+      "dadosItem": {
+        "id": 2342,
+        "aegis": "Full_Plate_Armor_",
+        "name": "Legion Plate Armor",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 79,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Armor",
+        "weight": 5500,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Imperial_Spear",
+      "nome": "Lança de Uma Mão",
+      "raridade": "epic",
+      "subtipo": "1hSpear",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim: Crusader → Paladin → Royal Guard",
+      "reqLv": 102,
+      "tipo": "Weapon · 1hSpear",
+      "descricao": "Uma bela lança feita nos exatos padrões exigidos pelo reino.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 180",
+            "MATK 40",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano de Disparo Perfurante +20%",
+            "Dano de Toque do Oblívio +20%",
+            "✦ No +1: Dano de Disparo Perfurante +2%, Dano de Toque do Oblívio +2%",
+            "✦ No +20 (máximo): Dano de Disparo Perfurante +30%, Dano de Toque do Oblívio +30% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "LG_CANNONSPEAR": 20,
+              "LG_BANISHINGPOINT": 20
+            }
+          },
+          "basico": {
+            "atk": 180,
+            "matk": 40,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 180",
+            "MATK 40",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +165"
+          ],
+          "efeitos": [
+            "Dano de Disparo Perfurante +35%",
+            "Dano de Toque do Oblívio +35%",
+            "✦ Já incluso do refino +10: Dano de Disparo Perfurante +15%, Dano de Toque do Oblívio +15%",
+            "✦ No +11: Dano de Disparo Perfurante +2%, Dano de Toque do Oblívio +2%",
+            "✦ No +20 (máximo): Dano de Disparo Perfurante +15%, Dano de Toque do Oblívio +15% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "LG_CANNONSPEAR": 35,
+              "LG_BANISHINGPOINT": 35
+            }
+          },
+          "basico": {
+            "atk": 180,
+            "matk": 40,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 180",
+            "MATK 40",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +165",
+            "★10 Despertar: ATK/MATK +308 (+80%)"
+          ],
+          "efeitos": [
+            "Dano de Disparo Perfurante +63%",
+            "Dano de Toque do Oblívio +63%",
+            "✦ Já incluso do refino +10: Dano de Disparo Perfurante +15%, Dano de Toque do Oblívio +15%",
+            "✦ No +11: Dano de Disparo Perfurante +2%, Dano de Toque do Oblívio +2%",
+            "✦ No +20 (máximo): Dano de Disparo Perfurante +15%, Dano de Toque do Oblívio +15% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "LG_CANNONSPEAR": 63,
+              "LG_BANISHINGPOINT": 63
+            }
+          },
+          "basico": {
+            "atk": 180,
+            "matk": 40,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 308,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Crusader"
+      ],
+      "dadosItem": {
+        "id": 1433,
+        "aegis": "Imperial_Spear",
+        "name": "Imperial Spear",
+        "type": "Weapon",
+        "subType": "1hSpear",
+        "atk": 180,
+        "matk": 40,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 102,
+        "loc": "Right_Hand",
+        "weight": 1800,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Holy_Avenger",
+      "nome": "Vingadora Sagrada",
+      "raridade": "rare",
+      "subtipo": "1hSword",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim: Crusader → Paladin → Royal Guard",
+      "reqLv": 75,
+      "tipo": "Weapon · 1hSword",
+      "descricao": "Espada que carrega a lâmina na forma da cruz sagrada. Diz-se que se um Templário a empunhar diante de seus olhos, você deve se ajoelhar, pois está diante de um mensageiro da luz. Abençoada com a propriedade Sagrado.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 125"
+          ],
+          "efeitos": [
+            "VIT +2"
+          ],
+          "atributos": {
+            "vit": 2
+          },
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 125",
+            "✦ Refino +10: ATK/MATK +94"
+          ],
+          "efeitos": [
+            "VIT +2"
+          ],
+          "atributos": {
+            "vit": 2
+          },
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 94,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 125",
+            "✦ Refino +10: ATK/MATK +94",
+            "★10 Despertar: ATK/MATK +110 (+50%)"
+          ],
+          "efeitos": [
+            "VIT +3"
+          ],
+          "atributos": {
+            "vit": 3
+          },
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 94,
+            "bonusDespertar": 110,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Crusader"
+      ],
+      "dadosItem": {
+        "id": 1145,
+        "aegis": "Holy_Avenger",
+        "name": "Holy Avenger",
+        "type": "Weapon",
+        "subType": "1hSword",
+        "atk": 125,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 75,
+        "loc": "Right_Hand",
+        "weight": 1350,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Imperial_Guard",
+      "nome": "Guarda Imperial",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Espadachim: Crusader → Paladin → Royal Guard",
+      "reqLv": 102,
+      "tipo": "Armor",
+      "descricao": "Um belo escudo com os símbolos do Reino gravados em seu corpo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 120",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "Dano de Escudo Compressor +20%",
+            "✦ No +6: Dano de Escudo Compressor +2%",
+            "✦ No +20 (máximo): Dano de Escudo Compressor +30% no total"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "skillAtk": {
+              "LG_SHIELDPRESS": 20
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 120,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 120",
+            "[1]",
+            "✦ Refino +10: DEF +90"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "Dano de Escudo Compressor +30%",
+            "✦ Já incluso do refino +10: Dano de Escudo Compressor +10%",
+            "✦ No +11: Dano de Escudo Compressor +2%",
+            "✦ No +20 (máximo): Dano de Escudo Compressor +20% no total"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "skillAtk": {
+              "LG_SHIELDPRESS": 30
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 120,
+            "bonusRefino": 90,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 120",
+            "[1]",
+            "✦ Refino +10: DEF +90",
+            "★10 Despertar: DEF +105 (+50%)"
+          ],
+          "efeitos": [
+            "MDEF +7.5",
+            "Dano de Escudo Compressor +45%",
+            "✦ Já incluso do refino +10: Dano de Escudo Compressor +10%",
+            "✦ No +11: Dano de Escudo Compressor +2%",
+            "✦ No +20 (máximo): Dano de Escudo Compressor +20% no total"
+          ],
+          "atributos": {
+            "mdef": 7.5,
+            "skillAtk": {
+              "LG_SHIELDPRESS": 45
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 120,
+            "bonusRefino": 90,
+            "bonusDespertar": 105,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Crusader"
+      ],
+      "dadosItem": {
+        "id": 2153,
+        "aegis": "Imperial_Guard",
+        "name": "Imperial Guard",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 120,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 102,
+        "loc": "Left_Hand",
+        "weight": 2500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Holy_Guard",
+      "nome": "Arauto Divino",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Espadachim: Crusader → Paladin → Royal Guard",
+      "reqLv": 68,
+      "tipo": "Armor",
+      "descricao": "Escudo ungido pela igreja, que simboliza todos os desígnios divinos protegidos sob o símbolo da rosa de Maria Madalena.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 110"
+          ],
+          "efeitos": [
+            "VIT +2",
+            "MDEF +2"
+          ],
+          "atributos": {
+            "vit": 2,
+            "mdef": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 110,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 110",
+            "✦ Refino +10: DEF +83"
+          ],
+          "efeitos": [
+            "VIT +2",
+            "MDEF +2"
+          ],
+          "atributos": {
+            "vit": 2,
+            "mdef": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 110,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 110",
+            "✦ Refino +10: DEF +83",
+            "★10 Despertar: DEF +77 (+40%)"
+          ],
+          "efeitos": [
+            "VIT +2.8",
+            "MDEF +2.8"
+          ],
+          "atributos": {
+            "vit": 2.8,
+            "mdef": 2.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 110,
+            "bonusRefino": 83,
+            "bonusDespertar": 77,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Crusader"
+      ],
+      "dadosItem": {
+        "id": 2110,
+        "aegis": "Holy_Guard",
+        "name": "Holy Guard",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 110,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 68,
+        "loc": "Left_Hand",
+        "weight": 1400,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Cross_Shield",
+      "nome": "Escudo Cruzado",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Espadachim: Crusader → Paladin → Royal Guard",
+      "reqLv": 80,
+      "tipo": "Armor",
+      "descricao": "Grande escudo no formato de uma cruz.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 130",
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "Dano de Shield Chain +30%",
+            "Dano de Escudo Bumerangue +30%"
+          ],
+          "atributos": {
+            "str": 1,
+            "skillAtk": {
+              "PA_SHIELDCHAIN": 30,
+              "CR_SHIELDBOOMERANG": 30
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 130,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 130",
+            "[1]",
+            "✦ Refino +10: DEF +98"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "Dano de Shield Chain +30%",
+            "Dano de Escudo Bumerangue +30%"
+          ],
+          "atributos": {
+            "str": 1,
+            "skillAtk": {
+              "PA_SHIELDCHAIN": 30,
+              "CR_SHIELDBOOMERANG": 30
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 130,
+            "bonusRefino": 98,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 130",
+            "[1]",
+            "✦ Refino +10: DEF +98",
+            "★10 Despertar: DEF +91 (+40%)"
+          ],
+          "efeitos": [
+            "FOR +1.4",
+            "Dano de Shield Chain +42%",
+            "Dano de Escudo Bumerangue +42%"
+          ],
+          "atributos": {
+            "str": 1.4,
+            "skillAtk": {
+              "PA_SHIELDCHAIN": 42,
+              "CR_SHIELDBOOMERANG": 42
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 130,
+            "bonusRefino": 98,
+            "bonusDespertar": 91,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Crusader"
+      ],
+      "dadosItem": {
+        "id": 2130,
+        "aegis": "Cross_Shield",
+        "name": "Cross Shield",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 130,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 80,
+        "loc": "Left_Hand",
+        "weight": 2000,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Herald_Of_GOD",
+      "nome": "Spiritus Sancti",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Espadachim: Crusader → Paladin → Royal Guard",
+      "reqLv": 83,
+      "tipo": "Armor",
+      "descricao": "Personificação do terceiro membro da santíssima trindade, citada no livro das revelações. Apenas os soldados da divina providência podem empunhá-lo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 120"
+          ],
+          "efeitos": [
+            "VIT +3",
+            "INT +2",
+            "MDEF +3"
+          ],
+          "atributos": {
+            "vit": 3,
+            "int": 2,
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 120,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 120",
+            "✦ Refino +10: DEF +90"
+          ],
+          "efeitos": [
+            "VIT +3",
+            "INT +2",
+            "MDEF +3"
+          ],
+          "atributos": {
+            "vit": 3,
+            "int": 2,
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 120,
+            "bonusRefino": 90,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 120",
+            "✦ Refino +10: DEF +90",
+            "★10 Despertar: DEF +84 (+40%)"
+          ],
+          "efeitos": [
+            "VIT +4.2",
+            "INT +2.8",
+            "MDEF +4.2"
+          ],
+          "atributos": {
+            "vit": 4.2,
+            "int": 2.8,
+            "mdef": 4.2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 120,
+            "bonusRefino": 90,
+            "bonusDespertar": 84,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Crusader"
+      ],
+      "dadosItem": {
+        "id": 2111,
+        "aegis": "Herald_Of_GOD",
+        "name": "Sacred Mission",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 120,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 83,
+        "loc": "Left_Hand",
+        "weight": 1600,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

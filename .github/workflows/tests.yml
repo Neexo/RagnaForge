@@ -1,0 +1,39 @@
+# Testes do RagnaForge: verificação do TypeScript, testes unitários e testes no navegador.
+# Roda em pull requests e em branches que não são a main. Na main, o workflow de publicação
+# (pages.yml) chama este mesmo workflow antes de publicar. A captura nova no simulador oficial
+# (`npm run capture:official`) acessa o site oficial e NÃO roda aqui: os testes usam as fixtures locais.
+name: Testes
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  unit:
+    name: TypeScript e testes unitários
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run typecheck
+      - run: npm run test:unit
+  e2e:
+    name: Testes no navegador
+    runs-on: ubuntu-latest
+    needs: unit
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npx --yes playwright@1.65.1 install --with-deps chrome
+      - run: npm run test:e2e
+        env: { RF_BROWSER: chrome }
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with: { name: evidencias-e2e, path: test-results }

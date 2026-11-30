@@ -1,0 +1,99 @@
+<p align="center">
+  <img src="public/brand/logo-header.png" alt="RagnaForge" width="420" />
+</p>
+
+<p align="center"><b>Simulador e gerador de builds e parties para RagnaIdle</b></p>
+
+<p align="center">
+  <a href="https://neexo.github.io/RagnaForge/"><b>▶ Abrir o RagnaForge</b></a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Neexo/RagnaForge/releases">Versões</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/Neexo/RagnaForge/issues">Sugestões e problemas</a>
+</p>
+
+---
+
+O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você escolhe a classe, o nível e o objetivo. Ele preenche equipamentos, cartas, refino, despertar, atributos, arquétipo e habilidades, e mostra o resultado com o mesmo motor de cálculo do simulador oficial.
+
+É uma ferramenta **não oficial, gratuita e open source**, feita por um jogador para a comunidade do RagnaIdle. Funciona inteiramente no navegador, sem cadastro e sem servidor: suas builds ficam só no seu computador.
+
+### Acesse: **https://neexo.github.io/RagnaForge/**
+
+![Build gerada para Warlock](docs/screenshots/build.png)
+
+## Funcionalidades
+
+- **Gerador automático de builds** por classe, nível e objetivo (DPS, Suporte, Cura ou Tanque). Respeita a raridade máxima de equipamentos e cartas, o refino e despertar máximos, e as peças, habilidades e atributos que você travar.
+- **Simulador completo:** os 10 equipamentos com cartas, refino, despertar e marcos ★3/★6/★9, atributos, arquétipo, Core, Support e Passivas, e o personagem desenhado com os sprites do jogo.
+- **Comparações:** troca de peça, carta ou habilidade simulada na build inteira, melhores alternativas por slot, ordem das Core e duas builds lado a lado.
+- **Prioridade de aprimoramento:** qual refino ou despertar rende mais para o objetivo, com simulação acumulada.
+- **Analisar build:** problemas, oportunidades de melhoria e atributos acima do teto do jogo (recarga, redução de dano, crítico e penetração), mostrando a contribuição de cada fonte.
+- **Party de até 3 personagens, sem repetir classe:** gerador com suportes especializados para o DPS principal, simulação ao vivo dos buffs e análise da composição.
+- **Importar e exportar:** link compatível com o simulador oficial, JSON, imagem PNG e builds salvas no navegador. Também tem desfazer e refazer.
+
+| Party gerada | Simulação ao vivo dos buffs | Analisar build |
+|---|---|---|
+| ![Party](docs/screenshots/party.png) | ![Simulação da party](docs/screenshots/party-simulacao.png) | ![Análise da build](docs/screenshots/analise.png) |
+
+## Precisão dos números
+
+O motor de cálculo é um porte do motor que o próprio simulador oficial usa. Ele foi conferido contra o oficial:
+
+- **Builds individuais:** 86 comparações idênticas (ficha, DPS, crítico, arquétipos e buffs) e os 1070 equipamentos e 118 cartas idênticos.
+- **Party:** 15 personagens em 6 composições com o mesmo DPS do modo grupo do oficial.
+
+Algumas coisas são **estimativas do RagnaForge**, marcadas como "est." na tela: as notas dos objetivos, a cura por segundo, a sobrevivência da party e o desempenho médio da simulação. O gerador faz uma busca local; ele entrega a melhor combinação que encontrou, sem garantia de ser a melhor possível.
+
+Detalhes em [docs/GUIA.md](docs/GUIA.md) e [docs/RAGNAFORGE_OVERVIEW.md](docs/RAGNAFORGE_OVERVIEW.md).
+
+## Tecnologias
+
+React 18, TypeScript e Vite, com Web Workers no gerador e Canvas para sprites e imagens exportadas. Os testes usam Vitest e Playwright, e a publicação é feita no GitHub Pages pelo GitHub Actions. Os dados do jogo são extraídos do simulador oficial por análise estática (acorn), sem executar o código do site.
+
+## Executar localmente
+
+Requer Node.js 18 ou mais novo (testado no 22 e no 24).
+
+```bash
+git clone https://github.com/Neexo/RagnaForge.git
+cd RagnaForge
+npm install
+npm run dev            # http://localhost:5173
+```
+
+## Build e testes
+
+```bash
+npm run build          # verificação do TypeScript + build de produção em dist/
+npm run preview        # serve o build em http://localhost:4173/RagnaForge/
+npm test               # testes unitários (motor, gerador, 66 classes, referências do oficial)
+npm run test:e2e       # testes no navegador (sobe o app se precisar e usa um navegador de teste)
+npm run test:all       # unitários + navegador
+npm run test:bench     # benchmark do gerador
+```
+
+`RF_BROWSER=msedge npm run test:e2e` usa o Microsoft Edge e `RF_URL=<endereço> npm run test:e2e` roda os mesmos testes em outro endereço, como o site publicado. A cada envio para a `main`, o GitHub Actions roda os testes e publica o site.
+
+## Contribuições
+
+Sugestões, relatos de problemas e correções são bem-vindos:
+
+- **Sugestões e problemas:** abra uma [issue](https://github.com/Neexo/RagnaForge/issues). Se for um número diferente do jogo, inclua o link da build (botão "Copiar link") e o valor que aparece no jogo ou no simulador oficial.
+- **Código:** faça um fork, crie uma branch e abra um pull request. Rode `npm test` antes; mudanças no motor precisam continuar batendo com as referências do oficial em `tests/fixtures/`.
+
+## Licença
+
+O código original do RagnaForge está sob a [licença MIT](LICENSE).
+
+A licença **não** cobre imagens, sprites, ícones, nomes, dados e demais recursos do RagnaIdle. Eles pertencem aos seus respectivos proprietários e são usados com autorização da staff do RagnaIdle.
+
+## Créditos
+
+- **RagnaIdle:** o jogo, os dados, as fórmulas, os ícones e os sprites. Site: <https://www.ragnaidle.com.br/> · simulador oficial: <https://www.ragnaidle.com.br/wiki/builder>. Os recursos do jogo são usados com autorização da staff do RagnaIdle e pertencem aos seus respectivos proprietários.
+
+**Matheus Augusto Biazzuz — Matchuska**
+- **RagnaIdle:** Matchuska
+- **GitHub:** [Neexo](https://github.com/Neexo)
+
+Desenvolvido por um jogador, para a comunidade do RagnaIdle.

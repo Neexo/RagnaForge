@@ -1,0 +1,152 @@
+{
+  "classe": "Acólito, Mercador",
+  "total": 1,
+  "itens": [
+    {
+      "aegis": "Saint_Robe_",
+      "nome": "Manto Sagrado",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Acólito, Mercador",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Manto abençoado pelo poder divino.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +5"
+          ],
+          "atributos": {
+            "mdef": 5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[1]",
+            "✦ Refino +10: DEF +38"
+          ],
+          "efeitos": [
+            "MDEF +5"
+          ],
+          "atributos": {
+            "mdef": 5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 50",
+            "[1]",
+            "✦ Refino +10: DEF +38",
+            "★10 Despertar: DEF +35 (+40%)"
+          ],
+          "efeitos": [
+            "MDEF +7"
+          ],
+          "atributos": {
+            "mdef": 7
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 35,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Merchant",
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 2326,
+        "aegis": "Saint_Robe_",
+        "name": "Saint's Robe",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 50,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 600,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

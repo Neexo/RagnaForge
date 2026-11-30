@@ -1,0 +1,45 @@
+{
+  "name": "ragnaforge",
+  "version": "1.0.0-beta.1",
+  "private": true,
+  "description": "Simulador e gerador de builds e parties para RagnaIdle (ferramenta não oficial, feita pela comunidade).",
+  "license": "MIT",
+  "author": "Matheus Augusto Biazzuz (Matchuska)",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Neexo/RagnaForge.git"
+  },
+  "homepage": "https://neexo.github.io/RagnaForge/",
+  "bugs": {
+    "url": "https://github.com/Neexo/RagnaForge/issues"
+  },
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit -p . && vite build",
+    "preview": "vite preview",
+    "test": "vitest run",
+    "extract": "node scripts/extract-gamedata.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "test:unit": "vitest run",
+    "test:e2e": "node scripts/run-e2e.mjs",
+    "test:all": "npm run test:unit && npm run test:e2e",
+    "test:bench": "node scripts/bench.mjs",
+    "capture:official": "node scripts/official-capture.mjs tests/fixtures/official-candidates.json tests/fixtures/official-builds-extra.json"
+  },
+  "dependencies": {
+    "@fontsource/cinzel": "^5.1.0",
+    "react": "18.3.1",
+    "react-dom": "18.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "22.10.1",
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@vitejs/plugin-react": "4.3.4",
+    "acorn": "8.14.0",
+    "typescript": "5.6.3",
+    "vite": "5.4.11",
+    "vitest": "2.1.8"
+  }
+}

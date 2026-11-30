@@ -1,0 +1,202 @@
+{
+  "classe": "Mercador (2ª classe ou superior)",
+  "total": 1,
+  "itens": [
+    {
+      "aegis": "War_Axe",
+      "nome": "Machado de Combate",
+      "raridade": "rare",
+      "subtipo": "1hAxe",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mercador (2ª classe ou superior)",
+      "reqLv": 76,
+      "tipo": "Weapon · 1hAxe",
+      "descricao": "Poderoso machado de uma mão que já viu muitas batalhas. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +2",
+            "SOR +2"
+          ],
+          "atributos": {
+            "dex": 2,
+            "luk": 2
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +105"
+          ],
+          "efeitos": [
+            "DES +2",
+            "SOR +2"
+          ],
+          "atributos": {
+            "dex": 2,
+            "luk": 2
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 140",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +105",
+            "★10 Despertar: ATK/MATK +123 (+50%)"
+          ],
+          "efeitos": [
+            "DES +3",
+            "SOR +3"
+          ],
+          "atributos": {
+            "dex": 3,
+            "luk": 3
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 123,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist",
+        "Blacksmith"
+      ],
+      "dadosItem": {
+        "id": 1306,
+        "aegis": "War_Axe",
+        "name": "War Axe",
+        "type": "Weapon",
+        "subType": "1hAxe",
+        "atk": 140,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 76,
+        "loc": "Right_Hand",
+        "weight": 4200,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

@@ -1,0 +1,904 @@
+{
+  "classe": "Arqueiro",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Improved_Tights",
+      "nome": "Malha Aprimorada",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Arqueiro",
+      "reqLv": 75,
+      "tipo": "Armor",
+      "descricao": "Uma Malha recém-desenvolvida pela Corporação Rekenber. Feita de material muito avançado que se ajusta firmemente ao corpo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 38",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +2",
+            "Esquiva +3"
+          ],
+          "atributos": {
+            "mdef": 2,
+            "flee": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 38,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 38",
+            "[1]",
+            "✦ Refino +10: DEF +29"
+          ],
+          "efeitos": [
+            "MDEF +2",
+            "Esquiva +3"
+          ],
+          "atributos": {
+            "mdef": 2,
+            "flee": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 38,
+            "bonusRefino": 29,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 38",
+            "[1]",
+            "✦ Refino +10: DEF +29",
+            "★10 Despertar: DEF +27 (+40%)"
+          ],
+          "efeitos": [
+            "MDEF +2.8",
+            "Esquiva +4.2"
+          ],
+          "atributos": {
+            "mdef": 2.8,
+            "flee": 4.2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 38,
+            "bonusRefino": 29,
+            "bonusDespertar": 27,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Archer",
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2390,
+        "aegis": "Improved_Tights",
+        "name": "Improved Tights",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 38,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 75,
+        "loc": "Armor",
+        "weight": 400,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Tights_",
+      "nome": "Malha",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Arqueiro",
+      "reqLv": 45,
+      "tipo": "Armor",
+      "descricao": "Vestimenta muito justa que facilita os movimentos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 27",
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +1"
+          ],
+          "atributos": {
+            "dex": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 27,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 27",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +1"
+          ],
+          "atributos": {
+            "dex": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 27,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 27",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +14 (+30%)"
+          ],
+          "efeitos": [
+            "DES +1.3"
+          ],
+          "atributos": {
+            "dex": 1.3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 27,
+            "bonusRefino": 20,
+            "bonusDespertar": 14,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Archer",
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2331,
+        "aegis": "Tights_",
+        "name": "Tights",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 27,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 45,
+        "loc": "Armor",
+        "weight": 500,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Cursed_Lyre",
+      "nome": "Mentiroso Maldito",
+      "raridade": "rare",
+      "subtipo": "Bow",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro",
+      "reqLv": 80,
+      "tipo": "Weapon · Bow",
+      "descricao": "Um arco amaldiçoado que matou um herói ancestral de uma nação oriental.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 125",
+            "[1]"
+          ],
+          "efeitos": [
+            "SOR -2"
+          ],
+          "atributos": {
+            "luk": -2
+          },
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 125",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +94"
+          ],
+          "efeitos": [
+            "SOR -2"
+          ],
+          "atributos": {
+            "luk": -2
+          },
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 94,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 125",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +94",
+            "★10 Despertar: ATK/MATK +110 (+50%)"
+          ],
+          "efeitos": [
+            "SOR -2"
+          ],
+          "atributos": {
+            "luk": -2
+          },
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 94,
+            "bonusDespertar": 110,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Archer",
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 1741,
+        "aegis": "Cursed_Lyre",
+        "name": "Cursed Lyre",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 125,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 80,
+        "loc": "Both_Hand",
+        "weight": 1250,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Lunatic_Brooch",
+      "nome": "Broche Lunático",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Arqueiro",
+      "reqLv": 65,
+      "tipo": "Armor",
+      "descricao": "Um broche prateado muito brilhante.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {}
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [],
+          "atributos": {}
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {}
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Archer",
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2718,
+        "aegis": "Lunatic_Brooch",
+        "name": "Lunatic Brooch",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 65,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Cursed_Star",
+      "nome": "Estrela Maldita",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Arqueiro",
+      "reqLv": 84,
+      "tipo": "Armor",
+      "descricao": "Um mecânico nascido sob uma maldição criou este colar para se proteger. Ele é encantado com vários feitiços mágicos para selar o poder da maldição.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "DES +2",
+            "SOR -1",
+            "MDEF +3"
+          ],
+          "atributos": {
+            "mdef": 3,
+            "dex": 2,
+            "luk": -1
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +2",
+            "SOR -1",
+            "MDEF +3"
+          ],
+          "atributos": {
+            "mdef": 3,
+            "dex": 2,
+            "luk": -1
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "DES +2.8",
+            "SOR -1",
+            "MDEF +4.2"
+          ],
+          "atributos": {
+            "mdef": 4.2,
+            "dex": 2.8,
+            "luk": -1
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Archer",
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2748,
+        "aegis": "Cursed_Star",
+        "name": "Cursed Star",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 84,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Thimble_Of_Archer",
+      "nome": "Luva de Puxada",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Arqueiro",
+      "reqLv": 65,
+      "tipo": "Armor",
+      "descricao": "Protetor de dedos para Arqueiros. Faz com que esticar a corda do arco seja mais fácil.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano à distância +3%"
+          ],
+          "atributos": {
+            "longAtk": 3
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Dano à distância +3%"
+          ],
+          "atributos": {
+            "longAtk": 3
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "Dano à distância +4.2%"
+          ],
+          "atributos": {
+            "longAtk": 4.2
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Archer",
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2619,
+        "aegis": "Thimble_Of_Archer",
+        "name": "Bow Thimble",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 65,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

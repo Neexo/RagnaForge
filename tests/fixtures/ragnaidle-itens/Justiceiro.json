@@ -1,0 +1,2285 @@
+{
+  "classe": "Justiceiro",
+  "total": 12,
+  "itens": [
+    {
+      "aegis": "Burning_Rose",
+      "nome": "Burning Rose",
+      "raridade": "epic",
+      "subtipo": "Gatling",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 120,
+      "tipo": "Weapon · Gatling",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 200",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano à distância +15%",
+            "✦ No +7: Dano de Fire Rain +30%"
+          ],
+          "atributos": {
+            "longAtk": 15
+          },
+          "basico": {
+            "atk": 200,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 200",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +150"
+          ],
+          "efeitos": [
+            "Dano à distância +15%",
+            "Dano de Fire Rain +30%",
+            "✦ Já incluso do refino +10: Dano de Fire Rain +30%"
+          ],
+          "atributos": {
+            "longAtk": 15,
+            "skillAtk": {
+              "RL_FIRE_RAIN": 30
+            }
+          },
+          "basico": {
+            "atk": 200,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 200",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +150",
+            "★10 Despertar: ATK/MATK +280 (+80%)"
+          ],
+          "efeitos": [
+            "Dano à distância +27%",
+            "Dano de Fire Rain +54%",
+            "✦ Já incluso do refino +10: Dano de Fire Rain +30%"
+          ],
+          "atributos": {
+            "longAtk": 27,
+            "skillAtk": {
+              "RL_FIRE_RAIN": 54
+            }
+          },
+          "basico": {
+            "atk": 200,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 280,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 28225,
+        "aegis": "Burning_Rose",
+        "name": "Burning Rose",
+        "type": "Weapon",
+        "subType": "Gatling",
+        "atk": 200,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 120,
+        "loc": "Both_Hand",
+        "weight": 2500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Wasteland_Outlaw",
+      "nome": "Desbravadora",
+      "raridade": "epic",
+      "subtipo": "Revolver",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 70,
+      "tipo": "Weapon · Revolver",
+      "descricao": "A alta precisão e rajadas rápidas fazem desta pistola uma arma especial. Ela foi feita em homenagem aos Justiceiros que exploram terrenos selvagens.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 68",
+            "[2]"
+          ],
+          "efeitos": [
+            "ASPD +7%"
+          ],
+          "atributos": {
+            "aspdPct": 7
+          },
+          "basico": {
+            "atk": 68,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 68",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +51"
+          ],
+          "efeitos": [
+            "ASPD +7%"
+          ],
+          "atributos": {
+            "aspdPct": 7
+          },
+          "basico": {
+            "atk": 68,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 51,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 68",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +51",
+            "★10 Despertar: ATK/MATK +95 (+80%)"
+          ],
+          "efeitos": [
+            "ASPD +12.6%"
+          ],
+          "atributos": {
+            "aspdPct": 12.6
+          },
+          "basico": {
+            "atk": 68,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 51,
+            "bonusDespertar": 95,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13107,
+        "aegis": "Wasteland_Outlaw",
+        "name": "Wasteland's Outlaw",
+        "type": "Weapon",
+        "subType": "Revolver",
+        "atk": 68,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Both_Hand",
+        "weight": 580,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Dust_Fire",
+      "nome": "Dustfire",
+      "raridade": "epic",
+      "subtipo": "Shotgun",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 120,
+      "tipo": "Weapon · Shotgun",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "✦ No +7: Dano de Shatter Storm +15%",
+            "✦ No +9: Dano de Tiro Neutralizante +15%"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano de Shatter Storm +15%",
+            "Dano de Tiro Neutralizante +15%",
+            "✦ Já incluso do refino +10: Dano de Shatter Storm +15%, Dano de Tiro Neutralizante +15%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "RL_S_STORM": 15,
+              "RL_BANISHING_BUSTER": 15
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +420 (+80%)"
+          ],
+          "efeitos": [
+            "Dano de Shatter Storm +27%",
+            "Dano de Tiro Neutralizante +27%",
+            "✦ Já incluso do refino +10: Dano de Shatter Storm +15%, Dano de Tiro Neutralizante +15%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "RL_S_STORM": 27,
+              "RL_BANISHING_BUSTER": 27
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 420,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 28224,
+        "aegis": "Dust_Fire",
+        "name": "Dustfire",
+        "type": "Weapon",
+        "subType": "Shotgun",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 120,
+        "loc": "Both_Hand",
+        "weight": 1300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Just_Finish",
+      "nome": "Finisher",
+      "raridade": "epic",
+      "subtipo": "Rifle",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 120,
+      "tipo": "Weapon · Rifle",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 200",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano à distância +15%",
+            "✦ No +7: Dano de Explosão Antimatéria +30%, Dano de Espiral Perfurante +30%"
+          ],
+          "atributos": {
+            "longAtk": 15
+          },
+          "basico": {
+            "atk": 200,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 200",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +150"
+          ],
+          "efeitos": [
+            "Dano à distância +15%",
+            "Dano de Explosão Antimatéria +30%",
+            "Dano de Espiral Perfurante +30%",
+            "✦ Já incluso do refino +10: Dano de Explosão Antimatéria +30%, Dano de Espiral Perfurante +30%"
+          ],
+          "atributos": {
+            "longAtk": 15,
+            "skillAtk": {
+              "RL_AM_BLAST": 30,
+              "RL_MASS_SPIRAL": 30
+            }
+          },
+          "basico": {
+            "atk": 200,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 200",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +150",
+            "★10 Despertar: ATK/MATK +280 (+80%)"
+          ],
+          "efeitos": [
+            "Dano à distância +27%",
+            "Dano de Explosão Antimatéria +54%",
+            "Dano de Espiral Perfurante +54%",
+            "✦ Já incluso do refino +10: Dano de Explosão Antimatéria +30%, Dano de Espiral Perfurante +30%"
+          ],
+          "atributos": {
+            "longAtk": 27,
+            "skillAtk": {
+              "RL_AM_BLAST": 54,
+              "RL_MASS_SPIRAL": 54
+            }
+          },
+          "basico": {
+            "atk": 200,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 280,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 28223,
+        "aegis": "Just_Finish",
+        "name": "Finisher",
+        "type": "Weapon",
+        "subType": "Rifle",
+        "atk": 200,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 120,
+        "loc": "Both_Hand",
+        "weight": 2000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Long_Barrel_",
+      "nome": "Rifle de Alcance",
+      "raridade": "epic",
+      "subtipo": "Rifle",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 70,
+      "tipo": "Weapon · Rifle",
+      "descricao": "Um rifle de precisão com um tambor alongado para melhorar a precisão.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +20",
+            "ASPD -3%",
+            "ao atacar: 2% de conjurar Tiro Rastreador nv 5"
+          ],
+          "atributos": {
+            "crit": 20,
+            "aspdPct": -3
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Crítico +20",
+            "ASPD -3%",
+            "ao atacar: 2% de conjurar Tiro Rastreador nv 5"
+          ],
+          "atributos": {
+            "crit": 20,
+            "aspdPct": -3
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +210 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +36",
+            "ASPD -3%",
+            "ao atacar: 2% de conjurar Tiro Rastreador nv 5"
+          ],
+          "atributos": {
+            "crit": 36,
+            "aspdPct": -3
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 210,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13164,
+        "aegis": "Long_Barrel_",
+        "name": "Long Barrel",
+        "type": "Weapon",
+        "subType": "Rifle",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Both_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Thunder_P_",
+      "nome": "Trovoada",
+      "raridade": "epic",
+      "subtipo": "Shotgun",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 70,
+      "tipo": "Weapon · Shotgun",
+      "descricao": "Uma espingarda serrada que atira rapidamente como uma pistola, ao custo de uma menor precisão.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]"
+          ],
+          "efeitos": [
+            "ASPD +20%"
+          ],
+          "atributos": {
+            "aspdPct": 20
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "ASPD +20%"
+          ],
+          "atributos": {
+            "aspdPct": 20
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +112 (+80%)"
+          ],
+          "efeitos": [
+            "ASPD +36%"
+          ],
+          "atributos": {
+            "aspdPct": 36
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 112,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13169,
+        "aegis": "Thunder_P_",
+        "name": "Thunder P",
+        "type": "Weapon",
+        "subType": "Shotgun",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Both_Hand",
+        "weight": 700,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "The_Cyclone_",
+      "nome": "Ciclone",
+      "raridade": "rare",
+      "subtipo": "Rifle",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 24,
+      "tipo": "Weapon · Rifle",
+      "descricao": "Um rifle de alto desempenho que dispara projéteis poderosos a longas distâncias.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "[2]"
+          ],
+          "efeitos": [
+            "Crítico +10"
+          ],
+          "atributos": {
+            "crit": 10
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +90"
+          ],
+          "efeitos": [
+            "Crítico +10"
+          ],
+          "atributos": {
+            "crit": 10
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +90",
+            "★10 Despertar: ATK/MATK +105 (+50%)"
+          ],
+          "efeitos": [
+            "Crítico +15"
+          ],
+          "atributos": {
+            "crit": 15
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 105,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13152,
+        "aegis": "The_Cyclone_",
+        "name": "Cyclone",
+        "type": "Weapon",
+        "subType": "Rifle",
+        "atk": 120,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 2,
+        "reqLv": 24,
+        "loc": "Both_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Dusk",
+      "nome": "Crepúsculo",
+      "raridade": "rare",
+      "subtipo": "Rifle",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 56,
+      "tipo": "Weapon · Rifle",
+      "descricao": "Um rifle avançado que dispara projéteis com maior poder explosivo. Assim como o crepúsculo representa o fim do dia, essa arma representa o fim de seus alvos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10"
+          ],
+          "atributos": {
+            "crit": 10
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Crítico +10"
+          ],
+          "atributos": {
+            "crit": 10
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +132 (+50%)"
+          ],
+          "efeitos": [
+            "Crítico +15"
+          ],
+          "atributos": {
+            "crit": 15
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 132,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13153,
+        "aegis": "Dusk",
+        "name": "Dusk",
+        "type": "Weapon",
+        "subType": "Rifle",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 2,
+        "reqLv": 56,
+        "loc": "Both_Hand",
+        "weight": 750,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Destroyer_",
+      "nome": "Destruidora",
+      "raridade": "rare",
+      "subtipo": "Grenade",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 52,
+      "tipo": "Weapon · Grenade",
+      "descricao": "Um Lança-Granadas de alto desempenho, modelo topo de linha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 220",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 220,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 220",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +165"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 220,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 220",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +165",
+            "★10 Despertar: ATK/MATK +193 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 220,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 193,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13161,
+        "aegis": "Destroyer_",
+        "name": "Destroyer",
+        "type": "Weapon",
+        "subType": "Grenade",
+        "atk": 220,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 2,
+        "reqLv": 52,
+        "loc": "Both_Hand",
+        "weight": 1200,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Gate_Keeper",
+      "nome": "Guardião da Passagem",
+      "raridade": "rare",
+      "subtipo": "Shotgun",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 55,
+      "tipo": "Weapon · Shotgun",
+      "descricao": "A espingarda mais poderosa disponível no momento, esta arma é conhecida como ''A melhor amiga de um Justiceiro\".",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 210"
+          ],
+          "efeitos": [
+            "ao atacar: 5% de conjurar Tiro Espalhado nv 6"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 210,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 210",
+            "✦ Refino +10: ATK/MATK +158"
+          ],
+          "efeitos": [
+            "ao atacar: 5% de conjurar Tiro Espalhado nv 6"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 210,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 210",
+            "✦ Refino +10: ATK/MATK +158",
+            "★10 Despertar: ATK/MATK +184 (+50%)"
+          ],
+          "efeitos": [
+            "ao atacar: 5% de conjurar Tiro Espalhado nv 6"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 210,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 158,
+            "bonusDespertar": 184,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13156,
+        "aegis": "Gate_Keeper",
+        "name": "Gate Keeper",
+        "type": "Weapon",
+        "subType": "Shotgun",
+        "atk": 210,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 2,
+        "reqLv": 55,
+        "loc": "Both_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Branch",
+      "nome": "Branch",
+      "raridade": "uncommon",
+      "subtipo": "Rifle",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 1,
+      "tipo": "Weapon · Rifle",
+      "descricao": "Uma arma de fogo equipada com um cano longo que aumenta seu alcance e a precisão de seus disparos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 50",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 50,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 50",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +38"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 50,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 38,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "ATK 50",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +38",
+            "★10 Despertar: ATK/MATK +35 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 50,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 38,
+            "bonusDespertar": 35,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13150,
+        "aegis": "Branch",
+        "name": "Branch",
+        "type": "Weapon",
+        "subType": "Rifle",
+        "atk": 50,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 1,
+        "reqLv": 1,
+        "loc": "Both_Hand",
+        "weight": 500,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Six_Shooter",
+      "nome": "Pistola de Seis Tiros",
+      "raridade": "common",
+      "subtipo": "Revolver",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Justiceiro",
+      "reqLv": 1,
+      "tipo": "Weapon · Revolver",
+      "descricao": "Uma pistola de seis tiros que é a arma mais básica de um Justiceiro.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +30"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 30,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "ATK 30",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +30",
+            "★10 Despertar: ATK/MATK +18 (+30%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 30,
+            "bonusDespertar": 18,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13100,
+        "aegis": "Six_Shooter",
+        "name": "Six Shooter",
+        "type": "Weapon",
+        "subType": "Revolver",
+        "atk": 30,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 1,
+        "reqLv": 1,
+        "loc": "Both_Hand",
+        "weight": 400,
+        "rarity": "common"
+      }
+    }
+  ]
+}

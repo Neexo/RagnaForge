@@ -1,0 +1,206 @@
+# Guia do RagnaForge
+
+Como usar cada parte do aplicativo, como o gerador funciona, o que foi validado contra o simulador oficial e como atualizar os dados. Visão técnica completa e resultados dos testes: [`RAGNAFORGE_OVERVIEW.md`](RAGNAFORGE_OVERVIEW.md).
+
+## Como usar
+
+1. **Forja da build** (esquerda): classe, gênero, nível, objetivo e, se quiser, habilidades desejadas por slot,
+   raridade máxima dos equipamentos (até lendários / até míticos) e das cartas (sem / épicas / lendárias / míticas), refino e despertar máximos e prioridade de movimento. Opções avançadas: arquétipo, busca rápida,
+   comidas de guerra, Ascensão e companheiro (homúnculo, espírito, torreta).
+2. **Gerar Build**: preenche tudo — 10 slots, cartas, refino, despertar, marcos ★3/★6/★9, atributos, arquétipo, Core,
+   Support, Passivas, níveis e pré-requisitos — e mostra um resumo derivado dos números reais do resultado.
+3. **Personagem e build** (centro): o personagem desenhado com os sprites originais, equipamentos ao redor, atributos,
+   arquétipo e barra de habilidades. Clique num slot para trocar/ajustar a peça; clique numa habilidade para trocá-la.
+   A árvore completa abre em “Árvore de habilidades”.
+4. **Cadeado** (🔒) em peças, cartas, habilidades, atributos e arquétipo: ao gerar de novo, o que está travado fica.
+5. **Resultado** (direita): o indicador principal muda com o objetivo (DPS estimado, potência de buff, cura por
+   segundo ou vida efetiva contra dano físico), com os destaques do objetivo logo abaixo; DPS por habilidade e a ficha
+   completa continuam lá.
+6. Topo: desfazer/refazer, copiar link, importar, exportar (JSON ou imagem PNG), salvar/carregar, comparar builds,
+   party e limpar.
+
+### Comparar peças e cartas
+
+No seletor de um slot, passar o mouse numa peça mostra um resumo da troca; clicar abre a comparação completa
+(a peça só é equipada quando você confirma). A troca é simulada na **build inteira** pelo motor, nas mesmas
+condições: mesmo refino e despertar (dentro dos limites da forja), cartas e marcos mantidos quando compatíveis, e
+avisos quando não dá (encaixes a menos, carta que não cabe, marco sem equivalente, arma de duas mãos). Verde é
+melhora, vermelho é perda; taxas (crítico, recarga, penetração, redução) aparecem em pontos percentuais.
+
+**Melhores alternativas** lista as peças do slot ordenadas pela **mesma nota do objetivo usada pelo gerador**, com a
+peça atual = 100% (desempenho relativo = e^(diferença de nota); no objetivo DPS isso é a razão de DPS). Dá para filtrar
+por raridade (ou "sem míticas") e equipar direto da lista; nada mais da build muda. **Comparar cartas** faz o mesmo
+para cada encaixe, respeitando a raridade máxima de cartas.
+
+### Prioridade de aprimoramento, habilidades e análise
+
+- **Aprimoramentos** (no palco do personagem): ranking de refino e despertar (próximo nível, próximo marco ou máximo)
+  pela eficiência para o objetivo, com simulação acumulada e aplicação só com confirmação.
+- **Seletor de habilidade**: compara a troca com os pontos de habilidade reais do jogo e mostra as 5 melhores
+  alternativas; **Ordem das Core** compara as 6 ordens (100/70/40%).
+- **Analisar build**: problemas, oportunidades (acima de um limiar) e pontos positivos, com correções que só valem
+  depois de confirmar. A janela da party tem a mesma análise para a composição.
+- "Eficiência para o objetivo" é a nota composta do gerador; DPS, HP, cura etc. aparecem separados.
+
+### Comparar builds
+
+Duas builds lado a lado (atual, referência capturada, salva no navegador, link ou JSON), avaliadas com o mesmo alvo e
+o mesmo objetivo (escolhível). Mostra quem vence em cada indicador, as peças/atributos/habilidades diferentes e
+permite trocar a ordem ou aplicar uma delas (com confirmação).
+
+### Desfazer e refazer
+
+Ctrl+Z desfaz; Ctrl+Y ou Ctrl+Shift+Z refazem (fora de campos de texto). Guarda até 30 estados: peças, cartas,
+atributos, habilidades, arquétipo, refino, despertar, marcos, cadeados, gerações, importações e limpeza. Uma geração
+inteira é uma única alteração; mudanças só de aparência não entram.
+
+### Exportar imagem
+
+Em **Exportar → Imagem PNG**: versão resumida (personagem, equipamentos, atributos, arquétipo, habilidades e
+indicadores) ou completa (mais cartas, marcos, ficha e DPS por habilidade), 1600 px de largura, desenhada num canvas
+depois de carregar logo, ícones e sprites. Tem prévia antes de salvar; nada sai do navegador.
+
+### Party
+
+**Party** monta até 3 heróis (o jogo permite 3; o nó "Legião" da Ascensão libera o 4º). O objetivo da party é sempre o DPS da equipe (sem escolha). Cada vaga pode ser automática ou ter classe, função
+(DPS, Suporte, Cura, Tanque, Híbrido), nível e habilidade principal; o 1º herói pode ser a build atual (mantida ou
+otimizada junto). O gerador:
+
+1. lê na árvore real de cada classe quais funções fazem sentido (no automático: DPS para todas e Suporte para quem tem 2+ buffs de grupo; Cura, Tanque e Híbrido só escolhendo à mão);
+2. gera uma build por classe/função candidata, em paralelo (vários Web Workers, com progresso e cancelar);
+3. avalia as combinações de classes diferentes **em conjunto**, com os buffs que cada herói recebe dos outros;
+4. refaz quem causa dano já contando os buffs da equipe e fica com a versão melhor;
+5. **especializa os suportes para o DPS principal**: a nota de cada suporte passa a ser o DPS que o principal
+   realmente tem com os buffs (calculado pelo motor, então dano físico/mágico, dano por HP, elemento, crítico,
+   penetração e tetos entram sozinhos, sem configuração fixa por classe). Com dois suportes, cada um é refeito já com
+   o outro presente (duas voltas), então o segundo complementa o primeiro. Buffs só do próprio suporte e atributos
+   que já estão no teto não rendem nada para o principal e saem naturalmente; o dano do próprio suporte só desempata.
+
+**Simulação ao vivo** (aba na janela da party): escolha o herói analisado e o alvo; ligue/desligue cada herói como
+fonte de buffs (ele continua na party) e cada buff. Mostra DPS sem buffs externos (os próprios continuam), com cada
+suporte, com todos, ganho e multiplicador, antes/depois de HP, vida efetiva, atributos, velocidade, recarga, crítico e
+penetração, cura recebida, e o DPS individual de cada herói e o total da equipe. Cada buff mostra ícone, quem lança,
+quem recebe, efeito com a potência, duração, recarga, tempo ativo, regra de acúmulo e a contribuição marginal (quanto
+o DPS cai sem ele; não somam entre si porque os efeitos se multiplicam). "Desempenho máximo" é o motor (buffs sempre
+ativos, como no oficial); "médio" é estimativa (cada buff ligado duração ÷ recarga do tempo, de forma independente).
+**Abrir no simulador** vincula o herói: cada mudança feita nele (peças, cartas, atributos, habilidades, refino…)
+atualiza a party na hora, sem gerar de novo. Regra do motor que aparece aqui: HP de buff de aliado não entra no dano
+baseado em HP (só o buff de HP próprio entra), então a Lauda de um Arch Bishop não aumenta o Sopro do Dragão.
+
+Regras do motor do jogo usadas: buff de Support com scope "party" chega em todos e scope "self" só no próprio herói;
+"requer_na_party" (ex.: Fusão do Star Gladiator precisa da Estrela do Soul Linker em outro herói); cada herói aplica
+a própria potência de buff, uma vez; buffs de heróis diferentes somam (o motor do jogo não descarta repetidos); cura
+aliada só conta com party. Heróis podem ser travados para gerar de novo sem mudá-los, abertos no simulador
+(com confirmação), exportados (JSON, link no formato de "mesa" do oficial com várias builds, PNG) e salvos.
+
+## O gerador automático
+
+Busca local sobre o motor validado (não é IA nem otimização global; o resultado é “a melhor combinação encontrada”). Detalhes, critérios e o benchmark estão em [`RAGNAFORGE_OVERVIEW.md`](RAGNAFORGE_OVERVIEW.md):
+
+1. aprende todas as habilidades da fase para poder escolher; fixa as escolhidas à mão e as travadas;
+2. rascunho de atributos → equipamentos de cada slot (com cartas e marcos) avaliados na build inteira;
+3. **rodadas conjuntas**: Core (permutações da rotação inteira, pela nota do objetivo), Support e Passivas
+   (combinações) → atributos (várias sementes, porque o arquétipo só vale com o mínimo distribuído) → equipamentos;
+   repete enquanto melhora;
+4. testa as melhores **rotações alternativas**, cada uma com equipamento e atributos próprios;
+5. enxuga os níveis de habilidade para caber nos pontos do jogo **sem tirar nada do loadout** (mínimo Nv 1).
+
+Cada objetivo usa uma pontuação diferente (ver `score()` em `src/engine/optimizer.ts`): **DPS** (dano contra o
+alvo escolhido), **Suporte** (potência e tempo ativo dos buffs de grupo), **Cura** (cura/s estimada) e **Tanque**
+(vida efetiva física e mágica, redução e reflexão).
+
+## Como os números são calculados
+
+O motor (`src/engine/calculator.ts`) é um **porte** do motor de combate que o próprio simulador oficial usa
+(ficha `Ne`, ficha de combate `D0`, dano `Ve`, rotação `H1`/`j6s`, arquétipos, loadout `K`, regras de equipamento).
+Cada função traz no comentário o nome minificado da original.
+
+| Validação | Como | Resultado |
+|---|---|---|
+| Refino, despertar e bônus de **todos os 1070 equipamentos** (+0, +10, +10★10) e das 118 cartas | dados raspados do simulador (`tests/fixtures/ragnaidle-itens/`) | idênticos |
+| HP, SP, ATK, MATK, DEF, MDEF, Acerto, Esquiva, Crítico, intervalo, **DPS**, dano por golpe e arquétipo | 14 builds abertas no simulador oficial (`tests/fixtures/official-builds.json`) e 24 builds × 3 alvos (`official-builds-extra*.json`) | idênticos nas 86 comparações |
+| DPS de cada herói em party ("com o grupo" e "sozinho") | 6 composições no modo grupo do oficial (`tests/fixtures/official-party.json`) | idênticos nos 15 heróis |
+| Link gerado pelo RagnaForge aberto no oficial | conferido no navegador | mesma Vida e ATK |
+| Gerador: Core/Support/Passivas completos, pré-requisitos, pontos de habilidade, cadeados, limites | `tests/optimizer.test.ts` | ok |
+
+### O que **não** é fórmula do jogo (marcado “est.” na interface)
+
+- **Pontuação dos objetivos** do gerador (pesos entre dano, vida efetiva, sustentação e velocidade) e, por
+  consequência, o "desempenho relativo" das alternativas.
+- **Party**: a nota da equipe (DPS somado, com um pequeno peso de sobrevivência e SP) e a sobrevivência (vida efetiva do herói mais frágil + 10 s da cura da
+  equipe). O simulador oficial não mostra DPS de party, então os totais da equipe não foram conferidos nele.
+- **Cura/s** (`estimates.ts`): % das Core de cura × MATK × potência de buff ÷ recarga efetiva, mais as curas de buff
+  que o motor aplica. O motor exposto no simulador oficial não calcula cura por segundo.
+- **Nível escolhível**: o oficial usa sempre o nível máximo da fase; os pontos de atributo seguem as regras de
+  evolução do jogo. **Pontos de habilidade**: o oficial deixa livres; o RagnaForge respeita o total do jogo.
+- Pet não entra na conta (igual ao oficial).
+
+## Recursos visuais
+
+Tudo fica local em `public/assets/` (nenhuma requisição externa durante o uso) e só é baixado sob demanda — use
+apenas com autorização dos desenvolvedores:
+
+```bash
+npm run extract -- --icons     # ícones de itens, cartas, habilidades, comidas e ícones de interface do jogo
+npm run extract -- --sprites   # sprites do personagem: corpos, cabeças, chapéus, armas e escudos (~97 MB)
+```
+
+Os downloads só buscam o que ainda não existe. O que foi investigado:
+
+| Recurso | Situação |
+|---|---|
+| Ícones de equipamentos | 953 de 1070; os 117 restantes **não têm ícone no jogo** (o oficial também mostra as iniciais) |
+| Ícones de habilidades | **371 de 371** — o jogo usa o id “legado” da skill (ex.: `SW_BASH` → `SM_BASH`) antes do próprio id |
+| Cartas | o jogo usa uma imagem genérica para todas |
+| Comidas de guerra | 12 de 12 |
+| Ícones de interface | 94 ícones em pixel art do jogo (`/icons/ui`), usados nos botões, objetivos e arquétipos |
+| Sprites do personagem | PNG + JSON de quadros, compostos em canvas como no jogo: chapéus de trás → corpo → arma → escudo → cabeça (âncora do corpo) → chapéus da frente; 8 direções, cabelo e cor |
+| Chapéus | 243 visuais; os chapéus lendários/míticos (“Cobica/Virtude”) **não têm sprite no jogo** |
+| Capas | **nenhuma** capa do pool tem sprite no jogo |
+| Arquétipos | o jogo **não tem ícones próprios** (a wiki usa texto); o RagnaForge usa ícones de interface do jogo (caveira = Letalidade, escudo = Guardião etc.) |
+| Cenários | o jogo só tem chão de mapa visto de cima (`/ground`, `/minimaps`) e ilustrações de NPC (`/cutins`) — nenhum cenário de fundo; o fundo do RagnaForge é uma silhueta de montanhas e castelo desenhada em SVG |
+
+## Atualizar os dados do jogo
+
+```bash
+npm run extract              # baixa o simulador oficial atual e regenera public/data
+npm run extract -- --offline # reaproveita os bundles já baixados em .cache/official
+npm test                     # confira se tudo continua batendo
+```
+
+O extrator (`scripts/extract-gamedata.mjs`) **não executa** o JavaScript do site: lê o bundle como texto, monta a
+árvore sintática (acorn) e converte só os literais em JSON; as montagens que o jogo faz ao carregar estão
+reescritas no script. Os nomes minificados mudam a cada versão do site; o script tenta relocalizar cada tabela pela
+forma dos dados e, se não conseguir, avisa qual nome atualizar em `NAMES`. Depois de uma versão nova do site, vale
+recapturar `tests/fixtures/official-builds.json` abrindo os links no simulador oficial.
+
+## Testes de interface
+
+`npm run test:e2e` roda todos os roteiros abaixo automaticamente: usa o app em :5173 (ou inicia o Vite), abre uma instância **de teste** do navegador (nunca o seu), salva log e captura em `test-results/` quando algo falha e encerra só o que ele mesmo iniciou. `tests/e2e/desempenho.js` mede Long Tasks, tempo e memória (fora do `test:e2e`). O workflow `.github/workflows/tests.yml` roda unitários e navegador em CI, sem deploy; a captura no site oficial não roda lá.
+
+Manualmente, com o app rodando:
+
+```bash
+npx playwright cli open about:blank
+npx playwright cli --raw run-code --filename=tests/e2e/gerar-builds.js           # 10 gerações pela tela
+npx playwright cli --raw run-code --filename=tests/e2e/travas-e-persistencia.js  # cadeados, limites, recarregar, importar/exportar
+npx playwright cli --raw run-code --filename=tests/e2e/novas-funcoes.js          # indicadores, comparações, alternativas, desfazer, PNG
+npx playwright cli --raw run-code --filename=tests/e2e/party.js                  # party: gerar, travar, PNG, salvar, abrir no simulador
+npx playwright cli --raw run-code --filename=tests/e2e/party-sim.js              # simulação ao vivo, interruptores, edição vinculada
+npx playwright cli --raw run-code --filename=tests/e2e/avancado.js               # aprimoramentos, habilidades, análise, Sobre, histórico da party
+```
+
+## Estrutura do código
+
+```text
+public/data/          dados do jogo (gerados pelo extrator)
+public/assets/        ícones, sprites e fundo usados pelo app
+public/brand/         logo e ícones do RagnaForge usados pelo app
+assets/originais/     arte original da logo, ícone e fundo (não é servida) e referências visuais
+scripts/              extrator, versão dos dados, nomes de autoconjuração, captura no oficial, testes de navegador, benchmark
+src/engine/           data, rules, calculator (motor), build, optimizer (gerador), compare, upgrades, diagnose, party, partySim, pool (workers), estimates, sprites, worker
+src/components/       ForgePanel, CharacterPanel, SlotEditor, Character (sprites), ResultPanel, CompareModal, PartyModal, UpgradeModal, DiagnoseModal, common
+src/utils/            link/JSON/LocalStorage (share.ts), textos (format.ts), histórico (history.ts) e imagem PNG (exportImage.ts)
+tests/                testes (vitest); fixtures/ com as referências do oficial e os itens raspados (ragnaidle-itens/); e2e/ roteiros de navegador; perf/ benchmark
+docs/                 documentação e capturas de tela
+```

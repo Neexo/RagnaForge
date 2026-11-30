@@ -1,0 +1,1336 @@
+{
+  "classe": "Linha Taekwon",
+  "total": 8,
+  "itens": [
+    {
+      "aegis": "Viva_Adul_Hat_SJ1",
+      "nome": "Elmo da Fé do Imperador",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Linha Taekwon",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +4",
+            "Crítico +8",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ No +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "str": 4,
+            "crit": 8,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +4",
+            "Crítico +10",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ Já incluso do refino +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "str": 4,
+            "crit": 10,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +26 (+80%)"
+          ],
+          "efeitos": [
+            "FOR +7.2",
+            "Crítico +18",
+            "Maestria de Combo +30.6% · alimenta Combo",
+            "✦ Já incluso do refino +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "str": 7.2,
+            "crit": 18,
+            "comboMastery": 30.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 26,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Taekwon"
+      },
+      "jobsOriginais": [
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 400241,
+        "aegis": "Viva_Adul_Hat_SJ1",
+        "name": "Elmo da Fé do Imperador",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Head_Top",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "S_Circlet_Of_Time_SP",
+      "nome": "Tiara do Tempo das Almas",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Linha Taekwon",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +4",
+            "Crítico +8",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ No +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "int": 4,
+            "maxSpPct": 0,
+            "elemMastery": 17,
+            "crit": 8,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "INT +4",
+            "Crítico +10",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "int": 4,
+            "maxSpPct": 0,
+            "elemMastery": 17,
+            "crit": 10,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +26 (+80%)"
+          ],
+          "efeitos": [
+            "INT +7.2",
+            "Crítico +18",
+            "Ignora 5.4% de MDEF (golpe mágico)",
+            "Maestria Elemental +30.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Crítico +2",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "int": 7.2,
+            "maxSpPct": 0,
+            "elemMastery": 30.6,
+            "crit": 18,
+            "mdefPierce": 5.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 26,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Taekwon"
+      },
+      "jobsOriginais": [
+        "SoulLinker"
+      ],
+      "dadosItem": {
+        "id": 19487,
+        "aegis": "S_Circlet_Of_Time_SP",
+        "name": "Tiara do Tempo das Almas",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Head_Top",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Grace_Swhoo_Robe_Cobica",
+      "nome": "Manto Eswhoo da Graça",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Taekwon",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +6",
+            "MATK +15%",
+            "Recarga -10%",
+            "Maestria Elemental +26% · alimenta Elemental",
+            "✦ No +5: MATK +5%",
+            "✦ No +20 (máximo): MATK +20% no total"
+          ],
+          "atributos": {
+            "matkPct": 15,
+            "int": 6,
+            "cdr": 10,
+            "elemMastery": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105"
+          ],
+          "efeitos": [
+            "INT +6",
+            "MATK +25%",
+            "Recarga -10%",
+            "Maestria Elemental +26% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +10%",
+            "✦ No +15: MATK +5%",
+            "✦ No +20: MATK +5%"
+          ],
+          "atributos": {
+            "matkPct": 25,
+            "int": 6,
+            "cdr": 10,
+            "elemMastery": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105",
+            "★10 Despertar: DEF +294 (+120%)"
+          ],
+          "efeitos": [
+            "INT +13.2",
+            "MATK +55%",
+            "Recarga -22%",
+            "Maestria Elemental +57.2% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +10%",
+            "✦ No +15: MATK +5%",
+            "✦ No +20: MATK +5%"
+          ],
+          "atributos": {
+            "matkPct": 55,
+            "int": 13.2,
+            "cdr": 22,
+            "elemMastery": 57.2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 294,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Taekwon"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 450118,
+        "aegis": "Grace_Swhoo_Robe_Cobica",
+        "name": "Manto Eswhoo da Graça",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 140,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Armor",
+        "weight": 0,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Imperial_Swhoo_Robe",
+      "nome": "Manto Imperial Eswhoo",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Taekwon",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +4",
+            "MATK +5%",
+            "MDEF +6",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ No +10: MATK +1%",
+            "✦ No +15: MATK +1%",
+            "✦ No +20: MATK +1%"
+          ],
+          "atributos": {
+            "int": 4,
+            "mdef": 6,
+            "matkPct": 5,
+            "elemMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75"
+          ],
+          "efeitos": [
+            "INT +4",
+            "MATK +6%",
+            "MDEF +6",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +1%",
+            "✦ No +15: MATK +1%",
+            "✦ No +20: MATK +1%"
+          ],
+          "atributos": {
+            "int": 4,
+            "mdef": 6,
+            "matkPct": 6,
+            "elemMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75",
+            "★10 Despertar: DEF +140 (+80%)"
+          ],
+          "efeitos": [
+            "INT +7.2",
+            "MATK +10.8%",
+            "MDEF +10.8",
+            "Maestria Elemental +30.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +1%",
+            "✦ No +15: MATK +1%",
+            "✦ No +20: MATK +1%"
+          ],
+          "atributos": {
+            "int": 7.2,
+            "mdef": 10.8,
+            "matkPct": 10.8,
+            "elemMastery": 30.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 140,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Taekwon"
+      },
+      "jobsOriginais": [
+        "SoulLinker"
+      ],
+      "dadosItem": {
+        "id": 450084,
+        "aegis": "Imperial_Swhoo_Robe",
+        "name": "Manto Imperial Eswhoo",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 100,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Imperial_Sun_Suit",
+      "nome": "Traje Imperial do Sol",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Taekwon",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +4",
+            "Esquiva +10",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ No +10: Esquiva +3",
+            "✦ No +15: Esquiva +1",
+            "✦ No +20: Esquiva +1"
+          ],
+          "atributos": {
+            "str": 4,
+            "flee": 10,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75"
+          ],
+          "efeitos": [
+            "FOR +4",
+            "Esquiva +13",
+            "Maestria de Combo +17% · alimenta Combo",
+            "✦ Já incluso do refino +10: Esquiva +3",
+            "✦ No +15: Esquiva +1",
+            "✦ No +20: Esquiva +1"
+          ],
+          "atributos": {
+            "str": 4,
+            "flee": 13,
+            "comboMastery": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75",
+            "★10 Despertar: DEF +140 (+80%)"
+          ],
+          "efeitos": [
+            "FOR +7.2",
+            "Esquiva +23.4",
+            "Maestria de Combo +30.6% · alimenta Combo",
+            "✦ Já incluso do refino +10: Esquiva +3",
+            "✦ No +15: Esquiva +1",
+            "✦ No +20: Esquiva +1"
+          ],
+          "atributos": {
+            "str": 7.2,
+            "flee": 23.4,
+            "comboMastery": 30.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 140,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Taekwon"
+      },
+      "jobsOriginais": [
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 450080,
+        "aegis": "Imperial_Sun_Suit",
+        "name": "Traje Imperial do Sol",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 100,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "FateSin_Boots_SOA",
+      "nome": "Botas do Asceta das Almas",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Linha Taekwon",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ No +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "maxSpPct": 0,
+            "elemMastery": 17,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "MDEF +8",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 8,
+            "maxSpPct": 0,
+            "elemMastery": 17,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "MDEF +14.4",
+            "Ignora 5.4% de MDEF (golpe mágico)",
+            "Maestria Elemental +30.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 14.4,
+            "maxSpPct": 0,
+            "elemMastery": 30.6,
+            "mdefPierce": 5.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Taekwon"
+      },
+      "jobsOriginais": [
+        "SoulLinker"
+      ],
+      "dadosItem": {
+        "id": 470209,
+        "aegis": "FateSin_Boots_SOA",
+        "name": "Botas do Asceta das Almas",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Shoes",
+        "weight": 600,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "FateSin_Boots_SKE",
+      "nome": "Botas do Imperador Celeste",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Linha Taekwon",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "Maestria de Combo +22% · alimenta Combo",
+            "✦ No +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "comboMastery": 22
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "MDEF +8",
+            "Maestria de Combo +22% · alimenta Combo",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 8,
+            "comboMastery": 22
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "MDEF +14.4",
+            "Maestria de Combo +39.6% · alimenta Combo",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1"
+          ],
+          "atributos": {
+            "mdef": 14.4,
+            "comboMastery": 39.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Taekwon"
+      },
+      "jobsOriginais": [
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 470215,
+        "aegis": "FateSin_Boots_SKE",
+        "name": "Botas do Imperador Celeste",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Shoes",
+        "weight": 600,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Unknown_Hero_Ring_TK_Cobica",
+      "nome": "Anel do Herói Desconhecido",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Taekwon",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +6",
+            "ATK +12%",
+            "Dano corpo-a-corpo +15%",
+            "Maestria de Combo +26% · alimenta Combo",
+            "✦ No +5: ATK +3%",
+            "✦ No +20 (máximo): ATK +12% no total"
+          ],
+          "atributos": {
+            "str": 6,
+            "atkPct": 12,
+            "shortAtk": 15,
+            "comboMastery": 26
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +6",
+            "ATK +18%",
+            "Dano corpo-a-corpo +15%",
+            "Maestria de Combo +26% · alimenta Combo",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "str": 6,
+            "atkPct": 18,
+            "shortAtk": 15,
+            "comboMastery": 26
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +24 (+120%)"
+          ],
+          "efeitos": [
+            "FOR +13.2",
+            "ATK +39.6%",
+            "Dano corpo-a-corpo +33%",
+            "Maestria de Combo +57.2% · alimenta Combo",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "str": 13.2,
+            "atkPct": 39.6,
+            "shortAtk": 33,
+            "comboMastery": 57.2
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Taekwon"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 490469,
+        "aegis": "Unknown_Hero_Ring_TK_Cobica",
+        "name": "Anel do Herói Desconhecido",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "legendary"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1363 @@
+{
+  "classe": "★ Exclusivo: Shadow Chaser",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Ep172_1h_Dagger2_Cobica",
+      "nome": "Presas da Gula",
+      "raridade": "mythic",
+      "subtipo": "Dagger",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Shadow Chaser",
+      "reqLv": 150,
+      "tipo": "Weapon · Dagger",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "AGI +10",
+            "Dano corpo-a-corpo +30%",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Ignora 25% de DEF e MDEF",
+            "Dano vs Pequeno +38%",
+            "Dano vs Médio +38%",
+            "Dano vs Grande +38%",
+            "Dano de Ofensiva Fatal +70%",
+            "✦ No +5: Dano crítico +9% · alimenta Letalidade, Dano de Ofensiva Fatal +20%",
+            "✦ No +20 (máximo): Dano crítico +35% · alimenta Letalidade, Dano de Ofensiva Fatal +160% no total"
+          ],
+          "atributos": {
+            "agi": 10,
+            "critDmg": 45,
+            "shortAtk": 30,
+            "defPierce": 25,
+            "size": {
+              "SMALL": 38,
+              "MEDIUM": 38,
+              "LARGE": 38
+            },
+            "skillAtk": {
+              "SC_FATALMENACE": 70
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.404,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "Piso da arma mítica (+10): ATK/MATK +212 (+40%)"
+          ],
+          "efeitos": [
+            "AGI +14",
+            "Dano corpo-a-corpo +42.1%",
+            "Dano crítico +88.5% · alimenta Letalidade",
+            "Ignora 35.1% de DEF e MDEF",
+            "Dano vs Pequeno +53.3%",
+            "Dano vs Médio +53.3%",
+            "Dano vs Grande +53.3%",
+            "Dano de Ofensiva Fatal +154.3%",
+            "✦ Já incluso do refino +10: Dano crítico +18% · alimenta Letalidade, Dano de Ofensiva Fatal +40%",
+            "✦ No +15: Dano crítico +8% · alimenta Letalidade, Dano de Ofensiva Fatal +40%",
+            "✦ No +20: Dano crítico +9% · alimenta Letalidade, Dano de Ofensiva Fatal +80%"
+          ],
+          "atributos": {
+            "agi": 14,
+            "critDmg": 88.5,
+            "shortAtk": 42.1,
+            "defPierce": 35.1,
+            "size": {
+              "SMALL": 53.3,
+              "MEDIUM": 53.3,
+              "LARGE": 53.3
+            },
+            "skillAtk": {
+              "SC_FATALMENACE": 154.3
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 212,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar + piso do refino: ATK/MATK +945 (+180%)"
+          ],
+          "efeitos": [
+            "AGI +28",
+            "Dano corpo-a-corpo +84%",
+            "Dano crítico +176.4% · alimenta Letalidade",
+            "Ignora 70% de DEF e MDEF",
+            "Dano vs Pequeno +106.4%",
+            "Dano vs Médio +106.4%",
+            "Dano vs Grande +106.4%",
+            "Dano de Ofensiva Fatal +308%",
+            "✦ Já incluso do refino +10: Dano crítico +18% · alimenta Letalidade, Dano de Ofensiva Fatal +40%",
+            "✦ No +15: Dano crítico +8% · alimenta Letalidade, Dano de Ofensiva Fatal +40%",
+            "✦ No +20: Dano crítico +9% · alimenta Letalidade, Dano de Ofensiva Fatal +80%"
+          ],
+          "atributos": {
+            "agi": 28,
+            "critDmg": 176.4,
+            "shortAtk": 84,
+            "defPierce": 70,
+            "size": {
+              "SMALL": 106.4,
+              "MEDIUM": 106.4,
+              "LARGE": 106.4
+            },
+            "skillAtk": {
+              "SC_FATALMENACE": 308
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 945,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Shadow Chaser",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 510009,
+        "aegis": "Ep172_1h_Dagger2_Cobica",
+        "name": "Presas da Gula",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Black_Wing_Cobica",
+      "nome": "Asa Negra",
+      "raridade": "legendary",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Shadow Chaser",
+      "reqLv": 130,
+      "tipo": "Weapon · Bow",
+      "descricao": "Uma adaga serrilhada forjada na Guilda dos Arruaceiros.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "ATK +20%",
+            "Dano crítico +32% · alimenta Letalidade",
+            "Dano de Disparo Triplo +35%",
+            "✦ No +5: Dano de Disparo Triplo +15%",
+            "✦ No +20 (máximo): Dano de Disparo Triplo +60% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SC_TRIANGLESHOT": 35
+            },
+            "atkPct": 20,
+            "critDmg": 32
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "ATK +20%",
+            "Dano crítico +32% · alimenta Letalidade",
+            "Dano de Disparo Triplo +65%",
+            "✦ Já incluso do refino +10: Dano de Disparo Triplo +30%",
+            "✦ No +15: Dano de Disparo Triplo +15%",
+            "✦ No +20: Dano de Disparo Triplo +15%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SC_TRIANGLESHOT": 65
+            },
+            "atkPct": 20,
+            "critDmg": 32
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "ATK +44%",
+            "Dano crítico +70.4% · alimenta Letalidade",
+            "Dano de Disparo Triplo +143%",
+            "✦ Já incluso do refino +10: Dano de Disparo Triplo +30%",
+            "✦ No +15: Dano de Disparo Triplo +15%",
+            "✦ No +20: Dano de Disparo Triplo +15%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "SC_TRIANGLESHOT": 143
+            },
+            "atkPct": 44,
+            "critDmg": 70.4
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Shadow Chaser",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 13061,
+        "aegis": "Black_Wing_Cobica",
+        "name": "Asa Negra",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 600,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "FaceWormQueen_Leg_Cobica",
+      "nome": "Presa da Rainha",
+      "raridade": "legendary",
+      "subtipo": "Dagger",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Shadow Chaser",
+      "reqLv": 130,
+      "tipo": "Weapon · Dagger",
+      "descricao": "Uma pata afiada que foi arrancada da Rainha dos Vermes com Rosto.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 120",
+            "[2]"
+          ],
+          "efeitos": [
+            "Crítico +15",
+            "Dano crítico +42% · alimenta Letalidade",
+            "Dano de Lâminas de Loki +55%",
+            "✦ No +5: Dano crítico +6% · alimenta Letalidade, Dano de Lâminas de Loki +30%",
+            "✦ No +20 (máximo): Dano crítico +25% · alimenta Letalidade, Dano de Lâminas de Loki +120% no total"
+          ],
+          "atributos": {
+            "crit": 15,
+            "critDmg": 42,
+            "skillAtk": {
+              "GC_ROLLINGCUTTER": 55
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 120,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +270"
+          ],
+          "efeitos": [
+            "Crítico +15",
+            "Dano crítico +54% · alimenta Letalidade",
+            "Dano de Lâminas de Loki +115%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Dano de Lâminas de Loki +60%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Dano de Lâminas de Loki +30%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Dano de Lâminas de Loki +30%"
+          ],
+          "atributos": {
+            "crit": 15,
+            "critDmg": 54,
+            "skillAtk": {
+              "GC_ROLLINGCUTTER": 115
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 120,
+            "def": 0,
+            "bonusRefino": 270,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "MATK 120",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +270",
+            "★10 Despertar: ATK/MATK +756 (+120%)"
+          ],
+          "efeitos": [
+            "Crítico +33",
+            "Dano crítico +118.8% · alimenta Letalidade",
+            "Dano de Lâminas de Loki +253%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Dano de Lâminas de Loki +60%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Dano de Lâminas de Loki +30%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Dano de Lâminas de Loki +30%"
+          ],
+          "atributos": {
+            "crit": 33,
+            "critDmg": 118.8,
+            "skillAtk": {
+              "GC_ROLLINGCUTTER": 253
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 120,
+            "def": 0,
+            "bonusRefino": 270,
+            "bonusDespertar": 756,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Shadow Chaser",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 13090,
+        "aegis": "FaceWormQueen_Leg_Cobica",
+        "name": "Presa da Rainha",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 240,
+        "matk": 120,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Sinister_Dagger",
+      "nome": "Adaga Sinistra",
+      "raridade": "epic",
+      "subtipo": "Dagger",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Shadow Chaser",
+      "reqLv": 100,
+      "tipo": "Weapon · Dagger",
+      "descricao": "Arma sinistra que vicia a mente do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 50",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano crítico +15% · alimenta Letalidade",
+            "Dano vs Boss +10%",
+            "Dano de Ofensiva Fatal +60%",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "critDmg": 15,
+            "bossDmg": 10,
+            "skillAtk": {
+              "SC_FATALMENACE": 60
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +150"
+          ],
+          "efeitos": [
+            "Dano crítico +21% · alimenta Letalidade",
+            "Dano vs Boss +10%",
+            "Dano de Ofensiva Fatal +60%",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "critDmg": 21,
+            "bossDmg": 10,
+            "skillAtk": {
+              "SC_FATALMENACE": 60
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "MATK 50",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +150",
+            "★10 Despertar: ATK/MATK +280 (+80%)"
+          ],
+          "efeitos": [
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "Dano vs Boss +18%",
+            "Dano de Ofensiva Fatal +108%",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "critDmg": 37.8,
+            "bossDmg": 18,
+            "skillAtk": {
+              "SC_FATALMENACE": 108
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 280,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Shadow Chaser",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Alchemist",
+        "Archer",
+        "Assassin",
+        "BardDancer",
+        "Blacksmith",
+        "Crusader",
+        "Hunter",
+        "KagerouOboro",
+        "Knight",
+        "Mage",
+        "Merchant",
+        "Ninja",
+        "Novice",
+        "Rogue",
+        "Sage",
+        "SoulLinker",
+        "SuperNovice",
+        "Swordman",
+        "Thief",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 28706,
+        "aegis": "Sinister_Dagger",
+        "name": "Adaga Sinistra",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 150,
+        "matk": 50,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1050,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Scarletto_Nail",
+      "nome": "Garra Escarlate",
+      "raridade": "epic",
+      "subtipo": "Dagger",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Shadow Chaser",
+      "reqLv": 100,
+      "tipo": "Weapon · Dagger",
+      "descricao": "Uma garra de Basilisko esculpida em forma de adaga e carregada de energia mágica. Ela ainda pinga constantemente o veneno de Basilisko, e por isso é capaz de transformar em pedra aqueles que forem infectados por seu corte. Sua energia ar…",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 80",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +22% · alimenta Letalidade",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "crit": 10,
+            "critDmg": 22
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 80,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 80",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +173"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +28% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "crit": 10,
+            "critDmg": 28
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 80,
+            "def": 0,
+            "bonusRefino": 173,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "MATK 80",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +173",
+            "★10 Despertar: ATK/MATK +322 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +18",
+            "Dano crítico +50.4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "crit": 18,
+            "critDmg": 50.4
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 80,
+            "def": 0,
+            "bonusRefino": 173,
+            "bonusDespertar": 322,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Shadow Chaser",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Alchemist",
+        "Assassin",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Rogue",
+        "Swordman",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 13070,
+        "aegis": "Scarletto_Nail",
+        "name": "Garra Escarlate",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 150,
+        "matk": 80,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Vital_Tree_Shoes_Cobica",
+      "nome": "Botas Sombrias",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "★ Exclusivo: Shadow Chaser",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Sapatos feitos de um ramo da Árvore da Vida. São confortáveis e oferecem ao usuário a energia da vida.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]"
+          ],
+          "efeitos": [
+            "AGI +10",
+            "ATK +20%",
+            "Dano à distância +30%",
+            "Dano corpo-a-corpo +30%",
+            "Crítico +10",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Esquiva +25",
+            "Dano vs Pequeno +45%",
+            "Dano vs Médio +45%",
+            "Dano vs Grande +45%",
+            "✦ No +5: ATK +5%, Dano crítico +7% · alimenta Letalidade",
+            "✦ No +20 (máximo): ATK +20%, Dano crítico +30% · alimenta Letalidade no total"
+          ],
+          "atributos": {
+            "flee": 25,
+            "agi": 10,
+            "atkPct": 20,
+            "crit": 10,
+            "critDmg": 45,
+            "longAtk": 30,
+            "shortAtk": 30,
+            "size": {
+              "SMALL": 45,
+              "MEDIUM": 45,
+              "LARGE": 45
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38"
+          ],
+          "efeitos": [
+            "AGI +10",
+            "ATK +30%",
+            "Dano à distância +30%",
+            "Dano corpo-a-corpo +30%",
+            "Crítico +10",
+            "Dano crítico +60% · alimenta Letalidade",
+            "Esquiva +25",
+            "Dano vs Pequeno +45%",
+            "Dano vs Médio +45%",
+            "Dano vs Grande +45%",
+            "✦ Já incluso do refino +10: ATK +10%, Dano crítico +15% · alimenta Letalidade",
+            "✦ No +15: ATK +5%, Dano crítico +7% · alimenta Letalidade",
+            "✦ No +20: ATK +5%, Dano crítico +8% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "flee": 25,
+            "agi": 10,
+            "atkPct": 30,
+            "crit": 10,
+            "critDmg": 60,
+            "longAtk": 30,
+            "shortAtk": 30,
+            "size": {
+              "SMALL": 45,
+              "MEDIUM": 45,
+              "LARGE": 45
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38",
+            "★10 Despertar: DEF +158 (+180%)"
+          ],
+          "efeitos": [
+            "AGI +28",
+            "ATK +84%",
+            "Dano à distância +84%",
+            "Dano corpo-a-corpo +84%",
+            "Crítico +28",
+            "Dano crítico +168% · alimenta Letalidade",
+            "Esquiva +70",
+            "Dano vs Pequeno +126%",
+            "Dano vs Médio +126%",
+            "Dano vs Grande +126%",
+            "✦ Já incluso do refino +10: ATK +10%, Dano crítico +15% · alimenta Letalidade",
+            "✦ No +15: ATK +5%, Dano crítico +7% · alimenta Letalidade",
+            "✦ No +20: ATK +5%, Dano crítico +8% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "flee": 70,
+            "agi": 28,
+            "atkPct": 84,
+            "crit": 28,
+            "critDmg": 168,
+            "longAtk": 84,
+            "shortAtk": 84,
+            "size": {
+              "SMALL": 126,
+              "MEDIUM": 126,
+              "LARGE": 126
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 158,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Shadow Chaser",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2450,
+        "aegis": "Vital_Tree_Shoes_Cobica",
+        "name": "Botas Sombrias",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 50,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Shoes",
+        "weight": 500,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

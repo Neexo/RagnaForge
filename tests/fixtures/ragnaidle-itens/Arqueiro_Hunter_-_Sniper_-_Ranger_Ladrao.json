@@ -1,0 +1,185 @@
+{
+  "classe": "Arqueiro: Hunter → Sniper → Ranger, Ladrão",
+  "total": 1,
+  "itens": [
+    {
+      "aegis": "Repeting_CrossBow",
+      "nome": "Besta de Repetição",
+      "raridade": "rare",
+      "subtipo": "Bow",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro: Hunter → Sniper → Ranger, Ladrão",
+      "reqLv": 65,
+      "tipo": "Weapon · Bow",
+      "descricao": "Besta formada por um arco transversal e um compartimento contendo os virotes já engatilhados. É uma arma muito pesada e desengonçada, difícil de se armar e com um resultado final inferior ao de um bom arco. Mas a escolha é sua! Alcance d…",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 95",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 95,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 95",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +71"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 95,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 71,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 95",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +71",
+            "★10 Despertar: ATK/MATK +83 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 95,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 71,
+            "bonusDespertar": 83,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Hunter",
+        "Rogue",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 1721,
+        "aegis": "Repeting_CrossBow",
+        "name": "Repeating Crossbow",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 95,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 65,
+        "loc": "Both_Hand",
+        "weight": 2000,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

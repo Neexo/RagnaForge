@@ -1,0 +1,1300 @@
+{
+  "classe": "★ Exclusivo: Sura",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Ep172_Bh_Knuck_Cobica",
+      "nome": "Punho da Ira",
+      "raridade": "mythic",
+      "subtipo": "Knuckle",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Sura",
+      "reqLv": 150,
+      "tipo": "Weapon · Knuckle",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 420",
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +10",
+            "Dano corpo-a-corpo +25%",
+            "HP +40% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +7%",
+            "Dano de combo +60% · alimenta Combo",
+            "Dano de Garra de Tigre +30%",
+            "✦ No +5: Dano de combo +15% · alimenta Combo, Dano de Garra de Tigre +20%",
+            "✦ No +20 (máximo): Dano de combo +60% · alimenta Combo, Dano de Garra de Tigre +160% no total"
+          ],
+          "atributos": {
+            "str": 10,
+            "comboDmg": 60,
+            "shortAtk": 25,
+            "hpPct": 40,
+            "skillAtk": {
+              "SR_TIGERCANNON": 30
+            },
+            "bossDmg": 7
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.283,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "Piso da arma mítica (+10): ATK/MATK +208 (+28%)"
+          ],
+          "efeitos": [
+            "FOR +12.8",
+            "Dano corpo-a-corpo +32.1%",
+            "HP +51.3% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +9%",
+            "Dano de combo +115.5% · alimenta Combo",
+            "Dano de Garra de Tigre +89.8%",
+            "✦ Já incluso do refino +10: Dano de combo +30% · alimenta Combo, Dano de Garra de Tigre +40%",
+            "✦ No +15: Dano de combo +15% · alimenta Combo, Dano de Garra de Tigre +40%",
+            "✦ No +20: Dano de combo +15% · alimenta Combo, Dano de Garra de Tigre +80%"
+          ],
+          "atributos": {
+            "str": 12.8,
+            "comboDmg": 115.5,
+            "shortAtk": 32.1,
+            "hpPct": 51.3,
+            "skillAtk": {
+              "SR_TIGERCANNON": 89.8
+            },
+            "bossDmg": 9
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 208,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "★10 Despertar + piso do refino: ATK/MATK +1323 (+180%)"
+          ],
+          "efeitos": [
+            "FOR +28",
+            "Dano corpo-a-corpo +70%",
+            "HP +112% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +19.6%",
+            "Dano de combo +252% · alimenta Combo",
+            "Dano de Garra de Tigre +196%",
+            "✦ Já incluso do refino +10: Dano de combo +30% · alimenta Combo, Dano de Garra de Tigre +40%",
+            "✦ No +15: Dano de combo +15% · alimenta Combo, Dano de Garra de Tigre +40%",
+            "✦ No +20: Dano de combo +15% · alimenta Combo, Dano de Garra de Tigre +80%"
+          ],
+          "atributos": {
+            "str": 28,
+            "comboDmg": 252,
+            "shortAtk": 70,
+            "hpPct": 112,
+            "skillAtk": {
+              "SR_TIGERCANNON": 196
+            },
+            "bossDmg": 19.6
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 1323,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Sura",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 560004,
+        "aegis": "Ep172_Bh_Knuck_Cobica",
+        "name": "Punho da Ira",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 420,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Claw_Of_Garm_Cobica",
+      "nome": "Garra de Garm",
+      "raridade": "legendary",
+      "subtipo": "Knuckle",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Sura",
+      "reqLv": 130,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Uma arma com manchas de sangue criada com as garras do Hatii, guardião da porta para o Mundo dos Mortos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +20%",
+            "Dano crítico +15% · alimenta Letalidade",
+            "Dano de combo +28% · alimenta Combo",
+            "Maestria de Combo +25% · alimenta Combo",
+            "Dano de Explosão Espiritual +20%",
+            "✦ No +5: Dano de combo +6% · alimenta Combo, Dano de Explosão Espiritual +15%",
+            "✦ No +20 (máximo): Dano de combo +28% · alimenta Combo, Dano de Explosão Espiritual +60% no total"
+          ],
+          "atributos": {
+            "comboDmg": 28,
+            "shortAtk": 20,
+            "critDmg": 15,
+            "skillAtk": {
+              "SR_RAMPAGEBLASTER": 20
+            },
+            "comboMastery": 25
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +20%",
+            "Dano crítico +15% · alimenta Letalidade",
+            "Dano de combo +39% · alimenta Combo",
+            "Maestria de Combo +25% · alimenta Combo",
+            "Dano de Explosão Espiritual +50%",
+            "✦ Já incluso do refino +10: Dano de combo +11% · alimenta Combo, Dano de Explosão Espiritual +30%",
+            "✦ No +15: Dano de combo +6% · alimenta Combo, Dano de Explosão Espiritual +15%",
+            "✦ No +20: Dano de combo +11% · alimenta Combo, Dano de Explosão Espiritual +15%"
+          ],
+          "atributos": {
+            "comboDmg": 39,
+            "shortAtk": 20,
+            "critDmg": 15,
+            "skillAtk": {
+              "SR_RAMPAGEBLASTER": 50
+            },
+            "comboMastery": 25
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +44%",
+            "Dano crítico +33% · alimenta Letalidade",
+            "Dano de combo +85.8% · alimenta Combo",
+            "Maestria de Combo +55% · alimenta Combo",
+            "Dano de Explosão Espiritual +110%",
+            "✦ Já incluso do refino +10: Dano de combo +11% · alimenta Combo, Dano de Explosão Espiritual +30%",
+            "✦ No +15: Dano de combo +6% · alimenta Combo, Dano de Explosão Espiritual +15%",
+            "✦ No +20: Dano de combo +11% · alimenta Combo, Dano de Explosão Espiritual +15%"
+          ],
+          "atributos": {
+            "comboDmg": 85.8,
+            "shortAtk": 44,
+            "critDmg": 33,
+            "skillAtk": {
+              "SR_RAMPAGEBLASTER": 110
+            },
+            "comboMastery": 55
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Sura",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1815,
+        "aegis": "Claw_Of_Garm_Cobica",
+        "name": "Garra de Garm",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 550,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Velum_Claw_Cobica",
+      "nome": "Garra do Vazio",
+      "raridade": "legendary",
+      "subtipo": "Knuckle",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Sura",
+      "reqLv": 130,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Aparato bélico usado em guerras.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano de combo +30% · alimenta Combo",
+            "Maestria de Combo +20% · alimenta Combo",
+            "Dano de Punho Supremo de Asura +120%",
+            "✦ No +5: Dano de Punho Supremo de Asura +15%",
+            "✦ No +20 (máximo): Dano de Punho Supremo de Asura +60% no total"
+          ],
+          "atributos": {
+            "comboDmg": 30,
+            "skillAtk": {
+              "MO_EXTREMITYFIST": 120
+            },
+            "comboMastery": 20
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano de combo +30% · alimenta Combo",
+            "Maestria de Combo +20% · alimenta Combo",
+            "Dano de Punho Supremo de Asura +150%",
+            "✦ Já incluso do refino +10: Dano de Punho Supremo de Asura +30%",
+            "✦ No +15: Dano de Punho Supremo de Asura +15%",
+            "✦ No +20: Dano de Punho Supremo de Asura +15%"
+          ],
+          "atributos": {
+            "comboDmg": 30,
+            "skillAtk": {
+              "MO_EXTREMITYFIST": 150
+            },
+            "comboMastery": 20
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Dano de combo +66% · alimenta Combo",
+            "Maestria de Combo +44% · alimenta Combo",
+            "Dano de Punho Supremo de Asura +330%",
+            "✦ Já incluso do refino +10: Dano de Punho Supremo de Asura +30%",
+            "✦ No +15: Dano de Punho Supremo de Asura +15%",
+            "✦ No +20: Dano de Punho Supremo de Asura +15%"
+          ],
+          "atributos": {
+            "comboDmg": 66,
+            "skillAtk": {
+              "MO_EXTREMITYFIST": 330
+            },
+            "comboMastery": 44
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Sura",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1832,
+        "aegis": "Velum_Claw_Cobica",
+        "name": "Garra do Vazio",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 650,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "BF_Knuckle1",
+      "nome": "Punho de Batalha",
+      "raridade": "epic",
+      "subtipo": "Knuckle",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Sura",
+      "reqLv": 100,
+      "tipo": "Weapon · Knuckle",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano crítico +10% · alimenta Letalidade",
+            "Ignora 20% de DEF e MDEF",
+            "Maestria de Combo +30% · alimenta Combo",
+            "✦ No +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade",
+            "ao atacar: 2% de conjurar Zen nv 1"
+          ],
+          "atributos": {
+            "defPierce": 20,
+            "comboMastery": 30,
+            "critDmg": 10
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Dano crítico +13% · alimenta Letalidade",
+            "Ignora 20% de DEF e MDEF",
+            "Maestria de Combo +30% · alimenta Combo",
+            "✦ Já incluso do refino +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade",
+            "ao atacar: 2% de conjurar Zen nv 1"
+          ],
+          "atributos": {
+            "defPierce": 20,
+            "comboMastery": 30,
+            "critDmg": 13
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Dano crítico +23.4% · alimenta Letalidade",
+            "Ignora 36% de DEF e MDEF",
+            "Maestria de Combo +54% · alimenta Combo",
+            "✦ Já incluso do refino +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade",
+            "ao atacar: 2% de conjurar Zen nv 1"
+          ],
+          "atributos": {
+            "defPierce": 36,
+            "comboMastery": 54,
+            "critDmg": 23.4
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Sura",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1823,
+        "aegis": "BF_Knuckle1",
+        "name": "Punho de Batalha",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sinister_Fist",
+      "nome": "Punho Sinistro",
+      "raridade": "epic",
+      "subtipo": "Knuckle",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Sura",
+      "reqLv": 100,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Arma sinistra que vicia a mente do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "ASPD +8%",
+            "Maestria de Combo +30% · alimenta Combo",
+            "✦ No +10: ASPD +2%",
+            "✦ No +15: ASPD +1%",
+            "✦ No +20: ASPD +1%"
+          ],
+          "atributos": {
+            "aspdPct": 8,
+            "comboMastery": 30
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "ASPD +10%",
+            "Maestria de Combo +30% · alimenta Combo",
+            "✦ Já incluso do refino +10: ASPD +2%",
+            "✦ No +15: ASPD +1%",
+            "✦ No +20: ASPD +1%"
+          ],
+          "atributos": {
+            "aspdPct": 10,
+            "comboMastery": 30
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "ASPD +18%",
+            "Maestria de Combo +54% · alimenta Combo",
+            "✦ Já incluso do refino +10: ASPD +2%",
+            "✦ No +15: ASPD +1%",
+            "✦ No +20: ASPD +1%"
+          ],
+          "atributos": {
+            "aspdPct": 18,
+            "comboMastery": 54
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Sura",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1800,
+        "aegis": "Sinister_Fist",
+        "name": "Punho Sinistro",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Glove_Of_Shura_Cobica",
+      "nome": "Rosário de Combate",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "★ Exclusivo: Sura",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Uma luva feita à imagem de Shiva, feita em metal.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +10",
+            "ATK +20%",
+            "Dano corpo-a-corpo +25%",
+            "HP +75% · alimenta Guardião (pela metade)",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Potência de buffs +8% · alimenta Regência",
+            "Dano de combo +35% · alimenta Combo",
+            "⚠️ Dano de combo não acumula com outro Rosário de Combate — a segunda cópia dá todo o resto, menos essa linha.",
+            "✦ No +5: ATK +5%, Dano de combo +9% · alimenta Combo",
+            "✦ No +20 (máximo): ATK +20%, Dano de combo +35% · alimenta Combo no total",
+            "★ Conjura Dragão Ascendente automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "str": 10,
+            "atkPct": 20,
+            "comboDmg": 35,
+            "shortAtk": 25,
+            "hpPct": 75,
+            "critDmg": 25,
+            "buffPotency": 8
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +10",
+            "ATK +30%",
+            "Dano corpo-a-corpo +25%",
+            "HP +75% · alimenta Guardião (pela metade)",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Potência de buffs +8% · alimenta Regência",
+            "Dano de combo +53% · alimenta Combo",
+            "⚠️ Dano de combo não acumula com outro Rosário de Combate — a segunda cópia dá todo o resto, menos essa linha.",
+            "✦ Já incluso do refino +10: ATK +10%, Dano de combo +18% · alimenta Combo",
+            "✦ No +15: ATK +5%, Dano de combo +8% · alimenta Combo",
+            "✦ No +20: ATK +5%, Dano de combo +9% · alimenta Combo",
+            "★ Conjura Dragão Ascendente automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "str": 10,
+            "atkPct": 30,
+            "comboDmg": 53,
+            "shortAtk": 25,
+            "hpPct": 75,
+            "critDmg": 25,
+            "buffPotency": 8
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +36 (+180%)"
+          ],
+          "efeitos": [
+            "FOR +28",
+            "ATK +84%",
+            "Dano corpo-a-corpo +70%",
+            "HP +210% · alimenta Guardião (pela metade)",
+            "Dano crítico +70% · alimenta Letalidade",
+            "Potência de buffs +22.4% · alimenta Regência",
+            "Dano de combo +148.4% · alimenta Combo",
+            "⚠️ Dano de combo não acumula com outro Rosário de Combate — a segunda cópia dá todo o resto, menos essa linha.",
+            "✦ Já incluso do refino +10: ATK +10%, Dano de combo +18% · alimenta Combo",
+            "✦ No +15: ATK +5%, Dano de combo +8% · alimenta Combo",
+            "✦ No +20: ATK +5%, Dano de combo +9% · alimenta Combo",
+            "★ Conjura Dragão Ascendente automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "str": 28,
+            "atkPct": 84,
+            "comboDmg": 148.4,
+            "shortAtk": 70,
+            "hpPct": 210,
+            "critDmg": 70,
+            "buffPotency": 22.4
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Sura",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2894,
+        "aegis": "Glove_Of_Shura_Cobica",
+        "name": "Rosário de Combate",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Both_Accessory",
+        "weight": 400,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

@@ -1,0 +1,394 @@
+{
+  "classe": "Ladrão",
+  "total": 2,
+  "itens": [
+    {
+      "aegis": "Krieg",
+      "nome": "Krieg",
+      "raridade": "rare",
+      "subtipo": "Dagger",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Ladrão",
+      "reqLv": 50,
+      "tipo": "Weapon · Dagger",
+      "descricao": "Esta adaga é projetada para causar mais dor com sua lâmina espinhosa.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[3]"
+          ],
+          "efeitos": [
+            "Dano de Apunhalar +15%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "RG_BACKSTAP": 15
+            }
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [
+            "Dano de Apunhalar +15%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "RG_BACKSTAP": 15
+            }
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [
+            "Dano de Apunhalar +22.5%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "RG_BACKSTAP": 22.5
+            }
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Assassin",
+        "Rogue",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 13046,
+        "aegis": "Krieg",
+        "name": "Krierg",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 2,
+        "reqLv": 50,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Weihna",
+      "nome": "Weihna",
+      "raridade": "rare",
+      "subtipo": "Dagger",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Ladrão",
+      "reqLv": 50,
+      "tipo": "Weapon · Dagger",
+      "descricao": "O nome significa 'Guerra'. Sua lâmina em forma de serra é coberta de veneno.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 135",
+            "[2]"
+          ],
+          "efeitos": [
+            "ATK +10%"
+          ],
+          "atributos": {
+            "atkPct": 10
+          },
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 135",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +101"
+          ],
+          "efeitos": [
+            "ATK +10%"
+          ],
+          "atributos": {
+            "atkPct": 10
+          },
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 101,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 135",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +101",
+            "★10 Despertar: ATK/MATK +118 (+50%)"
+          ],
+          "efeitos": [
+            "ATK +15%"
+          ],
+          "atributos": {
+            "atkPct": 15
+          },
+          "basico": {
+            "atk": 135,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 101,
+            "bonusDespertar": 118,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Assassin",
+        "Rogue",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 13047,
+        "aegis": "Weihna",
+        "name": "Weihna",
+        "type": "Weapon",
+        "subType": "Dagger",
+        "atk": 135,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 50,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

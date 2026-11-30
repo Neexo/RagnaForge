@@ -1,0 +1,1249 @@
+{
+ "fonte": "https://www.ragnaidle.com.br/wiki/builder",
+ "capturadoEm": "2026-11-30T12:55:28.371Z",
+ "dadosRagnaForge": "835f596f274e",
+ "bundle": "gamedata-31piAdbb.js",
+ "alvo": "Ifrit",
+ "builds": [
+  {
+   "nome": "Rune Knight (dps)",
+   "chave": "Swordman|A|third",
+   "config": "+0 ★0 cartas=none míticos=sim",
+   "hash": "#z=jZNha9swEIb_y32-QZSsZPE3pxZzcOME2W0YxoirrdomjmwUJWWk-e9DbWBZ6sK-iZfnld473Z3gCN4E4Rm87OTODKEAD5LXzpQ70m_-m60bUwJCBR7sAGEPXsbGM2Rsgj_ukOGUIRvPcgQFXpaBaarahqSdh_dsOpbzWia9IiPvu-emIMARjjDLc8yAzK4zgBCSKZWWc6Nob_uWrBqAKzI7pS0grBtVKLl6kb6ulLYy2TZaPjXGHkp17djXndoDQnLo-1Y5s1yTsdKvmiG8VlSmXQ8IaUOGvkKWjavtidqa2pbkouxa-RX70L0CwpL2Wxd38WIaO4RSUTBXl9IlaevQ0LVG_x7qWVGM_4vNEbbvXyIiGT7GgeBBsua-ALxz94hIBsL_uYrngvtpeKtu_JQLwO8XMd2sQj8OJhfsIZJzLhIuor--9YKLe770k5SLX4BsdNHFY3yrRrFMNisRXMs5Qgfeyc3fQOTPcW-j5h-z-W_Y66A5Qu-AT48PhL_NnZ8RqD12bgmO_Tc2ZTM45-9b8bEy-tC25z8",
+   "oficial": {
+    "maxHp": 69895,
+    "maxSp": 580,
+    "atk": 2135,
+    "matk": 869,
+    "def": 483,
+    "mdef": 87,
+    "hit": 326,
+    "flee": 413,
+    "crit": 134,
+    "interval": 120,
+    "dps": 145943802,
+    "porGolpe": 235087064,
+    "critPct": 95,
+    "critMult": 5.4,
+    "alvos": 1,
+    "combate": {
+     "crit": "95%",
+     "critDmg": "×5,4",
+     "hpDmg": "×1,3",
+     "summonDmg": "×1,2",
+     "comboDmg": "×1",
+     "cdr": "31,8%",
+     "red": "21,7%",
+     "redMag": "26,6%",
+     "reflexo": "0%"
+    },
+    "arquetipo": "Letalidade ×11,18",
+    "arquetipos": {
+     "Invocador": 1.19,
+     "Letalidade": 11.18,
+     "Combo": 1.42,
+     "Elemental": 1.31,
+     "Guardião": 1.83,
+     "Regência": 1.6
+    },
+    "buffs": [
+     {
+      "nome": "Giant Growth",
+      "nivelEfetivo": 5.8
+     },
+     {
+      "nome": "Furia",
+      "nivelEfetivo": 5.8
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Royal Guard (suporte)",
+   "chave": "Swordman|B|third",
+   "config": "+5 ★1 cartas=epic míticos=não",
+   "hash": "#z=pZRRb5swEMe_yz17UmjaTeGN0qygBRJBlmhDyLoEF6wZGzluqijNd69MS8ZIHqbtjf_fd7-7k80dYQ_umMAG3Oxovx0CW3AhfVG6qFG-3r-aiusCCJTgQg0EduBmtxPiOJ-JMx4RZ-SQO-Lc3OYEGLhZBpqXlQlQ2qSwbpjmKGjaMNTUVxu-RbAJJIMFM9xQH1t8T-Q5yUCwpw7yXRiNdGaxNEorzkQxIAVMCLpQqhCs411YLRV1rTQQmG6UZNSzaoBKsCxZQX-qesPPsCtmiytR10waIBBxU2kuaIQl31IfG0ZXXJvngnXg1LCarpWuO-jAaIG7SrEdEFhxg4IuNWM0tdYQFqE56A7UEy2kYlgsVQMEfKWVZGaYvcI9HrDEDvCnPjMi3rZZoxA0UFrS-RN9YHsu_pE3Uy-2J2ws6F5wWUi2uxjtL2C43Trtk5EFSmNpgb1YeRjc5VojN1UH6qsOc_O_mJzAr_bVJ49j6ntxPI_TxdRLgNzZEta99-IwDcL4seeFcboIE28ZzuOe-9ULl8GH_hbTdD1PHiIvXU6TH0AmXVQahNPZb98ZnQ9s4YG_8D7i_cAL21o5AQXu0f7mV7oedjwE5O8L4HKI3gA5gcbGXIxwrf3LzvMTARR7ZffNvvnkfHEmcMrbBfS-neSzEKc3",
+   "oficial": {
+    "maxHp": 175334,
+    "maxSp": 1399,
+    "atk": 1540,
+    "matk": 922,
+    "def": 859,
+    "mdef": 117,
+    "hit": 260,
+    "flee": 445,
+    "crit": 93,
+    "interval": 160,
+    "dps": 6225588,
+    "porGolpe": 10011060,
+    "critPct": 49.4,
+    "critMult": 2.6,
+    "alvos": 1,
+    "combate": {
+     "crit": "49,4%",
+     "critDmg": "×2,6",
+     "hpDmg": "×1",
+     "summonDmg": "×1,2",
+     "comboDmg": "×1",
+     "cdr": "36,9%",
+     "red": "14,8%",
+     "redMag": "20,5%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Guardião ×7,44",
+    "arquetipos": {
+     "Invocador": 1.51,
+     "Letalidade": 2.89,
+     "Combo": 1.15,
+     "Elemental": 1.48,
+     "Guardião": 7.44,
+     "Regência": 4.16
+    },
+    "buffs": [
+     {
+      "nome": "Inspiration",
+      "nivelEfetivo": 9.9
+     },
+     {
+      "nome": "Fe",
+      "nivelEfetivo": 9.9
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Warlock (cura)",
+   "chave": "Mage|A|third",
+   "config": "+7 ★3 cartas=legendary míticos=sim",
+   "hash": "#z=tZRvi5tAEMa_y7zewtlQjvOd-XuhWoN6d1xFloludOm6K-smx5HLdy-bXBJjQqHQgoLzMPObx3GdLWzAHRBYgptu7bNDIAcXAizZh_dhKq4LIFCCCzUQaMFNHxziDO7Ot0MGGQEGbpqC5mVlHlHamoBJg4KOWWu0emcayD0ZkDQjKRTK0Bpbw_Q7ELBXZmXBVsfiJ2E0Ut_iaBBXnImCjtSS5_iJgcmGCzrWa17QEe5N9hWLrAu26rZAXSsNBEaa162SNFJL1gOHOqe-whP2MraQqqFNbrrYEnXNpJXiCt8EDVfUW61YbriS9Jlrsy7YkT_kJZ2UpeayPLa4km53aSvFWiDwzO1gE80Yja3U7zDWWCpJE-Ti2OFKut2hYlgkqgECCUeNfbAdxSPTqjuac3xr3hYYcJv7nRd0zDZc2Jf8J1xfvdkviY0d91BwWUjWXg3j79mY5w4QWDBZoDQWHiATrVG67h2VF43cVEdyN_rDKcc8__q_8BmBX_sfMZjRYegnQL7Z1GBGp_NoMvR8_1N5-UnjJIyC2VPcSYoX0WQUPk-i13OaFyz8-bQjBPMfYyDO3T70aZx402ngxcm-6iRPozBOgnmcHMSMgAJ3a3dLx9ylsUtT2WHb9G11LWUEGptyMnXtp2cl2xFAsVF2nW2aL8698wC7bL_fDotProXY_QY",
+   "oficial": {
+    "maxHp": 172469,
+    "maxSp": 1898,
+    "atk": 1138,
+    "matk": 2766,
+    "def": 1118,
+    "mdef": 305,
+    "hit": 266,
+    "flee": 405,
+    "crit": 42,
+    "interval": 130,
+    "dps": 647985,
+    "porGolpe": 213098,
+    "critPct": 46.8,
+    "critMult": 2.5,
+    "alvos": 1,
+    "combate": {
+     "crit": "46,8%",
+     "critDmg": "×2,5",
+     "hpDmg": "×1",
+     "summonDmg": "×1,4",
+     "comboDmg": "×1",
+     "cdr": "60%",
+     "red": "13%",
+     "redMag": "12,9%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Guardião ×5,16",
+    "arquetipos": {
+     "Invocador": 1.88,
+     "Letalidade": 2.61,
+     "Combo": 1.29,
+     "Elemental": 3.27,
+     "Guardião": 5.16,
+     "Regência": 7.97
+    },
+    "buffs": [
+     {
+      "nome": "Increase SP Recovery",
+      "nivelEfetivo": 13.5
+     },
+     {
+      "nome": "Mystical Amplification",
+      "nivelEfetivo": 13.5
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Sorcerer (tanque)",
+   "chave": "Mage|B|third",
+   "config": "+10 ★6 cartas=mythic míticos=não",
+   "hash": "#z=vZRRb5swEMe_yz17Umm1VeWNEpqgBVIFki6KkOXCBawaGxknU9X2u1cmJU3C1O1pDyDOPv_-f47jXmAH7hWBR3DXL_bZIZCDCxEr8fX21VRcF0CgBBdqINCCu3bIzSVxri6669reMwII7noNmpeVmTBpj8w0L7mksw0NBNYoDRPUV488Z0CcC_KDrCHcaG6ozzqJoyAja0CBNa1Za1A_AzkPIbM5Aje92kIYzejU6tMoqTiK4lxtxLB6VrLXOwktrahLqtFu1QVuDiJM10oDAV_zulWSztUjDtBomMAD-SiyhKqhTW6AfD7sySXTti5AIOKm0lzQiJU8pz5rkC65NtsCDxI_WYFtr3AUfCXQVgpbILDktvipRqSJXRrAx1xx1sOPgq_gFbIiVY11s31CSSfM0OBXcGB6Oq-YLFFwWX7SPkp7UmFLiriVTmomBJ0o3fXNCHdcDLwOuQTun7eao_i7zFT9tp-SNZZ_K7gsJLbDepzw_hHP8tyxuSgLJo3lRwxFa5Suz9vlQTNuqp5-HHV9qMxRp59GB6nL_yGVEXjq_uvEp0tvHqSrOZDv9mDi0_tk5U9C_8FbBv3ijCaLKJrFdBnE6SIBcvmRG8Sj2cNdOO8z7-_oaLa4nQa-l6RhPB5QIy9Jg_nKvkaPmAZREKfedLgVxkk4jkOvW8oIKHBf7BA79T3wPPSb7QfcmeOh24xA85F37vfPVk9cZm8EmNgpO1J3zTfn2rmBt6ybsfvhK7dCvL0D",
+   "oficial": {
+    "maxHp": 308549,
+    "maxSp": 2138,
+    "atk": 3380,
+    "matk": 7913,
+    "def": 1442,
+    "mdef": 231,
+    "hit": 268,
+    "flee": 355,
+    "crit": 138,
+    "interval": 189,
+    "dps": 691748220,
+    "porGolpe": 523930583,
+    "critPct": 72.4,
+    "critMult": 4.1,
+    "alvos": 1,
+    "combate": {
+     "crit": "72,4%",
+     "critDmg": "×4,1",
+     "hpDmg": "×1",
+     "summonDmg": "×5,4",
+     "comboDmg": "×1",
+     "cdr": "60%",
+     "red": "14%",
+     "redMag": "18,1%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Elemental ×11,50",
+    "arquetipos": {
+     "Invocador": 5.5,
+     "Letalidade": 6.69,
+     "Combo": 1,
+     "Elemental": 11.5,
+     "Guardião": 9.96,
+     "Regência": 4.23
+    },
+    "buffs": [
+     {
+      "nome": "Flame Control",
+      "nivelEfetivo": 10.7
+     },
+     {
+      "nome": "Casting Duplo",
+      "nivelEfetivo": 10.7
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Ranger (dps)",
+   "chave": "Archer|A|third",
+   "config": "+12 ★9 cartas=none míticos=sim",
+   "hash": "#z=rZRfj6IwFMW_y32-m1hnNo68oTJqVmFS6pgNITcVKjQqEEBN1vG7T-qfXV15mWSeejnp_fVwyuUAO7CeEBZgBQdTM4QILLDLKFXlh_1Rp7qMASEBCzaAUIEVdBiyVhef8eUFWbuL7KkVIiiwggBKnaT1SGamxylYp029lHr5nvr5QkcSkLWxi0GIAUSlrineJICNZWj2yHKTl4AwT3WtaK6zhPytrqsGXFpQEdWAD8UJlMhyozKjvmkVKfKWZGeJymryVzqjd13W21jd8pZrpQDvlhOpSnNVAcJAZpEi3zx92U2qZCzyAhCElqVsOj6KzXtvYrW8Ln87p9qk-0vHNFA7vTahNABuW_8nTPI9IExltTJBjJcm8y8gZBQxcyk6S1RM3BjwluSqff6nIYpFXlWXy20qr8T2NxJDhNXpc-RDsjn35r7w-BTwp-n2XfJHNn_zR54nxu7wItucBr2JL7j96vyT-p7bd1zBbeEAPhuRD0nwmeOPhyNx2ceH1HNsX_Q8dwDIWhftdIrz27lKdp_eZxMx42clRMjBOph5ezDaYPLeYHgexQeL9_ZChOJCvzF47-3WVnhEkOtdboZ9V_xgHdaFY3ia_vOPIduu18dP",
+   "oficial": {
+    "maxHp": 52003,
+    "maxSp": 992,
+    "atk": 15667,
+    "matk": 6569,
+    "def": 1548,
+    "mdef": 280,
+    "hit": 475,
+    "flee": 545,
+    "crit": 107,
+    "interval": 120,
+    "dps": 344873720007,
+    "porGolpe": 424540520073,
+    "critPct": 95,
+    "critMult": 8.8,
+    "alvos": 1,
+    "combate": {
+     "crit": "95%",
+     "critDmg": "×8,8",
+     "hpDmg": "×1",
+     "summonDmg": "×1,9",
+     "comboDmg": "×1",
+     "cdr": "59,9%",
+     "red": "15,6%",
+     "redMag": "18,9%",
+     "reflexo": "0%"
+    },
+    "arquetipo": "Letalidade ×26,54",
+    "arquetipos": {
+     "Invocador": 2.18,
+     "Letalidade": 26.54,
+     "Combo": 1.22,
+     "Elemental": 2.91,
+     "Guardião": 1.9,
+     "Regência": 3.36
+    },
+    "buffs": [
+     {
+      "nome": "Attention Concentrate",
+      "nivelEfetivo": 6.4
+     },
+     {
+      "nome": "True Sight",
+      "nivelEfetivo": 8
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Minstrel (suporte)",
+   "chave": "Archer|B|third",
+   "config": "+15 ★10 cartas=epic míticos=não",
+   "hash": "#z=vVTbjpswEP2XeZ5KIelqu7wlhGaRAlSQi7oRshxwwFqDkXGySrP598q5bG7bu9QX8ByPzzmDh9nACuwOwhzs2casLYQUbOiqtGDqtfeqC64yQMjBhhIQGrBnloX3n9DqtPBjB632g1kmCAzs2QwUzwv9SCtzaKAYq8i04I0WjDhyzlMKaN2h1cIZfGGaa-LQHf9ZkOAMMqlJSRvN1BrwJ1FikgVbHBXHQitKhsYD8eOCM5Hd6LorLkhfLXl2FL9GDGmZsQXgxWsnRlUpFSD0BE2fyZRXOYmXXDcn_ojmOcvIkyznnJ0Ii5rUqQa8Wexoc6pKVhnU57pQXBCf5jwlDq0ZmXCllxk7STwVTAldNMWxgivg13pNIVkDCBOqOK00iffxUcCneq1-l6tgNBvJGhAcqWTF9K3hCV3RNc3p0e9lbEjSzHzV0_ON2efmQFxSIcijVBUJF6TPzI39q4riZwUM5YspgNaGvyd4lVWsaf5G44edk6YWIJiWYRmJTOeECxKwF_ntpkeninL9drvn0R__HTRN2_9bNkF43k0D3yOxO3EjF_DOUPge6UZROJ2Mh043OIDO4BJsHzJH3aEbjE5JfjfywsAdjc7Y_HHsOX43HrnRV0CrdYB7YRwfUOJ7xw1nQIZhMPCCwefIdfuhv9tIECTYGzP3LgzfmL02muzH4bnVK5sJQn3IuDT6nsd37CVbBCpW0gzfVf3BurceYJvspvF-UFdLIbbfAQ",
+   "oficial": {
+    "maxHp": 178129,
+    "maxSp": 1430,
+    "atk": 4690,
+    "matk": 2003,
+    "def": 1888,
+    "mdef": 228,
+    "hit": 384,
+    "flee": 470,
+    "crit": 183,
+    "interval": 120,
+    "dps": 303249765,
+    "porGolpe": 189474305,
+    "critPct": 94.9,
+    "critMult": 4.9,
+    "alvos": 1,
+    "combate": {
+     "crit": "94,9%",
+     "critDmg": "×4,9",
+     "hpDmg": "×1",
+     "summonDmg": "×1,4",
+     "comboDmg": "×1",
+     "cdr": "60%",
+     "red": "10,1%",
+     "redMag": "15%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Regência ×41,73",
+    "arquetipos": {
+     "Invocador": 1.48,
+     "Letalidade": 5.99,
+     "Combo": 1.03,
+     "Elemental": 1.42,
+     "Guardião": 4.34,
+     "Regência": 41.73
+    },
+    "buffs": [
+     {
+      "nome": "Maestria de Talento",
+      "nivelEfetivo": 31.9
+     },
+     {
+      "nome": "Controle Marionete",
+      "nivelEfetivo": 31.9
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Arch Bishop (cura)",
+   "chave": "Acolyte|A|third",
+   "config": "+20 ★0 cartas=legendary míticos=sim",
+   "hash": "#z=pZTbjtowEIbfZa6nEmHbrTZ35tAGFZYoMVutosgywSRWnRiZwHbF8u6VDeEQuKjai0iZfyZf_rHGs4Mt-A8Ic_CTnX33EDLwgWRavdfig3zUhTQLQMjBhxIQ1uAnj-g9dE7PUxcfUwQBfpKAkXlRB7yyn7wItSlZT86VYH09lxkH7Hawgwn0lNaLd_ajsuWsz90v7ohpigkosWyQB9h0yUKjS7kW3TZ4uJWKDcxGLhpqW3FIbkptACHSc4cjy6XIaqmrNm9qMjbW_ES7jh0r56YUVQ0IccHf1DXuRZp6sxDnxmXOhnluZJWf2m5LjroutFjbQ5Q1V4waIVhspRviwPBcV4xyqRrijeSIheALqleAQCU3_AZkWwuE0ZetnuMTYiKdaaEUC2Uu7vT4l6CxfrNntpLVbxYIVf4Lh2eZBwhjNzHTJetvzM2s_TRc1kUDuYwaRPd_ECnCLzf6YcRi8tynMxK9An6xbNJnwZCMj1EYsQn5_jyLAT-7bI-NyWxAmuKeKw5JRF_P0jcyosGExHRoqV7nKMezMJxGtJUIQjYZDkaU0NHUaSmCBn9n73Tb4NnchbH0cMEvrF3bShFWx_y1sXueru2kewSuttruke3qk_fVe4J96hbLYelUG6X2fwA",
+   "oficial": {
+    "maxHp": 156374,
+    "maxSp": 1958,
+    "atk": 1267,
+    "matk": 8343,
+    "def": 1322,
+    "mdef": 254,
+    "hit": 347,
+    "flee": 406,
+    "crit": 2,
+    "interval": 120,
+    "dps": 1019183,
+    "porGolpe": 2408734,
+    "critPct": 3.6,
+    "critMult": 1.9,
+    "alvos": 1,
+    "combate": {
+     "crit": "3,6%",
+     "critDmg": "×1,9",
+     "hpDmg": "×1",
+     "summonDmg": "×1,4",
+     "comboDmg": "×1",
+     "cdr": "60%",
+     "red": "12%",
+     "redMag": "14,2%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Regência ×27,24",
+    "arquetipos": {
+     "Invocador": 1.88,
+     "Letalidade": 2.05,
+     "Combo": 1.91,
+     "Elemental": 15.69,
+     "Guardião": 4.47,
+     "Regência": 27.24
+    },
+    "buffs": [
+     {
+      "nome": "Lauda Agnus",
+      "nivelEfetivo": 24.3
+     },
+     {
+      "nome": "Highness Heal",
+      "nivelEfetivo": 24.3
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Sura (tanque)",
+   "chave": "Acolyte|B|third",
+   "config": "+0 ★1 cartas=mythic míticos=não",
+   "hash": "#z=lZTdjtowEIXfZa6nUlzaUnIXQhai8rNKAu0qiiyTmMRdkyDHsEIs775yWAqEVdXe5RzNfHNi2XOAHdgdhCXY8cF8E4QUbHDSSu41f-2_6kKoDBBysGENCDXYMbEIEquHpGNh18JvSEgvQeBgxzEokRd6xErT5Er2QmcrOmRqTd1qKVIGaCHBGLxH8p0O-FrQB8X3vxl1WTPnYz9JMAbJV2fwXGrF6NiMopOwEFxmLf6A8WJflWfsjWxoTK0rBQhBteQmo7Na8VQLU3ML4ppJ_odzpRpMztSalxoQJkIXSkg6YblIqcs2nC6E0tuMn1E_WMbrM-lKNKC6qHgNCAuhmaSR4pyGxmpDvCzLL6d1EQ2k4CyLqo3Bb595SUdMU--Xd-51VFqwMudSlHmrayIML1wzKemoUqU5kgHfCdmef8_Av3HH1Yu5CGxjgH0pyqzk9d1P_QeUpSkBBMZzUdMvPavT650pPxUTurit_fxPtQnCc3N7wzmN_KEXuM50OpsCfjWYcE6H3jQae9Fs7o4uphPOA-ciAz_0p8NB4AyvO_uzwVPgjWeuE_nXfvjoB340ccLIC54AifXuL-5Md3TK9OCHEWDXhK3APpiHeh_4LuwlaHJ6vfdRP4iZIGzea1tB2xlv4yVHBCZ3ldkWu80n0iU9OCbN-jitlnIr5fEN",
+   "oficial": {
+    "maxHp": 333313,
+    "maxSp": 1416,
+    "atk": 1534,
+    "matk": 1289,
+    "def": 593,
+    "mdef": 116,
+    "hit": 261,
+    "flee": 353,
+    "crit": 57,
+    "interval": 136,
+    "dps": 105408952,
+    "porGolpe": 75766365,
+    "critPct": 71.1,
+    "critMult": 3,
+    "alvos": 1,
+    "combate": {
+     "crit": "71,1%",
+     "critDmg": "×3",
+     "hpDmg": "×1",
+     "summonDmg": "×1",
+     "comboDmg": "×5,9",
+     "cdr": "27,5%",
+     "red": "46,7%",
+     "redMag": "55,3%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Guardião ×8,78",
+    "arquetipos": {
+     "Invocador": 1.22,
+     "Letalidade": 3.9,
+     "Combo": 7.96,
+     "Elemental": 1.22,
+     "Guardião": 8.78,
+     "Regência": 1.36
+    },
+    "buffs": [
+     {
+      "nome": "Rising Dragon",
+      "nivelEfetivo": 8.8
+     },
+     {
+      "nome": "Explosao Espiritual",
+      "nivelEfetivo": 8.8
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Guillotine Cross (dps)",
+   "chave": "Thief|A|third",
+   "config": "+5 ★3 cartas=none míticos=sim",
+   "hash": "#z=nZNfi-IwFMW_y32-C1NFZPpWa9Gi_UOTnZmllBDb2AZrW2J0WBy_-xJ1d9ypDzKQQHrI7_bcJOcIB7CHCCuw06NZWwg52EArKdYfzoeupCoAoQQbtoCwAzu1hk9o5vMARzg2ywxBgJ2moGRZ6TlvDOJ11njAJhVbcM0Vc9uVzDngCIeYZphC0Wq25Tst1G9AMCMzMlfbVgFCyFfMrVtd9cmqY12ub6GSq61ojBRLkQsWrZnTlKLRjGxkw16k0vtC3JRY10LcFthVrdgBAtl3XS1MLRZzpZlTyjt030AleEHbDhCo5IrfYbaFWH8lAmkOaiELNhUHWcumfBBctu-AEPDdxrTqr5XUD5A8zy3jUNRiIxuhZc4itXr8ZvJ88F08Q9icX8jsjSXRcumHM_cnpV4CODLM7I25SURI4sdxT_SD2HEpoGVEOmfTydKh1HEXgEMjOYSRKPTdyTJ6BRxcJS90505I48gnUfhZ8dVz4igMHEK95NenfNlGAp_OAa2nq_rihVHgB3HiEfJXdojL3Gl8_swQWrCPJjL3Wuu19bWl7JKoO3b7VjOE7vqb_8z2ff6zmJ0QeH1oTXgP3Q9rbD3DKTun-ZLzZl_Xpz8",
+   "oficial": {
+    "maxHp": 67375,
+    "maxSp": 617,
+    "atk": 4864,
+    "matk": 2055,
+    "def": 725,
+    "mdef": 153,
+    "hit": 262,
+    "flee": 467,
+    "crit": 114,
+    "interval": 120,
+    "dps": 3798651137,
+    "porGolpe": 598009574,
+    "critPct": 95,
+    "critMult": 6.4,
+    "alvos": 1,
+    "combate": {
+     "crit": "95%",
+     "critDmg": "×6,4",
+     "hpDmg": "×1",
+     "summonDmg": "×1,4",
+     "comboDmg": "×1",
+     "cdr": "44,4%",
+     "red": "22,9%",
+     "redMag": "26,1%",
+     "reflexo": "0%"
+    },
+    "arquetipo": "Letalidade ×11,95",
+    "arquetipos": {
+     "Invocador": 1.4,
+     "Letalidade": 11.95,
+     "Combo": 1.43,
+     "Elemental": 1.65,
+     "Guardião": 1.67,
+     "Regência": 4.13
+    },
+    "buffs": [
+     {
+      "nome": "Enchant Poison",
+      "nivelEfetivo": 9.8
+     },
+     {
+      "nome": "Maestria Avancada em Katar",
+      "nivelEfetivo": 9.8
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Shadow Chaser (suporte)",
+   "chave": "Thief|B|third",
+   "config": "+7 ★6 cartas=epic míticos=não",
+   "hash": "#z=tZRRb5swFIX_y332pDjdVpU3SmioBKED2mqNkOXADVg1GDlOpqrNf6-clCalXbVN2gtwD5fzHdn4PsIGnBMCC3Dmj_aZEijAgawWuHw6fzK10CUQqMCBBgiswJlTSuj4jNCTEaGjE_J1RCgd5wQQnPkctKhqE_DWfnXBC7xVuvmxRmxZiBXz1EIUHMgp-U7mcIVGGObxHeKoyMkcSmVYw1cG9QOQQQW57ZC47EHX0mjOQotmUVoLlOUA5W-EZBO9FmXPGyrWsilxCaS_7TFcN0oDgRlfME8qUw-cE15VWLI71SwE9uYfiNar7lhXGCCHhz2j4rrB1taRMLUWkkW8EgXzeIfsRmizLrHn3dWopalXdc8aCJ9xVrXCFRC4EYZLlmlEllppyIi4edC9_1HxmXeNvMxUBwQ8pVWLZmh6wzf8gVe8931bW4uitAu9vx5MI2G704ZLyQKlWxYv2QTt7v014KP9tYhQ_bK5eWe9z6VoyxZX71bl3_x5UVAgkKHEe9GiEQWL9WLwE91qLszrjh5Xf3YWeFGM_y8kJ3C_O-BpwJI4DC9nU-86y_yEpQGQb9YhDViWXLqzaeinQZwd1As3c8PIn7meD2TctwaX_kXkppmf_Dy0Ru4siEP_IEzc6dRPXvvo6EU_j9P0Rd0leH2R-FdJPLm2KDqysRU4j3ao_Sb6-9jDyPl-7r0PfRw4J9C9NA0if5T2bdB8S4DLjbJDdtN9oaf0DLb5buru53G7lnL7DA",
+   "oficial": {
+    "maxHp": 193955,
+    "maxSp": 1669,
+    "atk": 2625,
+    "matk": 1603,
+    "def": 1270,
+    "mdef": 235,
+    "hit": 295,
+    "flee": 462,
+    "crit": 148,
+    "interval": 120,
+    "dps": 64187533,
+    "porGolpe": 59406953,
+    "critPct": 95,
+    "critMult": 5.1,
+    "alvos": 1,
+    "combate": {
+     "crit": "95%",
+     "critDmg": "×5,1",
+     "hpDmg": "×1",
+     "summonDmg": "×1,3",
+     "comboDmg": "×1",
+     "cdr": "52,7%",
+     "red": "12,2%",
+     "redMag": "14,7%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Regência ×11,01",
+    "arquetipos": {
+     "Invocador": 1.63,
+     "Letalidade": 6.39,
+     "Combo": 1.03,
+     "Elemental": 1.57,
+     "Guardião": 3.96,
+     "Regência": 11.01
+    },
+    "buffs": [
+     {
+      "nome": "Gatuno Avancado",
+      "nivelEfetivo": 15.7
+     },
+     {
+      "nome": "Manhole",
+      "nivelEfetivo": 15.7
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Mechanic (cura)",
+   "chave": "Merchant|A|third",
+   "config": "+10 ★9 cartas=legendary míticos=sim",
+   "hash": "#z=vZRRb5swFIX_y32-k0q7qQpvhLKkUghTgrJNCFm3xgFrYCPjpJrS_vfJtEkTkFZtk_aA8D2yz3ewzT3AHvwbhAfws4MbewgcfIiF4RUp-xQ82UqaAhBK8KEBhA78bHKN3s3V6bnFjzmCAD_LwMiysnNSbslG1LuGzXayrrWVSrBQP0hOgN4VTjCDpeBGN6S4MCyknjKScsyg0JY11FlhfgL-psrdZDKNNoAwM0IolrTCkJVasVCTHQZIDGcLTcWRflk7t6plLbeAo0HPKsk0Qjl1XdFjzZItC7ZbwXvgRhq7K8QJNpUli8rSSFUeeSPpfWRXadG5vZWWapYaIdjaSSPcnaFSK5aSrI-4kfQ-rhJUpLoFhFSSoRHF7dhcGH2-g2-1c2gKsQW8eJ2cY-nWzHRZ1qPL8W_OC_0ICCG17kymtVSFEt14k_4eQpx7_Ql2WrG5NmqY_6shaauj8Xn151ea8-v_wsoRfvR_cRyyOIjjZHmfRoCfnEscsjBYpatok7wq0zWbB3EcrT4Hi8XlrGmSrNO3acHdKloGi_vlmVkcrNNo9d19Q69ELPgWjcX5l3MtR9DgH1yPGoa8DDgIl7_0rUG8QbQcoT35vjKHuS4j5c8IVO-1a4379oN3603gOe975UsjVbu6fv4F",
+   "oficial": {
+    "maxHp": 423204,
+    "maxSp": 1900,
+    "atk": 6149,
+    "matk": 6952,
+    "def": 1362,
+    "mdef": 373,
+    "hit": 262,
+    "flee": 405,
+    "crit": 103,
+    "interval": 129,
+    "dps": 2504488742,
+    "porGolpe": 1261877865,
+    "critPct": 95,
+    "critMult": 7.3,
+    "alvos": 1,
+    "combate": {
+     "crit": "95%",
+     "critDmg": "×7,3",
+     "hpDmg": "×1",
+     "summonDmg": "×12,7",
+     "comboDmg": "×1",
+     "cdr": "60%",
+     "red": "11,8%",
+     "redMag": "11,6%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Letalidade ×21,50",
+    "arquetipos": {
+     "Invocador": 10.9,
+     "Letalidade": 21.5,
+     "Combo": 1.3,
+     "Elemental": 3.13,
+     "Guardião": 9.29,
+     "Regência": 22.46
+    },
+    "buffs": [
+     {
+      "nome": "Cart Boost / Loud Exclamation",
+      "nivelEfetivo": 22.6
+     },
+     {
+      "nome": "Adrenaline Rush",
+      "nivelEfetivo": 22.6
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Genetic (tanque)",
+   "chave": "Merchant|B|third",
+   "config": "+12 ★10 cartas=mythic míticos=não",
+   "hash": "#z=vZRdb9owFIb_y7k-kwjVhpq7EFJAyweDtNuEIstNTGI1iSPHUDHKf58cSIGAWmkXu8o5r-33efN1drAB8w7hGczlTtcGQgwmeEzGGS3V2_BNZVwmgJCCCQUg1GAu-wYa_QEadz287-M3XUQIDMzlEiRPMzWhpT4zZDLZ1n8AjT4aPVzCdCW5IjZtHB9ozF6FLMiPgxLhEmK9nhQp4M0y0nuoLIQEhLFkrCRBxSRVXJTEFlQRWzzzmJ6II6ZozlrkeaetsopUsQK8KhpQSmXBSq16XGWS58SjKY-JTStGnrhU64SdSN9pwuoWdNZ8zqkzwWpAeOKK5iSUjJGFlq4ZTpKktGWcNZ8zMkaTUFQ62vqFlWRCFXF-OSdrq3njKct5mZ5Mi4StAC8u73Ye1ykWBc1zMhGyJMGKjNiG59e5r83xH4CueAUEm1aaNMx5mZSsvvGUZtu15CxvQRftRwwax4b-anktysMddb-mn5JylbXG550-nwhFClorJreAH3QtrP9_YBHCS_Nrjn1i2dPRyPECH_Crdhn7xLbmoW35flcLg7lvjYKTOHFcd-ZafniU7Dl5eHTd2TwIHTucds971iJ05r8BB604cbx30egd1WGwWBxVMvabhQhBgLnTk6gbuhu4GzY6DKhO3BtRI4TquPEi7FXQGxmjPQLNN0JPxE31xRgY97CPmhF5mJ_lOs_3fwE",
+   "oficial": {
+    "maxHp": 373997,
+    "maxSp": 1994,
+    "atk": 3859,
+    "matk": 3330,
+    "def": 1309,
+    "mdef": 259,
+    "hit": 268,
+    "flee": 454,
+    "crit": 164,
+    "interval": 120,
+    "dps": 381315708,
+    "porGolpe": 236212395,
+    "critPct": 85,
+    "critMult": 5.8,
+    "alvos": 1,
+    "combate": {
+     "crit": "85%",
+     "critDmg": "×5,8",
+     "hpDmg": "×1",
+     "summonDmg": "×8,4",
+     "comboDmg": "×1",
+     "cdr": "60%",
+     "red": "12,5%",
+     "redMag": "12,8%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Letalidade ×13,24",
+    "arquetipos": {
+     "Invocador": 7.82,
+     "Letalidade": 13.24,
+     "Combo": 1.06,
+     "Elemental": 1.3,
+     "Guardião": 11.89,
+     "Regência": 5.71
+    },
+    "buffs": [
+     {
+      "nome": "Fire Expansion",
+      "nivelEfetivo": 13
+     },
+     {
+      "nome": "Protecao Quimica Total",
+      "nivelEfetivo": 13
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Rebellion (dps)",
+   "chave": "Gunslinger|A|third",
+   "config": "+15 ★0 cartas=none míticos=sim",
+   "hash": "#z=jZPBbqMwEED_Zc6zEk5UVeHmEAqolETA7gUhyyEOWCEYGZMe0vz7ymmlNGwq7c0avxm9sWfOcAJ3jrAFtzjbM0GowIVg7IZWdrXQH_TDNFLvAKEGF46AMIBbkLmDixkucI72SOZOiSDALQrQsm5MyDub4vfkecZIwwJubD3mqa2sOCB5QgeLssQCuD4qbdlWGsGyRikjNMtGae6wmuuj6AwgbKSoBFvvGe1q0RmWHWTH_khtxp24SxkaJQZAyMa-b4XNZhuuDaO1fMg3gu9y1QNCLrnmPzJv0vb2KndsJU7y2tdPaKzeAeGNDwcrHO21NA9ZXlXEmlZc7y2Ziq1oW6m6hy9WVbP_g0uEw_VT0pi9RKm_oonnAz7ZKkHGVn628VO6Wn-F0pgtaRJlYZQEbPk7y_30dpNGXpgxbx0lt1jo05wtaZr68a2qF9IooV4erb-RG0bjaznifEVeaBz7CaNJYJOJY2UVuGc7gFPhiexD0fJzMqeqU80SobfYVPRO8h-_8oLA25OyK3Dqf5FnsoBLed2Jz5Xpxra9_AU",
+   "oficial": {
+    "maxHp": 58601,
+    "maxSp": 588,
+    "atk": 6764,
+    "matk": 2371,
+    "def": 797,
+    "mdef": 87,
+    "hit": 422,
+    "flee": 607,
+    "crit": 59,
+    "interval": 120,
+    "dps": 1277342234,
+    "porGolpe": 522193901,
+    "critPct": 32.8,
+    "critMult": 3.8,
+    "alvos": 1,
+    "combate": {
+     "crit": "32,8%",
+     "critDmg": "×3,8",
+     "hpDmg": "×1",
+     "summonDmg": "×1,4",
+     "comboDmg": "×20,4",
+     "cdr": "32,3%",
+     "red": "29,5%",
+     "redMag": "44,7%",
+     "reflexo": "0%"
+    },
+    "arquetipo": "Combo ×27,68",
+    "arquetipos": {
+     "Invocador": 1.35,
+     "Letalidade": 5.62,
+     "Combo": 27.68,
+     "Elemental": 1.57,
+     "Guardião": 2.07,
+     "Regência": 2.16
+    },
+    "buffs": [
+     {
+      "nome": "Farta Fortuna",
+      "nivelEfetivo": 6.3
+     },
+     {
+      "nome": "Furor",
+      "nivelEfetivo": 6.3
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Star Emperor (suporte)",
+   "chave": "Taekwon|A|third",
+   "config": "+20 ★1 cartas=epic míticos=não",
+   "hash": "#z=rdRdb6JAFAbg_3KuzyZi0-zKHVIUxY-GQS9KyMkoU5iIM2ZETWP73zfQYBW7yWazd5zDzMPLwMwZjmA_IKzAjs_VtYWwBhsiLjYnrd6d9zKXJgWEDGzYAsIe7Njq9rDXReuhg9YvfESr20sQBNhxDEZmeelzVc1hB9XXekODg5H6sCdXr-SaA3Y7aGEMz6KUJbm89q-KJMEYuNlqAwhDw9eC2CnXmkK9Em0k5FkmUnrR25UUDfZNs0YzbrZClYCwKF5zkUqlaClNeUjFBXzJhSnKfJ83WKtRQ_tciz0gLGXJC4qMEMSq1p025eWbaaSrolZywdNI7wDB1UYrUd5NX_Ijf-MZb4Tb-oJMZb3cW14U5GujaP5KT-Ioi38FJ_pUpeK7SuoXUqVK7O_f7i80vl5b1XqrjdInRb4wmkKpMoqC9qcM9EoXaWNdV43U_Q9SgrCp_1Q2psHEYX4wcgPAx-oRbExsPnHC_iJk0Vdv4Ewmo9mQRU741ezP58F84IaeE93eiwLyn6PR1AO0OvXgIflO5BFbzC6tMS1mo6UXMo9Fzsz1GndIlUTObOjVXoKgwT5Xm7KduJ22nTT53Kxt8w_ZE4RdNfoq_W3wbzInHwi8OOrqaDjuflg_rR58JPVZ8XmOqENRfPwG",
+   "oficial": {
+    "maxHp": 176525,
+    "maxSp": 661,
+    "atk": 2444,
+    "matk": 1618,
+    "def": 964,
+    "mdef": 102,
+    "hit": 260,
+    "flee": 428,
+    "crit": 77,
+    "interval": 221,
+    "dps": 1573763,
+    "porGolpe": 865227,
+    "critPct": 43,
+    "critMult": 2.2,
+    "alvos": 1,
+    "combate": {
+     "crit": "43%",
+     "critDmg": "×2,2",
+     "hpDmg": "×1",
+     "summonDmg": "×1,2",
+     "comboDmg": "×5,5",
+     "cdr": "29%",
+     "red": "18,6%",
+     "redMag": "29,1%",
+     "reflexo": "22,4%"
+    },
+    "arquetipo": "Combo ×8,04",
+    "arquetipos": {
+     "Invocador": 1.22,
+     "Letalidade": 1.76,
+     "Combo": 8.04,
+     "Elemental": 1.87,
+     "Guardião": 3.24,
+     "Regência": 3.96
+    },
+    "buffs": [
+     {
+      "nome": "Fúria Estelar",
+      "nivelEfetivo": 9.6
+     },
+     {
+      "nome": "Livro da Criação",
+      "nivelEfetivo": 9.6
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Soul Reaper (cura)",
+   "chave": "Taekwon|B|third",
+   "config": "+0 ★3 cartas=legendary míticos=sim",
+   "hash": "#z=rZRRi-IwFIX_y33OgtVdZqdvaovOtp2KrTMsUi6xjW0wTUqsyuL434c427FWWVgYaKH3kHzn5JLeI-zBHhBYgb08mm-LQAo2xJRtDkq-jd7qgusMCORgQwkEtmAvH_vEGvQ-35_ke0KAgb1cguZ5UU-pNFvcynroo1XgK5UZjtWKpxRIjwzIEp5ZqlVJZco0junZ4UZKyBIyVWNJtzXTf4CAeRIjC7ZuXBai1hR944tBVHAmul7ungt09I5njVVXMcgyY-u2BdWl0kBgomnKMDoUSuFcrVgHHuoUfUU_0de1ARUVVmndRudUl0waKSroQWC4xuF6zdKaK4kvXNe7jDX8Ec_RzXPNZd5Y3Ej3XbaFYlsg8MJrKjDWjGFkpK6Do2muJMaUi8bhRrrvUDCaxaoCAjGnmnbBphVTplW7NZf6Xs8NMOBmrcczdNieC3PIL-H66gAExrQy7R4JLjPJtjfN-H82TVMLCJwXxWrDJEbhsHNJXjXlddEw29U_7jhN0_7XgxMCm_OfGnsYxeE88J7GHpAfZn3sYbyYP18rvxbBrKVEPnrDxcxtyhlG4cKfhL4bXPbM3aHz-0y_aE7oTNxLOZ3FT4ELxOqZSArsoxk83VjXka7iJB-zqBXoOkxCoPoLbMdpRWnFSE4EqNgrM-T21TfrwXqEU3Keeh8TUe6EOL0D",
+   "oficial": {
+    "maxHp": 176531,
+    "maxSp": 2617,
+    "atk": 2055,
+    "matk": 9459,
+    "def": 784,
+    "mdef": 304,
+    "hit": 263,
+    "flee": 405,
+    "crit": 1,
+    "interval": 135,
+    "dps": 66329,
+    "porGolpe": 37775,
+    "critPct": 3.2,
+    "critMult": 1.5,
+    "alvos": 1,
+    "combate": {
+     "crit": "3,2%",
+     "critDmg": "×1,5",
+     "hpDmg": "×1",
+     "summonDmg": "×3,1",
+     "comboDmg": "×1",
+     "cdr": "60%",
+     "red": "8,8%",
+     "redMag": "7,6%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Guardião ×4,71",
+    "arquetipos": {
+     "Invocador": 3.44,
+     "Letalidade": 1.43,
+     "Combo": 1.3,
+     "Elemental": 15.74,
+     "Guardião": 4.71,
+     "Regência": 11.92
+    },
+    "buffs": [
+     {
+      "nome": "Kaupe",
+      "nivelEfetivo": 16.5
+     },
+     {
+      "nome": "Espírito do Golem",
+      "nivelEfetivo": 16.5
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Kagerou (tanque)",
+   "chave": "Ninja|A|third",
+   "config": "+5 ★6 cartas=mythic míticos=não",
+   "hash": "#z=tZRvb5swEMa_y72-SSVdV5V3JKGBsEBXQrcIIcsBB7yaPzKQqkrz3SenIaFkqrQXe4F8d_b9ngdkbgdb0K8R1qCHOxVrCDHo4PLiN30z3pqMywQQUtAhB4Qa9PDrFWrXx2ek4S3ejSIEBnoYguRp1li0UD1Wm-eU3LeSl21NJuWaxxTwBr9hCPc0Zi-lzMkPMqEHhWElwhBiyRuS5ClgP4RI7VGZlxIQZpLGjBz8Er_lzUBoyhoqWCfSzxQkyVMimdrJKlLFzYmeUpmzQuUL3mSSC7KgKY_JhFaMPHHZtAnrJByasLpT6CWKc8IO-HVWshoQnnhDBVlKxoivSkO2mSQp7di95DN2xmiyLCtlpn1mBbFoQ8xfZoc0ZJzRImWCF-kZlidsA9gtZ9CCK2U_p0IQq5QF8TZkyrZcDJ1eYvEfpb6XL4AwoZXSGAteJAWrL77I33QeXlvJmfhcgsaxBghj9Sbehlhtm9PBZfkpKW-yjtrPFGBd1vXxCvbCE3z0f-ARwvPh13I8Mjac4NFc-gHgjWpyPDJfBQvPnduO_Wifq5bx8OA5gWt0NXdOxoHr2-58FfT6Z8QxZuYi8FfG-eDSG9tTL5gFgNrVsWb7vul2-bHNChb2oRQhlKDv1OAY2ry0OLAXvc-US4MfzUUI1fFYz17P2QdT0R6Bim2phta2-qLdanewjw5T7H2-Fa0Q-z8",
+   "oficial": {
+    "maxHp": 278256,
+    "maxSp": 1721,
+    "atk": 2858,
+    "matk": 1461,
+    "def": 735,
+    "mdef": 163,
+    "hit": 342,
+    "flee": 433,
+    "crit": 126,
+    "interval": 120,
+    "dps": 398829583,
+    "porGolpe": 352113862,
+    "critPct": 95,
+    "critMult": 6.8,
+    "alvos": 1,
+    "combate": {
+     "crit": "95%",
+     "critDmg": "×6,8",
+     "hpDmg": "×1",
+     "summonDmg": "×1",
+     "comboDmg": "×1",
+     "cdr": "40%",
+     "red": "21,5%",
+     "redMag": "23,9%",
+     "reflexo": "50%"
+    },
+    "arquetipo": "Letalidade ×15,82",
+    "arquetipos": {
+     "Invocador": 1.4,
+     "Letalidade": 15.82,
+     "Combo": 1.12,
+     "Elemental": 1.4,
+     "Guardião": 9.45,
+     "Regência": 1.37
+    },
+    "buffs": [
+     {
+      "nome": "Imagem Espelhada",
+      "nivelEfetivo": 8
+     },
+     {
+      "nome": "Guerreiro das Sombras",
+      "nivelEfetivo": 8
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Swordman (dps)",
+   "chave": "Swordman|first",
+   "config": "+7 ★9 cartas=none míticos=sim",
+   "hash": "#z=pZJRS8MwFIX_y3nx5Qp2Tmf75nQwmUNx4oRSQmzv2mKalCSbD3P_XVKV1bE3n-4lnO8kh5wtNkjOCW9I0m3YI0KOBIsPY4tG6s9VbZ0HoUSCBgSHJL0a0sWAriiiS4pHGYGRpClsXVZ-KnUBwgt7tlKLzgc0opjSjFLktvaiaErQ0TULGmkbY0EYG83iUUnPPYOqFW0eHnS4dGgpbcM6nM6NtXUpNZ84MZfas1z3XFaKGfRndLyrDDsQJoqDj1RibIx3sx4qXRsC9keHViyLZ9OCMFu_sxZT6cXkdXKQPYQt7E_kPTivg9nS6IJtrUuxNGolpqyaPr7nDvF78wHCza2402Ju1r6aHbn2EJR5HoUEXNZODOOz8zjuUW_GuZ_fObb-Ogz-4ZAR3rviLJZifL2YgoaBWyzF49PDy8NsAoqCyCDZhlLuhdl3D_vSjNAiSbMdQaqNCW3dtKfRYDTALuvq-91svVZq9wU",
+   "oficial": {
+    "maxHp": 4966,
+    "maxSp": 617,
+    "atk": 1028,
+    "matk": 671,
+    "def": 428,
+    "mdef": 169,
+    "hit": 187,
+    "flee": 320,
+    "crit": 58,
+    "interval": 437,
+    "dps": 457,
+    "porGolpe": 550,
+    "critPct": 32.2,
+    "critMult": 2,
+    "alvos": 1,
+    "combate": {
+     "crit": "32,2%",
+     "critDmg": "×2",
+     "hpDmg": "×1",
+     "summonDmg": "×1",
+     "comboDmg": "×3,5",
+     "cdr": "21%",
+     "red": "44,1%",
+     "redMag": "39,4%",
+     "reflexo": "0%"
+    },
+    "arquetipo": "Letalidade ×1,70",
+    "arquetipos": {
+     "Invocador": 1,
+     "Letalidade": 1.7,
+     "Combo": 4.3,
+     "Elemental": 1,
+     "Guardião": 1.11,
+     "Regência": 1.02
+    },
+    "buffs": [
+     {
+      "nome": "Provoke",
+      "nivelEfetivo": 1
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Paladin (suporte)",
+   "chave": "Swordman|B|trans2",
+   "config": "+10 ★10 cartas=epic míticos=não",
+   "hash": "#z=tZRhb9owEIb_y32-SSR0ncg3StOBgIKSdqyNIuuaHEmEE0eOoUKU_z6ZdoSyaeomTbJk39n3vKfTnXewAa-L8ARetLNnByEBD8JnpdOSqperF6OpalxAyMCDEhAa8CLXwa6DTreDl3jRQdeJERi8KAJdZLkZUpUCQlhzYjRJEdZMGtDp2BXFGEGqjCipMay3gH-wYvuYdKm05RWcsZhLMnyEQUBZxql4VOVTwWJAOgUbk9eiToyllZnQbNN5cx2QGemSK3t_I6lkMaXKMK1b7GPOWpq8yX-DPD8ciE2uuAEEX7IlkxRXSplm3CKnZLb6o7icKb1TNSCM1yuuxJCM8L_7Le0bbWhLGbXAMuUlICSprdXBOJKmhS3AQlUp66LKxELJpRiyLD_AO92OwIl6BoQpNSsxW4rRUhfmX1CUJA4gEGdFIy56nW6v12IWmgpzUv-_65kkcf8DOUZYHfp83hfzwA_D-8AH_Gwh874IhyN_cj0Y9ke3rfPrLJz7kzd7fCvCxSy4nvbDOz94sCn9jO0PgtHNaOADXloZBd7OzuKZ1LlM_DqQJ0IxQm09v0i9V4n3CCQ3yk71pv7kuF9c2MeHMX_9BKq1lPsf",
+   "oficial": {
+    "maxHp": 43193,
+    "maxSp": 780,
+    "atk": 1245,
+    "matk": 820,
+    "def": 735,
+    "mdef": 242,
+    "hit": 226,
+    "flee": 307,
+    "crit": 28,
+    "interval": 500,
+    "dps": 2211,
+    "porGolpe": 2531,
+    "critPct": 16.4,
+    "critMult": 1.5,
+    "alvos": 1,
+    "combate": {
+     "crit": "16,4%",
+     "critDmg": "×1,5",
+     "hpDmg": "×1",
+     "summonDmg": "×1",
+     "comboDmg": "×3,6",
+     "cdr": "58,7%",
+     "red": "15,4%",
+     "redMag": "14,5%",
+     "reflexo": "38,6%"
+    },
+    "arquetipo": "Regência ×6,43",
+    "arquetipos": {
+     "Invocador": 1.02,
+     "Letalidade": 1.1,
+     "Combo": 4.09,
+     "Elemental": 2.28,
+     "Guardião": 2.43,
+     "Regência": 6.43
+    },
+    "buffs": [
+     {
+      "nome": "Canto de Batalha",
+      "nivelEfetivo": 12
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Sage (cura)",
+   "chave": "Mage|B|second",
+   "config": "+12 ★0 cartas=legendary míticos=sim",
+   "hash": "#z=jZLBbtpAEIbfZc5TCZtEKb7ViRNQ7BAZVJpa1mpiD-sV6120tumB8O6RnUIhh7a31ej_Ps1q_j3sIBgjvEKQ7fu3h1BAAAlJfgvfGi6sKQFBQgA1IDQQZB5ef0VvPMIJ3uA4R2AIsgycklU7pSG-6NxO7UiL1Ja-APR8HGEGT1w4W5Mp2IlbciXkOWageX3knjW1ynS1WFSKdXkEhxi52rrerViySO0rn7xzV4jYUnkmleRqNi0g3GuqWSRkWqbuhIRKikhKp4w8o5rKcgMIkeaeJi1Ca9vm8YTdOZLWiCUpfYZVTOXSbgHhsduwEVNqRfQjuthvys5-QhLV_3llTcnDHiur12LKuv4XGNtfgJBQsxHztZitnWr_hlBReIBALFUjriaj8WRyiq8cqba6DPv_F84RNsPlkwcRzuMl4HUvSB7E_SyNwm9x_GeyeE6j2_n3KH35PVv9FMns6Q7QG_UiC8G-L96Z7EKUf1TvkypH2PbToyw_IJDe2b6su-0Xz7_x4ZAP7f3otem0PrwD",
+   "oficial": {
+    "maxHp": 19668,
+    "maxSp": 1004,
+    "atk": 596,
+    "matk": 701,
+    "def": 668,
+    "mdef": 178,
+    "hit": 190,
+    "flee": 298,
+    "crit": 12,
+    "interval": 528,
+    "dps": 43,
+    "porGolpe": 58,
+    "critPct": 8.7,
+    "critMult": 1.5,
+    "alvos": 1,
+    "combate": {
+     "crit": "8,7%",
+     "critDmg": "×1,5",
+     "hpDmg": "×1",
+     "summonDmg": "×1,7",
+     "comboDmg": "×2,3",
+     "cdr": "43,9%",
+     "red": "22,8%",
+     "redMag": "23,1%",
+     "reflexo": "20%"
+    },
+    "arquetipo": "Guardião ×2,00",
+    "arquetipos": {
+     "Invocador": 1.63,
+     "Letalidade": 1.18,
+     "Combo": 2.41,
+     "Elemental": 1.27,
+     "Guardião": 2,
+     "Regência": 2.21
+    },
+    "buffs": [
+     {
+      "nome": "Increase SP Recovery",
+      "nivelEfetivo": 7.3
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Sniper (tanque)",
+   "chave": "Archer|A|trans2",
+   "config": "+15 ★1 cartas=mythic míticos=não",
+   "hash": "#z=jZNBb6MwEIX_y1z2MiuFkGwVbrShJUrSVIG2WyFkzYID3hiDDGQVpfnvlWmXEqkr7c1jf2-e9Tw-wQEcG-EXONHJrC2EBBxwdZJz_eq-NppUPQaEDBwoAKEGJ5rgeIqWPUIbJxbaVzECByeKQIssb3xSKSAECcmKS0BrihZGsNhp0bAb0ubwX0UcYwSS7_42eSK5P-rf9K1mQS64TPt2c-L5sVQDGemi1MZYiUqojAWtaD5x3pDkAzojXXDVAMKtpIKzNamGU9sLlpTyesDXeclrQPAkNzqS7Losm3rZC7w0zWggyDmlYVkBwrLdc8V8apj30-t5EzGpjEtz10vZWnQBFiQl80ut2GbH5vwg-jB7clX-AYQ11XvDdEH2Bg_HVgsuhwkliQUIxDNRs8lsZM9mPf2sSTT5JTz-PzhG2HfPH9yzwHe3D4G_2YSL-zvAqenkbtn8ehWEW_fW-9gy5OLODz9KP2Sb51XgvXiAPzrJDXt6XIWPW5PXyDiU4JzMaH7lcukQvw_pp0eMUJmNocvQIT4jkDyUZsIP1XdrfDWGc9yN_Pt3UK2U5zc",
+   "oficial": {
+    "maxHp": 50245,
+    "maxSp": 663,
+    "atk": 933,
+    "matk": 1310,
+    "def": 711,
+    "mdef": 126,
+    "hit": 224,
+    "flee": 224,
+    "crit": 42,
+    "interval": 483,
+    "dps": 6860,
+    "porGolpe": 4791,
+    "critPct": 40.8,
+    "critMult": 3.1,
+    "alvos": 1,
+    "combate": {
+     "crit": "40,8%",
+     "critDmg": "×3,1",
+     "hpDmg": "×1",
+     "summonDmg": "×4,8",
+     "comboDmg": "×2,4",
+     "cdr": "60%",
+     "red": "19,3%",
+     "redMag": "23,6%",
+     "reflexo": "20%"
+    },
+    "arquetipo": "Guardião ×3,63",
+    "arquetipos": {
+     "Invocador": 4.22,
+     "Letalidade": 3.6,
+     "Combo": 2.56,
+     "Elemental": 1.26,
+     "Guardião": 3.63,
+     "Regência": 1.49
+    },
+    "buffs": [
+     {
+      "nome": "Olhos de Falcao",
+      "nivelEfetivo": 5.8
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Priest (dps)",
+   "chave": "Acolyte|A|second",
+   "config": "+20 ★3 cartas=none míticos=sim",
+   "hash": "#z=ndPdattAEAXgd5nrKURykhbdSY4ah1pOidKmIMSyXo1-0K5W7G7cGsfvXtZOazmlFAq6kA7zDXNxtIMNRDOENUTFzr8HCAIiiIWWW0cv8YsloYcKEBqIQAGChai4xEu8xiD8gFd4PSsRCKKiANM1rVvww_hjq83AcsfrGjC8wBkWJRZAkhRT3DoyW0DwT-lzSfUvmf7QRnRWsaRbS5riSjXMUDV13ChtAOErl_3WdMTiY3BC7chG4aam4UbR4KOPkitiGR8c8ecpqiXRlNhWk_W3SfKUS5Zo7eynqeF2PDutJV496hEQbh54V9HAct733LH0Wzp1wnTurcs6v-pJDxWZbmjYk5Y1W5BU_4JL_R0QMm57dl-zu_ow8nfChQgAYU7OdHpgieGCJP1x4lpbyyrVvKHh_9ASoT-0JZ6zRRovAa_83OcHlsW3qy_563c8Z8kyzfO71e0puUmz-1USr1LA4MJv0hDtfGHP_O_N5bGtZ7tKhPE1O20r9whcbrSv-GZ8F4TvQ9iXh84ff4jhWcr9Tw",
+   "oficial": {
+    "maxHp": 4993,
+    "maxSp": 1096,
+    "atk": 801,
+    "matk": 1409,
+    "def": 852,
+    "mdef": 99,
+    "hit": 189,
+    "flee": 261,
+    "crit": 32,
+    "interval": 614,
+    "dps": 942,
+    "porGolpe": 1367,
+    "critPct": 18.8,
+    "critMult": 1.6,
+    "alvos": 1,
+    "combate": {
+     "crit": "18,8%",
+     "critDmg": "×1,6",
+     "hpDmg": "×1",
+     "summonDmg": "×1",
+     "comboDmg": "×1",
+     "cdr": "60%",
+     "red": "32,5%",
+     "redMag": "48%",
+     "reflexo": "0%"
+    },
+    "arquetipo": "Elemental ×2,43",
+    "arquetipos": {
+     "Invocador": 1.42,
+     "Letalidade": 1.01,
+     "Combo": 1.01,
+     "Elemental": 2.43,
+     "Guardião": 1.07,
+     "Regência": 1.02
+    },
+    "buffs": [
+     {
+      "nome": "Blessing",
+      "nivelEfetivo": 5
+     }
+    ]
+   }
+  },
+  {
+   "nome": "High Thief (suporte)",
+   "chave": "Thief|trans1",
+   "config": "+0 ★6 cartas=epic míticos=não",
+   "hash": "#z=rZNva9swEMa_y73ZmxvESZYSv-yS1aUzKY1pR40RV_v8Z5GlIMkpIct3H0rmpCtlpbBXOknP_U467tnBBsIRwhOE6c7HAUIOISR1w-UvZ0jZABAqCKEFBAthOsHJGIPhFxzhBY4GGQJDmKZgmqp2EakCEOaSW1aOpFg-a1MADnCCKcSN0kZ3VnwlfwhLZ3RXvrXLMIVCO9GSdWy2gK92kHmF5LKveE9ytTU_6ZMVy7pheaoZsZTiVutC8gt0WwnDPq8tuDzxyLTaAMKlVixuJTnuKXdUVVyIR90-NS849Vqscwd4Do6gioz_PyB8k9SyiEk5pq6nPdZspKtt_T7J1prtXx291NrZm1NLyW3N-5iaqUj0GhBuuhUrEZET8x_znnJPG9pSRWdQbhqf_Wc5Q-LGd-1Bq4JNoyrxoGUpIpbtP1CFeYv0XT8DQkx2JRaluC4P9x95DuW5n03iqrFiPB2MptMeMOukpJrUR4aJ8nz4v3AZwupgiiQSV3fXcbJYJBHg2KcmkZgtZldzwMDrNIQ7b7lX2uxotrM6Q1hDmGZ7BJIb7Q25WX8OhhdD2GcHhx6tqzop978B",
+   "oficial": {
+    "maxHp": 14073,
+    "maxSp": 609,
+    "atk": 669,
+    "matk": 489,
+    "def": 398,
+    "mdef": 132,
+    "hit": 188,
+    "flee": 326,
+    "crit": 28,
+    "interval": 477,
+    "dps": 73,
+    "porGolpe": 118,
+    "critPct": 32.9,
+    "critMult": 1.7,
+    "alvos": 1,
+    "combate": {
+     "crit": "32,9%",
+     "critDmg": "×1,7",
+     "hpDmg": "×1",
+     "summonDmg": "×1",
+     "comboDmg": "×3",
+     "cdr": "18%",
+     "red": "21,9%",
+     "redMag": "20,6%",
+     "reflexo": "12%"
+    },
+    "arquetipo": "Guardião ×1,89",
+    "arquetipos": {
+     "Invocador": 1.01,
+     "Letalidade": 1.47,
+     "Combo": 3.33,
+     "Elemental": 1.66,
+     "Guardião": 1.89,
+     "Regência": 4.32
+    },
+    "buffs": [
+     {
+      "nome": "Increase Dodge",
+      "nivelEfetivo": 2
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Merchant (cura)",
+   "chave": "Merchant|first",
+   "config": "+5 ★9 cartas=legendary míticos=sim",
+   "hash": "#z=rdNda9swFAbg__Jen0GdD9b4LkkzUjI3Yw2sYIw4s09kEVsKspLRZfnvQ8nS0g3KVnblY3H0SEJ6D9gj7RO-Is0PsU4IJVJk4suabfixNr4LIGikaEHokObXNLympH9FfRrSoCAI0jyHN7oOc7YVCBPx1WP3HTSkEeW4k9K7lm0pXk3Zx44_hgrKUbmgWu6C-EfQK39FbGbfOg_CvREt6lPDQS7rja0Wnzlnm7inZ7_eqm0Zj_NUVK1WXqqzqNm3YuPwh4ZbURnbILy7qBOj1Uxrb6x-jfxVnMSudtKBMGskytyoiXOhW1zIG8_aWbVi0_wtWQtXK7cFYbHbiFVzDmr2MLuIS1-quXj3zLWVrEEvPk9QZuJdLEylbmRvGmP125yP7hsIGXcbtVyr27U34d8hLssEBBZtOjUYXfVHowvyxbMJ9VsfSln2_rtbEDanZ59NVTbOsuXd7WoGSqKSTdV0_Hk1WS7vV6BB7HVIDzFZv_UX50S9nFEQtkjz4kjgZu9i8vbbd0nvfQ_H4hTFc0rtrmmOPwE",
+   "oficial": {
+    "maxHp": 12899,
+    "maxSp": 852,
+    "atk": 903,
+    "matk": 787,
+    "def": 505,
+    "mdef": 214,
+    "hit": 186,
+    "flee": 270,
+    "crit": 2,
+    "interval": 544,
+    "dps": 23,
+    "porGolpe": 21,
+    "critPct": 3.5,
+    "critMult": 1.5,
+    "alvos": 1,
+    "combate": {
+     "crit": "3,5%",
+     "critDmg": "×1,5",
+     "hpDmg": "×1",
+     "summonDmg": "×2,6",
+     "comboDmg": "×3,5",
+     "cdr": "22,3%",
+     "red": "18,9%",
+     "redMag": "15,5%",
+     "reflexo": "0%"
+    },
+    "arquetipo": "nenhum ativo ×1,00",
+    "arquetipos": {
+     "Invocador": 2.34,
+     "Letalidade": 1.18,
+     "Combo": 3.84,
+     "Elemental": 1.34,
+     "Guardião": 2.31,
+     "Regência": 7.32
+    },
+    "buffs": [
+     {
+      "nome": "Cart Boost / Loud Exclamation",
+      "nivelEfetivo": 10.4
+     }
+    ]
+   }
+  },
+  {
+   "nome": "Creator (tanque)",
+   "chave": "Merchant|B|trans2",
+   "config": "+7 ★10 cartas=mythic míticos=não",
+   "hash": "#z=rZPRj5pAEMb_l3meJqJ3ucqbchiJolZp2oaQzRRGIC5gltWL9fzfm8WI2rtL-9AnZnaH37ebb78j7MHuIfwEOzya2kKIwQafVZxRqV-Hr1pRWXcBIQUbCkCowQ67Fj500Op10PqMj9jrRQgMdhiCytNMj6lMAGHIKjnUvwCf0OpgCCOK-aVShfgiHFJmwlurXJ-bCEOITZcUKeC7ZWRmSBWVAoRVzimLhSTNrcAza5J85SVFKhQbobdVA0tJFVxqQBhJKlj4VGqmXQucUML1lZdtxTY2038WDazOKq4BwZVsoCTFsKp0PWlpbpKk9K-0jCkJqi0gTHYbLsWYtHC_uy1s0DiUsszL9MosEl4D3n1amp-b-68KklKMK1WK-Vo88z6XF-bFgo8A0-oFEHyqN-bXxrv2OIvDTuUs_34SimMLEIjTvBYP_U6v328h3xTlOrvxr9KioFqzOhjnPuwu4O7_B0cIm-ZhD3yxWozdpet7Mxfw0WB8R_gD35_PvOCy5CzF6Ot0uljOA9cJvPnsdnQVuMsfgFbHrAx8MfTmbjD2nJUZihAqsI8mf2_U7pWicwjf0YoQtmbnVu1eKDohkNxXJsz77Ser-9SFU9Sk-5z9cifl6Tc",
+   "oficial": {
+    "maxHp": 52085,
+    "maxSp": 815,
+    "atk": 1681,
+    "matk": 1317,
+    "def": 614,
+    "mdef": 226,
+    "hit": 184,
+    "flee": 256,
+    "crit": 14,
+    "interval": 515,
+    "dps": 981,
+    "porGolpe": 870,
+    "critPct": 9.8,
+    "critMult": 3.6,
+    "alvos": 1,
+    "combate": {
+     "crit": "9,8%",
+     "critDmg": "×3,6",
+     "hpDmg": "×1",
+     "summonDmg": "×3,1",
+     "comboDmg": "×3,6",
+     "cdr": "18,2%",
+     "red": "16,3%",
+     "redMag": "12,9%",
+     "reflexo": "20%"
+    },
+    "arquetipo": "Letalidade ×5,13",
+    "arquetipos": {
+     "Invocador": 1.9,
+     "Letalidade": 5.13,
+     "Combo": 4.09,
+     "Elemental": 1.41,
+     "Guardião": 3.64,
+     "Regência": 3.92
+    },
+    "buffs": [
+     {
+      "nome": "Protecao Quimica Total",
+      "nivelEfetivo": 9.6
+     }
+    ]
+   }
+  }
+ ]
+}

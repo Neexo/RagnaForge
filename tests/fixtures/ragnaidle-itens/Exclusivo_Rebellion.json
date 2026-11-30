@@ -1,0 +1,1315 @@
+{
+  "classe": "★ Exclusivo: Rebellion",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Ep172_1h_Gatling_Cobica",
+      "nome": "Mira do Juízo",
+      "raridade": "mythic",
+      "subtipo": "Gatling",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rebellion",
+      "reqLv": 150,
+      "tipo": "Weapon · Gatling",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 420",
+            "[2]"
+          ],
+          "efeitos": [
+            "DES +10",
+            "Dano à distância +45%",
+            "HP +40% · alimenta Guardião (pela metade)",
+            "Esquiva +30",
+            "Dano vs Boss +8%",
+            "Dano de combo +102% · alimenta Combo",
+            "Dano de Descarregar Tambor +54%",
+            "✦ No +5: Dano de combo +27% · alimenta Combo, Dano de Descarregar Tambor +36%",
+            "✦ No +20 (máximo): Dano de combo +109% · alimenta Combo, Dano de Descarregar Tambor +290% no total"
+          ],
+          "atributos": {
+            "comboDmg": 102,
+            "skillAtk": {
+              "RL_FIREDANCE": 54
+            },
+            "dex": 10,
+            "longAtk": 45,
+            "bossDmg": 8,
+            "flee": 30,
+            "hpPct": 40
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.215,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "Piso da arma mítica (+10): ATK/MATK +158 (+21%)"
+          ],
+          "efeitos": [
+            "DES +12.1",
+            "Dano à distância +54.7%",
+            "HP +48.6% · alimenta Guardião (pela metade)",
+            "Esquiva +36.4",
+            "Dano vs Boss +9.7%",
+            "Dano de combo +189.5% · alimenta Combo",
+            "Dano de Descarregar Tambor +153.1%",
+            "✦ Já incluso do refino +10: Dano de combo +54% · alimenta Combo, Dano de Descarregar Tambor +72%",
+            "✦ No +15: Dano de combo +27% · alimenta Combo, Dano de Descarregar Tambor +73%",
+            "✦ No +20: Dano de combo +28% · alimenta Combo, Dano de Descarregar Tambor +145%"
+          ],
+          "atributos": {
+            "comboDmg": 189.5,
+            "skillAtk": {
+              "RL_FIREDANCE": 153.1
+            },
+            "dex": 12.1,
+            "longAtk": 54.7,
+            "bossDmg": 9.7,
+            "flee": 36.4,
+            "hpPct": 48.6
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 158,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "★10 Despertar + piso do refino: ATK/MATK +1323 (+180%)"
+          ],
+          "efeitos": [
+            "DES +28",
+            "Dano à distância +126%",
+            "HP +112% · alimenta Guardião (pela metade)",
+            "Esquiva +84",
+            "Dano vs Boss +22.4%",
+            "Dano de combo +436.8% · alimenta Combo",
+            "Dano de Descarregar Tambor +352.8%",
+            "✦ Já incluso do refino +10: Dano de combo +54% · alimenta Combo, Dano de Descarregar Tambor +72%",
+            "✦ No +15: Dano de combo +27% · alimenta Combo, Dano de Descarregar Tambor +73%",
+            "✦ No +20: Dano de combo +28% · alimenta Combo, Dano de Descarregar Tambor +145%"
+          ],
+          "atributos": {
+            "comboDmg": 436.8,
+            "skillAtk": {
+              "RL_FIREDANCE": 352.8
+            },
+            "dex": 28,
+            "longAtk": 126,
+            "bossDmg": 22.4,
+            "flee": 84,
+            "hpPct": 112
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 1323,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rebellion",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 830001,
+        "aegis": "Ep172_1h_Gatling_Cobica",
+        "name": "Mira do Juízo",
+        "type": "Weapon",
+        "subType": "Gatling",
+        "atk": 420,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Both_Hand",
+        "weight": 2000,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Ep172_1h_Shotgun_Cobica",
+      "nome": "Escopeta Neutralizadora",
+      "raridade": "legendary",
+      "subtipo": "Shotgun",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rebellion",
+      "reqLv": 130,
+      "tipo": "Weapon · Shotgun",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano vs Boss +8%",
+            "Dano de combo +28% · alimenta Combo",
+            "Maestria de Combo +20% · alimenta Combo",
+            "Dano de Tiro Neutralizante +65%",
+            "✦ No +5: Dano de Tiro Neutralizante +8%",
+            "✦ No +20 (máximo): Dano de Tiro Neutralizante +33% no total"
+          ],
+          "atributos": {
+            "comboDmg": 28,
+            "skillAtk": {
+              "RL_BANISHING_BUSTER": 65
+            },
+            "comboMastery": 20,
+            "bossDmg": 8
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano vs Boss +8%",
+            "Dano de combo +28% · alimenta Combo",
+            "Maestria de Combo +20% · alimenta Combo",
+            "Dano de Tiro Neutralizante +81%",
+            "✦ Já incluso do refino +10: Dano de Tiro Neutralizante +16%",
+            "✦ No +15: Dano de Tiro Neutralizante +8%",
+            "✦ No +20: Dano de Tiro Neutralizante +9%"
+          ],
+          "atributos": {
+            "comboDmg": 28,
+            "skillAtk": {
+              "RL_BANISHING_BUSTER": 81
+            },
+            "comboMastery": 20,
+            "bossDmg": 8
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Dano vs Boss +17.6%",
+            "Dano de combo +61.6% · alimenta Combo",
+            "Maestria de Combo +44% · alimenta Combo",
+            "Dano de Tiro Neutralizante +178.2%",
+            "✦ Já incluso do refino +10: Dano de Tiro Neutralizante +16%",
+            "✦ No +15: Dano de Tiro Neutralizante +8%",
+            "✦ No +20: Dano de Tiro Neutralizante +9%"
+          ],
+          "atributos": {
+            "comboDmg": 61.6,
+            "skillAtk": {
+              "RL_BANISHING_BUSTER": 178.2
+            },
+            "comboMastery": 44,
+            "bossDmg": 17.6
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rebellion",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 820000,
+        "aegis": "Ep172_1h_Shotgun_Cobica",
+        "name": "Escopeta Neutralizadora",
+        "type": "Weapon",
+        "subType": "Shotgun",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 1600,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Ep172_1h_Rifle_Cobica",
+      "nome": "Rifle Espiral",
+      "raridade": "legendary",
+      "subtipo": "Rifle",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rebellion",
+      "reqLv": 130,
+      "tipo": "Weapon · Rifle",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano à distância +20%",
+            "Dano crítico +10% · alimenta Letalidade",
+            "Dano vs Boss +7%",
+            "Dano de combo +28% · alimenta Combo",
+            "Maestria de Combo +25% · alimenta Combo",
+            "Dano de Espiral Perfurante +20%",
+            "✦ No +5: Dano de combo +6% · alimenta Combo, Dano de Espiral Perfurante +15%",
+            "✦ No +20 (máximo): Dano de combo +28% · alimenta Combo, Dano de Espiral Perfurante +60% no total"
+          ],
+          "atributos": {
+            "comboDmg": 28,
+            "critDmg": 10,
+            "skillAtk": {
+              "RL_MASS_SPIRAL": 20
+            },
+            "comboMastery": 25,
+            "longAtk": 20,
+            "bossDmg": 7
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano à distância +20%",
+            "Dano crítico +10% · alimenta Letalidade",
+            "Dano vs Boss +7%",
+            "Dano de combo +39% · alimenta Combo",
+            "Maestria de Combo +25% · alimenta Combo",
+            "Dano de Espiral Perfurante +50%",
+            "✦ Já incluso do refino +10: Dano de combo +11% · alimenta Combo, Dano de Espiral Perfurante +30%",
+            "✦ No +15: Dano de combo +6% · alimenta Combo, Dano de Espiral Perfurante +15%",
+            "✦ No +20: Dano de combo +11% · alimenta Combo, Dano de Espiral Perfurante +15%"
+          ],
+          "atributos": {
+            "comboDmg": 39,
+            "critDmg": 10,
+            "skillAtk": {
+              "RL_MASS_SPIRAL": 50
+            },
+            "comboMastery": 25,
+            "longAtk": 20,
+            "bossDmg": 7
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Dano à distância +44%",
+            "Dano crítico +22% · alimenta Letalidade",
+            "Dano vs Boss +15.4%",
+            "Dano de combo +85.8% · alimenta Combo",
+            "Maestria de Combo +55% · alimenta Combo",
+            "Dano de Espiral Perfurante +110%",
+            "✦ Já incluso do refino +10: Dano de combo +11% · alimenta Combo, Dano de Espiral Perfurante +30%",
+            "✦ No +15: Dano de combo +6% · alimenta Combo, Dano de Espiral Perfurante +15%",
+            "✦ No +20: Dano de combo +11% · alimenta Combo, Dano de Espiral Perfurante +15%"
+          ],
+          "atributos": {
+            "comboDmg": 85.8,
+            "critDmg": 22,
+            "skillAtk": {
+              "RL_MASS_SPIRAL": 110
+            },
+            "comboMastery": 55,
+            "longAtk": 44,
+            "bossDmg": 15.4
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rebellion",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 810000,
+        "aegis": "Ep172_1h_Rifle_Cobica",
+        "name": "Rifle Espiral",
+        "type": "Weapon",
+        "subType": "Rifle",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 1300,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Dark_Rose",
+      "nome": "Rosa Negra",
+      "raridade": "epic",
+      "subtipo": "Revolver",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rebellion",
+      "reqLv": 100,
+      "tipo": "Weapon · Revolver",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano à distância +10%",
+            "Ignora 20% de DEF e MDEF",
+            "Maestria de Combo +30% · alimenta Combo",
+            "✦ No +10: Dano à distância +3%",
+            "✦ No +15: Dano à distância +1%",
+            "✦ No +20: Dano à distância +1%"
+          ],
+          "atributos": {
+            "defPierce": 20,
+            "comboMastery": 30,
+            "longAtk": 10
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Dano à distância +13%",
+            "Ignora 20% de DEF e MDEF",
+            "Maestria de Combo +30% · alimenta Combo",
+            "✦ Já incluso do refino +10: Dano à distância +3%",
+            "✦ No +15: Dano à distância +1%",
+            "✦ No +20: Dano à distância +1%"
+          ],
+          "atributos": {
+            "defPierce": 20,
+            "comboMastery": 30,
+            "longAtk": 13
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Dano à distância +23.4%",
+            "Ignora 36% de DEF e MDEF",
+            "Maestria de Combo +54% · alimenta Combo",
+            "✦ Já incluso do refino +10: Dano à distância +3%",
+            "✦ No +15: Dano à distância +1%",
+            "✦ No +20: Dano à distância +1%"
+          ],
+          "atributos": {
+            "defPierce": 36,
+            "comboMastery": 54,
+            "longAtk": 23.4
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rebellion",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 13138,
+        "aegis": "Dark_Rose",
+        "name": "Rosa Negra",
+        "type": "Weapon",
+        "subType": "Revolver",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 1800,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Revenger",
+      "nome": "Vingador",
+      "raridade": "epic",
+      "subtipo": "Grenade",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Rebellion",
+      "reqLv": 100,
+      "tipo": "Weapon · Grenade",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano vs Boss +6%",
+            "Maestria de Combo +30% · alimenta Combo",
+            "✦ No +10: Dano vs Boss +1%",
+            "✦ No +15: Dano vs Boss +1%",
+            "✦ No +20: Dano vs Boss +1%"
+          ],
+          "atributos": {
+            "comboMastery": 30,
+            "bossDmg": 6
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Dano vs Boss +7%",
+            "Maestria de Combo +30% · alimenta Combo",
+            "✦ Já incluso do refino +10: Dano vs Boss +1%",
+            "✦ No +15: Dano vs Boss +1%",
+            "✦ No +20: Dano vs Boss +1%"
+          ],
+          "atributos": {
+            "comboMastery": 30,
+            "bossDmg": 7
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Dano vs Boss +12.6%",
+            "Maestria de Combo +54% · alimenta Combo",
+            "✦ Já incluso do refino +10: Dano vs Boss +1%",
+            "✦ No +15: Dano vs Boss +1%",
+            "✦ No +20: Dano vs Boss +1%"
+          ],
+          "atributos": {
+            "comboMastery": 54,
+            "bossDmg": 12.6
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rebellion",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Gunslinger",
+        "Rebellion"
+      ],
+      "dadosItem": {
+        "id": 28226,
+        "aegis": "Revenger",
+        "name": "Vingador",
+        "type": "Weapon",
+        "subType": "Grenade",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 1800,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Scarf_Of_Rebellion_Cobica",
+      "nome": "Cachecol da Insurreição",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "★ Exclusivo: Rebellion",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "DES +10",
+            "ATK +36%",
+            "Dano à distância +45%",
+            "HP +40% · alimenta Guardião (pela metade)",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Esquiva +30",
+            "Dano de combo +63% · alimenta Combo",
+            "⚠️ Dano de combo não acumula com outro Cachecol da Insurreição — a segunda cópia dá todo o resto, menos essa linha.",
+            "✦ No +5: ATK +9%, Dano de combo +16% · alimenta Combo",
+            "✦ No +20 (máximo): ATK +36%, Dano de combo +63% · alimenta Combo no total",
+            "★ Conjura Furor automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "atkPct": 36,
+            "comboDmg": 63,
+            "critDmg": 25,
+            "dex": 10,
+            "longAtk": 45,
+            "flee": 30,
+            "hpPct": 40
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +10",
+            "ATK +54%",
+            "Dano à distância +45%",
+            "HP +40% · alimenta Guardião (pela metade)",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Esquiva +30",
+            "Dano de combo +96% · alimenta Combo",
+            "⚠️ Dano de combo não acumula com outro Cachecol da Insurreição — a segunda cópia dá todo o resto, menos essa linha.",
+            "✦ Já incluso do refino +10: ATK +18%, Dano de combo +33% · alimenta Combo",
+            "✦ No +15: ATK +9%, Dano de combo +14% · alimenta Combo",
+            "✦ No +20: ATK +9%, Dano de combo +16% · alimenta Combo",
+            "★ Conjura Furor automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "atkPct": 54,
+            "comboDmg": 96,
+            "critDmg": 25,
+            "dex": 10,
+            "longAtk": 45,
+            "flee": 30,
+            "hpPct": 40
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +36 (+180%)"
+          ],
+          "efeitos": [
+            "DES +28",
+            "ATK +151.2%",
+            "Dano à distância +126%",
+            "HP +112% · alimenta Guardião (pela metade)",
+            "Dano crítico +70% · alimenta Letalidade",
+            "Esquiva +84",
+            "Dano de combo +268.8% · alimenta Combo",
+            "⚠️ Dano de combo não acumula com outro Cachecol da Insurreição — a segunda cópia dá todo o resto, menos essa linha.",
+            "✦ Já incluso do refino +10: ATK +18%, Dano de combo +33% · alimenta Combo",
+            "✦ No +15: ATK +9%, Dano de combo +14% · alimenta Combo",
+            "✦ No +20: ATK +9%, Dano de combo +16% · alimenta Combo",
+            "★ Conjura Furor automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "atkPct": 151.2,
+            "comboDmg": 268.8,
+            "critDmg": 70,
+            "dex": 28,
+            "longAtk": 126,
+            "flee": 84,
+            "hpPct": 112
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Rebellion",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 28484,
+        "aegis": "Scarf_Of_Rebellion_Cobica",
+        "name": "Cachecol da Insurreição",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Both_Accessory",
+        "weight": 400,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

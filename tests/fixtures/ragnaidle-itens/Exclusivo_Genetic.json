@@ -1,0 +1,1493 @@
+{
+  "classe": "★ Exclusivo: Genetic",
+  "total": 7,
+  "itens": [
+    {
+      "aegis": "Red_Ether_Bag_Cobica",
+      "nome": "Saco de Éter Vermelho",
+      "raridade": "mythic",
+      "subtipo": "Mace",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Genetic",
+      "reqLv": 150,
+      "tipo": "Weapon · Mace",
+      "descricao": "Uma bolsa confeccionada na Guilda dos Alquimistas: 'Uma arma que favorece as mulheres!' Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "MATK 100",
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +10",
+            "ATK +25%",
+            "Dano à distância +45%",
+            "Dano de invocação +170% · alimenta Invocador",
+            "Dano de Canhão de Prótons +30%",
+            "Dano de Chamar Homunculo +10%",
+            "✦ No +5: Dano de invocação +40% · alimenta Invocador, Dano de Canhão de Prótons +20%, Dano de Chamar Homunculo +3%",
+            "✦ No +20 (máximo): Dano de invocação +150% · alimenta Invocador, Dano de Canhão de Prótons +160%, Dano de Chamar Homunculo +10% no total"
+          ],
+          "atributos": {
+            "str": 10,
+            "atkPct": 25,
+            "summonDmg": 170,
+            "longAtk": 45,
+            "skillAtk": {
+              "GN_CARTCANNON": 30,
+              "GN_CALLHOMUN": 10
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 100,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "MATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +300"
+          ],
+          "efeitos": [
+            "FOR +10",
+            "ATK +25%",
+            "Dano à distância +45%",
+            "Dano de invocação +245% · alimenta Invocador",
+            "Dano de Canhão de Prótons +70%",
+            "Dano de Chamar Homunculo +15%",
+            "✦ Já incluso do refino +10: Dano de invocação +75% · alimenta Invocador, Dano de Canhão de Prótons +40%, Dano de Chamar Homunculo +5%",
+            "✦ No +15: Dano de invocação +35% · alimenta Invocador, Dano de Canhão de Prótons +40%, Dano de Chamar Homunculo +2%",
+            "✦ No +20: Dano de invocação +40% · alimenta Invocador, Dano de Canhão de Prótons +80%, Dano de Chamar Homunculo +3%"
+          ],
+          "atributos": {
+            "str": 10,
+            "atkPct": 25,
+            "summonDmg": 245,
+            "longAtk": 45,
+            "skillAtk": {
+              "GN_CARTCANNON": 70,
+              "GN_CALLHOMUN": 15
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 100,
+            "def": 0,
+            "bonusRefino": 300,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 300",
+            "MATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +300",
+            "★10 Despertar + piso do refino: ATK/MATK +1260 (+180%)"
+          ],
+          "efeitos": [
+            "FOR +28",
+            "ATK +70%",
+            "Dano à distância +126%",
+            "Dano de invocação +686% · alimenta Invocador",
+            "Dano de Canhão de Prótons +196%",
+            "Dano de Chamar Homunculo +42%",
+            "✦ Já incluso do refino +10: Dano de invocação +75% · alimenta Invocador, Dano de Canhão de Prótons +40%, Dano de Chamar Homunculo +5%",
+            "✦ No +15: Dano de invocação +35% · alimenta Invocador, Dano de Canhão de Prótons +40%, Dano de Chamar Homunculo +2%",
+            "✦ No +20: Dano de invocação +40% · alimenta Invocador, Dano de Canhão de Prótons +80%, Dano de Chamar Homunculo +3%"
+          ],
+          "atributos": {
+            "str": 28,
+            "atkPct": 70,
+            "summonDmg": 686,
+            "longAtk": 126,
+            "skillAtk": {
+              "GN_CARTCANNON": 196,
+              "GN_CALLHOMUN": 42
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 100,
+            "def": 0,
+            "bonusRefino": 300,
+            "bonusDespertar": 1260,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Genetic",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 16010,
+        "aegis": "Red_Ether_Bag_Cobica",
+        "name": "Saco de Éter Vermelho",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 300,
+        "matk": 100,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Robot's_Arm_Cobica",
+      "nome": "Braço Robótico",
+      "raridade": "legendary",
+      "subtipo": "Mace",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Genetic",
+      "reqLv": 130,
+      "tipo": "Weapon · Mace",
+      "descricao": "Um braço danificado de robô que funciona tão efetivamente quanto qualquer arma comum. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[2]"
+          ],
+          "efeitos": [
+            "ATK +15%",
+            "Dano corpo-a-corpo +20%",
+            "Dano de invocação +32% · alimenta Invocador",
+            "Dano de Tornado de Carrinho +20%",
+            "✦ No +5: ATK +4%, Dano de Tornado de Carrinho +15%",
+            "✦ No +20 (máximo): ATK +15%, Dano de Tornado de Carrinho +60% no total"
+          ],
+          "atributos": {
+            "summonDmg": 32,
+            "atkPct": 15,
+            "shortAtk": 20,
+            "skillAtk": {
+              "GN_CART_TORNADO": 20
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "ATK +23%",
+            "Dano corpo-a-corpo +20%",
+            "Dano de invocação +32% · alimenta Invocador",
+            "Dano de Tornado de Carrinho +50%",
+            "✦ Já incluso do refino +10: ATK +8%, Dano de Tornado de Carrinho +30%",
+            "✦ No +15: ATK +3%, Dano de Tornado de Carrinho +15%",
+            "✦ No +20: ATK +4%, Dano de Tornado de Carrinho +15%"
+          ],
+          "atributos": {
+            "summonDmg": 32,
+            "atkPct": 23,
+            "shortAtk": 20,
+            "skillAtk": {
+              "GN_CART_TORNADO": 50
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +504 (+120%)"
+          ],
+          "efeitos": [
+            "ATK +50.6%",
+            "Dano corpo-a-corpo +44%",
+            "Dano de invocação +70.4% · alimenta Invocador",
+            "Dano de Tornado de Carrinho +110%",
+            "✦ Já incluso do refino +10: ATK +8%, Dano de Tornado de Carrinho +30%",
+            "✦ No +15: ATK +3%, Dano de Tornado de Carrinho +15%",
+            "✦ No +20: ATK +4%, Dano de Tornado de Carrinho +15%"
+          ],
+          "atributos": {
+            "summonDmg": 70.4,
+            "atkPct": 50.6,
+            "shortAtk": 44,
+            "skillAtk": {
+              "GN_CART_TORNADO": 110
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 504,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Genetic",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 16033,
+        "aegis": "Robot's_Arm_Cobica",
+        "name": "Braço Robótico",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 3000,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Mace_Of_Judgement2_Cobica",
+      "nome": "Malho Alquímico",
+      "raridade": "legendary",
+      "subtipo": "Mace",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Genetic",
+      "reqLv": 130,
+      "tipo": "Weapon · Mace",
+      "descricao": "Poderosa maça para o dia do Juízo Final, onde todos serão julgados. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 180",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +6",
+            "ATK +15%",
+            "Dano de invocação +32% · alimenta Invocador",
+            "Maestria do Guardião +10% · alimenta Guardião",
+            "Dano de Chamar Homunculo +40%",
+            "✦ No +5: Dano de invocação +8% · alimenta Invocador, Dano de Chamar Homunculo +20%",
+            "✦ No +20 (máximo): Dano de invocação +25% · alimenta Invocador, Dano de Chamar Homunculo +95% no total"
+          ],
+          "atributos": {
+            "int": 6,
+            "atkPct": 15,
+            "summonDmg": 32,
+            "skillAtk": {
+              "GN_CALLHOMUN": 40
+            },
+            "guardMastery": 10
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 180,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 180",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315"
+          ],
+          "efeitos": [
+            "INT +6",
+            "ATK +15%",
+            "Dano de invocação +44% · alimenta Invocador",
+            "Maestria do Guardião +10% · alimenta Guardião",
+            "Dano de Chamar Homunculo +80%",
+            "✦ Já incluso do refino +10: Dano de invocação +12% · alimenta Invocador, Dano de Chamar Homunculo +40%",
+            "✦ No +15: Dano de invocação +3% · alimenta Invocador, Dano de Chamar Homunculo +30%",
+            "✦ No +20: Dano de invocação +10% · alimenta Invocador, Dano de Chamar Homunculo +25%"
+          ],
+          "atributos": {
+            "int": 6,
+            "atkPct": 15,
+            "summonDmg": 44,
+            "skillAtk": {
+              "GN_CALLHOMUN": 80
+            },
+            "guardMastery": 10
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 180,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "MATK 180",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "★10 Despertar: ATK/MATK +882 (+120%)"
+          ],
+          "efeitos": [
+            "INT +13.2",
+            "ATK +33%",
+            "Dano de invocação +96.8% · alimenta Invocador",
+            "Maestria do Guardião +22% · alimenta Guardião",
+            "Dano de Chamar Homunculo +176%",
+            "✦ Já incluso do refino +10: Dano de invocação +12% · alimenta Invocador, Dano de Chamar Homunculo +40%",
+            "✦ No +15: Dano de invocação +3% · alimenta Invocador, Dano de Chamar Homunculo +30%",
+            "✦ No +20: Dano de invocação +10% · alimenta Invocador, Dano de Chamar Homunculo +25%"
+          ],
+          "atributos": {
+            "int": 13.2,
+            "atkPct": 33,
+            "summonDmg": 96.8,
+            "skillAtk": {
+              "GN_CALLHOMUN": 176
+            },
+            "guardMastery": 22
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 180,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 882,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Genetic",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 16018,
+        "aegis": "Mace_Of_Judgement2_Cobica",
+        "name": "Malho Alquímico",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 240,
+        "matk": 180,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 1200,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Carga_Mace",
+      "nome": "Maça de Carga",
+      "raridade": "epic",
+      "subtipo": "Mace",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Genetic",
+      "reqLv": 100,
+      "tipo": "Weapon · Mace",
+      "descricao": "Uma maça pesada que significa 'Grande Toque' na liguagem dos Esplêndidos. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano vs Boss +10%",
+            "Dano de invocação +80% · alimenta Invocador",
+            "Dano de Tornado de Carrinho +120%",
+            "✦ No +10: Dano de invocação +6% · alimenta Invocador",
+            "✦ No +15: Dano de invocação +2% · alimenta Invocador",
+            "✦ No +20: Dano de invocação +3% · alimenta Invocador"
+          ],
+          "atributos": {
+            "bossDmg": 10,
+            "summonDmg": 80,
+            "skillAtk": {
+              "GN_CART_TORNADO": 120
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Dano vs Boss +10%",
+            "Dano de invocação +86% · alimenta Invocador",
+            "Dano de Tornado de Carrinho +120%",
+            "✦ Já incluso do refino +10: Dano de invocação +6% · alimenta Invocador",
+            "✦ No +15: Dano de invocação +2% · alimenta Invocador",
+            "✦ No +20: Dano de invocação +3% · alimenta Invocador"
+          ],
+          "atributos": {
+            "bossDmg": 10,
+            "summonDmg": 86,
+            "skillAtk": {
+              "GN_CART_TORNADO": 120
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +210 (+80%)"
+          ],
+          "efeitos": [
+            "Dano vs Boss +18%",
+            "Dano de invocação +154.8% · alimenta Invocador",
+            "Dano de Tornado de Carrinho +216%",
+            "✦ Já incluso do refino +10: Dano de invocação +6% · alimenta Invocador",
+            "✦ No +15: Dano de invocação +2% · alimenta Invocador",
+            "✦ No +20: Dano de invocação +3% · alimenta Invocador"
+          ],
+          "atributos": {
+            "bossDmg": 18,
+            "summonDmg": 154.8,
+            "skillAtk": {
+              "GN_CART_TORNADO": 216
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 210,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Genetic",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 16003,
+        "aegis": "Carga_Mace",
+        "name": "Maça de Carga",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sinister_Mace",
+      "nome": "Maça Sinistra",
+      "raridade": "epic",
+      "subtipo": "Mace",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Genetic",
+      "reqLv": 100,
+      "tipo": "Weapon · Mace",
+      "descricao": "Arma sinistra que vicia a mente do usuário. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano de invocação +80% · alimenta Invocador",
+            "Dano de Canhão de Prótons +120%",
+            "✦ No +10: Dano de invocação +6% · alimenta Invocador",
+            "✦ No +15: Dano de invocação +2% · alimenta Invocador",
+            "✦ No +20: Dano de invocação +3% · alimenta Invocador"
+          ],
+          "atributos": {
+            "summonDmg": 80,
+            "skillAtk": {
+              "GN_CARTCANNON": 120
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Dano de invocação +86% · alimenta Invocador",
+            "Dano de Canhão de Prótons +120%",
+            "✦ Já incluso do refino +10: Dano de invocação +6% · alimenta Invocador",
+            "✦ No +15: Dano de invocação +2% · alimenta Invocador",
+            "✦ No +20: Dano de invocação +3% · alimenta Invocador"
+          ],
+          "atributos": {
+            "summonDmg": 86,
+            "skillAtk": {
+              "GN_CARTCANNON": 120
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +210 (+80%)"
+          ],
+          "efeitos": [
+            "Dano de invocação +154.8% · alimenta Invocador",
+            "Dano de Canhão de Prótons +216%",
+            "✦ Já incluso do refino +10: Dano de invocação +6% · alimenta Invocador",
+            "✦ No +15: Dano de invocação +2% · alimenta Invocador",
+            "✦ No +20: Dano de invocação +3% · alimenta Invocador"
+          ],
+          "atributos": {
+            "summonDmg": 154.8,
+            "skillAtk": {
+              "GN_CARTCANNON": 216
+            }
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 210,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Genetic",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Novice",
+        "Priest",
+        "SuperNovice",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 16041,
+        "aegis": "Sinister_Mace",
+        "name": "Maça Sinistra",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Orleans_Glove_Cobica",
+      "nome": "Frasco do Alquimista",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "★ Exclusivo: Genetic",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Um par de luvas que já foi usado por um cozinheiro de palácio. Parece que você pode imitar a precisão dos gestos do cozinheiro com estas luvas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +7",
+            "INT +7",
+            "ATK +20%",
+            "MATK +20%",
+            "Recarga -12%",
+            "Dano de invocação +130% · alimenta Invocador",
+            "✦ No +5: ATK +5%, MATK +5%, Dano de invocação +30% · alimenta Invocador",
+            "✦ No +20 (máximo): ATK +20%, MATK +20%, Dano de invocação +120% · alimenta Invocador no total"
+          ],
+          "atributos": {
+            "int": 7,
+            "str": 7,
+            "atkPct": 20,
+            "summonDmg": 130,
+            "matkPct": 20,
+            "cdr": 12
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +7",
+            "INT +7",
+            "ATK +30%",
+            "MATK +30%",
+            "Recarga -12%",
+            "Dano de invocação +190% · alimenta Invocador",
+            "✦ Já incluso do refino +10: ATK +10%, MATK +10%, Dano de invocação +60% · alimenta Invocador",
+            "✦ No +15: ATK +5%, MATK +5%, Dano de invocação +30% · alimenta Invocador",
+            "✦ No +20: ATK +5%, MATK +5%, Dano de invocação +30% · alimenta Invocador"
+          ],
+          "atributos": {
+            "int": 7,
+            "str": 7,
+            "atkPct": 30,
+            "summonDmg": 190,
+            "matkPct": 30,
+            "cdr": 12
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +36 (+180%)"
+          ],
+          "efeitos": [
+            "FOR +19.6",
+            "INT +19.6",
+            "ATK +84%",
+            "MATK +84%",
+            "Recarga -33.6%",
+            "Dano de invocação +532% · alimenta Invocador",
+            "✦ Já incluso do refino +10: ATK +10%, MATK +10%, Dano de invocação +60% · alimenta Invocador",
+            "✦ No +15: ATK +5%, MATK +5%, Dano de invocação +30% · alimenta Invocador",
+            "✦ No +20: ATK +5%, MATK +5%, Dano de invocação +30% · alimenta Invocador"
+          ],
+          "atributos": {
+            "int": 19.6,
+            "str": 19.6,
+            "atkPct": 84,
+            "summonDmg": 532,
+            "matkPct": 84,
+            "cdr": 33.6
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Genetic",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2701,
+        "aegis": "Orleans_Glove_Cobica",
+        "name": "Frasco do Alquimista",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Librarian_Glove_Cobica",
+      "nome": "Luva do Alquimista",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "★ Exclusivo: Genetic",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Luva favorita entre bibliotecários.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +6",
+            "INT +6",
+            "ATK +12%",
+            "MATK +12%",
+            "Dano de invocação +18% · alimenta Invocador",
+            "✦ No +5: Dano de invocação +3% · alimenta Invocador",
+            "✦ No +20 (máximo): Dano de invocação +12% · alimenta Invocador no total"
+          ],
+          "atributos": {
+            "int": 6,
+            "str": 6,
+            "atkPct": 12,
+            "matkPct": 12,
+            "summonDmg": 18
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +6",
+            "INT +6",
+            "ATK +12%",
+            "MATK +12%",
+            "Dano de invocação +24% · alimenta Invocador",
+            "✦ Já incluso do refino +10: Dano de invocação +6% · alimenta Invocador",
+            "✦ No +15: Dano de invocação +3% · alimenta Invocador",
+            "✦ No +20: Dano de invocação +3% · alimenta Invocador"
+          ],
+          "atributos": {
+            "int": 6,
+            "str": 6,
+            "atkPct": 12,
+            "matkPct": 12,
+            "summonDmg": 24
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +24 (+120%)"
+          ],
+          "efeitos": [
+            "FOR +13.2",
+            "INT +13.2",
+            "ATK +26.4%",
+            "MATK +26.4%",
+            "Dano de invocação +52.8% · alimenta Invocador",
+            "✦ Já incluso do refino +10: Dano de invocação +6% · alimenta Invocador",
+            "✦ No +15: Dano de invocação +3% · alimenta Invocador",
+            "✦ No +20: Dano de invocação +3% · alimenta Invocador"
+          ],
+          "atributos": {
+            "int": 13.2,
+            "str": 13.2,
+            "atkPct": 26.4,
+            "matkPct": 26.4,
+            "summonDmg": 52.8
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Genetic",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2716,
+        "aegis": "Librarian_Glove_Cobica",
+        "name": "Luva do Alquimista",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "legendary"
+      }
+    }
+  ]
+}

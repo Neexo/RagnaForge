@@ -1,0 +1,365 @@
+{
+  "classe": "Mercador: Alchemist → Creator → Genetic",
+  "total": 2,
+  "itens": [
+    {
+      "aegis": "Green_Operation_Coat",
+      "nome": "Bata de Operação Verde",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Mercador: Alchemist → Creator → Genetic",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Uma bata de um estudioso que enlouqueceu depois de estudar os Homúnculos por muito tempo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 66",
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +1",
+            "SP +30"
+          ],
+          "atributos": {
+            "dex": 1,
+            "maxSp": 30
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 66,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 66",
+            "[1]",
+            "✦ Refino +10: DEF +50"
+          ],
+          "efeitos": [
+            "DES +1",
+            "SP +30"
+          ],
+          "atributos": {
+            "dex": 1,
+            "maxSp": 30
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 66,
+            "bonusRefino": 50,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 66",
+            "[1]",
+            "✦ Refino +10: DEF +50",
+            "★10 Despertar: DEF +58 (+50%)"
+          ],
+          "efeitos": [
+            "DES +1.5",
+            "SP +45"
+          ],
+          "atributos": {
+            "dex": 1.5,
+            "maxSp": 45
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 66,
+            "bonusRefino": 50,
+            "bonusDespertar": 58,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist"
+      ],
+      "dadosItem": {
+        "id": 15044,
+        "aegis": "Green_Operation_Coat",
+        "name": "Green Surgical Gown",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 66,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 660,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Red_Ether_Bag",
+      "nome": "Bolsa Vermelha de Éter",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mercador: Alchemist → Creator → Genetic",
+      "reqLv": 102,
+      "tipo": "Weapon · Mace",
+      "descricao": "Uma bolsa confeccionada na Guilda dos Alquimistas: 'Uma arma que favorece as mulheres!' Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 15",
+            "MATK 100",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano de Crazy Weed Attack +20%",
+            "Dano de Demonic Fire +20%",
+            "✦ No +6: Dano de Crazy Weed Attack +2%, Dano de Demonic Fire +2%",
+            "✦ No +20 (máximo): Dano de Crazy Weed Attack +30%, Dano de Demonic Fire +30% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "GN_CRAZYWEED_ATK": 20,
+              "GN_DEMONIC_FIRE": 20
+            }
+          },
+          "basico": {
+            "atk": 15,
+            "matk": 100,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 15",
+            "MATK 100",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +86"
+          ],
+          "efeitos": [
+            "Dano de Crazy Weed Attack +30%",
+            "Dano de Demonic Fire +30%",
+            "✦ Já incluso do refino +10: Dano de Crazy Weed Attack +10%, Dano de Demonic Fire +10%",
+            "✦ No +11: Dano de Crazy Weed Attack +2%, Dano de Demonic Fire +2%",
+            "✦ No +20 (máximo): Dano de Crazy Weed Attack +20%, Dano de Demonic Fire +20% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "GN_CRAZYWEED_ATK": 30,
+              "GN_DEMONIC_FIRE": 30
+            }
+          },
+          "basico": {
+            "atk": 15,
+            "matk": 100,
+            "def": 0,
+            "bonusRefino": 86,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 15",
+            "MATK 100",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +86",
+            "★10 Despertar: ATK/MATK +101 (+50%)"
+          ],
+          "efeitos": [
+            "Dano de Crazy Weed Attack +45%",
+            "Dano de Demonic Fire +45%",
+            "✦ Já incluso do refino +10: Dano de Crazy Weed Attack +10%, Dano de Demonic Fire +10%",
+            "✦ No +11: Dano de Crazy Weed Attack +2%, Dano de Demonic Fire +2%",
+            "✦ No +20 (máximo): Dano de Crazy Weed Attack +20%, Dano de Demonic Fire +20% no total"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "GN_CRAZYWEED_ATK": 45,
+              "GN_DEMONIC_FIRE": 45
+            }
+          },
+          "basico": {
+            "atk": 15,
+            "matk": 100,
+            "def": 0,
+            "bonusRefino": 86,
+            "bonusDespertar": 101,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist"
+      ],
+      "dadosItem": {
+        "id": 16010,
+        "aegis": "Red_Ether_Bag",
+        "name": "Red Ether Bag",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 15,
+        "matk": 100,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 102,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

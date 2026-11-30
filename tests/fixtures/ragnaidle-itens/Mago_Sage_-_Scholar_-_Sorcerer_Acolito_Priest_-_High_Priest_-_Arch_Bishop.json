@@ -1,0 +1,2832 @@
+{
+  "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+  "total": 15,
+  "itens": [
+    {
+      "aegis": "Velum_Bible",
+      "nome": "Bíblia de Vellum",
+      "raridade": "epic",
+      "subtipo": "Book",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 95,
+      "tipo": "Weapon · Book",
+      "descricao": "Aparato bélico usado em guerras.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "MATK 125"
+          ],
+          "efeitos": [
+            "Poder de cura +5%"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 125,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "MATK 125",
+            "✦ Refino +10: ATK/MATK +176"
+          ],
+          "efeitos": [
+            "Poder de cura +5%"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 125,
+            "def": 0,
+            "bonusRefino": 176,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 110",
+            "MATK 125",
+            "✦ Refino +10: ATK/MATK +176",
+            "★10 Despertar: ATK/MATK +329 (+80%)"
+          ],
+          "efeitos": [
+            "Poder de cura +5%"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 125,
+            "def": 0,
+            "bonusRefino": 176,
+            "bonusDespertar": 329,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1586,
+        "aegis": "Velum_Bible",
+        "name": "Vellum Bible",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 110,
+        "matk": 125,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 95,
+        "loc": "Right_Hand",
+        "weight": 600,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Death_Note",
+      "nome": "Death Note",
+      "raridade": "epic",
+      "subtipo": "Book",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 85,
+      "tipo": "Weapon · Book",
+      "descricao": "Um \"caderno da morte\" usado por demônios. Sabe-se que alguns desses cadernos perdidos pelos demônios estão espalhados neste mundo. Ele está cheio de nomes de pessoas, e alguns nomes parecem familiares. Hollg... \"a página está danificada…",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 137",
+            "MATK 100",
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +3",
+            "INT +3",
+            "SOR -20",
+            "✦ No +1: ASPD +1%",
+            "✦ No +20 (máximo): ASPD +20% no total",
+            "ao atacar: 2% de conjurar Julgamento Infernal nv 5"
+          ],
+          "atributos": {
+            "str": 3,
+            "int": 3,
+            "luk": -20
+          },
+          "basico": {
+            "atk": 137,
+            "matk": 100,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 137",
+            "MATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +178"
+          ],
+          "efeitos": [
+            "FOR +3",
+            "INT +3",
+            "SOR -20",
+            "ASPD +10%",
+            "✦ Já incluso do refino +10: ASPD +10%",
+            "✦ No +11: ASPD +1%",
+            "✦ No +20 (máximo): ASPD +10% no total",
+            "ao atacar: 2% de conjurar Julgamento Infernal nv 5"
+          ],
+          "atributos": {
+            "str": 3,
+            "int": 3,
+            "luk": -20,
+            "aspdPct": 10
+          },
+          "basico": {
+            "atk": 137,
+            "matk": 100,
+            "def": 0,
+            "bonusRefino": 178,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 137",
+            "MATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +178",
+            "★10 Despertar: ATK/MATK +332 (+80%)"
+          ],
+          "efeitos": [
+            "FOR +5.4",
+            "INT +5.4",
+            "SOR -20",
+            "ASPD +18%",
+            "✦ Já incluso do refino +10: ASPD +10%",
+            "✦ No +11: ASPD +1%",
+            "✦ No +20 (máximo): ASPD +10% no total",
+            "ao atacar: 2% de conjurar Julgamento Infernal nv 5"
+          ],
+          "atributos": {
+            "str": 5.4,
+            "int": 5.4,
+            "luk": -20,
+            "aspdPct": 18
+          },
+          "basico": {
+            "atk": 137,
+            "matk": 100,
+            "def": 0,
+            "bonusRefino": 178,
+            "bonusDespertar": 332,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1565,
+        "aegis": "Death_Note",
+        "name": "Ledger of Death",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 137,
+        "matk": 100,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 85,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Hardback",
+      "nome": "Livro Capa Dura",
+      "raridade": "epic",
+      "subtipo": "Book",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 55,
+      "tipo": "Weapon · Book",
+      "descricao": "Um grosso e pesado livro de capa dura que pode fazer um estrago se usado para golpear.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +3",
+            "DES +2"
+          ],
+          "atributos": {
+            "str": 3,
+            "dex": 2
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 140",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +105"
+          ],
+          "efeitos": [
+            "FOR +3",
+            "DES +2"
+          ],
+          "atributos": {
+            "str": 3,
+            "dex": 2
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 140",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +105",
+            "★10 Despertar: ATK/MATK +196 (+80%)"
+          ],
+          "efeitos": [
+            "FOR +5.4",
+            "DES +3.6"
+          ],
+          "atributos": {
+            "str": 5.4,
+            "dex": 3.6
+          },
+          "basico": {
+            "atk": 140,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 105,
+            "bonusDespertar": 196,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1561,
+        "aegis": "Hardback",
+        "name": "Hardcover Book",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 140,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 55,
+        "loc": "Right_Hand",
+        "weight": 1500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Ancient_Magic",
+      "nome": "Magia Antiga",
+      "raridade": "epic",
+      "subtipo": "Book",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 70,
+      "tipo": "Weapon · Book",
+      "descricao": "Um livro com as seguintes frases sábias: \"Não há caminho determinado para o conhecimento. A prática leva à perfeição. Se você continuar tentando, você se tornará um profissional.\"",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 140",
+            "[2]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 140,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 140",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +128"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 140,
+            "def": 0,
+            "bonusRefino": 128,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "MATK 140",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +128",
+            "★10 Despertar: ATK/MATK +238 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 140,
+            "def": 0,
+            "bonusRefino": 128,
+            "bonusDespertar": 238,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1573,
+        "aegis": "Ancient_Magic",
+        "name": "Ancient Magic",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 30,
+        "matk": 140,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Principles_Of_Magic",
+      "nome": "Princípios da Magia",
+      "raridade": "epic",
+      "subtipo": "Book",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 60,
+      "tipo": "Weapon · Book",
+      "descricao": "Este livro ajuda jovens estudantes de magia.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 60",
+            "MATK 160",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +3"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 60,
+            "matk": 160,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 60",
+            "MATK 160",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +165"
+          ],
+          "efeitos": [
+            "INT +3"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 60,
+            "matk": 160,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 60",
+            "MATK 160",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +165",
+            "★10 Despertar: ATK/MATK +308 (+80%)"
+          ],
+          "efeitos": [
+            "INT +5.4"
+          ],
+          "atributos": {
+            "int": 5.4
+          },
+          "basico": {
+            "atk": 60,
+            "matk": 160,
+            "def": 0,
+            "bonusRefino": 165,
+            "bonusDespertar": 308,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1572,
+        "aegis": "Principles_Of_Magic",
+        "name": "Principles of Magic",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 60,
+        "matk": 160,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 60,
+        "loc": "Right_Hand",
+        "weight": 300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Bible",
+      "nome": "Bíblia",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 27,
+      "tipo": "Weapon · Book",
+      "descricao": "Livro de palavras sagradas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 115",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +2"
+          ],
+          "atributos": {
+            "int": 2
+          },
+          "basico": {
+            "atk": 115,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 115",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +86"
+          ],
+          "efeitos": [
+            "INT +2"
+          ],
+          "atributos": {
+            "int": 2
+          },
+          "basico": {
+            "atk": 115,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 86,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 115",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +86",
+            "★10 Despertar: ATK/MATK +101 (+50%)"
+          ],
+          "efeitos": [
+            "INT +3"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 115,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 86,
+            "bonusDespertar": 101,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1551,
+        "aegis": "Bible",
+        "name": "Bible",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 115,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Girl's_Diary",
+      "nome": "Diário de Menina",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 40,
+      "tipo": "Weapon · Book",
+      "descricao": "Simples diário de uma menina. Escrito em uma língua desconhecida.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 60",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 60,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 60",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 60,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 60",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +60 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 60,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 60,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1558,
+        "aegis": "Girl's_Diary",
+        "name": "Girl's Diary",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 60,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 40,
+        "loc": "Right_Hand",
+        "weight": 300,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Legacy_Of_Dragon",
+      "nome": "Herança do Dragão",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 70,
+      "tipo": "Weapon · Book",
+      "descricao": "Um livro que conta a origem e história dos dragões. É um tesouro que supostamente circula entre a raça dos dragões.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130"
+          ],
+          "efeitos": [
+            "INT +3"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "✦ Refino +10: ATK/MATK +98"
+          ],
+          "efeitos": [
+            "INT +3"
+          ],
+          "atributos": {
+            "int": 3
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 130",
+            "✦ Refino +10: ATK/MATK +98",
+            "★10 Despertar: ATK/MATK +114 (+50%)"
+          ],
+          "efeitos": [
+            "INT +4.5"
+          ],
+          "atributos": {
+            "int": 4.5
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 114,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1559,
+        "aegis": "Legacy_Of_Dragon",
+        "name": "Legacy of Dragon",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 130,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Book_Of_Mother_Earth_",
+      "nome": "Livro da Mãe Terra",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 27,
+      "tipo": "Weapon · Book",
+      "descricao": "Livro encantado com a propriedade Terra.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +68"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 90",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +68",
+            "★10 Despertar: ATK/MATK +79 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 79,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1569,
+        "aegis": "Book_Of_Mother_Earth_",
+        "name": "Book of Mother Earth",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 90,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 750,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Book_Of_Billows_",
+      "nome": "Livro das Ondas",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 27,
+      "tipo": "Weapon · Book",
+      "descricao": "Livro encantado com a propriedade Água.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +68"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 90",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +68",
+            "★10 Despertar: ATK/MATK +79 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 79,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1568,
+        "aegis": "Book_Of_Billows_",
+        "name": "Book of Billows",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 90,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 750,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Book_Of_The_Apocalypse",
+      "nome": "Livro do Apocalipse",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 40,
+      "tipo": "Weapon · Book",
+      "descricao": "Livro contendo profecias sobre o fim do mundo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120"
+          ],
+          "efeitos": [
+            "Redução de dano -1%",
+            "Dano vs Água +7% · alimenta Elemental",
+            "Dano vs Terra +7% · alimenta Elemental",
+            "Dano vs Fogo +7% · alimenta Elemental",
+            "Dano vs Vento +7% · alimenta Elemental"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WATER": 7,
+              "EARTH": 7,
+              "FIRE": 7,
+              "WIND": 7
+            },
+            "dmgRed": -1
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "✦ Refino +10: ATK/MATK +90"
+          ],
+          "efeitos": [
+            "Redução de dano -1%",
+            "Dano vs Água +7% · alimenta Elemental",
+            "Dano vs Terra +7% · alimenta Elemental",
+            "Dano vs Fogo +7% · alimenta Elemental",
+            "Dano vs Vento +7% · alimenta Elemental"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WATER": 7,
+              "EARTH": 7,
+              "FIRE": 7,
+              "WIND": 7
+            },
+            "dmgRed": -1
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 120",
+            "✦ Refino +10: ATK/MATK +90",
+            "★10 Despertar: ATK/MATK +105 (+50%)"
+          ],
+          "efeitos": [
+            "Redução de dano -1%",
+            "Dano vs Água +10.5% · alimenta Elemental",
+            "Dano vs Terra +10.5% · alimenta Elemental",
+            "Dano vs Fogo +10.5% · alimenta Elemental",
+            "Dano vs Vento +10.5% · alimenta Elemental"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WATER": 10.5,
+              "EARTH": 10.5,
+              "FIRE": 10.5,
+              "WIND": 10.5
+            },
+            "dmgRed": -1
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 105,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1557,
+        "aegis": "Book_Of_The_Apocalypse",
+        "name": "Book of the Apocalypse",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 120,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 40,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Book_Of_Gust_Of_Wind_",
+      "nome": "Livro do Golpe de Vento",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 27,
+      "tipo": "Weapon · Book",
+      "descricao": "Livro encantado com a propriedade Vento.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +68"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 90",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +68",
+            "★10 Despertar: ATK/MATK +79 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 79,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1571,
+        "aegis": "Book_Of_Gust_Of_Wind_",
+        "name": "Book of Gust of Wind",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 90,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 750,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Book_Of_Blazing_Sun",
+      "nome": "Livro do Sol Ardente",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 27,
+      "tipo": "Weapon · Book",
+      "descricao": "Livro encantado com a propriedade Fogo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "✦ Refino +10: ATK/MATK +68"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 90",
+            "✦ Refino +10: ATK/MATK +68",
+            "★10 Despertar: ATK/MATK +79 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 79,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1555,
+        "aegis": "Book_Of_Blazing_Sun",
+        "name": "Book of the Blazing Sun",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 90,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 750,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Book_Of_Blazing_Sun_",
+      "nome": "Livro do Sol Ardente Perfurado",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 27,
+      "tipo": "Weapon · Book",
+      "descricao": "Livro encantado com a propriedade Fogo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 90",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +68"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 90",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +68",
+            "★10 Despertar: ATK/MATK +79 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 90,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 68,
+            "bonusDespertar": 79,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1570,
+        "aegis": "Book_Of_Blazing_Sun_",
+        "name": "Book of Blazing Sun",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 90,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 750,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Tablet",
+      "nome": "Tábula",
+      "raridade": "rare",
+      "subtipo": "Book",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mago: Sage → Scholar → Sorcerer, Acólito: Priest → High Priest → Arch Bishop",
+      "reqLv": 27,
+      "tipo": "Weapon · Book",
+      "descricao": "Tábua de mármore com palavras santas gravadas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 125",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 125",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +94"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 94,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 125",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +94",
+            "★10 Despertar: ATK/MATK +110 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 125,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 94,
+            "bonusDespertar": 110,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Priest",
+        "Sage",
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 1552,
+        "aegis": "Tablet",
+        "name": "Tablet",
+        "type": "Weapon",
+        "subType": "Book",
+        "atk": 125,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

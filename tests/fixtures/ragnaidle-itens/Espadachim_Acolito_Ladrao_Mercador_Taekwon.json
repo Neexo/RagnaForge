@@ -1,0 +1,145 @@
+{
+  "classe": "Espadachim, Acólito, Ladrão, Mercador, Taekwon",
+  "total": 1,
+  "itens": [
+    {
+      "aegis": "Sharp_Gear",
+      "nome": "Chifres Pontudos",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Espadachim, Acólito, Ladrão, Mercador, Taekwon",
+      "reqLv": 50,
+      "tipo": "Armor",
+      "descricao": "Tiara com pequenos chifres pontudos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 12",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +10 (+30%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 10,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Assassin",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Priest",
+        "Rogue",
+        "StarGladiator",
+        "Swordman",
+        "Taekwon",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2258,
+        "aegis": "Sharp_Gear",
+        "name": "Spiky Band",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 50,
+        "loc": "Head_Top",
+        "weight": 1000,
+        "rarity": "common"
+      }
+    }
+  ]
+}

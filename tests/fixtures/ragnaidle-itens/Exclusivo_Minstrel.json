@@ -1,0 +1,1318 @@
+{
+  "classe": "★ Exclusivo: Minstrel",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Crown_Cobica",
+      "nome": "Coroa do Trovador",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "★ Exclusivo: Minstrel",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Coroa ornamentada com jóias. Diz a lenda que foi usada por um rei antigo e concede grande sabedoria a quem usa.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[2]"
+          ],
+          "efeitos": [
+            "DES +10",
+            "ATK +20%",
+            "Dano à distância +40%",
+            "Crítico +15",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Recarga -12%",
+            "Potência de buffs +50% · alimenta Regência",
+            "✦ No +5: DES +5, Dano crítico +6% · alimenta Letalidade, Potência de buffs +10% · alimenta Regência",
+            "✦ No +20 (máximo): DES +20, Dano crítico +25% · alimenta Letalidade, Potência de buffs +40% · alimenta Regência no total"
+          ],
+          "atributos": {
+            "dex": 10,
+            "atkPct": 20,
+            "buffPotency": 50,
+            "cdr": 12,
+            "longAtk": 40,
+            "crit": 15,
+            "critDmg": 45
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[2]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "DES +20",
+            "ATK +20%",
+            "Dano à distância +40%",
+            "Crítico +15",
+            "Dano crítico +57% · alimenta Letalidade",
+            "Recarga -12%",
+            "Potência de buffs +70% · alimenta Regência",
+            "✦ Já incluso do refino +10: DES +10, Dano crítico +12% · alimenta Letalidade, Potência de buffs +20% · alimenta Regência",
+            "✦ No +15: DES +5, Dano crítico +6% · alimenta Letalidade, Potência de buffs +10% · alimenta Regência",
+            "✦ No +20: DES +5, Dano crítico +7% · alimenta Letalidade, Potência de buffs +10% · alimenta Regência"
+          ],
+          "atributos": {
+            "dex": 20,
+            "atkPct": 20,
+            "buffPotency": 70,
+            "cdr": 12,
+            "longAtk": 40,
+            "crit": 15,
+            "critDmg": 57
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 30",
+            "[2]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +95 (+180%)"
+          ],
+          "efeitos": [
+            "DES +56",
+            "ATK +56%",
+            "Dano à distância +112%",
+            "Crítico +42",
+            "Dano crítico +159.6% · alimenta Letalidade",
+            "Recarga -33.6%",
+            "Potência de buffs +196% · alimenta Regência",
+            "✦ Já incluso do refino +10: DES +10, Dano crítico +12% · alimenta Letalidade, Potência de buffs +20% · alimenta Regência",
+            "✦ No +15: DES +5, Dano crítico +6% · alimenta Letalidade, Potência de buffs +10% · alimenta Regência",
+            "✦ No +20: DES +5, Dano crítico +7% · alimenta Letalidade, Potência de buffs +10% · alimenta Regência"
+          ],
+          "atributos": {
+            "dex": 56,
+            "atkPct": 56,
+            "buffPotency": 196,
+            "cdr": 33.6,
+            "longAtk": 112,
+            "crit": 42,
+            "critDmg": 159.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 95,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Minstrel",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2235,
+        "aegis": "Crown_Cobica",
+        "name": "Coroa do Trovador",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Head_Top",
+        "weight": 400,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Ep172_1h_Inst_Cobica",
+      "nome": "Lira da Preguiça",
+      "raridade": "mythic",
+      "subtipo": "Musical",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Minstrel",
+      "reqLv": 150,
+      "tipo": "Weapon · Musical",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "MATK 210",
+            "[2]"
+          ],
+          "efeitos": [
+            "DES +8",
+            "Dano à distância +40%",
+            "ASPD +12%",
+            "Potência de buffs +50% · alimenta Regência",
+            "Dano de Great Echo +30%",
+            "✦ No +5: Potência de buffs +10% · alimenta Regência, Dano de Great Echo +10%",
+            "✦ No +20 (máximo): Potência de buffs +40% · alimenta Regência, Dano de Great Echo +100% no total"
+          ],
+          "atributos": {
+            "dex": 8,
+            "buffPotency": 50,
+            "longAtk": 40,
+            "aspdPct": 12,
+            "skillAtk": {
+              "WM_GREAT_ECHO": 30
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 210,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.232,
+          "base": [
+            "ATK 300",
+            "MATK 210",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +383",
+            "Piso da arma mítica (+10): ATK/MATK +207 (+23%)"
+          ],
+          "efeitos": [
+            "DES +9.9",
+            "Dano à distância +49.3%",
+            "ASPD +14.8%",
+            "Potência de buffs +86.2% · alimenta Regência",
+            "Dano de Great Echo +61.5%",
+            "✦ Já incluso do refino +10: Potência de buffs +20% · alimenta Regência, Dano de Great Echo +20%",
+            "✦ No +15: Potência de buffs +10% · alimenta Regência, Dano de Great Echo +20%",
+            "✦ No +20: Potência de buffs +10% · alimenta Regência, Dano de Great Echo +60%"
+          ],
+          "atributos": {
+            "dex": 9.9,
+            "buffPotency": 86.2,
+            "longAtk": 49.3,
+            "aspdPct": 14.8,
+            "skillAtk": {
+              "WM_GREAT_ECHO": 61.5
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 210,
+            "def": 0,
+            "bonusRefino": 383,
+            "bonusDespertar": 207,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 300",
+            "MATK 210",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +383",
+            "★10 Despertar + piso do refino: ATK/MATK +1607 (+180%)"
+          ],
+          "efeitos": [
+            "DES +22.4",
+            "Dano à distância +112%",
+            "ASPD +33.6%",
+            "Potência de buffs +196% · alimenta Regência",
+            "Dano de Great Echo +140%",
+            "✦ Já incluso do refino +10: Potência de buffs +20% · alimenta Regência, Dano de Great Echo +20%",
+            "✦ No +15: Potência de buffs +10% · alimenta Regência, Dano de Great Echo +20%",
+            "✦ No +20: Potência de buffs +10% · alimenta Regência, Dano de Great Echo +60%"
+          ],
+          "atributos": {
+            "dex": 22.4,
+            "buffPotency": 196,
+            "longAtk": 112,
+            "aspdPct": 33.6,
+            "skillAtk": {
+              "WM_GREAT_ECHO": 140
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 210,
+            "def": 0,
+            "bonusRefino": 383,
+            "bonusDespertar": 1607,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Minstrel",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 570005,
+        "aegis": "Ep172_1h_Inst_Cobica",
+        "name": "Lira da Preguiça",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 300,
+        "matk": 210,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Green_Whistle_Cobica",
+      "nome": "Flauta Encantada",
+      "raridade": "legendary",
+      "subtipo": "Musical",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Minstrel",
+      "reqLv": 130,
+      "tipo": "Weapon · Musical",
+      "descricao": "Uma flauta feita a partir de uma grossa raiz.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 50",
+            "[2]"
+          ],
+          "efeitos": [
+            "ATK +15%",
+            "Dano à distância +15%",
+            "Crítico +15",
+            "Dano crítico +32% · alimenta Letalidade",
+            "Potência de buffs +32% · alimenta Regência",
+            "Dano de Temporal de Flechas +20%",
+            "✦ No +5: Dano crítico +6% · alimenta Letalidade, Potência de buffs +5% · alimenta Regência, Dano de Temporal de Flechas +15%",
+            "✦ No +20 (máximo): Dano crítico +25% · alimenta Letalidade, Potência de buffs +20% · alimenta Regência, Dano de Temporal de Flechas +60% no total"
+          ],
+          "atributos": {
+            "buffPotency": 32,
+            "atkPct": 15,
+            "longAtk": 15,
+            "skillAtk": {
+              "WM_SEVERE_RAINSTORM": 20
+            },
+            "crit": 15,
+            "critDmg": 32
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 50",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +218"
+          ],
+          "efeitos": [
+            "ATK +15%",
+            "Dano à distância +15%",
+            "Crítico +15",
+            "Dano crítico +44% · alimenta Letalidade",
+            "Potência de buffs +42% · alimenta Regência",
+            "Dano de Temporal de Flechas +50%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +10% · alimenta Regência, Dano de Temporal de Flechas +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +5% · alimenta Regência, Dano de Temporal de Flechas +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +5% · alimenta Regência, Dano de Temporal de Flechas +15%"
+          ],
+          "atributos": {
+            "buffPotency": 42,
+            "atkPct": 15,
+            "longAtk": 15,
+            "skillAtk": {
+              "WM_SEVERE_RAINSTORM": 50
+            },
+            "crit": 15,
+            "critDmg": 44
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 218,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "MATK 50",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +218",
+            "★10 Despertar: ATK/MATK +610 (+120%)"
+          ],
+          "efeitos": [
+            "ATK +33%",
+            "Dano à distância +33%",
+            "Crítico +33",
+            "Dano crítico +96.8% · alimenta Letalidade",
+            "Potência de buffs +92.4% · alimenta Regência",
+            "Dano de Temporal de Flechas +110%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +10% · alimenta Regência, Dano de Temporal de Flechas +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +5% · alimenta Regência, Dano de Temporal de Flechas +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +5% · alimenta Regência, Dano de Temporal de Flechas +15%"
+          ],
+          "atributos": {
+            "buffPotency": 92.4,
+            "atkPct": 33,
+            "longAtk": 33,
+            "skillAtk": {
+              "WM_SEVERE_RAINSTORM": 110
+            },
+            "crit": 33,
+            "critDmg": 96.8
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 218,
+            "bonusDespertar": 610,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Minstrel",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1930,
+        "aegis": "Green_Whistle_Cobica",
+        "name": "Flauta Encantada",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 240,
+        "matk": 50,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Sinister_Viollin_Cobica",
+      "nome": "Violino Sinistro",
+      "raridade": "legendary",
+      "subtipo": "Musical",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Minstrel",
+      "reqLv": 130,
+      "tipo": "Weapon · Musical",
+      "descricao": "Arma sinistra que vicia a mente do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 50",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano à distância +10%",
+            "Crítico +15",
+            "Dano crítico +32% · alimenta Letalidade",
+            "Recarga -10%",
+            "Potência de buffs +32% · alimenta Regência",
+            "Dano de Ressonância +20%",
+            "✦ No +5: Dano crítico +6% · alimenta Letalidade, Potência de buffs +4% · alimenta Regência, Dano de Ressonância +15%",
+            "✦ No +20 (máximo): Dano crítico +25% · alimenta Letalidade, Potência de buffs +15% · alimenta Regência, Dano de Ressonância +60% no total"
+          ],
+          "atributos": {
+            "buffPotency": 32,
+            "cdr": 10,
+            "skillAtk": {
+              "WM_REVERBERATION": 20
+            },
+            "longAtk": 10,
+            "crit": 15,
+            "critDmg": 32
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 50",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +218"
+          ],
+          "efeitos": [
+            "Dano à distância +10%",
+            "Crítico +15",
+            "Dano crítico +44% · alimenta Letalidade",
+            "Recarga -10%",
+            "Potência de buffs +40% · alimenta Regência",
+            "Dano de Ressonância +50%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +8% · alimenta Regência, Dano de Ressonância +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +3% · alimenta Regência, Dano de Ressonância +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +4% · alimenta Regência, Dano de Ressonância +15%"
+          ],
+          "atributos": {
+            "buffPotency": 40,
+            "cdr": 10,
+            "skillAtk": {
+              "WM_REVERBERATION": 50
+            },
+            "longAtk": 10,
+            "crit": 15,
+            "critDmg": 44
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 218,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "MATK 50",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +218",
+            "★10 Despertar: ATK/MATK +610 (+120%)"
+          ],
+          "efeitos": [
+            "Dano à distância +22%",
+            "Crítico +33",
+            "Dano crítico +96.8% · alimenta Letalidade",
+            "Recarga -22%",
+            "Potência de buffs +88% · alimenta Regência",
+            "Dano de Ressonância +110%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +8% · alimenta Regência, Dano de Ressonância +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +3% · alimenta Regência, Dano de Ressonância +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +4% · alimenta Regência, Dano de Ressonância +15%"
+          ],
+          "atributos": {
+            "buffPotency": 88,
+            "cdr": 22,
+            "skillAtk": {
+              "WM_REVERBERATION": 110
+            },
+            "longAtk": 22,
+            "crit": 33,
+            "critDmg": 96.8
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 50,
+            "def": 0,
+            "bonusRefino": 218,
+            "bonusDespertar": 610,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Minstrel",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1900,
+        "aegis": "Sinister_Viollin_Cobica",
+        "name": "Violino Sinistro",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 240,
+        "matk": 50,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 1300,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Contabass",
+      "nome": "Contrabaixo",
+      "raridade": "epic",
+      "subtipo": "Musical",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Minstrel",
+      "reqLv": 100,
+      "tipo": "Weapon · Musical",
+      "descricao": "O maior instrumento de cordas friccionado por um arco da família das cordofones também é conhecido como Rabecão. Seu tamanho massivo e grande peso fazem dele uma arma mortal.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 120",
+            "[1]"
+          ],
+          "efeitos": [
+            "ASPD +8%",
+            "Potência de buffs +22% · alimenta Regência",
+            "Maestria do Guardião +7% · alimenta Guardião",
+            "✦ No +10: ASPD +2%",
+            "✦ No +15: ASPD +1%",
+            "✦ No +20: ASPD +1%"
+          ],
+          "atributos": {
+            "aspdPct": 8,
+            "buffPotency": 22,
+            "guardMastery": 7
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 120,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 120",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203"
+          ],
+          "efeitos": [
+            "ASPD +10%",
+            "Potência de buffs +22% · alimenta Regência",
+            "Maestria do Guardião +7% · alimenta Guardião",
+            "✦ Já incluso do refino +10: ASPD +2%",
+            "✦ No +15: ASPD +1%",
+            "✦ No +20: ASPD +1%"
+          ],
+          "atributos": {
+            "aspdPct": 10,
+            "buffPotency": 22,
+            "guardMastery": 7
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 120,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "MATK 120",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203",
+            "★10 Despertar: ATK/MATK +378 (+80%)"
+          ],
+          "efeitos": [
+            "ASPD +18%",
+            "Potência de buffs +39.6% · alimenta Regência",
+            "Maestria do Guardião +12.6% · alimenta Guardião",
+            "✦ Já incluso do refino +10: ASPD +2%",
+            "✦ No +15: ASPD +1%",
+            "✦ No +20: ASPD +1%"
+          ],
+          "atributos": {
+            "aspdPct": 18,
+            "buffPotency": 39.6,
+            "guardMastery": 12.6
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 120,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 378,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Minstrel",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1934,
+        "aegis": "Contabass",
+        "name": "Contrabaixo",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 150,
+        "matk": 120,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 250,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Ukulele_Of_Newoz",
+      "nome": "Ukulele de Newoz",
+      "raridade": "epic",
+      "subtipo": "Musical",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Minstrel",
+      "reqLv": 100,
+      "tipo": "Weapon · Musical",
+      "descricao": "O ukulele do Novo Oz possui uma cor que combina com suas roupas. Possui apenas quarto cordas de tripa.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Recarga -8%",
+            "Potência de buffs +22% · alimenta Regência",
+            "✦ No +10: Recarga -3%",
+            "✦ No +20: Recarga -1%"
+          ],
+          "atributos": {
+            "cdr": 8,
+            "buffPotency": 22
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Recarga -11%",
+            "Potência de buffs +22% · alimenta Regência",
+            "✦ Já incluso do refino +10: Recarga -3%",
+            "✦ No +20: Recarga -1%"
+          ],
+          "atributos": {
+            "cdr": 11,
+            "buffPotency": 22
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +210 (+80%)"
+          ],
+          "efeitos": [
+            "Recarga -19.8%",
+            "Potência de buffs +39.6% · alimenta Regência",
+            "✦ Já incluso do refino +10: Recarga -3%",
+            "✦ No +20: Recarga -1%"
+          ],
+          "atributos": {
+            "cdr": 19.8,
+            "buffPotency": 39.6
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 210,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Minstrel",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1935,
+        "aegis": "Ukulele_Of_Newoz",
+        "name": "Ukulele de Newoz",
+        "type": "Weapon",
+        "subType": "Musical",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

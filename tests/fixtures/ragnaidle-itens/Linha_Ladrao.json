@@ -1,0 +1,1169 @@
+{
+  "classe": "Linha Ladrão",
+  "total": 7,
+  "itens": [
+    {
+      "aegis": "Blue_Coif_",
+      "nome": "Bandana Negra",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headMid"
+      ],
+      "classe": "Linha Ladrão",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Um chapéu bem justo usado sob um véu, normalmente utilizado pelas freiras.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "Crítico +8",
+            "Dano crítico +17% · alimenta Letalidade",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 4,
+            "crit": 8,
+            "critDmg": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "Crítico +8",
+            "Dano crítico +21% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 4,
+            "crit": 8,
+            "critDmg": 21
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +26 (+80%)"
+          ],
+          "efeitos": [
+            "AGI +7.2",
+            "Crítico +14.4",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 7.2,
+            "crit": 14.4,
+            "critDmg": 37.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 26,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Thief"
+      },
+      "jobsOriginais": [
+        "Assassin",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 5093,
+        "aegis": "Blue_Coif_",
+        "name": "Bandana Negra",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Head_Mid",
+        "weight": 300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Nab_Cloth_Cobica",
+      "nome": "Traje Assassino",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Ladrão",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Vestimenta de um lendário assassino.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "AGI +6",
+            "Dano crítico +26% · alimenta Letalidade",
+            "✦ No +5: Crítico +4, Dano crítico +5% · alimenta Letalidade",
+            "✦ No +20 (máximo): Crítico +15, Dano crítico +20% · alimenta Letalidade no total"
+          ],
+          "atributos": {
+            "agi": 6,
+            "critDmg": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105"
+          ],
+          "efeitos": [
+            "AGI +6",
+            "Crítico +8",
+            "Dano crítico +36% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Crítico +8, Dano crítico +10% · alimenta Letalidade",
+            "✦ No +15: Crítico +3, Dano crítico +5% · alimenta Letalidade",
+            "✦ No +20: Crítico +4, Dano crítico +5% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 6,
+            "critDmg": 36,
+            "crit": 8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105",
+            "★10 Despertar: DEF +294 (+120%)"
+          ],
+          "efeitos": [
+            "AGI +13.2",
+            "Crítico +17.6",
+            "Dano crítico +79.2% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Crítico +8, Dano crítico +10% · alimenta Letalidade",
+            "✦ No +15: Crítico +3, Dano crítico +5% · alimenta Letalidade",
+            "✦ No +20: Crítico +4, Dano crítico +5% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 13.2,
+            "critDmg": 79.2,
+            "crit": 17.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 294,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Thief"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 15039,
+        "aegis": "Nab_Cloth_Cobica",
+        "name": "Traje Assassino",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 140,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Armor",
+        "weight": 100,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Sabah_Cloth",
+      "nome": "Gibão de Couro",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Ladrão",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Vestimenta que parece ser do Novo Mundo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "Dano crítico +17% · alimenta Letalidade",
+            "Esquiva +10",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 4,
+            "flee": 10,
+            "critDmg": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "Dano crítico +21% · alimenta Letalidade",
+            "Esquiva +10",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 4,
+            "flee": 10,
+            "critDmg": 21
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75",
+            "★10 Despertar: DEF +140 (+80%)"
+          ],
+          "efeitos": [
+            "AGI +7.2",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "Esquiva +18",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 7.2,
+            "flee": 18,
+            "critDmg": 37.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 140,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Thief"
+      },
+      "jobsOriginais": [
+        "Assassin"
+      ],
+      "dadosItem": {
+        "id": 15038,
+        "aegis": "Sabah_Cloth",
+        "name": "Gibão de Couro",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 100,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Pauldron",
+      "nome": "Manto das Sombras",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Linha Ladrão",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Um par de pesadas coberturas para os ombros que oferecem proteção eficaz em combate.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "Dano crítico +17% · alimenta Letalidade",
+            "Esquiva +15",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "flee": 15,
+            "critDmg": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "Dano crítico +21% · alimenta Letalidade",
+            "Esquiva +15",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "flee": 15,
+            "critDmg": 21
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "MDEF +10.8",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "Esquiva +27",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "mdef": 10.8,
+            "flee": 27,
+            "critDmg": 37.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Thief"
+      },
+      "jobsOriginais": [
+        "Alchemist",
+        "Assassin",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Rogue",
+        "Swordman",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2514,
+        "aegis": "Pauldron",
+        "name": "Manto das Sombras",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Garment",
+        "weight": 800,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Tidal_Shoes",
+      "nome": "Botas Furtivas",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Linha Ladrão",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Este par de sapatos impermeáveis foi projetado especialmente para áreas escorregadias.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "Dano crítico +17% · alimenta Letalidade",
+            "ASPD +5%",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 4,
+            "aspdPct": 5,
+            "critDmg": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "Dano crítico +21% · alimenta Letalidade",
+            "ASPD +5%",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 4,
+            "aspdPct": 5,
+            "critDmg": 21
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "AGI +7.2",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "ASPD +9%",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "agi": 7.2,
+            "aspdPct": 9,
+            "critDmg": 37.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Thief"
+      },
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2424,
+        "aegis": "Tidal_Shoes",
+        "name": "Botas Furtivas",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Shoes",
+        "weight": 300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Telekinetic_Orb_Cobica",
+      "nome": "Anel do Predador",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Ladrão",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Um anel que possui misteriosos poderes no interior de seu orbe.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "ATK +12%",
+            "Crítico +15",
+            "Dano crítico +26% · alimenta Letalidade",
+            "✦ No +5: ATK +3%",
+            "✦ No +20 (máximo): ATK +12% no total"
+          ],
+          "atributos": {
+            "atkPct": 12,
+            "crit": 15,
+            "critDmg": 26
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "ATK +18%",
+            "Crítico +15",
+            "Dano crítico +26% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "atkPct": 18,
+            "crit": 15,
+            "critDmg": 26
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +24 (+120%)"
+          ],
+          "efeitos": [
+            "ATK +39.6%",
+            "Crítico +33",
+            "Dano crítico +57.2% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "atkPct": 39.6,
+            "crit": 33,
+            "critDmg": 57.2
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Thief"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2853,
+        "aegis": "Telekinetic_Orb_Cobica",
+        "name": "Anel do Predador",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Sabah_Ring",
+      "nome": "Garra Afiada",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Ladrão",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Anel que parece ser do Novo Mundo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +15",
+            "Dano crítico +17% · alimenta Letalidade",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "crit": 15,
+            "critDmg": 17
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Crítico +15",
+            "Dano crítico +21% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "crit": 15,
+            "critDmg": 21
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +16 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +27",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "crit": 27,
+            "critDmg": 37.8
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Thief"
+      },
+      "jobsOriginais": [
+        "Assassin"
+      ],
+      "dadosItem": {
+        "id": 2886,
+        "aegis": "Sabah_Ring",
+        "name": "Garra Afiada",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

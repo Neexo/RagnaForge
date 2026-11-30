@@ -1,0 +1,543 @@
+{
+  "classe": "Mercador",
+  "total": 3,
+  "itens": [
+    {
+      "aegis": "Clothes_Of_The_Lord",
+      "nome": "Vestimental Nobre",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Mercador",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": "Vestimenta formal para comerciantes elegantes.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 59",
+            "[1]"
+          ],
+          "efeitos": [
+            "INT +1",
+            "MDEF +5"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "int": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 59,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 59",
+            "[1]",
+            "✦ Refino +10: DEF +44"
+          ],
+          "efeitos": [
+            "INT +1",
+            "MDEF +5"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "int": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 59,
+            "bonusRefino": 44,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 59",
+            "[1]",
+            "✦ Refino +10: DEF +44",
+            "★10 Despertar: DEF +41 (+40%)"
+          ],
+          "efeitos": [
+            "INT +1.4",
+            "MDEF +7"
+          ],
+          "atributos": {
+            "mdef": 7,
+            "int": 1.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 59,
+            "bonusRefino": 44,
+            "bonusDespertar": 41,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist",
+        "Blacksmith",
+        "Merchant"
+      ],
+      "dadosItem": {
+        "id": 2318,
+        "aegis": "Clothes_Of_The_Lord",
+        "name": "Lord's Clothes",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 59,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Armor",
+        "weight": 2500,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Holy_Celestial_Axe",
+      "nome": "Machado Celestial",
+      "raridade": "epic",
+      "subtipo": "2hAxe",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mercador",
+      "reqLv": 60,
+      "tipo": "Weapon · 2hAxe",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 200"
+          ],
+          "efeitos": [
+            "Dano vs Morto-vivo +10%",
+            "ao atacar: 0.5% de conjurar Bênção nv 5"
+          ],
+          "atributos": {
+            "race": {
+              "UNDEAD": 10
+            }
+          },
+          "basico": {
+            "atk": 200,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 200",
+            "✦ Refino +10: ATK/MATK +150"
+          ],
+          "efeitos": [
+            "Dano vs Morto-vivo +10%",
+            "ao atacar: 0.5% de conjurar Bênção nv 5"
+          ],
+          "atributos": {
+            "race": {
+              "UNDEAD": 10
+            }
+          },
+          "basico": {
+            "atk": 200,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 200",
+            "✦ Refino +10: ATK/MATK +150",
+            "★10 Despertar: ATK/MATK +280 (+80%)"
+          ],
+          "efeitos": [
+            "Dano vs Morto-vivo +18%",
+            "ao atacar: 0.5% de conjurar Bênção nv 5"
+          ],
+          "atributos": {
+            "race": {
+              "UNDEAD": 18
+            }
+          },
+          "basico": {
+            "atk": 200,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 150,
+            "bonusDespertar": 280,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist",
+        "Blacksmith",
+        "Merchant"
+      ],
+      "dadosItem": {
+        "id": 1383,
+        "aegis": "Holy_Celestial_Axe",
+        "name": "Celestial Axe",
+        "type": "Weapon",
+        "subType": "2hAxe",
+        "atk": 200,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 60,
+        "loc": "Both_Hand",
+        "weight": 1500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Veteran_Axe",
+      "nome": "Machado Veterano",
+      "raridade": "epic",
+      "subtipo": "2hAxe",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Mercador",
+      "reqLv": 80,
+      "tipo": "Weapon · 2hAxe",
+      "descricao": "Machado feito do metal dado aos humanos pelo Deus Antigo dos Ferreiros.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 250",
+            "[2]"
+          ],
+          "efeitos": [
+            "VIT +2"
+          ],
+          "atributos": {
+            "vit": 2
+          },
+          "basico": {
+            "atk": 250,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 250",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +188"
+          ],
+          "efeitos": [
+            "VIT +2"
+          ],
+          "atributos": {
+            "vit": 2
+          },
+          "basico": {
+            "atk": 250,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 188,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 250",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +188",
+            "★10 Despertar: ATK/MATK +350 (+80%)"
+          ],
+          "efeitos": [
+            "VIT +3.6"
+          ],
+          "atributos": {
+            "vit": 3.6
+          },
+          "basico": {
+            "atk": 250,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 188,
+            "bonusDespertar": 350,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist",
+        "Blacksmith",
+        "Merchant"
+      ],
+      "dadosItem": {
+        "id": 1384,
+        "aegis": "Veteran_Axe",
+        "name": "Veteran Axe",
+        "type": "Weapon",
+        "subType": "2hAxe",
+        "atk": 250,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 80,
+        "loc": "Both_Hand",
+        "weight": 3000,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

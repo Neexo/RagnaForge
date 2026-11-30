@@ -1,0 +1,1391 @@
+{
+  "classe": "★ Exclusivo: Ranger",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Ep172_Bh_Bow_Cobica",
+      "nome": "Arco da Soberba",
+      "raridade": "mythic",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Ranger",
+      "reqLv": 150,
+      "tipo": "Weapon · Bow",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 420",
+            "[2]"
+          ],
+          "efeitos": [
+            "DES +10",
+            "Dano à distância +50%",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Dano vs Boss +20%",
+            "Dano vs Pequeno +40%",
+            "Dano vs Médio +40%",
+            "Dano vs Grande +40%",
+            "Dano de Tempestade de Flechas +30%",
+            "✦ No +5: Dano crítico +7% · alimenta Letalidade, Dano de Tempestade de Flechas +20%",
+            "✦ No +20 (máximo): Dano crítico +30% · alimenta Letalidade, Dano de Tempestade de Flechas +160% no total"
+          ],
+          "atributos": {
+            "dex": 10,
+            "longAtk": 50,
+            "critDmg": 45,
+            "bossDmg": 20,
+            "size": {
+              "SMALL": 40,
+              "MEDIUM": 40,
+              "LARGE": 40
+            },
+            "skillAtk": {
+              "RA_ARROWSTORM": 30
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.218,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "Piso da arma mítica (+10): ATK/MATK +160 (+22%)"
+          ],
+          "efeitos": [
+            "DES +12.2",
+            "Dano à distância +60.9%",
+            "Dano crítico +73.1% · alimenta Letalidade",
+            "Dano vs Boss +24.4%",
+            "Dano vs Pequeno +48.7%",
+            "Dano vs Médio +48.7%",
+            "Dano vs Grande +48.7%",
+            "Dano de Tempestade de Flechas +85.2%",
+            "✦ Já incluso do refino +10: Dano crítico +15% · alimenta Letalidade, Dano de Tempestade de Flechas +40%",
+            "✦ No +15: Dano crítico +7% · alimenta Letalidade, Dano de Tempestade de Flechas +40%",
+            "✦ No +20: Dano crítico +8% · alimenta Letalidade, Dano de Tempestade de Flechas +80%"
+          ],
+          "atributos": {
+            "dex": 12.2,
+            "longAtk": 60.9,
+            "critDmg": 73.1,
+            "bossDmg": 24.4,
+            "size": {
+              "SMALL": 48.7,
+              "MEDIUM": 48.7,
+              "LARGE": 48.7
+            },
+            "skillAtk": {
+              "RA_ARROWSTORM": 85.2
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 160,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "★10 Despertar + piso do refino: ATK/MATK +1323 (+180%)"
+          ],
+          "efeitos": [
+            "DES +28",
+            "Dano à distância +140%",
+            "Dano crítico +168% · alimenta Letalidade",
+            "Dano vs Boss +56%",
+            "Dano vs Pequeno +112%",
+            "Dano vs Médio +112%",
+            "Dano vs Grande +112%",
+            "Dano de Tempestade de Flechas +196%",
+            "✦ Já incluso do refino +10: Dano crítico +15% · alimenta Letalidade, Dano de Tempestade de Flechas +40%",
+            "✦ No +15: Dano crítico +7% · alimenta Letalidade, Dano de Tempestade de Flechas +40%",
+            "✦ No +20: Dano crítico +8% · alimenta Letalidade, Dano de Tempestade de Flechas +80%"
+          ],
+          "atributos": {
+            "dex": 28,
+            "longAtk": 140,
+            "critDmg": 168,
+            "bossDmg": 56,
+            "size": {
+              "SMALL": 112,
+              "MEDIUM": 112,
+              "LARGE": 112
+            },
+            "skillAtk": {
+              "RA_ARROWSTORM": 196
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 1323,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Ranger",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 700007,
+        "aegis": "Ep172_Bh_Bow_Cobica",
+        "name": "Arco da Soberba",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 420,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Both_Hand",
+        "weight": 1400,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Elven_Bow_Cobica",
+      "nome": "Arco Élfico",
+      "raridade": "legendary",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Ranger",
+      "reqLv": 130,
+      "tipo": "Weapon · Bow",
+      "descricao": "Arco leve feito por uma tribo de guardiões da floresta.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano à distância +40%",
+            "Crítico +15",
+            "Dano crítico +32% · alimenta Letalidade",
+            "Dano de invocação +15% · alimenta Invocador",
+            "Dano de Investida de Worg +20%",
+            "✦ No +5: Dano crítico +5% · alimenta Letalidade, Dano de Investida de Worg +15%",
+            "✦ No +20 (máximo): Dano crítico +20% · alimenta Letalidade, Dano de Investida de Worg +60% no total"
+          ],
+          "atributos": {
+            "crit": 15,
+            "longAtk": 40,
+            "critDmg": 32,
+            "skillAtk": {
+              "RA_WUGSTRIKE": 20
+            },
+            "summonDmg": 15
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano à distância +40%",
+            "Crítico +15",
+            "Dano crítico +42% · alimenta Letalidade",
+            "Dano de invocação +15% · alimenta Invocador",
+            "Dano de Investida de Worg +50%",
+            "✦ Já incluso do refino +10: Dano crítico +10% · alimenta Letalidade, Dano de Investida de Worg +30%",
+            "✦ No +15: Dano crítico +5% · alimenta Letalidade, Dano de Investida de Worg +15%",
+            "✦ No +20: Dano crítico +5% · alimenta Letalidade, Dano de Investida de Worg +15%"
+          ],
+          "atributos": {
+            "crit": 15,
+            "longAtk": 40,
+            "critDmg": 42,
+            "skillAtk": {
+              "RA_WUGSTRIKE": 50
+            },
+            "summonDmg": 15
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Dano à distância +88%",
+            "Crítico +33",
+            "Dano crítico +92.4% · alimenta Letalidade",
+            "Dano de invocação +33% · alimenta Invocador",
+            "Dano de Investida de Worg +110%",
+            "✦ Já incluso do refino +10: Dano crítico +10% · alimenta Letalidade, Dano de Investida de Worg +30%",
+            "✦ No +15: Dano crítico +5% · alimenta Letalidade, Dano de Investida de Worg +15%",
+            "✦ No +20: Dano crítico +5% · alimenta Letalidade, Dano de Investida de Worg +15%"
+          ],
+          "atributos": {
+            "crit": 33,
+            "longAtk": 88,
+            "critDmg": 92.4,
+            "skillAtk": {
+              "RA_WUGSTRIKE": 110
+            },
+            "summonDmg": 33
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Ranger",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1746,
+        "aegis": "Elven_Bow_Cobica",
+        "name": "Arco Élfico",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 1500,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Big_CrossBow_Cobica",
+      "nome": "Balestra Colossal",
+      "raridade": "legendary",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Ranger",
+      "reqLv": 130,
+      "tipo": "Weapon · Bow",
+      "descricao": "Um arco bastante sensível, voltado para fuzilaria.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano à distância +40%",
+            "Crítico +15",
+            "Dano crítico +52% · alimenta Letalidade",
+            "Dano vs Grande +30%",
+            "Dano de Disparo Certeiro +120%",
+            "✦ No +5: Dano à distância +10%, Dano crítico +6% · alimenta Letalidade, Dano de Disparo Certeiro +15%",
+            "✦ No +20 (máximo): Dano à distância +40%, Dano crítico +25% · alimenta Letalidade, Dano de Disparo Certeiro +60% no total"
+          ],
+          "atributos": {
+            "longAtk": 40,
+            "critDmg": 52,
+            "crit": 15,
+            "skillAtk": {
+              "RA_AIMEDBOLT": 120
+            },
+            "size": {
+              "LARGE": 30
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano à distância +60%",
+            "Crítico +15",
+            "Dano crítico +64% · alimenta Letalidade",
+            "Dano vs Grande +30%",
+            "Dano de Disparo Certeiro +150%",
+            "✦ Já incluso do refino +10: Dano à distância +20%, Dano crítico +12% · alimenta Letalidade, Dano de Disparo Certeiro +30%",
+            "✦ No +15: Dano à distância +10%, Dano crítico +6% · alimenta Letalidade, Dano de Disparo Certeiro +15%",
+            "✦ No +20: Dano à distância +10%, Dano crítico +7% · alimenta Letalidade, Dano de Disparo Certeiro +15%"
+          ],
+          "atributos": {
+            "longAtk": 60,
+            "critDmg": 64,
+            "crit": 15,
+            "skillAtk": {
+              "RA_AIMEDBOLT": 150
+            },
+            "size": {
+              "LARGE": 30
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Dano à distância +132%",
+            "Crítico +33",
+            "Dano crítico +140.8% · alimenta Letalidade",
+            "Dano vs Grande +66%",
+            "Dano de Disparo Certeiro +330%",
+            "✦ Já incluso do refino +10: Dano à distância +20%, Dano crítico +12% · alimenta Letalidade, Dano de Disparo Certeiro +30%",
+            "✦ No +15: Dano à distância +10%, Dano crítico +6% · alimenta Letalidade, Dano de Disparo Certeiro +15%",
+            "✦ No +20: Dano à distância +10%, Dano crítico +7% · alimenta Letalidade, Dano de Disparo Certeiro +15%"
+          ],
+          "atributos": {
+            "longAtk": 132,
+            "critDmg": 140.8,
+            "crit": 33,
+            "skillAtk": {
+              "RA_AIMEDBOLT": 330
+            },
+            "size": {
+              "LARGE": 66
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Ranger",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 18110,
+        "aegis": "Big_CrossBow_Cobica",
+        "name": "Balestra Colossal",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 900,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Bow_Of_Storm",
+      "nome": "Arco da Tempestade",
+      "raridade": "epic",
+      "subtipo": "Bow",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Ranger",
+      "reqLv": 100,
+      "tipo": "Weapon · Bow",
+      "descricao": "A força de muitas tempestades estão contidas neste arco.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano à distância +50%",
+            "Crítico +10",
+            "Dano crítico +22% · alimenta Letalidade",
+            "Dano de invocação +10% · alimenta Invocador",
+            "Dano de Tempestade de Flechas +150%",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "longAtk": 50,
+            "critDmg": 22,
+            "summonDmg": 10,
+            "crit": 10,
+            "skillAtk": {
+              "RA_ARROWSTORM": 150
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Dano à distância +50%",
+            "Crítico +10",
+            "Dano crítico +28% · alimenta Letalidade",
+            "Dano de invocação +10% · alimenta Invocador",
+            "Dano de Tempestade de Flechas +150%",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "longAtk": 50,
+            "critDmg": 28,
+            "summonDmg": 10,
+            "crit": 10,
+            "skillAtk": {
+              "RA_ARROWSTORM": 150
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Dano à distância +90%",
+            "Crítico +18",
+            "Dano crítico +50.4% · alimenta Letalidade",
+            "Dano de invocação +18% · alimenta Invocador",
+            "Dano de Tempestade de Flechas +270%",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "longAtk": 90,
+            "critDmg": 50.4,
+            "summonDmg": 18,
+            "crit": 18,
+            "skillAtk": {
+              "RA_ARROWSTORM": 270
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Ranger",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 18123,
+        "aegis": "Bow_Of_Storm",
+        "name": "Arco da Tempestade",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 1500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Gigantic_Bow",
+      "nome": "Arco Gigante",
+      "raridade": "epic",
+      "subtipo": "Bow",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Ranger",
+      "reqLv": 100,
+      "tipo": "Weapon · Bow",
+      "descricao": "Um arco colossal com lenta velocidade de tiro e baixa precisão. No entanto, cada flecha disparada é forte o suficiente para matar suas vítimas com um único tiro.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano à distância +55%",
+            "Crítico +10",
+            "Dano crítico +22% · alimenta Letalidade",
+            "Dano vs Grande +15%",
+            "Dano de Disparo Certeiro +120%",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "longAtk": 55,
+            "critDmg": 22,
+            "crit": 10,
+            "skillAtk": {
+              "RA_AIMEDBOLT": 120
+            },
+            "size": {
+              "LARGE": 15
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Dano à distância +55%",
+            "Crítico +10",
+            "Dano crítico +28% · alimenta Letalidade",
+            "Dano vs Grande +15%",
+            "Dano de Disparo Certeiro +120%",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "longAtk": 55,
+            "critDmg": 28,
+            "crit": 10,
+            "skillAtk": {
+              "RA_AIMEDBOLT": 120
+            },
+            "size": {
+              "LARGE": 15
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Dano à distância +99%",
+            "Crítico +18",
+            "Dano crítico +50.4% · alimenta Letalidade",
+            "Dano vs Grande +27%",
+            "Dano de Disparo Certeiro +216%",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "longAtk": 99,
+            "critDmg": 50.4,
+            "crit": 18,
+            "skillAtk": {
+              "RA_AIMEDBOLT": 216
+            },
+            "size": {
+              "LARGE": 27
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Ranger",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 18122,
+        "aegis": "Gigantic_Bow",
+        "name": "Arco Gigante",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 3000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Dance_Shoes_Cobica",
+      "nome": "Botas do Caçador",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "★ Exclusivo: Ranger",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Sapatos confeccionados para dançar.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]"
+          ],
+          "efeitos": [
+            "DES +10",
+            "Dano à distância +40%",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Esquiva +25",
+            "Dano vs Boss +20%",
+            "Dano vs Pequeno +25%",
+            "Dano vs Médio +25%",
+            "Dano vs Grande +25%",
+            "✦ No +5: DES +5, Dano à distância +10%, Dano crítico +6% · alimenta Letalidade",
+            "✦ No +20 (máximo): DES +20, Dano à distância +40%, Dano crítico +25% · alimenta Letalidade no total",
+            "★ Conjura Concentrar automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "longAtk": 40,
+            "bossDmg": 20,
+            "critDmg": 45,
+            "dex": 10,
+            "flee": 25,
+            "size": {
+              "SMALL": 25,
+              "MEDIUM": 25,
+              "LARGE": 25
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38"
+          ],
+          "efeitos": [
+            "DES +20",
+            "Dano à distância +60%",
+            "Dano crítico +57% · alimenta Letalidade",
+            "Esquiva +25",
+            "Dano vs Boss +20%",
+            "Dano vs Pequeno +25%",
+            "Dano vs Médio +25%",
+            "Dano vs Grande +25%",
+            "✦ Já incluso do refino +10: DES +10, Dano à distância +20%, Dano crítico +12% · alimenta Letalidade",
+            "✦ No +15: DES +5, Dano à distância +10%, Dano crítico +7% · alimenta Letalidade",
+            "✦ No +20: DES +5, Dano à distância +10%, Dano crítico +6% · alimenta Letalidade",
+            "★ Conjura Concentrar automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "longAtk": 60,
+            "bossDmg": 20,
+            "critDmg": 57,
+            "dex": 20,
+            "flee": 25,
+            "size": {
+              "SMALL": 25,
+              "MEDIUM": 25,
+              "LARGE": 25
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38",
+            "★10 Despertar: DEF +158 (+180%)"
+          ],
+          "efeitos": [
+            "DES +56",
+            "Dano à distância +168%",
+            "Dano crítico +159.6% · alimenta Letalidade",
+            "Esquiva +70",
+            "Dano vs Boss +56%",
+            "Dano vs Pequeno +70%",
+            "Dano vs Médio +70%",
+            "Dano vs Grande +70%",
+            "✦ Já incluso do refino +10: DES +10, Dano à distância +20%, Dano crítico +12% · alimenta Letalidade",
+            "✦ No +15: DES +5, Dano à distância +10%, Dano crítico +7% · alimenta Letalidade",
+            "✦ No +20: DES +5, Dano à distância +10%, Dano crítico +6% · alimenta Letalidade",
+            "★ Conjura Concentrar automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "longAtk": 168,
+            "bossDmg": 56,
+            "critDmg": 159.6,
+            "dex": 56,
+            "flee": 70,
+            "size": {
+              "SMALL": 70,
+              "MEDIUM": 70,
+              "LARGE": 70
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 158,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Ranger",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2465,
+        "aegis": "Dance_Shoes_Cobica",
+        "name": "Botas do Caçador",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 50,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Shoes",
+        "weight": 300,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

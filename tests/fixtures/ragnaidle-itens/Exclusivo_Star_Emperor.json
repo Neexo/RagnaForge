@@ -1,0 +1,1371 @@
+{
+  "classe": "★ Exclusivo: Star Emperor",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "OneSkyOneSun_Cobica",
+      "nome": "Caneleira Um Céu, Um Sol",
+      "raridade": "mythic",
+      "subtipo": "Caneleira",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Star Emperor",
+      "reqLv": 150,
+      "tipo": "Weapon · Caneleira",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 420",
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +10",
+            "Dano corpo-a-corpo +37%",
+            "Crítico +15",
+            "Dano de combo +78% · alimenta Combo",
+            "Dano vs Pequeno +8%",
+            "Dano vs Médio +8%",
+            "Dano vs Grande +8%",
+            "Dano de Chuva Estelar +9%",
+            "✦ No +5: Dano de combo +22% · alimenta Combo, Dano de Chuva Estelar +6%",
+            "✦ No +20 (máximo): Dano de combo +88% · alimenta Combo, Dano de Chuva Estelar +47% no total"
+          ],
+          "atributos": {
+            "str": 10,
+            "comboDmg": 78,
+            "shortAtk": 37,
+            "skillAtk": {
+              "SJ_FALLINGSTAR": 9
+            },
+            "crit": 15,
+            "size": {
+              "SMALL": 8,
+              "MEDIUM": 8,
+              "LARGE": 8
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.575,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "Piso da arma mítica (+10): ATK/MATK +423 (+57%)"
+          ],
+          "efeitos": [
+            "FOR +15.8",
+            "Dano corpo-a-corpo +58.3%",
+            "Crítico +23.6",
+            "Dano de combo +192.2% · alimenta Combo",
+            "Dano vs Pequeno +12.6%",
+            "Dano vs Médio +12.6%",
+            "Dano vs Grande +12.6%",
+            "Dano de Chuva Estelar +33.1%",
+            "✦ Já incluso do refino +10: Dano de combo +44% · alimenta Combo, Dano de Chuva Estelar +12%",
+            "✦ No +15: Dano de combo +22% · alimenta Combo, Dano de Chuva Estelar +11%",
+            "✦ No +20: Dano de combo +22% · alimenta Combo, Dano de Chuva Estelar +24%"
+          ],
+          "atributos": {
+            "str": 15.8,
+            "comboDmg": 192.2,
+            "shortAtk": 58.3,
+            "skillAtk": {
+              "SJ_FALLINGSTAR": 33.1
+            },
+            "crit": 23.6,
+            "size": {
+              "SMALL": 12.6,
+              "MEDIUM": 12.6,
+              "LARGE": 12.6
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 423,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.7,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "★10 Despertar + piso do refino: ATK/MATK +1250 (+170%)"
+          ],
+          "efeitos": [
+            "FOR +27",
+            "Dano corpo-a-corpo +99.9%",
+            "Crítico +40.5",
+            "Dano de combo +329.4% · alimenta Combo",
+            "Dano vs Pequeno +21.6%",
+            "Dano vs Médio +21.6%",
+            "Dano vs Grande +21.6%",
+            "Dano de Chuva Estelar +56.7%",
+            "✦ Já incluso do refino +10: Dano de combo +44% · alimenta Combo, Dano de Chuva Estelar +12%",
+            "✦ No +15: Dano de combo +22% · alimenta Combo, Dano de Chuva Estelar +11%",
+            "✦ No +20: Dano de combo +22% · alimenta Combo, Dano de Chuva Estelar +24%"
+          ],
+          "atributos": {
+            "str": 27,
+            "comboDmg": 329.4,
+            "shortAtk": 99.9,
+            "skillAtk": {
+              "SJ_FALLINGSTAR": 56.7
+            },
+            "crit": 40.5,
+            "size": {
+              "SMALL": 21.6,
+              "MEDIUM": 21.6,
+              "LARGE": 21.6
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 1250,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Star Emperor",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 28631,
+        "aegis": "OneSkyOneSun_Cobica",
+        "name": "Caneleira Um Céu, Um Sol",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 420,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Both_Hand",
+        "weight": 900,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "MoonBook_Furious_Cobica",
+      "nome": "Caneleira da Lua Furiosa",
+      "raridade": "legendary",
+      "subtipo": "Caneleira",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Star Emperor",
+      "reqLv": 130,
+      "tipo": "Weapon · Caneleira",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +20%",
+            "Dano crítico +15% · alimenta Letalidade",
+            "Ignora 15% de DEF e MDEF",
+            "Dano de combo +30% · alimenta Combo",
+            "Maestria de Combo +20% · alimenta Combo",
+            "Dano de Chute Estelar +180%",
+            "✦ No +5: Dano de Chute Estelar +8%",
+            "✦ No +20 (máximo): Dano de Chute Estelar +33% no total"
+          ],
+          "atributos": {
+            "comboDmg": 30,
+            "shortAtk": 20,
+            "critDmg": 15,
+            "comboMastery": 20,
+            "defPierce": 15,
+            "skillAtk": {
+              "SJ_FLASHKICK": 180
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +20%",
+            "Dano crítico +15% · alimenta Letalidade",
+            "Ignora 15% de DEF e MDEF",
+            "Dano de combo +30% · alimenta Combo",
+            "Maestria de Combo +20% · alimenta Combo",
+            "Dano de Chute Estelar +196%",
+            "✦ Já incluso do refino +10: Dano de Chute Estelar +16%",
+            "✦ No +15: Dano de Chute Estelar +8%",
+            "✦ No +20: Dano de Chute Estelar +9%"
+          ],
+          "atributos": {
+            "comboDmg": 30,
+            "shortAtk": 20,
+            "critDmg": 15,
+            "comboMastery": 20,
+            "defPierce": 15,
+            "skillAtk": {
+              "SJ_FLASHKICK": 196
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +44%",
+            "Dano crítico +33% · alimenta Letalidade",
+            "Ignora 33% de DEF e MDEF",
+            "Dano de combo +66% · alimenta Combo",
+            "Maestria de Combo +44% · alimenta Combo",
+            "Dano de Chute Estelar +431.2%",
+            "✦ Já incluso do refino +10: Dano de Chute Estelar +16%",
+            "✦ No +15: Dano de Chute Estelar +8%",
+            "✦ No +20: Dano de Chute Estelar +9%"
+          ],
+          "atributos": {
+            "comboDmg": 66,
+            "shortAtk": 44,
+            "critDmg": 33,
+            "comboMastery": 44,
+            "defPierce": 33,
+            "skillAtk": {
+              "SJ_FLASHKICK": 431.2
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Star Emperor",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 540088,
+        "aegis": "MoonBook_Furious_Cobica",
+        "name": "Caneleira da Lua Furiosa",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 1200,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "SunBook_Furious_Cobica",
+      "nome": "Caneleira do Sol Furioso",
+      "raridade": "legendary",
+      "subtipo": "Caneleira",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Star Emperor",
+      "reqLv": 130,
+      "tipo": "Weapon · Caneleira",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +20%",
+            "Dano de combo +28% · alimenta Combo",
+            "Maestria de Combo +25% · alimenta Combo",
+            "Dano vs Pequeno +10%",
+            "Dano vs Médio +10%",
+            "Dano vs Grande +10%",
+            "Dano de Explosão Solar +100%",
+            "✦ No +5: Dano de combo +6% · alimenta Combo, Dano de Explosão Solar +15%",
+            "✦ No +20 (máximo): Dano de combo +28% · alimenta Combo, Dano de Explosão Solar +60% no total"
+          ],
+          "atributos": {
+            "comboDmg": 28,
+            "shortAtk": 20,
+            "comboMastery": 25,
+            "size": {
+              "SMALL": 10,
+              "MEDIUM": 10,
+              "LARGE": 10
+            },
+            "skillAtk": {
+              "SJ_SOLARBURST": 100
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +20%",
+            "Dano de combo +39% · alimenta Combo",
+            "Maestria de Combo +25% · alimenta Combo",
+            "Dano vs Pequeno +10%",
+            "Dano vs Médio +10%",
+            "Dano vs Grande +10%",
+            "Dano de Explosão Solar +130%",
+            "✦ Já incluso do refino +10: Dano de combo +11% · alimenta Combo, Dano de Explosão Solar +30%",
+            "✦ No +15: Dano de combo +9% · alimenta Combo, Dano de Explosão Solar +15%",
+            "✦ No +20: Dano de combo +8% · alimenta Combo, Dano de Explosão Solar +15%"
+          ],
+          "atributos": {
+            "comboDmg": 39,
+            "shortAtk": 20,
+            "comboMastery": 25,
+            "size": {
+              "SMALL": 10,
+              "MEDIUM": 10,
+              "LARGE": 10
+            },
+            "skillAtk": {
+              "SJ_SOLARBURST": 130
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +44%",
+            "Dano de combo +85.8% · alimenta Combo",
+            "Maestria de Combo +55% · alimenta Combo",
+            "Dano vs Pequeno +22%",
+            "Dano vs Médio +22%",
+            "Dano vs Grande +22%",
+            "Dano de Explosão Solar +286%",
+            "✦ Já incluso do refino +10: Dano de combo +11% · alimenta Combo, Dano de Explosão Solar +30%",
+            "✦ No +15: Dano de combo +9% · alimenta Combo, Dano de Explosão Solar +15%",
+            "✦ No +20: Dano de combo +8% · alimenta Combo, Dano de Explosão Solar +15%"
+          ],
+          "atributos": {
+            "comboDmg": 85.8,
+            "shortAtk": 44,
+            "comboMastery": 55,
+            "size": {
+              "SMALL": 22,
+              "MEDIUM": 22,
+              "LARGE": 22
+            },
+            "skillAtk": {
+              "SJ_SOLARBURST": 286
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Star Emperor",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 540087,
+        "aegis": "SunBook_Furious_Cobica",
+        "name": "Caneleira do Sol Furioso",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 1400,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "ML_B_Book",
+      "nome": "Caneleira do Luar Estelar",
+      "raridade": "epic",
+      "subtipo": "Caneleira",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Star Emperor",
+      "reqLv": 100,
+      "tipo": "Weapon · Caneleira",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Maestria de Combo +30% · alimenta Combo",
+            "Dano de Chute Estelar +150%",
+            "✦ No +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "comboMastery": 30,
+            "crit": 10,
+            "skillAtk": {
+              "SJ_FLASHKICK": 150
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +3% · alimenta Letalidade",
+            "Maestria de Combo +30% · alimenta Combo",
+            "Dano de Chute Estelar +150%",
+            "✦ Já incluso do refino +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "comboMastery": 30,
+            "crit": 10,
+            "skillAtk": {
+              "SJ_FLASHKICK": 150
+            },
+            "critDmg": 3
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +18",
+            "Dano crítico +5.4% · alimenta Letalidade",
+            "Maestria de Combo +54% · alimenta Combo",
+            "Dano de Chute Estelar +270%",
+            "✦ Já incluso do refino +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "comboMastery": 54,
+            "crit": 18,
+            "skillAtk": {
+              "SJ_FLASHKICK": 270
+            },
+            "critDmg": 5.4
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Star Emperor",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 540039,
+        "aegis": "ML_B_Book",
+        "name": "Caneleira do Luar Estelar",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "SS_B_Book",
+      "nome": "Caneleira do Sol Radiante",
+      "raridade": "epic",
+      "subtipo": "Caneleira",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Star Emperor",
+      "reqLv": 100,
+      "tipo": "Weapon · Caneleira",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +15%",
+            "Maestria de Combo +30% · alimenta Combo",
+            "Dano de Patada Voadora +100%",
+            "✦ No +10: Dano corpo-a-corpo +2%",
+            "✦ No +15: Dano corpo-a-corpo +1%",
+            "✦ No +20: Dano corpo-a-corpo +1%"
+          ],
+          "atributos": {
+            "comboMastery": 30,
+            "shortAtk": 15,
+            "skillAtk": {
+              "TK_DOWNKICK": 100
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +17%",
+            "Maestria de Combo +30% · alimenta Combo",
+            "Dano de Patada Voadora +100%",
+            "✦ Já incluso do refino +10: Dano corpo-a-corpo +2%",
+            "✦ No +15: Dano corpo-a-corpo +1%",
+            "✦ No +20: Dano corpo-a-corpo +1%"
+          ],
+          "atributos": {
+            "comboMastery": 30,
+            "shortAtk": 17,
+            "skillAtk": {
+              "TK_DOWNKICK": 100
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +30.6%",
+            "Maestria de Combo +54% · alimenta Combo",
+            "Dano de Patada Voadora +180%",
+            "✦ Já incluso do refino +10: Dano corpo-a-corpo +2%",
+            "✦ No +15: Dano corpo-a-corpo +1%",
+            "✦ No +20: Dano corpo-a-corpo +1%"
+          ],
+          "atributos": {
+            "comboMastery": 54,
+            "shortAtk": 30.6,
+            "skillAtk": {
+              "TK_DOWNKICK": 180
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Star Emperor",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "StarGladiator"
+      ],
+      "dadosItem": {
+        "id": 540040,
+        "aegis": "SS_B_Book",
+        "name": "Caneleira do Sol Radiante",
+        "type": "Weapon",
+        "subType": "Caneleira",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Hero_Token_SKE_Cobica",
+      "nome": "Anel da Força Estelar",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "★ Exclusivo: Star Emperor",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +10",
+            "ATK +29%",
+            "Dano corpo-a-corpo +37%",
+            "Crítico +5",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Ignora 15% de DEF e MDEF",
+            "Dano de combo +51% · alimenta Combo",
+            "⚠️ Dano de combo não acumula com outro Anel da Força Estelar — a segunda cópia dá todo o resto, menos essa linha.",
+            "✦ No +5: ATK +7%, Dano de combo +13% · alimenta Combo",
+            "✦ No +20 (máximo): ATK +29%, Dano de combo +51% · alimenta Combo no total",
+            "★ Conjura Livro da Criação automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "str": 10,
+            "atkPct": 29,
+            "comboDmg": 51,
+            "shortAtk": 37,
+            "critDmg": 25,
+            "crit": 5,
+            "defPierce": 15
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +10",
+            "ATK +44%",
+            "Dano corpo-a-corpo +37%",
+            "Crítico +5",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Ignora 15% de DEF e MDEF",
+            "Dano de combo +77% · alimenta Combo",
+            "⚠️ Dano de combo não acumula com outro Anel da Força Estelar — a segunda cópia dá todo o resto, menos essa linha.",
+            "✦ Já incluso do refino +10: ATK +15%, Dano de combo +26% · alimenta Combo",
+            "✦ No +15: ATK +7%, Dano de combo +12% · alimenta Combo",
+            "✦ No +20: ATK +7%, Dano de combo +13% · alimenta Combo",
+            "★ Conjura Livro da Criação automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "str": 10,
+            "atkPct": 44,
+            "comboDmg": 77,
+            "shortAtk": 37,
+            "critDmg": 25,
+            "crit": 5,
+            "defPierce": 15
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +36 (+180%)"
+          ],
+          "efeitos": [
+            "FOR +28",
+            "ATK +123.2%",
+            "Dano corpo-a-corpo +103.6%",
+            "Crítico +14",
+            "Dano crítico +70% · alimenta Letalidade",
+            "Ignora 42% de DEF e MDEF",
+            "Dano de combo +215.6% · alimenta Combo",
+            "⚠️ Dano de combo não acumula com outro Anel da Força Estelar — a segunda cópia dá todo o resto, menos essa linha.",
+            "✦ Já incluso do refino +10: ATK +15%, Dano de combo +26% · alimenta Combo",
+            "✦ No +15: ATK +7%, Dano de combo +12% · alimenta Combo",
+            "✦ No +20: ATK +7%, Dano de combo +13% · alimenta Combo",
+            "★ Conjura Livro da Criação automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "str": 28,
+            "atkPct": 123.2,
+            "comboDmg": 215.6,
+            "shortAtk": 103.6,
+            "critDmg": 70,
+            "crit": 14,
+            "defPierce": 42
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Star Emperor",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 490187,
+        "aegis": "Hero_Token_SKE_Cobica",
+        "name": "Anel da Força Estelar",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

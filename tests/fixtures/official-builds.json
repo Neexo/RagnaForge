@@ -1,0 +1,272 @@
+{
+ "fonte": "https://www.ragnaidle.com.br/wiki/builder",
+ "capturadoEm": "2026-11-30T02:37:46.554Z",
+ "builds": [
+  {
+   "chave": "Swordman|A|third",
+   "hash": "#z=rZTBbqMwEIbfZc5zSNrttsrNECsgCLAmabZCkeViB1ABI0O3K7X77iuTpKTdPfaGf2a-f8Yz8Aq_YHGN8AiL7NU-zxFyWED6oo1sRPtG3oayMhIQClhAAwg9LLL59QzvZngzwznezvDbbI-gYJFlYKqiHDzR2gxS54I7pmoLZQDnVzifYbbHDBoxPPEuHwAhN9XAZVMAgug7CXv7vlRCbnQHCK42ulUDv6_M8CwVWMQdZpCUwghdcleMtbnCiOF4sPkWatnSAEIj1WHCrisb76i65klVKN1-HTrUL2N8x-MDd-qqla3q-6_hC9Noq3jCSNVyxyjRD10tBsVd_VjlAvAOv2MGK91VbZW_4xOV607lenKQTcGNkmc8QtmNsxh9CmEa1doK0lK81LYTcjiofKj-c1M70Upl-Fq0I52nqhZSAEIgpOo_aOPUP9ghHGqljq59qVVvPStVKO5oPVxc27EvKmUhzk1FdskaYdTU1bg8CI34zfuzwWVjIs_ngMCqtuCAt3iDGQRVW3Ta7ufE-QB41H1_Ws7-uWl0Ox7OvKsv4-0RnsavJ91xh6Qe4I3NTXd8TVbRdj2dExbfxwE9CUHEnXgX-tFqEja72CPRchLSXcyWa5JuKHuwo7MyC7i_ivyNH0enQBacM68nJU3CsZr3pCUjqzhyGCUbbwo7qjuyoWwSaeR6JNo4IVnSz6FxGK8ua_G20ZLRZZpQwi7dKWE_tr4b0IsqE58yl_7bD9tGlKT-Rb5Vwu3Pj8KnxNDa-IyER-wpNgy4R8nSZdv3WYQBdyhLKQsmISGMPYyXP5_t93_24z_y-ANtn-v6z18",
+   "oficial": {
+    "maxHp": 236446,
+    "maxSp": 1017,
+    "atk": 6876,
+    "matk": 3154,
+    "def": 1218,
+    "mdef": 175,
+    "hit": 333,
+    "flee": 491,
+    "crit": 45,
+    "interval": 120,
+    "dps": 8677071,
+    "arquetipo": "Letalidade ×4,11",
+    "detalhe": "por golpe 1.389.645\ncrítico 50,5% ×3,1\nalvos 1"
+   }
+  },
+  {
+   "chave": "Mage|A|third",
+   "hash": "#z=xVVNk5s4EP0vfdbBZJJsxTcZ87XDhwuY8SaUSyVDG1QjEBHYu64k_31LzNhQO9dU7Q0er9_rbnWjH3CB9QOBI6yLH-bZIlDCGiJe40_6c2yEroBADWs4AYEB1oVFPq_IxxWxHlbky4p8WB0IIKyLArSom9HnnYmgumR73lUMiPWJrEgBW636gdl8EnQlb5FlL2cpJ4hlKHnF4UAKKLUYWdXWQIAPvWEP57ZV3YQdDEPi6ebj4emEneBso9QL2_MRNRDrI7EmS47NVXWvpiawrdCUUbU102jCNZ4kluOrbIO8ylUPBHyULUtObKt5rVTHnoUezxUCsR7IF1LA7nrWAuWtGrvBHsfZpqw0kJuZKWfWj4QJyFouJfOV7iYXvAj5Gz1C9bep4Yr1uWM-H3-TNNetMh88JSvsWKoqlqqjUbXIH6QAT_WiE2Xz7kDflJqe9eW4aP-kWnPdYmfgvehq0w6H1xKZrY6i5PeU940YetS3lB81f8HFwd61TxLxlvykPzQKB9Pyc99LNFZsx_XIaC0WfXmrQCjBbxaZahAXo8P_YcPN5W43Dehrd8rSAgLORcihF2aEPakuOMyFrMhnUsBjZ7bE1EmP1-G-EHvNxdjMdkc1DG9LsJh-AvXZNLflw4j6enf-8D84Hwi8TGsfeWyThDmQTyY88pgbpM6GhuGMZLvUsZNnJ_36hu2_sSxP0sh7yvIZotEuDNwFJwrircl_eg2Z7dMgDgPPz-Mg9m60kGXJU-j8taNxFiTxDNtJ5OTz65_UfnTTJFtAEU0zP3Hp5muWzajJ1YuDb852gdFt8LTgZDl13Yhm-VTTPcNJPwqyfAlmOycM33N9JwyD2HXSOPlPzu-5uZOn9A5PZH_PYrqjYfT8FNo0nlEvpc9BTvO5F_5-atE2pcGSR-MNjXPHYNbKnOcJ1gVQ-Z3lqlXmJy6_M1t1F-aqWsHh12G6CV6viO4s5a9_AQ",
+   "oficial": {
+    "maxHp": 49823,
+    "maxSp": 1664,
+    "atk": 1465,
+    "matk": 5055,
+    "def": 1134,
+    "mdef": 260,
+    "hit": 346,
+    "flee": 340,
+    "crit": 94,
+    "interval": 120,
+    "dps": 497612698,
+    "arquetipo": "Letalidade ×17,21",
+    "detalhe": "por golpe 300.151.550\ncrítico 95% ×7\nalvos 1"
+   }
+  },
+  {
+   "chave": "Archer|A|third",
+   "hash": "#z=xVTLcqMwEPyXOesAeWxSvgmsGJcxuCQcV0K5VDIooA2vEjhZ5_HvW8J2cDY57R72hKY10z0jNXqFJxidI9jAKH41axtBAiPAOsmlfsNvXa50CggyGEEJCFoYxWcWurLQuYUuLGSfm9UagYRRHINWWd55ojIlpLGvzriTc6d-5m69UYkAZF8jG8VAFvY1H8tS8Rstdz8Fd0UvM6k3har20RrFINrGwO22LOuKp2UGCNK646VoO6l3sDZJuRRpVDeAQMhMtfzCsq4uLUD2D2RbKIbFbquVLHpWzmQhUtGTl6l8AASJVp35pHqgmysj66iqTraF0O0_kfn1MyDAneK4U7mouCc6zm-V7rap_GtmoctaG16l21w1HO9j-wJdo7iXbniTmJK0zLiWZqCeqq_OhC5lZXbnqsu1KvhcZCrhrmjk19buc6mLLm_z4z3NxdOjGK7poZDySI-Owr1Om9eyBQRs2zSFNJJ8IXTHcaZOZPqeYaJqJT6Nj2D5kot2EPqY6WCMUvzi7YmcSBIbEKxUlcmUU1VlPHzggXyuXwYLnqMrFMOsMl4123iza9s_dO_qXT3IfvJftjWZRwd-40eRJGf_t4k1gsf-f8SUjx2fRRTfEECXhgZTjikNV8wLV4QOoBsGLgkiiqNjphdxx59G90N4g303DIY4XPmM3BFAtmUQOjlQRyGdH7IMNp2TsRP60QCtMJ2wiE5nZMD25JgxvDxNjeiSsOnEO62eBuMV9mcD4oSrOWYRoXcnvTgEs8gJg_EJRgkjmLpeRPFiKCc-cSM6dZkXurOPQ6ET7uJ5uLzx8YR87v2rGPMwXZycBQv2EPPCMJoGk0M9C76d02SfzIhdfrv0oyXd063f1_0LvH-cq21RvP8G",
+   "oficial": {
+    "maxHp": 55741,
+    "maxSp": 1582,
+    "atk": 5163,
+    "matk": 3018,
+    "def": 960,
+    "mdef": 172,
+    "hit": 410,
+    "flee": 418,
+    "crit": 131,
+    "interval": 120,
+    "dps": 5026517873,
+    "arquetipo": "Letalidade ×28,95",
+    "detalhe": "por golpe 6.628.055.966\ncrítico 95% ×9,2\nalvos 1"
+   }
+  },
+  {
+   "chave": "Acolyte|B|third",
+   "hash": "#z=tVTLjpswFP2Xu_YizKjtNDvjeMAaHhGQVC2KLAcc4hZw5JCZRp3-e2USIH2oi0pdwT3yPefch_0NnmF-j2AL8_yb_XcQFDAHXOj63MlX97XbK1MCggrm0ACCI8xz536G3s7Qwww59utsEEiY5zkYVe07X7Q2gdTihcc77gnTcKK3qhCAZugO5UCXzgNfyEbxRyPPnwUnwpQ8lbUoBSDwz6W5YLBBORxPTaNbXjYVICh1xxtx7KQ5A4JCN1s9xht7upa7wcGq7ozggfXEw3SvZF2ORu6s9xwW4lwaVVzEEISqVdaYbid5I3e1LDpA0JRyZy00FTeyvMjtpSgzfQAE2EgljtyXdcPdBJDzHs1Qbs8URtn0ojQDyZgaKivr1ifJiVY7ztfKdKdSDumwFs_iLKqbdvyFLdAvtohTK77w7GS2ov13PmEabfqyGm3sHCNRCUDOO_Qe5RAKU0wUQ0fGFu0P_FB0F6JKmEa2XT-P3V6Wqv3dlasqTqvKqLYaRpFcJ4NNsZdm0vpZAcGulvIidNxreQQEmSpFzVMb3QiNvpVuZdfJQWctjeomenE89HWIr_w4SNxWI4rCAQSXpYp3nJyMHJfKeYseUA5Peqvtql0EPkmjm0mgOtldn1b4l4Uuzahz9991Ngi-9PcWE-5THAB6Y1NxwFlEsMeGmHA3oGnKIu-KhDHPErYM6BSzaE3TjHk4o1PagoZx5OKIAnJmFktXPGMeTQiOoji6HkxXHKerBE9hgsMl9qgb4DSjyQ3OrIlFgr3b5EccBCzyEsxuwGX8gSar5QSwjCY4YzZx9JIuWcKysFf5eIOHcfQ0ogOBR6MsoFm8Iv4EuvHiY0KDmFypB3z9J1oSh278C0x8nsargMRBQEl2JSA-Jz5mEUlWqT9hSxyEaZawJzphfTsfWZr1hBsEX_uJNnZxBo1nVdm7_Gaz-b7pX_LLK9-e6vr7Dw",
+   "oficial": {
+    "maxHp": 62901,
+    "maxSp": 761,
+    "atk": 1435,
+    "matk": 1032,
+    "def": 1133,
+    "mdef": 173,
+    "hit": 331,
+    "flee": 360,
+    "crit": 20,
+    "interval": 146,
+    "dps": 3835124,
+    "arquetipo": "Regência ×10,27",
+    "detalhe": "por golpe 2.523.321\ncrítico 12,7% ×2,8\nalvos 1"
+   }
+  },
+  {
+   "chave": "Acolyte|A|third",
+   "hash": "#z=tVVLk5s4EP4vfdbBeHa3Nr7JQGxqeC3C2UwoV5cMbaMaQC6BZ3YqyX9PgQdwMpXb7I3-1PoeLQFf4QlWdwwOsMq-9s8WgxxWwHNdvXT0jX_rSmUKYHCCFRyBQQurzGJ_LNhfC2YtF-zvBbP2DAhWWQZGncpuK5t-w71RdCKDa60fLbT1QeUS2B27Yxl8lDk9a1PjP2jLgd47GtVdiz3LoNAd1rLtyLwAg1zXB31TU0X1VO77_oqOo-6u6oxEv3eCgSgVVcWkvmRLloH7pCp0zEUVo3qgGoUO1boZEBRUyUIOTuqC-thFfUJDfa-hY0V5d9UtSRapPgODDdU1FWgb_dzgJ2W6S0HALGaxDLjJS9mcqFLNaZR0pHnE2Chqb2LnhQE2SuZG3agEahiqKtChJzUw_Q8qvn7uxyHbR4yOeD2Ud5aRptb9gqPkQVeXFhN9IGDLBbMWLIPI5OhrWcw8rwzlGc95d3MUA9tJmpqaHubKtKU6oy3PNB341fK9LKgdvYqOavy3v3yTwkR9rIhGzwN9W2pqgcEn1ckKU0OEoofmoYy-A9m9mFHji64PilBU8nIqOzI3YeR_2I5yk65sz695ZJ5bwIYr2p5VP_5NpZ96D9YH9mHQaTrV_vZNuc58FhlJl-9LumfwOLzx3Maty31gf_b74gTvHxLPfS25j15o84031jaufVcIL9zMGwK-CXdirnm4cf0J4DY6bhCFax66wKzFgK1fN7mfo8T2RDB3r5E7UcJ_QtzYs31XeDeQ7buBG6YenyHh2gnvwRny-c656XA_xx5PvWhG-uQxT9KHGYocLxQBF6mb3KDbyH-YwCnER-6l27ew2MVxlKRvF8a4v6xsY1xz4fmezecpCh7a6Y5PJrYxciF2QTwH2MYYuI6XXjNZi_3--374zl__Ac2lqr7_AA",
+   "oficial": {
+    "maxHp": 125998,
+    "maxSp": 2469,
+    "atk": 2239,
+    "matk": 1985,
+    "def": 980,
+    "mdef": 152,
+    "hit": 335,
+    "flee": 330,
+    "crit": 0,
+    "interval": 164,
+    "dps": 693931,
+    "arquetipo": "Regência ×4,90",
+    "detalhe": "por golpe 735.535\ncrítico 2,7% ×3\nalvos 1"
+   }
+  },
+  {
+   "chave": "Swordman|B|third",
+   "hash": "#z=rZRNb-IwEIb_y5znQMq20nIzIUAEJFFMQVWELJMYYuF8yAltV23_-8oJkHSXYw-RMq9nnnk9cfwBrzAaIuxhFH2YdwshhhHQt0InGc8_x591KnUCCEcYQQYIFYyi3wMcDtAyDz4N0NohCBhFEWh5TOs5z02Bm5VCS64YLQXXzC72MuaAT_gLI5gqnglGT2elmM2bBiuZF7o4V228wwjiItsXLONVLfQfQBBKZL3weOY6ucU7U6HE4dre1jw-iYSNz_FJCQ34iEOMTFKSHZkWJkeLgxJxDQhZIg4tIhU8WRclIKwl15xtpK7PiQD8hQ8Ygc01r6-WJ-JV6nOcys5zA0KItTTYONEddSVNzYarlCvFmZsUiv0gflm8AQItZf7O5kJlP4TmOis0IBCpq1SWjLTxAw7aaaYlK5sRdmPthnnkOhO5WQ2kiAXzD4zkR5HXjJ5k_q_DBU9E-_kZFYonHBC2PE-EZiued04PSohrG7waaPpVaSGqntlxUdTVxSx45nBmXIuOdDPPq7Jxzt9Z1ePxOLaMeZEnPK-NfTvlRQVooWWQKxGnvCqlsdgd20R_RyHsi6piSXa8UR9-mLpDODV_IN2yMaFzwEdTRLdsRWbe86qLg9Df-AvnIiw8FrhOaPdiuvXDyYrQtRO-AFoDI4ezIaNz11lOgtCh9JJsVJt4nu_RwCFhTx0Tz6Vz15v1tLaeBs5y2VNdjwZuSNau7_XUmeM51KX_Vd-zZVrf0afEXc97AH_jhOOQeJOeNveXL3bof9tQ6EyXjr2-Q2w3dWdh4XozOgvJbYoBufi158T1OrEZ3nPYS5v5ZiC9MmKH7tQ1JGuw233tmou3vZXzs1JffwE",
+   "oficial": {
+    "maxHp": 118119,
+    "maxSp": 1054,
+    "atk": 2054,
+    "matk": 2168,
+    "def": 650,
+    "mdef": 127,
+    "hit": 316,
+    "flee": 333,
+    "crit": 50,
+    "interval": 290,
+    "dps": 16620625,
+    "arquetipo": "Guardião ×5,04",
+    "detalhe": "por golpe 2.999.805\ncrítico 27,4% ×3,9\nalvos 1"
+   }
+  },
+  {
+   "chave": "Ninja|A|third",
+   "hash": "#z=tVVLk6M2EP4vfe6DvTOT3fiGJ6yRWZALWZmyKZdKA21DBpBL4Ez29d-3hMOAN9fNje7q_l5Cpa_wNyzuEJ5hkX5133OEDBYQl81f-pv3rStKmwPCCRZQA0ILi3SOv83wfobzuxl-mOHd7IBAsEhTsOWp6ALduI2l_kJWVzng7_iA6QFToIpqVeu2I_vZYV60zSe17l7UOevg4GYrOg5Ioiipyvlx5ebbWjeAH_AeU_hErXrUNge3YOlYUdYBQp3TERDy-qQs5Ve4gnS-NWdAeDTWNNSpP0vbXXICfI93mMJjQWfqrnAI3GYqIGtG-MyWDjvL7cDwhhuVvV-qKrUpT2SaX4j9ybw6zfqs-FEtq7LJG2rbX0SgbW1cZ2V1Rqo_ciUuZacezXOZacAHnGMKG2PL5jSgi1djc_WxbIsRf4j6LfviPJ7kSduamq4_SP1aOSPe8UhZV_43qdDqF2oGqifd5GRVpK8dJajSue4Zb3kQjhXRla4tDLWA8FF3JMpGLY3pWiXET6aEKYgGoqU-F6YeEuyjac-9Hf2PageOqSmdZXPniDJLnRKZNVXvrA8R8B5nmMKT1WU3iekG7dm0rcrrk7tUl7o2TV8M4O_-H_ADwkt_U-O1CmXsMcAHt-xKT8iIhSyZ9ORWSOFHk04gZeSN5VLGgsXrnRscu7Efj8WWL9kfXK4k4Hw2cLGEhd7K_3cq5Gq9kxGP11P-kKvA22z4VGfI1dILZeKPfG7MiUq8OPTGXuSzcMelYEJOlvdevOeTzcgL2ZKJYDKSsFWwHbSGK-V0RlLsJq6ZEM7hzUggXUyjQy79UY8LzonxY8HlTZhrNonKWfPjZCd_WttxmXjhNGAWb_g00MRjKz9kYhpU6AVS-fH27TD6Hgum_vdO5GSH7b0dv8HY-4FUwmeJNzrmauXHT72i-cz9U9a9GCyG74f-pbi-Ic2lqr7_AA",
+   "oficial": {
+    "maxHp": 52833,
+    "maxSp": 1854,
+    "atk": 857,
+    "matk": 4124,
+    "def": 721,
+    "mdef": 199,
+    "hit": 335,
+    "flee": 342,
+    "crit": 32,
+    "interval": 192,
+    "dps": 1150974,
+    "arquetipo": "Elemental ×7,24",
+    "detalhe": "por golpe 479.463\ncrítico 18,9% ×1,5\nalvos 1"
+   }
+  },
+  {
+   "chave": "Gunslinger|A|third",
+   "hash": "#z=vZRNj5swEIb_y5x9SLIfrXJzwAFah0SYtFqhyHLAARSDkYG0293975XzRaJeV73ZLzPvMzPGfoMDTB8QbGGavNn1GEEKU_D6ulVlnUvzjt-7ojQZIMhhChUgaGGajEfoeYQeR2gyQuOHEXoabRBImCYJmDIvOl_UNsXt247PSyMBjSfoGSXg6a0qa-6Io2UoU6MrUafSnKQNSiDvhcl4JdpOmldAILo9b9IOEFSX5cbGFVJksW4AgS9VxZc77hqRa13zH6Xp-sxCR-gRJeAKs-eBUn1b6it7VQgjdDFw08xYRiZ3gCA15Q1mUdoMVgmluK9NfYTJQ6k-H0X1L9vRq8z7mvui-1yCMJW2H4gqO8lZoXUnDWd92QH6iiYogVXfiMHmbFA05xPIqpwbmZ3McmEqWVvZUSLd26EwaQ7lQfw7l4U47MWl2p9F2Ta3R3713ykpL3UfGW2hZWtn3zeNkhbHV8J0HOflwDhVvv5TiPaCmImm0JXsjnvOpBKZOHUkfvP2grtyRducmxJpOra8VJid7SiSW6nUcdR6W6YC0Bc0Rgm86Fd9gbm9UqIQ9dDQVrctz6rcXpe-qnR93tz_2xfg5P8BNwj2x2vqMT6nQegBerL5HuNuwHC0GPYeDeKYRHcxQehEBLM7bbamlJEXYs_6LGH325rFCxLGN6JL2IpE2F0OqdaIEuzEwTIc1Pma0tmaxSQaNMfHQXgXGFE-w2HA_CD0-F14RPk8iIiLQ4cM0gIzxtkqiDAdRLzgM4pZPChR4PiMO8vghuMTHPMZjiJCh4oW2AscTG33JL5pKcTfyc00IspXHNNjdVdljiklIcehZx3Ho83mY3N8YE_vb90r9fEX",
+   "oficial": {
+    "maxHp": 67057,
+    "maxSp": 671,
+    "atk": 3073,
+    "matk": 2222,
+    "def": 722,
+    "mdef": 91,
+    "hit": 763,
+    "flee": 601,
+    "crit": 60,
+    "interval": 120,
+    "dps": 17421697,
+    "arquetipo": "Combo ×5,95",
+    "detalhe": "por golpe 11.975.405\ncrítico 32,6% ×3,3\nalvos 1"
+   }
+  },
+  {
+   "chave": "Merchant|B|third",
+   "hash": "#z=vVRNb5wwEP0vc54DJNmk3RuwNCBhWBkSqUErywEvWOFjZbxtV0n-e2V2CZsmt1Y9YT9m3nueGfsZfsDyEuERlvmzWdsIBSyBCFXUvNMv7ouupSoBoYIlbAFhgGVu45WF1xbatoVfLby0NggClnkOSla1DnhnMqgoma9roZjLK-b1j7LggPYCbzCH4FAqzjw-cseiUH3Lu0KoEWKpaHjJYYM5cP3EdoUGhHZeFkpqVrYVbExII7aTZlpL0ZTJ9nbPVTm0vAO0r_AacyCyk2wl2r47qprEsq2YEiZPiW0jjiql2B5pa8HLrN8BAheVHNiVZd0sLED7EheYw4qrJxY2zX6QJ85z2yPN0aj5lGrmJNIourLri33D1cDupdL7Uvw9c9T_BARHS-ZoWfOOBVyzf0PPVdsrQy7VUMsdc45728ZLzEf93ak3c1HnUlZctaIzf4nUtZINI7ySBfP4TnzwR_mhVLJgjirq00AAwkMtVKProZ7bt22EmGRwMjDqDXUvhjO3bt_r8zqPruFemDE68Y9ViXpVzvxvR-LDbjwP_8WGMxVeFPbYyaHvWNCrbh5yCy8whweh-nYSCPadFop9aw6zwrBvzUCaSUaozMyylg9aqIMpZK_fdpPexX_T2yA8jVeaeIw4hCRxmPmAC0NDPOY5NKP-ffIecZMkzU6QEzHHC1eZT2lC5zDipJlPvxvPBrmNx0TPieMkPkWdsCyhsbNKZtDQrXxyHpfeGWfryImzGcyChMYZddZnfK73nvwTG4FPPjMXRUFC7s40R7WPkek6ob6bEHeODPwo-sMb8akXvCVPqJuk6Qlkt_FE6lGWRiFZh5kX-FMJHcLSdeBTn4Tx1A-Psm93UbSmSeZ7WfhWIIcwN0z8LAi91EAbhAMsn6GGZQ68lYM2V_iLtXl93Ywv_PH57_ZN8_ob",
+   "oficial": {
+    "maxHp": 65118,
+    "maxSp": 1987,
+    "atk": 7792,
+    "matk": 4855,
+    "def": 924,
+    "mdef": 184,
+    "hit": 362,
+    "flee": 383,
+    "crit": 48,
+    "interval": 188,
+    "dps": 3997324,
+    "arquetipo": "Letalidade ×2,81",
+    "detalhe": "por golpe 3.734.495\ncrítico 26,6% ×2,6\nalvos 1"
+   }
+  },
+  {
+   "chave": "Mage|B|third",
+   "hash": "#z=rVTbjts2EP2XeZ4HO94ku37ThWurq4shSjY2gjHgWpRMWJcFJactkvx7QO3KUpuiL-2b5nDmnDPDEb_BV1ivEF5gnX0z30uEE6whEKX8bn_vz0rngFDCGmpA6GCdLfHjAu8WuFwt8H6BHxZHBAnrLAOtynO_FY2piLQqVUNRQayStWx6UZHTvqiTAFze4z1m4BVa9eSIQWEn-zE4Yga16C_0euoB4WSy8roEBNG95nA055UsRqWNLArZKEF2217oIHqpJ6XP-BkzCFSjyJV12wwKxGUlcgEI7KuqyNVXlU_SWhaVHJTrXBaAkNclafkufJYiT9pXQLC0VKKjraxqsmPA5Sf8hJnJMY6N8VyPJLfSQBnLdnWV5LSqINor3V9zOZaDK_SFdlrJbjaNfyH0298BIbg24kLJVb-I5j9RCl23emiubrW5vVCUZo53eIcZxG0u6FG35cQzDuc2rfPrcG8DWym0uXpASKviLHPV_OqO97KmQ6vrcRNsVRIrS62amcxfyRGKSso3je7cyg4QEpWLiriJZhpvvr-09YuSxCtxLc_DfrxJuVqUbUOJUNUkNSwZQi3-oG6UmzclTqel2UVZqo7uHharhwfA5QpXmIFVqZOcqMqr2bZadL3Uf5pNavtZZGY_Mn74HxmPCJfhfww2ZEd-AvjRlAYbevRiZlu-PyF8FzMn2rP4-R07fKHf0p2XMH8CAi90AZcLE3KHdvzZ2XrOwdqz9xweEU-DIAppz8Ik5SPs0N6KWfIcTwCz4mS7iWe1DvEk9p68cDPLCt3oYNz-DTpYCZuR8Z0Xe0lg8WRo4OaQ-SxgYWL5vx55Ifc2oWfNINfz070XTbRbZvk85YnlhRP43vU_iBljN3hI3z0Sj1LfTuNwQswU7ZhZT7cOdo_kRqntM8fiyax_iyx3b4UOc-0oehqkjj-Owyv89jw316r68RM",
+   "oficial": {
+    "maxHp": 44369,
+    "maxSp": 2123,
+    "atk": 2926,
+    "matk": 11219,
+    "def": 1403,
+    "mdef": 308,
+    "hit": 355,
+    "flee": 359,
+    "crit": 39,
+    "interval": 120,
+    "dps": 158375269,
+    "arquetipo": "Elemental ×9,57",
+    "detalhe": "por golpe 64.265.664\ncrítico 22,1% ×2,3\nalvos 1"
+   }
+  },
+  {
+   "chave": "Swordman|A|second",
+   "hash": "#z=tZNBj5swEIX_y5znALtJ03ALSbpZZUmikC2tELJcmAAKxsg2m0a7-98rk7JEqtRDpd7sB--bN2P7FV7Au0f4AV78atcuQgoehGepMsHrt9mbplTWGSDk4IEABA1ePJ3ixMGRgy6OHbx3EgQCL45BlXlhVrwz-NyYithKyhOgg1OMIShrqWSr2ZyrDBKMIVWlYZnIAYHrxtp0K4SsOy2xf1R07IkLrk7M73h3Dn7GGA4FV5x9UTIfkCKjIyBkImeKrE3RsaLUXHEF8ewgG1uP8lKzkeNMxg6gO8UJxrCgl1K1aVHeRMwUYE-1eQdQUFr-7Kgki8r8HyFP8gwI8wV7rFkgW1Ose9BfjFwJaT-EJeXEdhU3BOhOcIwxhIaoYvNC1mkh6z8GUzSsSc3NhDpgzpWg2sp-e-YXzuaVNMVtkg_fsSLqM3VeXUjStodCXbThFdu1otF9nq40_8l07_8AdSd-bSdNXQsgo0pZM1_xlCoybPltCeh-whHG4POmkIIMGzrKpGGCa0PqYqdzHdVQqkff_Q90gnDq7nwYMX8WrgDH1hdGLJg9bJ6DYb_bb79u18vfwnrD_G309Lh5GIRDtF3NNotBCKPtfhHMwsNy_x3QdZLkPeme4PWB1m1Vvf8C",
+   "oficial": {
+    "maxHp": 15111,
+    "maxSp": 420,
+    "atk": 661,
+    "matk": 470,
+    "def": 928,
+    "mdef": 134,
+    "hit": 229,
+    "flee": 286,
+    "crit": 12,
+    "interval": 415,
+    "dps": 18329,
+    "arquetipo": "Letalidade ×1,75",
+    "detalhe": "por golpe 21.735\ncrítico 8,8% ×1,9\nalvos 1"
+   }
+  },
+  {
+   "chave": "Mage|first",
+   "hash": "#z=pZPBbtswDIbfhWce4mQtFt8aN206xE3gBCs2wxAYi7GFSlYgOe2Cru9eyE7g9bIddrMo_t9P0uIbvEA8QdhBnL-F7wihhBhSqvj3XjnfAkIFMRhA8BDnEX4Z4WSE0ylejzAaFQgMcZ6DU1XdLqiRgJBQI08JNZxZCTjBaIQ5pEdjTiIhFzLWVnnbiK0l2YcKzIH8Idz5ozG2EdJUgCBtKwz5lt0JipCkeX-xWWtqVXM0YlMr1hJwjFPMQ5I0lXAcchzvNZehCyN53yNqJrm1B0C4cazIiwVrI2YZYIRfe0CXjFA6FaSldIMyVYE7s6qllsSC2rMMVq4UC3Z2aOgvlKV9Df7NcafO_t_-bU_OWAcIt-pFNSwSbdsacDzCa8xh82qdFHfK10MB9UEcuuaHgQxjqMgZbsJtwpp9q0iLzO740s8TNZKdSKnpgGLDmiR13L1mvrDw4tJBfW3ZA8KdU2VpxaY_9iV-quj8sw39Ev4PPZVlFMarfG0P4pHLZ01lKGmKVz0hTOOTDmFnve_eywUx_h9EgfDcPen0XsxWyy3gVRCl9-LuIZvPbpbLIbJZZ_Nk9X2e_TjHnn6K9OHxFsJqFO9Ftzz9TjVHrd8_AA",
+   "oficial": {
+    "maxHp": 2836,
+    "maxSp": 826,
+    "atk": 526,
+    "matk": 650,
+    "def": 566,
+    "mdef": 129,
+    "hit": 247,
+    "flee": 282,
+    "crit": 14,
+    "interval": 445,
+    "dps": 6016,
+    "arquetipo": "nenhum ativo ×1,00",
+    "detalhe": "por golpe 8.068\ncrítico 9,4% ×1,5\nalvos 1"
+   }
+  },
+  {
+   "chave": "Thief|A|third",
+   "hash": "#z=rZTbbqNADIbfxde-ID2tNnfDYQkKAQS0aYWi0QDDQQEmGsh2q7bvvhoSQrp72zv8y_5-2zLzDr9heYuQwjJ5V98LhAyWEFc1Lz7Ix1DVMgeEEpbQAkIPy2Shabi40fBOwwXea_ig7RA4LJMEZF1Ww4p1qoR0Wc27gZqsLLkEfEANkx0m0B_bVnQ0b0tAyMVAW9YPXL4BQibaVFzincpueDERTSb3VBdiD3iPCw0TMBmv3kRHDSZzGvGG5QxUkeRFw7MBENqcF8qmLank-QlZcZbH4gAIhpCi4wN9quVwzDngHf7EBIKKSSaqEauymGTDKVDlmawVOcvlxL9QN7XK13nT0KAuuei-jeyK1zH_QP2C6k3d5R3v-2_BM9kKpXgspUYjhooaIq0zBniDPzCBrRA5tUXa1N0E_sVSyWfwtN3LuqsDPWTDCV8y2fJOGUcVe21U_6QoeDbU_69nW9X9gcvJZi3Znnezz1c6QtFwfjLpK8H7k0UuXumWNXv6zxg6O1Si5cOXY0Gwa1Gz2YL1h3EO9of2k831NCzLFsqHpayiYd2VgAt8UKd4bBpWseturxmp6PvzyV_d_4S8-U7kDmE__o3xipq6S-KYGGvAewWIV9QOnU3s-_FqlkzftK1zSCIa-Z5j6K6_nSXLM1bEiwPfiXxvLlyTmISAC03F9jM1Qj-KnE1AjPicZD_T0Hddx7ONxzi2wlkec0MnCK7Fs49pEdN9meWtRQLf013_MogCuD5ZO559O0tjPxsSxVb4ctXWqe1o46ihL-oJesmeGCYJ14ZLtrNC9JcoMoltX3c6LulcTO3nK-6T5fkbZxOEVhRNMokMurFiyw9JFJFHN76s1qB6aJH1Ba0UwwzGwt3nbnx6T49yd2yaz78",
+   "oficial": {
+    "maxHp": 97634,
+    "maxSp": 1116,
+    "atk": 1071,
+    "matk": 1303,
+    "def": 903,
+    "mdef": 226,
+    "hit": 305,
+    "flee": 489,
+    "crit": 140,
+    "interval": 120,
+    "dps": 22477020,
+    "arquetipo": "Letalidade ×4,70",
+    "detalhe": "por golpe 15.441.627\ncrítico 95% ×3,4\nalvos 1"
+   }
+  },
+  {
+   "chave": "Taekwon|B|third",
+   "hash": "#z=vVXBjpswEP2XOfuQtN3tNjeW0JCGAALSdBdFlhcmYMXgyEDaaLf_XhlCCNtr1Rvveea9eQMWr3CC2UcCLzCLX_XzlEACM4gYHn7K8u3xrc65SoFABjMogEAFs_h-Qu4n5G5CptMJeZiQD5MdAYRZHIPiWV7brNQtjwKrClO6beEXMiXxjsSQypoWrKpRnYFAIosXeYNRYHGFO10vcN8rLnC_x5Iz-ijlgW5ZjQrIA5mQGObsnCqeUJOpFHRbkeIeCKRFRhXqZoV7gUndiebI0kgegYCNoqDens4Vy6Qs6Xeu6iZFIJ_JVAv750ZxFJ0wATPHI9aDTZIqIL1ZoviN_prrhrBgQlBbqrJ1wRMX_9DDkT91hjNmTUltVv8jaaYKqQ-WxREVZ4KGTUnDhtdA7sgDicEoM1RrKUuhX_hfW8-P9JjUN-tvVTOmCiw1bQqWHPQ-QlQnfmJ_r-Q5RyXqvMr7ydfsdGCD0dVhLxD7CK1LlUus9OKb41GgNqQ-UzU1Mj64dCnmTB2oI1Xamyy45J0JDVGwlHWh2C9a9X5XY1YdL7lYkkzbL0lJGskDljT0DGrKF54wIJ_IZxKD3ZQ1KvpVnIdAZc2rIdGLrCqaFpm-ZE1RyPICskaPM7oSLEk-_D_DHYFDe7mjFQ0sY_4URl6wBnKnRaIVnXvzhTVA39tawQBtP1quLSDTyYUINu5wGlrfLXe7dOdApj2l1VdLczVURZvAHTPfNmt_zJjexo2uxqFDV8bGtwYYrkbAuAGREVzsW3SdT6P1qHB5e7T1vD5Wa7d0jTF-tpy-3Keht3ECy_CHETvuq-GYnjvmQtuYe9sxt_Aca31D-cYN2Np6lttycxOE1kC10PrhO164HLnZxrs-z3EsM7oG6VjLtYLF0zty4y6jjtv93rV_iO7vUTZC_P4D",
+   "oficial": {
+    "maxHp": 48343,
+    "maxSp": 3071,
+    "atk": 1278,
+    "matk": 9526,
+    "def": 750,
+    "mdef": 220,
+    "hit": 335,
+    "flee": 594,
+    "crit": 98,
+    "interval": 120,
+    "dps": 195579271,
+    "arquetipo": "Elemental ×9,09",
+    "detalhe": "por golpe 166.240.245\ncrítico 51,6% ×4,2\nalvos 1"
+   }
+  }
+ ]
+}

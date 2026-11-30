@@ -1,0 +1,2143 @@
+{
+  "classe": "Espadachim, Acólito, Mercador",
+  "total": 11,
+  "itens": [
+    {
+      "aegis": "Red_Square_Bag",
+      "nome": "Bolsa Quadrada Vermelha",
+      "raridade": "epic",
+      "subtipo": "Mace",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 50,
+      "tipo": "Weapon · Mace",
+      "descricao": "Bolsa oficial da Sociedade dos Alquimistas. Seu design único e seu tom vivo de vermelho são populares. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "[2]"
+          ],
+          "efeitos": [
+            "HP +200",
+            "Dano de Terror Ácido +20%",
+            "Dano de Fogo Grego +20%"
+          ],
+          "atributos": {
+            "hp": 200,
+            "skillAtk": {
+              "AM_ACIDTERROR": 20,
+              "AM_DEMONSTRATION": 20
+            }
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +98"
+          ],
+          "efeitos": [
+            "HP +200",
+            "Dano de Terror Ácido +20%",
+            "Dano de Fogo Grego +20%"
+          ],
+          "atributos": {
+            "hp": 200,
+            "skillAtk": {
+              "AM_ACIDTERROR": 20,
+              "AM_DEMONSTRATION": 20
+            }
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 130",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +98",
+            "★10 Despertar: ATK/MATK +182 (+80%)"
+          ],
+          "efeitos": [
+            "HP +360",
+            "Dano de Terror Ácido +36%",
+            "Dano de Fogo Grego +36%"
+          ],
+          "atributos": {
+            "hp": 360,
+            "skillAtk": {
+              "AM_ACIDTERROR": 36,
+              "AM_DEMONSTRATION": 36
+            }
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 182,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Priest",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 16001,
+        "aegis": "Red_Square_Bag",
+        "name": "Red Square Bag",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 130,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 50,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Spoon",
+      "nome": "Colher",
+      "raridade": "epic",
+      "subtipo": "Mace",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 40,
+      "tipo": "Weapon · Mace",
+      "descricao": "Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[1]"
+          ],
+          "efeitos": [
+            "ASPD +10"
+          ],
+          "atributos": {
+            "aspd": 10
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "ASPD +10"
+          ],
+          "atributos": {
+            "aspd": 10
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 80",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +112 (+80%)"
+          ],
+          "efeitos": [
+            "ASPD +18"
+          ],
+          "atributos": {
+            "aspd": 18
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 112,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Novice",
+        "Priest",
+        "SuperNovice",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 16039,
+        "aegis": "Spoon",
+        "name": "Spoon",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 40,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Erde",
+      "nome": "Erde",
+      "raridade": "epic",
+      "subtipo": "Mace",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 50,
+      "tipo": "Weapon · Mace",
+      "descricao": "A forma desta maça é inspirada na cobra, simbolizando a fonte de conhecimento. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "[2]"
+          ],
+          "efeitos": [
+            "SP +50",
+            "Dano de Terror Ácido +20%",
+            "Dano de Fogo Grego +20%",
+            "Poder de cura +10%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "AM_ACIDTERROR": 20,
+              "AM_DEMONSTRATION": 20
+            },
+            "maxSp": 50
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +98"
+          ],
+          "efeitos": [
+            "SP +50",
+            "Dano de Terror Ácido +20%",
+            "Dano de Fogo Grego +20%",
+            "Poder de cura +10%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "AM_ACIDTERROR": 20,
+              "AM_DEMONSTRATION": 20
+            },
+            "maxSp": 50
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 130",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +98",
+            "★10 Despertar: ATK/MATK +182 (+80%)"
+          ],
+          "efeitos": [
+            "SP +90",
+            "Dano de Terror Ácido +36%",
+            "Dano de Fogo Grego +36%",
+            "Poder de cura +10%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "AM_ACIDTERROR": 36,
+              "AM_DEMONSTRATION": 36
+            },
+            "maxSp": 90
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 182,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Priest",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 16000,
+        "aegis": "Erde",
+        "name": "Erde",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 130,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 50,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Club_",
+      "nome": "Clava",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 4,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 2,
+      "tipo": "Weapon · Mace",
+      "descricao": "Um porrete robusto e pesado, barato mas eficiente. Arraste esta arma para a janela de equipamento para utilizar. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 23",
+            "[4]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 23,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 23",
+            "[4]",
+            "✦ Refino +10: ATK/MATK +30"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 23,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 30,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 23",
+            "[4]",
+            "✦ Refino +10: ATK/MATK +30",
+            "★10 Despertar: ATK/MATK +27 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 23,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 30,
+            "bonusDespertar": 27,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Novice",
+        "Priest",
+        "SuperNovice",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 1502,
+        "aegis": "Club_",
+        "name": "Club",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 23,
+        "matk": 0,
+        "def": 0,
+        "slots": 4,
+        "weaponLevel": 1,
+        "reqLv": 2,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Scarlet_Mace",
+      "nome": "Clava Rubi",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 70,
+      "tipo": "Weapon · Mace",
+      "descricao": "De lâminas forjadas à base do ódio, tudo que essa clava precisa é de alguém que a use para dar um golpe bem dado na cabeça dos inimigos. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]"
+          ],
+          "efeitos": [
+            "✦ No +1: ATK +1",
+            "✦ No +15 (máximo): ATK +225 no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "ATK +100",
+            "✦ Já incluso do refino +10: ATK +100",
+            "✦ No +11: ATK +21",
+            "✦ No +15 (máximo): ATK +125 no total"
+          ],
+          "atributos": {
+            "atk": 100
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 80",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +70 (+50%)"
+          ],
+          "efeitos": [
+            "ATK +150",
+            "✦ Já incluso do refino +10: ATK +100",
+            "✦ No +11: ATK +21",
+            "✦ No +15 (máximo): ATK +125 no total"
+          ],
+          "atributos": {
+            "atk": 150
+          },
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 70,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Novice",
+        "Priest",
+        "SuperNovice",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 16040,
+        "aegis": "Scarlet_Mace",
+        "name": "Crimson Mace",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Smasher_",
+      "nome": "Esmagador",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 14,
+      "tipo": "Weapon · Mace",
+      "descricao": "Maça de aparência esquisita. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 54",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 54,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 54",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +41"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 54,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 41,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 54",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +41",
+            "★10 Despertar: ATK/MATK +48 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 54,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 41,
+            "bonusDespertar": 48,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Novice",
+        "Priest",
+        "SuperNovice",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 1508,
+        "aegis": "Smasher_",
+        "name": "Smasher",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 54,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 2,
+        "reqLv": 14,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Mace_",
+      "nome": "Maça",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 4,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 2,
+      "tipo": "Weapon · Mace",
+      "descricao": "Um pesado porrete de guerra medieval feito de ferro, com um pilão pesado na ponta. Arraste esta arma para a janela de equipamento para utilizar. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 37",
+            "[4]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 37,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 37",
+            "[4]",
+            "✦ Refino +10: ATK/MATK +30"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 37,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 30,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 37",
+            "[4]",
+            "✦ Refino +10: ATK/MATK +30",
+            "★10 Despertar: ATK/MATK +34 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 37,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 30,
+            "bonusDespertar": 34,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Novice",
+        "Priest",
+        "SuperNovice",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 1505,
+        "aegis": "Mace_",
+        "name": "Mace",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 37,
+        "matk": 0,
+        "def": 0,
+        "slots": 4,
+        "weaponLevel": 1,
+        "reqLv": 2,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Morning_Star_",
+      "nome": "Maça de Guerra",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 27,
+      "tipo": "Weapon · Mace",
+      "descricao": "Arma de aparência particularmente ameaçadora, um porrete com uma bola de ferro com muitos espetos afiados. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[2]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Priest",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 1514,
+        "aegis": "Morning_Star_",
+        "name": "Morning Star",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 1500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Sword_Mace_",
+      "nome": "Maça Espada",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 27,
+      "tipo": "Weapon · Mace",
+      "descricao": "Maça muito poderosa e mortal, principalmente devido às lâminas afiadas. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +98"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 130",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +98",
+            "★10 Despertar: ATK/MATK +114 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 130,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 98,
+            "bonusDespertar": 114,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Priest",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 1517,
+        "aegis": "Sword_Mace_",
+        "name": "Sword Mace",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 130,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 27,
+        "loc": "Right_Hand",
+        "weight": 1200,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Flail_",
+      "nome": "Mangual",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 14,
+      "tipo": "Weapon · Mace",
+      "descricao": "Arma de espancamento eficiente, consistindo de um longo bastão de madeira e um bastão mais curto, preso ao topo, que balança livremente. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 69",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 69,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 69",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +52"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 69,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 52,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 69",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +52",
+            "★10 Despertar: ATK/MATK +61 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 69,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 52,
+            "bonusDespertar": 61,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Priest",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 1511,
+        "aegis": "Flail_",
+        "name": "Flail",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 69,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 2,
+        "reqLv": 14,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Chain_",
+      "nome": "Mangual Pesado",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador",
+      "reqLv": 14,
+      "tipo": "Weapon · Mace",
+      "descricao": "Maça feita de correntes de ferro. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 84",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 84,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 84",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +63"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 84,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 63,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 84",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +63",
+            "★10 Despertar: ATK/MATK +74 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 84,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 63,
+            "bonusDespertar": 74,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Monk",
+        "Priest",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 1520,
+        "aegis": "Chain_",
+        "name": "Chain",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 84,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 2,
+        "reqLv": 14,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

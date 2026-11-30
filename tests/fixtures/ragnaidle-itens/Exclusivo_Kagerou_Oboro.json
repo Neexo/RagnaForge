@@ -1,0 +1,1663 @@
+{
+  "classe": "★ Exclusivo: Kagerou/Oboro",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Glacier_Humma_Cobica",
+      "nome": "Huuma Glacial",
+      "raridade": "mythic",
+      "subtipo": "Huuma",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Kagerou/Oboro",
+      "reqLv": 150,
+      "tipo": "Weapon · Huuma",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 420",
+            "MATK 370",
+            "[2]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +10",
+            "  Dano corpo-a-corpo +25%",
+            "  Dano crítico +45% · alimenta Letalidade",
+            "  Dano de Corte em Cruz +110%",
+            "✦ Ninjutsu:",
+            "  INT +10",
+            "  MATK +170%",
+            "  Recarga -15%",
+            "  Dano vs Boss +117%",
+            "  Maestria Elemental +147% · alimenta Elemental",
+            "  Dano de Lançar Ninjutsu +250%",
+            "⚔ Taijutsu · No +5: Dano crítico +12% · alimenta Letalidade, Dano de Corte em Cruz +8%",
+            "⚔ Taijutsu · No +20 (máximo): Dano crítico +50% · alimenta Letalidade, Dano de Corte em Cruz +60% no total",
+            "✦ Ninjutsu · No +5: MATK +51%, Dano de Lançar Ninjutsu +117%",
+            "✦ Ninjutsu · No +20 (máximo): MATK +204%, Dano de Lançar Ninjutsu +940% no total"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 10,
+              "critDmg": 45,
+              "shortAtk": 25,
+              "skillAtk": {
+                "KO_JYUMONJIKIRI": 110
+              }
+            },
+            "ninjutsu": {
+              "int": 10,
+              "matkPct": 170,
+              "cdr": 15,
+              "bossDmg": 117,
+              "skillAtk": {
+                "KO_ZENKAI": 250
+              },
+              "elemMastery": 147
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 370,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.04,
+          "base": [
+            "ATK 420",
+            "MATK 370",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +593",
+            "Piso da arma mítica (+10): ATK/MATK +55 (+4%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +10.4",
+            "  Dano corpo-a-corpo +26%",
+            "  Dano crítico +72.8% · alimenta Letalidade",
+            "  Dano de Corte em Cruz +130%",
+            "✦ Ninjutsu:",
+            "  INT +10.4",
+            "  MATK +282.9%",
+            "  Recarga -15.6%",
+            "  Dano vs Boss +121.7%",
+            "  Maestria Elemental +152.9% · alimenta Elemental",
+            "  Dano de Lançar Ninjutsu +504.4%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +25% · alimenta Letalidade, Dano de Corte em Cruz +15%",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +102%, Dano de Lançar Ninjutsu +235%",
+            "⚔ Taijutsu · No +15: Dano crítico +12% · alimenta Letalidade, Dano de Corte em Cruz +15%",
+            "⚔ Taijutsu · No +20: Dano crítico +13% · alimenta Letalidade, Dano de Corte em Cruz +30%",
+            "✦ Ninjutsu · No +15: MATK +51%, Dano de Lançar Ninjutsu +235%",
+            "✦ Ninjutsu · No +20: MATK +51%, Dano de Lançar Ninjutsu +470%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 10.4,
+              "critDmg": 72.8,
+              "shortAtk": 26,
+              "skillAtk": {
+                "KO_JYUMONJIKIRI": 130
+              }
+            },
+            "ninjutsu": {
+              "int": 10.4,
+              "matkPct": 282.9,
+              "cdr": 15.6,
+              "bossDmg": 121.7,
+              "skillAtk": {
+                "KO_ZENKAI": 504.4
+              },
+              "elemMastery": 152.9
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 370,
+            "def": 0,
+            "bonusRefino": 593,
+            "bonusDespertar": 55,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 420",
+            "MATK 370",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +593",
+            "★10 Despertar + piso do refino: ATK/MATK +2489 (+180%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +28",
+            "  Dano corpo-a-corpo +70%",
+            "  Dano crítico +196% · alimenta Letalidade",
+            "  Dano de Corte em Cruz +350%",
+            "✦ Ninjutsu:",
+            "  INT +28",
+            "  MATK +761.6%",
+            "  Recarga -42%",
+            "  Dano vs Boss +327.6%",
+            "  Maestria Elemental +411.6% · alimenta Elemental",
+            "  Dano de Lançar Ninjutsu +1358%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +25% · alimenta Letalidade, Dano de Corte em Cruz +15%",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +102%, Dano de Lançar Ninjutsu +235%",
+            "⚔ Taijutsu · No +15: Dano crítico +12% · alimenta Letalidade, Dano de Corte em Cruz +15%",
+            "⚔ Taijutsu · No +20: Dano crítico +13% · alimenta Letalidade, Dano de Corte em Cruz +30%",
+            "✦ Ninjutsu · No +15: MATK +51%, Dano de Lançar Ninjutsu +235%",
+            "✦ Ninjutsu · No +20: MATK +51%, Dano de Lançar Ninjutsu +470%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 28,
+              "critDmg": 196,
+              "shortAtk": 70,
+              "skillAtk": {
+                "KO_JYUMONJIKIRI": 350
+              }
+            },
+            "ninjutsu": {
+              "int": 28,
+              "matkPct": 761.6,
+              "cdr": 42,
+              "bossDmg": 327.6,
+              "skillAtk": {
+                "KO_ZENKAI": 1358
+              },
+              "elemMastery": 411.6
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 370,
+            "def": 0,
+            "bonusRefino": 593,
+            "bonusDespertar": 2489,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Kagerou/Oboro",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 650025,
+        "aegis": "Glacier_Humma_Cobica",
+        "name": "Huuma Glacial",
+        "type": "Weapon",
+        "subType": "Huuma",
+        "atk": 420,
+        "matk": 370,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Both_Hand",
+        "weight": 3000,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Humma_Furious_Cobica",
+      "nome": "Huuma Furiosa",
+      "raridade": "legendary",
+      "subtipo": "Huuma",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Kagerou/Oboro",
+      "reqLv": 130,
+      "tipo": "Weapon · Huuma",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +15%",
+            "  Dano crítico +30% · alimenta Letalidade",
+            "  Dano de Explosão de Kunai +20%",
+            "✦ Ninjutsu:",
+            "  MATK +28%",
+            "  Recarga -18%",
+            "  Ignora 10% de MDEF (golpe mágico)",
+            "  Maestria Elemental +50% · alimenta Elemental",
+            "  Dano de Talismã Elemental +340%",
+            "⚔ Taijutsu · No +5: Dano crítico +7% · alimenta Letalidade, Dano de Explosão de Kunai +15%",
+            "⚔ Taijutsu · No +20 (máximo): Dano crítico +30% · alimenta Letalidade, Dano de Explosão de Kunai +60% no total",
+            "✦ Ninjutsu · No +5: MATK +6%, Maestria Elemental +6% · alimenta Elemental, Dano de Talismã Elemental +15%",
+            "✦ Ninjutsu · No +20 (máximo): MATK +25%, Maestria Elemental +25% · alimenta Elemental, Dano de Talismã Elemental +60% no total"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "critDmg": 30,
+              "shortAtk": 15,
+              "skillAtk": {
+                "KO_BAKURETSU": 20
+              }
+            },
+            "ninjutsu": {
+              "matkPct": 28,
+              "cdr": 18,
+              "elemMastery": 50,
+              "mdefPierce": 10,
+              "skillAtk": {
+                "KO_KAHU_ENTEN": 340
+              }
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +15%",
+            "  Dano crítico +45% · alimenta Letalidade",
+            "  Dano de Explosão de Kunai +50%",
+            "✦ Ninjutsu:",
+            "  MATK +40%",
+            "  Recarga -18%",
+            "  Ignora 10% de MDEF (golpe mágico)",
+            "  Maestria Elemental +62% · alimenta Elemental",
+            "  Dano de Talismã Elemental +370%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +15% · alimenta Letalidade, Dano de Explosão de Kunai +30%",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +12%, Maestria Elemental +12% · alimenta Elemental, Dano de Talismã Elemental +30%",
+            "⚔ Taijutsu · No +15: Dano crítico +7% · alimenta Letalidade, Dano de Explosão de Kunai +15%",
+            "⚔ Taijutsu · No +20: Dano crítico +8% · alimenta Letalidade, Dano de Explosão de Kunai +15%",
+            "✦ Ninjutsu · No +15: MATK +6%, Maestria Elemental +6% · alimenta Elemental, Dano de Talismã Elemental +15%",
+            "✦ Ninjutsu · No +20: MATK +7%, Maestria Elemental +7% · alimenta Elemental, Dano de Talismã Elemental +15%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "critDmg": 45,
+              "shortAtk": 15,
+              "skillAtk": {
+                "KO_BAKURETSU": 50
+              }
+            },
+            "ninjutsu": {
+              "matkPct": 40,
+              "cdr": 18,
+              "elemMastery": 62,
+              "mdefPierce": 10,
+              "skillAtk": {
+                "KO_KAHU_ENTEN": 370
+              }
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +33%",
+            "  Dano crítico +99% · alimenta Letalidade",
+            "  Dano de Explosão de Kunai +110%",
+            "✦ Ninjutsu:",
+            "  MATK +88%",
+            "  Recarga -39.6%",
+            "  Ignora 22% de MDEF (golpe mágico)",
+            "  Maestria Elemental +136.4% · alimenta Elemental",
+            "  Dano de Talismã Elemental +814%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +15% · alimenta Letalidade, Dano de Explosão de Kunai +30%",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +12%, Maestria Elemental +12% · alimenta Elemental, Dano de Talismã Elemental +30%",
+            "⚔ Taijutsu · No +15: Dano crítico +7% · alimenta Letalidade, Dano de Explosão de Kunai +15%",
+            "⚔ Taijutsu · No +20: Dano crítico +8% · alimenta Letalidade, Dano de Explosão de Kunai +15%",
+            "✦ Ninjutsu · No +15: MATK +6%, Maestria Elemental +6% · alimenta Elemental, Dano de Talismã Elemental +15%",
+            "✦ Ninjutsu · No +20: MATK +7%, Maestria Elemental +7% · alimenta Elemental, Dano de Talismã Elemental +15%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "critDmg": 99,
+              "shortAtk": 33,
+              "skillAtk": {
+                "KO_BAKURETSU": 110
+              }
+            },
+            "ninjutsu": {
+              "matkPct": 88,
+              "cdr": 39.6,
+              "elemMastery": 136.4,
+              "mdefPierce": 22,
+              "skillAtk": {
+                "KO_KAHU_ENTEN": 814
+              }
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Kagerou/Oboro",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 610072,
+        "aegis": "Humma_Furious_Cobica",
+        "name": "Huuma Furiosa",
+        "type": "Weapon",
+        "subType": "Huuma",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 2800,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Precision_Fuuma_Cobica",
+      "nome": "Par de Kunais de Precisão",
+      "raridade": "legendary",
+      "subtipo": "Kunai",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Kagerou/Oboro",
+      "reqLv": 130,
+      "tipo": "Weapon · Kunai",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +15%",
+            "  Dano crítico +25% · alimenta Letalidade",
+            "  Dano de Chuva de Kunais +20%",
+            "✦ Ninjutsu:",
+            "  MATK +28%",
+            "  Recarga -8%",
+            "  Ignora 10% de MDEF (golpe mágico)",
+            "  Maestria Elemental +20% · alimenta Elemental",
+            "  Dano de Liberar Ninjutsu +340%",
+            "⚔ Taijutsu · No +5: ATK +3%, Dano de Chuva de Kunais +15%",
+            "⚔ Taijutsu · No +20 (máximo): ATK +12%, Dano de Chuva de Kunais +60% no total",
+            "✦ Ninjutsu · No +5: MATK +3%, Dano de Lançar Ninjutsu +15%",
+            "✦ Ninjutsu · No +20 (máximo): MATK +13%, Dano de Lançar Ninjutsu +60% no total"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "critDmg": 25,
+              "shortAtk": 15,
+              "skillAtk": {
+                "KO_HAPPOKUNAI": 20
+              }
+            },
+            "ninjutsu": {
+              "matkPct": 28,
+              "cdr": 8,
+              "elemMastery": 20,
+              "mdefPierce": 10,
+              "skillAtk": {
+                "KO_KAIHOU": 340
+              }
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  ATK +6%",
+            "  Dano corpo-a-corpo +15%",
+            "  Dano crítico +25% · alimenta Letalidade",
+            "  Dano de Chuva de Kunais +50%",
+            "✦ Ninjutsu:",
+            "  MATK +34%",
+            "  Recarga -8%",
+            "  Ignora 10% de MDEF (golpe mágico)",
+            "  Maestria Elemental +20% · alimenta Elemental",
+            "  Dano de Liberar Ninjutsu +340%",
+            "  Dano de Lançar Ninjutsu +30%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: ATK +6%, Dano de Chuva de Kunais +30%",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +6%, Dano de Lançar Ninjutsu +30%",
+            "⚔ Taijutsu · No +15: ATK +3%, Dano de Chuva de Kunais +15%",
+            "⚔ Taijutsu · No +20: ATK +3%, Dano de Chuva de Kunais +15%",
+            "✦ Ninjutsu · No +15: MATK +3%, Dano de Lançar Ninjutsu +15%",
+            "✦ Ninjutsu · No +20: MATK +4%, Dano de Lançar Ninjutsu +15%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "critDmg": 25,
+              "shortAtk": 15,
+              "skillAtk": {
+                "KO_HAPPOKUNAI": 50
+              },
+              "atkPct": 6
+            },
+            "ninjutsu": {
+              "matkPct": 34,
+              "cdr": 8,
+              "elemMastery": 20,
+              "mdefPierce": 10,
+              "skillAtk": {
+                "KO_KAIHOU": 340,
+                "KO_ZENKAI": 30
+              }
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  ATK +13.2%",
+            "  Dano corpo-a-corpo +33%",
+            "  Dano crítico +55% · alimenta Letalidade",
+            "  Dano de Chuva de Kunais +110%",
+            "✦ Ninjutsu:",
+            "  MATK +74.8%",
+            "  Recarga -17.6%",
+            "  Ignora 22% de MDEF (golpe mágico)",
+            "  Maestria Elemental +44% · alimenta Elemental",
+            "  Dano de Liberar Ninjutsu +748%",
+            "  Dano de Lançar Ninjutsu +66%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: ATK +6%, Dano de Chuva de Kunais +30%",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +6%, Dano de Lançar Ninjutsu +30%",
+            "⚔ Taijutsu · No +15: ATK +3%, Dano de Chuva de Kunais +15%",
+            "⚔ Taijutsu · No +20: ATK +3%, Dano de Chuva de Kunais +15%",
+            "✦ Ninjutsu · No +15: MATK +3%, Dano de Lançar Ninjutsu +15%",
+            "✦ Ninjutsu · No +20: MATK +4%, Dano de Lançar Ninjutsu +15%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "critDmg": 55,
+              "shortAtk": 33,
+              "skillAtk": {
+                "KO_HAPPOKUNAI": 110
+              },
+              "atkPct": 13.2
+            },
+            "ninjutsu": {
+              "matkPct": 74.8,
+              "cdr": 17.6,
+              "elemMastery": 44,
+              "mdefPierce": 22,
+              "skillAtk": {
+                "KO_KAIHOU": 748,
+                "KO_ZENKAI": 66
+              }
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Kagerou/Oboro",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 650019,
+        "aegis": "Precision_Fuuma_Cobica",
+        "name": "Par de Kunais de Precisão",
+        "type": "Weapon",
+        "subType": "Kunai",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 2300,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "R_Huuma_Shuriken",
+      "nome": "Huuma Real",
+      "raridade": "epic",
+      "subtipo": "Huuma",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Kagerou/Oboro",
+      "reqLv": 100,
+      "tipo": "Weapon · Huuma",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +8%",
+            "✦ Ninjutsu:",
+            "  MATK +11%",
+            "  Recarga -5%",
+            "  Dano vs Fogo +30% · alimenta Elemental",
+            "  Dano de Talismã Elemental +200%",
+            "⚔ Taijutsu · No +10: Dano crítico +3% · alimenta Letalidade",
+            "⚔ Taijutsu · No +15: Dano crítico +1% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +1% · alimenta Letalidade",
+            "✦ Ninjutsu · No +10: MATK +3%",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +2%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "shortAtk": 8
+            },
+            "ninjutsu": {
+              "vsEle": {
+                "FIRE": 30
+              },
+              "matkPct": 11,
+              "cdr": 5,
+              "skillAtk": {
+                "KO_KAHU_ENTEN": 200
+              }
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +8%",
+            "  Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  MATK +14%",
+            "  Recarga -5%",
+            "  Dano vs Fogo +30% · alimenta Elemental",
+            "  Dano de Talismã Elemental +200%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +3% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +3%",
+            "⚔ Taijutsu · No +15: Dano crítico +1% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +1% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +2%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "shortAtk": 8,
+              "critDmg": 3
+            },
+            "ninjutsu": {
+              "vsEle": {
+                "FIRE": 30
+              },
+              "matkPct": 14,
+              "cdr": 5,
+              "skillAtk": {
+                "KO_KAHU_ENTEN": 200
+              }
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +14.4%",
+            "  Dano crítico +5.4% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  MATK +25.2%",
+            "  Recarga -9%",
+            "  Dano vs Fogo +54% · alimenta Elemental",
+            "  Dano de Talismã Elemental +360%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +3% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +3%",
+            "⚔ Taijutsu · No +15: Dano crítico +1% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +1% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +2%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "shortAtk": 14.4,
+              "critDmg": 5.4
+            },
+            "ninjutsu": {
+              "vsEle": {
+                "FIRE": 54
+              },
+              "matkPct": 25.2,
+              "cdr": 9,
+              "skillAtk": {
+                "KO_KAHU_ENTEN": 360
+              }
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Kagerou/Oboro",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "KagerouOboro",
+        "Ninja"
+      ],
+      "dadosItem": {
+        "id": 13347,
+        "aegis": "R_Huuma_Shuriken",
+        "name": "Huuma Real",
+        "type": "Weapon",
+        "subType": "Huuma",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 1500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Humma_Clear",
+      "nome": "Par de Kunais Explosivas",
+      "raridade": "epic",
+      "subtipo": "Kunai",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Kagerou/Oboro",
+      "reqLv": 100,
+      "tipo": "Weapon · Kunai",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +5%",
+            "  Dano crítico +5% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  MATK +11%",
+            "  Recarga -5%",
+            "  Dano vs Vento +30% · alimenta Elemental",
+            "  Dano de Liberar Ninjutsu +200%",
+            "⚔ Taijutsu · No +10: Crítico +3",
+            "⚔ Taijutsu · No +15: Crítico +1",
+            "⚔ Taijutsu · No +20: Crítico +1",
+            "✦ Ninjutsu · No +10: MATK +3%",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +2%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "critDmg": 5,
+              "shortAtk": 5
+            },
+            "ninjutsu": {
+              "vsEle": {
+                "WIND": 30
+              },
+              "matkPct": 11,
+              "cdr": 5,
+              "skillAtk": {
+                "KO_KAIHOU": 200
+              }
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +5%",
+            "  Crítico +3",
+            "  Dano crítico +5% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  MATK +14%",
+            "  Recarga -5%",
+            "  Dano vs Vento +30% · alimenta Elemental",
+            "  Dano de Liberar Ninjutsu +200%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Crítico +3",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +3%",
+            "⚔ Taijutsu · No +15: Crítico +1",
+            "⚔ Taijutsu · No +20: Crítico +1",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +2%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "critDmg": 5,
+              "shortAtk": 5,
+              "crit": 3
+            },
+            "ninjutsu": {
+              "vsEle": {
+                "WIND": 30
+              },
+              "matkPct": 14,
+              "cdr": 5,
+              "skillAtk": {
+                "KO_KAIHOU": 200
+              }
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Dano corpo-a-corpo +9%",
+            "  Crítico +5.4",
+            "  Dano crítico +9% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  MATK +25.2%",
+            "  Recarga -9%",
+            "  Dano vs Vento +54% · alimenta Elemental",
+            "  Dano de Liberar Ninjutsu +360%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Crítico +3",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +3%",
+            "⚔ Taijutsu · No +15: Crítico +1",
+            "⚔ Taijutsu · No +20: Crítico +1",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +2%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "critDmg": 9,
+              "shortAtk": 9,
+              "crit": 5.4
+            },
+            "ninjutsu": {
+              "vsEle": {
+                "WIND": 54
+              },
+              "matkPct": 25.2,
+              "cdr": 9,
+              "skillAtk": {
+                "KO_KAIHOU": 360
+              }
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Kagerou/Oboro",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "KagerouOboro",
+        "Ninja"
+      ],
+      "dadosItem": {
+        "id": 13345,
+        "aegis": "Humma_Clear",
+        "name": "Par de Kunais Explosivas",
+        "type": "Weapon",
+        "subType": "Kunai",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 1300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "FateSin_Boots_SS_Cobica",
+      "nome": "Botas das Duas Sombras",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "★ Exclusivo: Kagerou/Oboro",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +10",
+            "  Dano corpo-a-corpo +5%",
+            "  Dano crítico +30% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +10",
+            "  MATK +90%",
+            "  MDEF +15",
+            "  Recarga -12%",
+            "  Ignora 10% de MDEF (golpe mágico)",
+            "  Maestria Elemental +67% · alimenta Elemental",
+            "⚔ Taijutsu · No +5: ATK +4%, Dano crítico +10% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20 (máximo): ATK +25%, Dano crítico +50% · alimenta Letalidade no total",
+            "✦ Ninjutsu · No +5: INT +10, MATK +16%",
+            "✦ Ninjutsu · No +20 (máximo): INT +25, MATK +67% no total",
+            "★ ⚔ Taijutsu (Kagerou) — conjura Guerreiro das Sombras automaticamente a cada 30s (efeito cresce com o refino)",
+            "★ ⚔ Taijutsu (Oboro) — conjura Crescente Distorcido automaticamente a cada 30s (efeito cresce com o refino)",
+            "★ ✦ Ninjutsu — conjura Décima Sexta Noite automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 10,
+              "critDmg": 30,
+              "shortAtk": 5
+            },
+            "ninjutsu": {
+              "int": 10,
+              "matkPct": 90,
+              "cdr": 12,
+              "mdef": 15,
+              "elemMastery": 67,
+              "mdefPierce": 10
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +10",
+            "  ATK +8%",
+            "  Dano corpo-a-corpo +5%",
+            "  Dano crítico +50% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +25",
+            "  MATK +122%",
+            "  MDEF +15",
+            "  Recarga -12%",
+            "  Ignora 10% de MDEF (golpe mágico)",
+            "  Maestria Elemental +67% · alimenta Elemental",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: ATK +8%, Dano crítico +20% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: INT +15, MATK +32%",
+            "⚔ Taijutsu · No +15: ATK +7%, Dano crítico +10% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: ATK +10%, Dano crítico +20% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: INT +5, MATK +16%",
+            "✦ Ninjutsu · No +20: INT +5, MATK +19%",
+            "★ ⚔ Taijutsu (Kagerou) — conjura Guerreiro das Sombras automaticamente a cada 30s (efeito cresce com o refino)",
+            "★ ⚔ Taijutsu (Oboro) — conjura Crescente Distorcido automaticamente a cada 30s (efeito cresce com o refino)",
+            "★ ✦ Ninjutsu — conjura Décima Sexta Noite automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 10,
+              "critDmg": 50,
+              "shortAtk": 5,
+              "atkPct": 8
+            },
+            "ninjutsu": {
+              "int": 25,
+              "matkPct": 122,
+              "cdr": 12,
+              "mdef": 15,
+              "elemMastery": 67,
+              "mdefPierce": 10
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38",
+            "★10 Despertar: DEF +158 (+180%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +28",
+            "  ATK +22.4%",
+            "  Dano corpo-a-corpo +14%",
+            "  Dano crítico +140% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +70",
+            "  MATK +341.6%",
+            "  MDEF +42",
+            "  Recarga -33.6%",
+            "  Ignora 28% de MDEF (golpe mágico)",
+            "  Maestria Elemental +187.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: ATK +8%, Dano crítico +20% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: INT +15, MATK +32%",
+            "⚔ Taijutsu · No +15: ATK +7%, Dano crítico +10% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: ATK +10%, Dano crítico +20% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: INT +5, MATK +16%",
+            "✦ Ninjutsu · No +20: INT +5, MATK +19%",
+            "★ ⚔ Taijutsu (Kagerou) — conjura Guerreiro das Sombras automaticamente a cada 30s (efeito cresce com o refino)",
+            "★ ⚔ Taijutsu (Oboro) — conjura Crescente Distorcido automaticamente a cada 30s (efeito cresce com o refino)",
+            "★ ✦ Ninjutsu — conjura Décima Sexta Noite automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 28,
+              "critDmg": 140,
+              "shortAtk": 14,
+              "atkPct": 22.4
+            },
+            "ninjutsu": {
+              "int": 70,
+              "matkPct": 341.6,
+              "cdr": 33.6,
+              "mdef": 42,
+              "elemMastery": 187.6,
+              "mdefPierce": 28
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 158,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Kagerou/Oboro",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 470223,
+        "aegis": "FateSin_Boots_SS_Cobica",
+        "name": "Botas das Duas Sombras",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 50,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Shoes",
+        "weight": 600,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

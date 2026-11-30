@@ -1,0 +1,318 @@
+{
+  "classe": "Espadachim, Mercador, Taekwon",
+  "total": 2,
+  "itens": [
+    {
+      "aegis": "Magestic_Goat_",
+      "nome": "Chifres Majestosos",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Espadachim, Mercador, Taekwon",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Chifres de carneiro. Representam o vigor e a força do ser humano.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 9",
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +1"
+          ],
+          "atributos": {
+            "str": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 9,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 9",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +1"
+          ],
+          "atributos": {
+            "str": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 9,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 9",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +9 (+30%)"
+          ],
+          "efeitos": [
+            "FOR +1.3"
+          ],
+          "atributos": {
+            "str": 1.3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 9,
+            "bonusRefino": 20,
+            "bonusDespertar": 9,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "StarGladiator",
+        "Swordman",
+        "Taekwon"
+      ],
+      "dadosItem": {
+        "id": 5160,
+        "aegis": "Magestic_Goat_",
+        "name": "Majestic Goat",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 9,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Top",
+        "weight": 800,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Siege_Plate",
+      "nome": "Placa de Cerco",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Espadachim, Mercador, Taekwon",
+      "reqLv": 95,
+      "tipo": "Armor",
+      "descricao": "Armadura ideal para usar em conflitos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 85",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "Redução de dano +1%",
+            "✦ No +9: HP +25% · alimenta Guardião (pela metade)",
+            "Poder de cura +12%"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "dmgRed": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 85,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 85",
+            "[1]",
+            "✦ Refino +10: DEF +64"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "HP +25% · alimenta Guardião (pela metade)",
+            "Redução de dano +1%",
+            "✦ Já incluso do refino +10: HP +25% · alimenta Guardião (pela metade)",
+            "Poder de cura +12%"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "dmgRed": 1,
+            "hpPct": 25
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 85,
+            "bonusRefino": 64,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 85",
+            "[1]",
+            "✦ Refino +10: DEF +64",
+            "★10 Despertar: DEF +75 (+50%)"
+          ],
+          "efeitos": [
+            "MDEF +7.5",
+            "HP +37.5% · alimenta Guardião (pela metade)",
+            "Redução de dano +1.5%",
+            "✦ Já incluso do refino +10: HP +25% · alimenta Guardião (pela metade)",
+            "Poder de cura +12%"
+          ],
+          "atributos": {
+            "mdef": 7.5,
+            "dmgRed": 1.5,
+            "hpPct": 37.5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 85,
+            "bonusRefino": 64,
+            "bonusDespertar": 75,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "StarGladiator",
+        "Swordman",
+        "Taekwon"
+      ],
+      "dadosItem": {
+        "id": 15046,
+        "aegis": "Siege_Plate",
+        "name": "Siege Plate",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 85,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 95,
+        "loc": "Armor",
+        "weight": 3300,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

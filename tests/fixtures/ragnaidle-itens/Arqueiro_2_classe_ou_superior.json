@@ -1,0 +1,719 @@
+{
+  "classe": "Arqueiro (2ª classe ou superior)",
+  "total": 4,
+  "itens": [
+    {
+      "aegis": "Creeper_Bow",
+      "nome": "Arco de Trepadeiras",
+      "raridade": "epic",
+      "subtipo": "Bow",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro (2ª classe ou superior)",
+      "reqLv": 120,
+      "tipo": "Weapon · Bow",
+      "descricao": "Um arco feito com ramos fortes e sombrios. Ele amarra inimigos com teias de aranha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[2]"
+          ],
+          "efeitos": [
+            "DES +1",
+            "ao atacar: 20% de conjurar Teia de Aranha nv 1"
+          ],
+          "atributos": {
+            "dex": 1
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "DES +1",
+            "ao atacar: 20% de conjurar Teia de Aranha nv 1"
+          ],
+          "atributos": {
+            "dex": 1
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +210 (+80%)"
+          ],
+          "efeitos": [
+            "DES +1.8",
+            "ao atacar: 20% de conjurar Teia de Aranha nv 1"
+          ],
+          "atributos": {
+            "dex": 1.8
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 210,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 18111,
+        "aegis": "Creeper_Bow",
+        "name": "Creeper Bow",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 120,
+        "loc": "Both_Hand",
+        "weight": 1500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Elven_Bow",
+      "nome": "Arco Élfico",
+      "raridade": "rare",
+      "subtipo": "Bow",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro (2ª classe ou superior)",
+      "reqLv": 100,
+      "tipo": "Weapon · Bow",
+      "descricao": "Arco leve feito por uma tribo de guardiões da floresta.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 160",
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +2"
+          ],
+          "atributos": {
+            "dex": 2
+          },
+          "basico": {
+            "atk": 160,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 160",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +120"
+          ],
+          "efeitos": [
+            "DES +2"
+          ],
+          "atributos": {
+            "dex": 2
+          },
+          "basico": {
+            "atk": 160,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 120,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 160",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +120",
+            "★10 Despertar: ATK/MATK +140 (+50%)"
+          ],
+          "efeitos": [
+            "DES +3"
+          ],
+          "atributos": {
+            "dex": 3
+          },
+          "basico": {
+            "atk": 160,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 120,
+            "bonusDespertar": 140,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 1746,
+        "aegis": "Elven_Bow",
+        "name": "Elven Bow",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 160,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 1500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Balistar_",
+      "nome": "Balista",
+      "raridade": "rare",
+      "subtipo": "Bow",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Arqueiro (2ª classe ou superior)",
+      "reqLv": 77,
+      "tipo": "Weapon · Bow",
+      "descricao": "Arco gigante, utilizado por exércitos antigos para arremessar dardos do tamanho de um homem para derrubar as portas de um castelo. Se você conseguir acertar alguma coisa com isso, pode se considerar um campeão.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 145",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 145,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 145",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +109"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 145,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 109,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 145",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +109",
+            "★10 Despertar: ATK/MATK +127 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 145,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 109,
+            "bonusDespertar": 127,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 1727,
+        "aegis": "Balistar_",
+        "name": "Ballista",
+        "type": "Weapon",
+        "subType": "Bow",
+        "atk": 145,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 77,
+        "loc": "Both_Hand",
+        "weight": 3500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Sound_Amplifier",
+      "nome": "Amplificador de Som",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Arqueiro (2ª classe ou superior)",
+      "reqLv": 90,
+      "tipo": "Armor",
+      "descricao": "Estranho objeto usado para amplificar ondas sonoras.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "Recarga -25% (Conjuração -50%)",
+            "Dano de Ruído Estridente +150%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "WM_METALICSOUND": 150
+            },
+            "cast": -50
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Recarga -25% (Conjuração -50%)",
+            "Dano de Ruído Estridente +150%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "WM_METALICSOUND": 150
+            },
+            "cast": -50
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +10 (+50%)"
+          ],
+          "efeitos": [
+            "Recarga -25% (Conjuração -50%)",
+            "Dano de Ruído Estridente +225%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "WM_METALICSOUND": 225
+            },
+            "cast": -50
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2899,
+        "aegis": "Sound_Amplifier",
+        "name": "Sound Amplification Device",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 90,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "rare"
+      }
+    }
+  ]
+}

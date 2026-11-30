@@ -1,0 +1,1206 @@
+{
+  "classe": "Linha Arqueiro",
+  "total": 7,
+  "itens": [
+    {
+      "aegis": "Binoculars",
+      "nome": "Binóculos de Batalha",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headMid"
+      ],
+      "classe": "Linha Arqueiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Aparato ótico para os olhos usado para olhar à distância. Funciona com 2 pares de lentes colocadas em tubos para aproximar a imagem. Exclusivo para a classe dos arqueiros, aumenta a destreza do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +4",
+            "Crítico +8",
+            "Dano crítico +17% · alimenta Letalidade",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "dex": 4,
+            "crit": 8,
+            "critDmg": 17
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +4",
+            "Crítico +8",
+            "Dano crítico +21% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "dex": 4,
+            "crit": 8,
+            "critDmg": 21
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +26 (+80%)"
+          ],
+          "efeitos": [
+            "DES +7.2",
+            "Crítico +14.4",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "dex": 7.2,
+            "crit": 14.4,
+            "critDmg": 37.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 26,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Archer"
+      },
+      "jobsOriginais": [
+        "Archer",
+        "BardDancer",
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 2296,
+        "aegis": "Binoculars",
+        "name": "Binóculos de Batalha",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Head_Mid",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "White_Wing_Suits_Cobica",
+      "nome": "Traje de Caça",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Arqueiro",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Vestimenta decorada com plumas brancas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "AGI +6",
+            "DES +6",
+            "Dano à distância +20%",
+            "Dano crítico +26% · alimenta Letalidade",
+            "✦ No +5: Dano à distância +5%, ASPD +4%",
+            "✦ No +20 (máximo): Dano à distância +20%, ASPD +15% no total"
+          ],
+          "atributos": {
+            "agi": 6,
+            "dex": 6,
+            "longAtk": 20,
+            "critDmg": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105"
+          ],
+          "efeitos": [
+            "AGI +6",
+            "DES +6",
+            "Dano à distância +30%",
+            "Dano crítico +26% · alimenta Letalidade",
+            "ASPD +8%",
+            "✦ Já incluso do refino +10: Dano à distância +10%, ASPD +8%",
+            "✦ No +15: Dano à distância +5%, ASPD +3%",
+            "✦ No +20: Dano à distância +5%, ASPD +4%"
+          ],
+          "atributos": {
+            "agi": 6,
+            "dex": 6,
+            "longAtk": 30,
+            "critDmg": 26,
+            "aspdPct": 8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105",
+            "★10 Despertar: DEF +294 (+120%)"
+          ],
+          "efeitos": [
+            "AGI +13.2",
+            "DES +13.2",
+            "Dano à distância +66%",
+            "Dano crítico +57.2% · alimenta Letalidade",
+            "ASPD +17.6%",
+            "✦ Já incluso do refino +10: Dano à distância +10%, ASPD +8%",
+            "✦ No +15: Dano à distância +5%, ASPD +3%",
+            "✦ No +20: Dano à distância +5%, ASPD +4%"
+          ],
+          "atributos": {
+            "agi": 13.2,
+            "dex": 13.2,
+            "longAtk": 66,
+            "critDmg": 57.2,
+            "aspdPct": 17.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 294,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Archer"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 15042,
+        "aegis": "White_Wing_Suits_Cobica",
+        "name": "Traje de Caça",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 140,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Armor",
+        "weight": 100,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Black_Wing_Suits",
+      "nome": "Colete de Couro",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Arqueiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Vestimenta decorada com plumas pretas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "Esquiva +10",
+            "Potência de buffs +26% · alimenta Regência",
+            "✦ No +10: Esquiva +3",
+            "✦ No +15: Esquiva +1",
+            "✦ No +20: Esquiva +1"
+          ],
+          "atributos": {
+            "agi": 4,
+            "flee": 10,
+            "buffPotency": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "Esquiva +13",
+            "Potência de buffs +26% · alimenta Regência",
+            "✦ Já incluso do refino +10: Esquiva +3",
+            "✦ No +15: Esquiva +1",
+            "✦ No +20: Esquiva +1"
+          ],
+          "atributos": {
+            "agi": 4,
+            "flee": 13,
+            "buffPotency": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75",
+            "★10 Despertar: DEF +140 (+80%)"
+          ],
+          "efeitos": [
+            "AGI +7.2",
+            "Esquiva +23.4",
+            "Potência de buffs +46.8% · alimenta Regência",
+            "✦ Já incluso do refino +10: Esquiva +3",
+            "✦ No +15: Esquiva +1",
+            "✦ No +20: Esquiva +1"
+          ],
+          "atributos": {
+            "agi": 7.2,
+            "flee": 23.4,
+            "buffPotency": 46.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 140,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Archer"
+      },
+      "jobsOriginais": [
+        "Hunter"
+      ],
+      "dadosItem": {
+        "id": 15043,
+        "aegis": "Black_Wing_Suits",
+        "name": "Colete de Couro",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 100,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Mithril_Magic_Cape",
+      "nome": "Capa Silvestre",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Linha Arqueiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Uma capa misteriosa capaz de proteger seu usuário de magias.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +6",
+            "Esquiva +15",
+            "Potência de buffs +26% · alimenta Regência",
+            "✦ No +10: MDEF +2",
+            "✦ No +20: MDEF +1",
+            "ao ser atingido: 20% de conjurar Antimagia nv 6"
+          ],
+          "atributos": {
+            "mdef": 6,
+            "flee": 15,
+            "buffPotency": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "MDEF +8",
+            "Esquiva +15",
+            "Potência de buffs +26% · alimenta Regência",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1",
+            "ao ser atingido: 20% de conjurar Antimagia nv 6"
+          ],
+          "atributos": {
+            "mdef": 8,
+            "flee": 15,
+            "buffPotency": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "MDEF +14.4",
+            "Esquiva +27",
+            "Potência de buffs +46.8% · alimenta Regência",
+            "✦ Já incluso do refino +10: MDEF +2",
+            "✦ No +20: MDEF +1",
+            "ao ser atingido: 20% de conjurar Antimagia nv 6"
+          ],
+          "atributos": {
+            "mdef": 14.4,
+            "flee": 27,
+            "buffPotency": 46.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Archer"
+      },
+      "jobsOriginais": [
+        "Acolyte",
+        "Archer",
+        "BardDancer",
+        "Hunter",
+        "Mage",
+        "Monk",
+        "Priest",
+        "Sage",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2532,
+        "aegis": "Mithril_Magic_Cape",
+        "name": "Capa Silvestre",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Garment",
+        "weight": 400,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Variant_Shoes",
+      "nome": "Botas Ágeis",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Linha Arqueiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Sapatos que parecem ter algo errado. O fabricante tinha a intenção de corrigir os sapatos, mas não conseguiu.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "ASPD +5%",
+            "Potência de buffs +26% · alimenta Regência",
+            "✦ No +10: ASPD +1%",
+            "✦ No +15: ASPD +1%",
+            "✦ No +20: ASPD +1%"
+          ],
+          "atributos": {
+            "agi": 4,
+            "aspdPct": 5,
+            "buffPotency": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "AGI +4",
+            "ASPD +6%",
+            "Potência de buffs +26% · alimenta Regência",
+            "✦ Já incluso do refino +10: ASPD +1%",
+            "✦ No +15: ASPD +1%",
+            "✦ No +20: ASPD +1%"
+          ],
+          "atributos": {
+            "agi": 4,
+            "aspdPct": 6,
+            "buffPotency": 26
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "AGI +7.2",
+            "ASPD +10.8%",
+            "Potência de buffs +46.8% · alimenta Regência",
+            "✦ Já incluso do refino +10: ASPD +1%",
+            "✦ No +15: ASPD +1%",
+            "✦ No +20: ASPD +1%"
+          ],
+          "atributos": {
+            "agi": 7.2,
+            "aspdPct": 10.8,
+            "buffPotency": 46.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Archer"
+      },
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2423,
+        "aegis": "Variant_Shoes",
+        "name": "Botas Ágeis",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Shoes",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Winged_Ring_Of_Newoz_Cobica",
+      "nome": "Pingente do Caçador",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Arqueiro",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Anel decorado com asas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "AGI +6",
+            "ATK +12%",
+            "Dano à distância +15%",
+            "Crítico +15",
+            "Dano crítico +26% · alimenta Letalidade",
+            "✦ No +5: ATK +3%",
+            "✦ No +20 (máximo): ATK +12% no total"
+          ],
+          "atributos": {
+            "agi": 6,
+            "atkPct": 12,
+            "longAtk": 15,
+            "critDmg": 26,
+            "crit": 15
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "AGI +6",
+            "ATK +18%",
+            "Dano à distância +15%",
+            "Crítico +15",
+            "Dano crítico +26% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "agi": 6,
+            "atkPct": 18,
+            "longAtk": 15,
+            "critDmg": 26,
+            "crit": 15
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +24 (+120%)"
+          ],
+          "efeitos": [
+            "AGI +13.2",
+            "ATK +39.6%",
+            "Dano à distância +33%",
+            "Crítico +33",
+            "Dano crítico +57.2% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "agi": 13.2,
+            "atkPct": 39.6,
+            "longAtk": 33,
+            "critDmg": 57.2,
+            "crit": 33
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Archer"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2988,
+        "aegis": "Winged_Ring_Of_Newoz_Cobica",
+        "name": "Pingente do Caçador",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Floral_Bracelet_Of_Igu",
+      "nome": "Anel de Mira",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Arqueiro",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Bracelete com flores pertencentes a Igu.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +4",
+            "Dano à distância +10%",
+            "Crítico +8",
+            "Dano crítico +17% · alimenta Letalidade",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "dex": 4,
+            "longAtk": 10,
+            "critDmg": 17,
+            "crit": 8
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +4",
+            "Dano à distância +10%",
+            "Crítico +8",
+            "Dano crítico +21% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "dex": 4,
+            "longAtk": 10,
+            "critDmg": 21,
+            "crit": 8
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +16 (+80%)"
+          ],
+          "efeitos": [
+            "DES +7.2",
+            "Dano à distância +18%",
+            "Crítico +14.4",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "dex": 7.2,
+            "longAtk": 18,
+            "critDmg": 37.8,
+            "crit": 14.4
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Archer"
+      },
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 2989,
+        "aegis": "Floral_Bracelet_Of_Igu",
+        "name": "Anel de Mira",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

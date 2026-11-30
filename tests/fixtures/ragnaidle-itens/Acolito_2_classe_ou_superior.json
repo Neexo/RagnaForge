@@ -1,0 +1,3178 @@
+{
+  "classe": "Acólito (2ª classe ou superior)",
+  "total": 17,
+  "itens": [
+    {
+      "aegis": "Half_BF_Knuckle1",
+      "nome": "Meia Manopla de Batalha",
+      "raridade": "epic",
+      "subtipo": "Knuckle",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 80,
+      "tipo": "Weapon · Knuckle",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30"
+          ],
+          "efeitos": [
+            "FOR +2",
+            "AGI +1",
+            "Ignora 20% de DEF e MDEF",
+            "Dano vs Humano +60%",
+            "ao atacar: 0.5% de conjurar Zen nv 1"
+          ],
+          "atributos": {
+            "str": 2,
+            "agi": 1,
+            "race": {
+              "DEMIHUMAN": 60
+            },
+            "defPierce": 20
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "✦ Refino +10: ATK/MATK +50"
+          ],
+          "efeitos": [
+            "FOR +2",
+            "AGI +1",
+            "Ignora 20% de DEF e MDEF",
+            "Dano vs Humano +60%",
+            "ao atacar: 0.5% de conjurar Zen nv 1"
+          ],
+          "atributos": {
+            "str": 2,
+            "agi": 1,
+            "race": {
+              "DEMIHUMAN": 60
+            },
+            "defPierce": 20
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 50,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "✦ Refino +10: ATK/MATK +50",
+            "★10 Despertar: ATK/MATK +64 (+80%)"
+          ],
+          "efeitos": [
+            "FOR +3.6",
+            "AGI +1.8",
+            "Ignora 36% de DEF e MDEF",
+            "Dano vs Humano +108%",
+            "ao atacar: 0.5% de conjurar Zen nv 1"
+          ],
+          "atributos": {
+            "str": 3.6,
+            "agi": 1.8,
+            "race": {
+              "DEMIHUMAN": 108
+            },
+            "defPierce": 36
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 50,
+            "bonusDespertar": 64,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1838,
+        "aegis": "Half_BF_Knuckle1",
+        "name": "Half BF Knuckle1",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 30,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 80,
+        "loc": "Right_Hand",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Magma_Fist",
+      "nome": "Punho de Magma",
+      "raridade": "epic",
+      "subtipo": "Knuckle",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 75,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Uma garra feita de lava. Às vezes ela libera um tremendo calor. Parece que sua mão pode queimar quando isso acontece, mas ela tem um isolamento interno.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[3]"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Chama nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Chama nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 80",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +112 (+80%)"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Chama nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 112,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1818,
+        "aegis": "Magma_Fist",
+        "name": "Magma Fist",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 75,
+        "loc": "Right_Hand",
+        "weight": 650,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Icicle_Fist",
+      "nome": "Punho Gélido",
+      "raridade": "epic",
+      "subtipo": "Knuckle",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 75,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Uma garra feita de gelo. Às vezes ela libera um tremendo frio. Parece que sua mão pode congelar quando isso acontece, mas ela tem um isolamento interno.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[3]"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Geada nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Geada nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 80",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +112 (+80%)"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Geada nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 112,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1819,
+        "aegis": "Icicle_Fist",
+        "name": "Icicle Fist",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 75,
+        "loc": "Right_Hand",
+        "weight": 650,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Seismic_Fist",
+      "nome": "Punho Sísmico",
+      "raridade": "epic",
+      "subtipo": "Knuckle",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 75,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Uma garra que possui a força da Mãe Terra. Às vezes ela revela um tremendo poder que pode romper as defesas de qualquer inimigo. Esse poder não afeta o usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[3]"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Terremoto nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Terremoto nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 80",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +112 (+80%)"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Terremoto nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 112,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1821,
+        "aegis": "Seismic_Fist",
+        "name": "Seismic Fist",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 75,
+        "loc": "Right_Hand",
+        "weight": 650,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Electric_Fist",
+      "nome": "Punho Voltaico",
+      "raridade": "epic",
+      "subtipo": "Knuckle",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 75,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Uma garra que possui o poder do trovão. Às vezes ela libera raios que eletrocutam o inimigo. Eles não afetam o usuário de maneira alguma.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[3]"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Ventania nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 80",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +60"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Ventania nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 80",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +60",
+            "★10 Despertar: ATK/MATK +112 (+80%)"
+          ],
+          "efeitos": [
+            "ao atacar: 1% de conjurar Encantar com Ventania nv 5"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 80,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 60,
+            "bonusDespertar": 112,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1820,
+        "aegis": "Electric_Fist",
+        "name": "Electric Fist",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 80,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 3,
+        "reqLv": 75,
+        "loc": "Right_Hand",
+        "weight": 650,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Holy_Stick",
+      "nome": "Vara Sagrada",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 70,
+      "tipo": "Weapon · Staff",
+      "descricao": "Um cajado mágico feito com as Runas de Odin. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 50",
+            "MATK 140",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 50,
+            "matk": 140,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 50",
+            "MATK 140",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +143"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 50,
+            "matk": 140,
+            "def": 0,
+            "bonusRefino": 143,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 50",
+            "MATK 140",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +143",
+            "★10 Despertar: ATK/MATK +266 (+80%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 50,
+            "matk": 140,
+            "def": 0,
+            "bonusRefino": 143,
+            "bonusDespertar": 266,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1631,
+        "aegis": "Holy_Stick",
+        "name": "Holy Stick",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 50,
+        "matk": 140,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Finger_",
+      "nome": "Dedos Afiados",
+      "raridade": "rare",
+      "subtipo": "Knuckle",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 24,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Garra que imita uma mão humana com unhas longas e afiadas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 97",
+            "[2]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 97,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 97",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +73"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 97,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 73,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 97",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +73",
+            "★10 Despertar: ATK/MATK +85 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 97,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 73,
+            "bonusDespertar": 85,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1812,
+        "aegis": "Finger_",
+        "name": "Finger",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 97,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 24,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Berserk",
+      "nome": "Fúria Insana",
+      "raridade": "rare",
+      "subtipo": "Knuckle",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 36,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Garra da fúria. Tem o poder de enlouquecer quem a usa, que passa a procurar compulsivamente inimigos para matar.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120"
+          ],
+          "efeitos": [
+            "ASPD +12%"
+          ],
+          "atributos": {
+            "aspdPct": 12
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 120",
+            "✦ Refino +10: ATK/MATK +90"
+          ],
+          "efeitos": [
+            "ASPD +12%"
+          ],
+          "atributos": {
+            "aspdPct": 12
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 120",
+            "✦ Refino +10: ATK/MATK +90",
+            "★10 Despertar: ATK/MATK +105 (+50%)"
+          ],
+          "efeitos": [
+            "ASPD +18%"
+          ],
+          "atributos": {
+            "aspdPct": 18
+          },
+          "basico": {
+            "atk": 120,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 90,
+            "bonusDespertar": 105,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1814,
+        "aegis": "Berserk",
+        "name": "Berserk",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 120,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 36,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Claw",
+      "nome": "Garra",
+      "raridade": "rare",
+      "subtipo": "Knuckle",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 24,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Arma que simula uma mão com 3 dedos de aço. Essas lâminas causam ferimentos muito dolorosos no inimigo. Aumenta a força física de quem a usa.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 86",
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +2"
+          ],
+          "atributos": {
+            "str": 2
+          },
+          "basico": {
+            "atk": 86,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 86",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +65"
+          ],
+          "efeitos": [
+            "FOR +2"
+          ],
+          "atributos": {
+            "str": 2
+          },
+          "basico": {
+            "atk": 86,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 65,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 86",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +65",
+            "★10 Despertar: ATK/MATK +76 (+50%)"
+          ],
+          "efeitos": [
+            "FOR +3"
+          ],
+          "atributos": {
+            "str": 3
+          },
+          "basico": {
+            "atk": 86,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 65,
+            "bonusDespertar": 76,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1809,
+        "aegis": "Claw",
+        "name": "Claw",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 86,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 24,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Claw_Of_Garm",
+      "nome": "Garra de Hatii",
+      "raridade": "rare",
+      "subtipo": "Knuckle",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 70,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Uma arma com manchas de sangue criada com as garras do Hatii, guardião da porta para o Mundo dos Mortos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 152",
+            "[1]"
+          ],
+          "efeitos": [
+            "HP -2% · alimenta Guardião (pela metade)"
+          ],
+          "atributos": {
+            "hpPct": -2
+          },
+          "basico": {
+            "atk": 152,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 152",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +114"
+          ],
+          "efeitos": [
+            "HP -2% · alimenta Guardião (pela metade)"
+          ],
+          "atributos": {
+            "hpPct": -2
+          },
+          "basico": {
+            "atk": 152,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 114,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 152",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +114",
+            "★10 Despertar: ATK/MATK +133 (+50%)"
+          ],
+          "efeitos": [
+            "HP -2% · alimenta Guardião (pela metade)"
+          ],
+          "atributos": {
+            "hpPct": -2
+          },
+          "basico": {
+            "atk": 152,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 114,
+            "bonusDespertar": 133,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1815,
+        "aegis": "Claw_Of_Garm",
+        "name": "Hatii Claw",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 152,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 4,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 550,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Scarlet_Knuckle",
+      "nome": "Garra Rubi",
+      "raridade": "rare",
+      "subtipo": "Knuckle",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 70,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Garras que são finas como agulhas, tornando ataques perfurantes uma verdadeira ameaça.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "[2]"
+          ],
+          "efeitos": [
+            "✦ No +1: ATK +1",
+            "✦ No +15 (máximo): ATK +225 no total"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +75"
+          ],
+          "efeitos": [
+            "ATK +100",
+            "✦ Já incluso do refino +10: ATK +100",
+            "✦ No +11: ATK +21",
+            "✦ No +15 (máximo): ATK +125 no total"
+          ],
+          "atributos": {
+            "atk": 100
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 100",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +75",
+            "★10 Despertar: ATK/MATK +88 (+50%)"
+          ],
+          "efeitos": [
+            "ATK +150",
+            "✦ Já incluso do refino +10: ATK +100",
+            "✦ No +11: ATK +21",
+            "✦ No +15 (máximo): ATK +125 no total"
+          ],
+          "atributos": {
+            "atk": 150
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 75,
+            "bonusDespertar": 88,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1839,
+        "aegis": "Scarlet_Knuckle",
+        "name": "Crimson Knuckles",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 100,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 3,
+        "reqLv": 70,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Combo_Battle_Glove",
+      "nome": "Luva de Combo",
+      "raridade": "rare",
+      "subtipo": "Knuckle",
+      "encaixes": 4,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 60,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "As palavras mágicas gravadas liberam um poder de ataque maior.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "[4]"
+          ],
+          "efeitos": [
+            "Dano de Combo Triplo +15%",
+            "Dano de Combo Quádruplo +15%",
+            "Dano de O Último Dragão +20%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "MO_TRIPLEATTACK": 15,
+              "MO_CHAINCOMBO": 15,
+              "MO_COMBOFINISH": 20
+            }
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "[4]",
+            "✦ Refino +10: ATK/MATK +50"
+          ],
+          "efeitos": [
+            "Dano de Combo Triplo +15%",
+            "Dano de Combo Quádruplo +15%",
+            "Dano de O Último Dragão +20%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "MO_TRIPLEATTACK": 15,
+              "MO_CHAINCOMBO": 15,
+              "MO_COMBOFINISH": 20
+            }
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 50,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 30",
+            "[4]",
+            "✦ Refino +10: ATK/MATK +50",
+            "★10 Despertar: ATK/MATK +40 (+50%)"
+          ],
+          "efeitos": [
+            "Dano de Combo Triplo +22.5%",
+            "Dano de Combo Quádruplo +22.5%",
+            "Dano de O Último Dragão +30%"
+          ],
+          "atributos": {
+            "skillAtk": {
+              "MO_TRIPLEATTACK": 22.5,
+              "MO_CHAINCOMBO": 22.5,
+              "MO_COMBOFINISH": 30
+            }
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 50,
+            "bonusDespertar": 40,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1822,
+        "aegis": "Combo_Battle_Glove",
+        "name": "Combo Battle Glove",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 30,
+        "matk": 0,
+        "def": 0,
+        "slots": 4,
+        "weaponLevel": 3,
+        "reqLv": 60,
+        "loc": "Right_Hand",
+        "weight": 500,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Kaiser_Knuckle",
+      "nome": "Punho do Kaiser",
+      "raridade": "rare",
+      "subtipo": "Knuckle",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 36,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Garra abençoada por Zefir, o Deus do Vento.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110"
+          ],
+          "efeitos": [
+            "Dano vs Morto-vivo +5%",
+            "Dano vs Água +10% · alimenta Elemental",
+            "Dano vs Terra +10% · alimenta Elemental",
+            "Dano vs Fogo +10% · alimenta Elemental",
+            "Dano vs Vento +10% · alimenta Elemental"
+          ],
+          "atributos": {
+            "race": {
+              "UNDEAD": 5
+            },
+            "vsEle": {
+              "WATER": 10,
+              "EARTH": 10,
+              "FIRE": 10,
+              "WIND": 10
+            }
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83"
+          ],
+          "efeitos": [
+            "Dano vs Morto-vivo +5%",
+            "Dano vs Água +10% · alimenta Elemental",
+            "Dano vs Terra +10% · alimenta Elemental",
+            "Dano vs Fogo +10% · alimenta Elemental",
+            "Dano vs Vento +10% · alimenta Elemental"
+          ],
+          "atributos": {
+            "race": {
+              "UNDEAD": 5
+            },
+            "vsEle": {
+              "WATER": 10,
+              "EARTH": 10,
+              "FIRE": 10,
+              "WIND": 10
+            }
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 110",
+            "✦ Refino +10: ATK/MATK +83",
+            "★10 Despertar: ATK/MATK +97 (+50%)"
+          ],
+          "efeitos": [
+            "Dano vs Morto-vivo +7.5%",
+            "Dano vs Água +15% · alimenta Elemental",
+            "Dano vs Terra +15% · alimenta Elemental",
+            "Dano vs Fogo +15% · alimenta Elemental",
+            "Dano vs Vento +15% · alimenta Elemental"
+          ],
+          "atributos": {
+            "race": {
+              "UNDEAD": 7.5
+            },
+            "vsEle": {
+              "WATER": 15,
+              "EARTH": 15,
+              "FIRE": 15,
+              "WIND": 15
+            }
+          },
+          "basico": {
+            "atk": 110,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 83,
+            "bonusDespertar": 97,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1813,
+        "aegis": "Kaiser_Knuckle",
+        "name": "Kaiser Knuckle",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 110,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 4,
+        "reqLv": 36,
+        "loc": "Right_Hand",
+        "weight": 450,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Hora_",
+      "nome": "Soco Inglês",
+      "raridade": "rare",
+      "subtipo": "Knuckle",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 12,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Protetor para o punho usado em lutas corpo-a-corpo. Originalmente trazidos por uma tribo antiga do Extremo Oriente. Lutadores costumam usar estes em campeonatos de luta livre.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 65",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 65,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 65",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +49"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 65,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 49,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 65",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +49",
+            "★10 Despertar: ATK/MATK +57 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 65,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 49,
+            "bonusDespertar": 57,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1806,
+        "aegis": "Hora_",
+        "name": "Studded Knuckles",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 65,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 2,
+        "reqLv": 12,
+        "loc": "Right_Hand",
+        "weight": 450,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Iron_Driver",
+      "nome": "Taco",
+      "raridade": "rare",
+      "subtipo": "Mace",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 78,
+      "tipo": "Weapon · Mace",
+      "descricao": "Porrete usado em competições esportivas. Sua cabeça arredondada de metal pode ser muito eficiente para matar oponentes também. Indestrutível em batalha. Alcance de 2 células.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 155"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 155,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 155",
+            "✦ Refino +10: ATK/MATK +116"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 155,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 116,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "ATK 155",
+            "✦ Refino +10: ATK/MATK +116",
+            "★10 Despertar: ATK/MATK +136 (+50%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 155,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 116,
+            "bonusDespertar": 136,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1529,
+        "aegis": "Iron_Driver",
+        "name": "Iron Driver",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 155,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 3,
+        "reqLv": 78,
+        "loc": "Right_Hand",
+        "weight": 3000,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Waghnakh",
+      "nome": "Waghnak",
+      "raridade": "uncommon",
+      "subtipo": "Knuckle",
+      "encaixes": 3,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 1,
+      "tipo": "Weapon · Knuckle",
+      "descricao": "Garra comum e potente, conhecida como 'Presa do Tigre'.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "[3]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +30"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 30,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "ATK 30",
+            "[3]",
+            "✦ Refino +10: ATK/MATK +30",
+            "★10 Despertar: ATK/MATK +24 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 30,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 30,
+            "bonusDespertar": 24,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 1801,
+        "aegis": "Waghnakh",
+        "name": "Waghnak",
+        "type": "Weapon",
+        "subType": "Knuckle",
+        "atk": 30,
+        "matk": 0,
+        "def": 0,
+        "slots": 3,
+        "weaponLevel": 1,
+        "reqLv": 1,
+        "loc": "Right_Hand",
+        "weight": 400,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Exorcism_Bible",
+      "nome": "Bíblia de Exorcismo",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Acólito (2ª classe ou superior)",
+      "reqLv": 50,
+      "tipo": "Armor",
+      "descricao": "Livro que contém habilidades básicas para Clérigos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 80"
+          ],
+          "efeitos": [
+            "INT +1"
+          ],
+          "atributos": {
+            "int": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 80,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 80",
+            "✦ Refino +10: DEF +60"
+          ],
+          "efeitos": [
+            "INT +1"
+          ],
+          "atributos": {
+            "int": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 80,
+            "bonusRefino": 60,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 80",
+            "✦ Refino +10: DEF +60",
+            "★10 Despertar: DEF +56 (+40%)"
+          ],
+          "efeitos": [
+            "INT +1.4"
+          ],
+          "atributos": {
+            "int": 1.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 80,
+            "bonusRefino": 60,
+            "bonusDespertar": 56,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 2129,
+        "aegis": "Exorcism_Bible",
+        "name": "Exorcism Bible",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 80,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 50,
+        "loc": "Left_Hand",
+        "weight": 600,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

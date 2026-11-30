@@ -1,0 +1,1288 @@
+{
+  "classe": "Linha Ninja",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Viva_Adul_Hat_KO1",
+      "nome": "Elmo da Fé Ninja",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Linha Ninja",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +4",
+            "  Crítico +8",
+            "  Dano crítico +17% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +4",
+            "  SP +15%",
+            "  Recarga -4%",
+            "  Maestria Elemental +17% · alimenta Elemental",
+            "⚔ Taijutsu · No +10: Dano crítico +4% · alimenta Letalidade",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +10: INT +1",
+            "✦ Ninjutsu · No +20: INT +1"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 4,
+              "crit": 8,
+              "critDmg": 17
+            },
+            "ninjutsu": {
+              "int": 4,
+              "maxSpPct": 15,
+              "elemMastery": 17,
+              "cdr": 4
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +4",
+            "  Crítico +8",
+            "  Dano crítico +21% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +5",
+            "  SP +15%",
+            "  Recarga -4%",
+            "  Maestria Elemental +17% · alimenta Elemental",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: INT +1",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +20: INT +1"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 4,
+              "crit": 8,
+              "critDmg": 21
+            },
+            "ninjutsu": {
+              "int": 5,
+              "maxSpPct": 15,
+              "elemMastery": 17,
+              "cdr": 4
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +26 (+80%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +7.2",
+            "  Crítico +14.4",
+            "  Dano crítico +37.8% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +9",
+            "  SP +27%",
+            "  Recarga -7.2%",
+            "  Maestria Elemental +30.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: INT +1",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +20: INT +1"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 7.2,
+              "crit": 14.4,
+              "critDmg": 37.8
+            },
+            "ninjutsu": {
+              "int": 9,
+              "maxSpPct": 27,
+              "elemMastery": 30.6,
+              "cdr": 7.2
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 26,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Ninja"
+      },
+      "jobsOriginais": [
+        "Ninja",
+        "KagerouOboro"
+      ],
+      "dadosItem": {
+        "id": 400235,
+        "aegis": "Viva_Adul_Hat_KO1",
+        "name": "Elmo da Fé Ninja",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Head_Top",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Grace_Ninja_Suit_Cobica",
+      "nome": "Traje Ninja da Graça",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Ninja",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +6",
+            "  Dano crítico +26% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +6",
+            "  MATK +15%",
+            "  Recarga -10%",
+            "  Maestria Elemental +26% · alimenta Elemental",
+            "⚔ Taijutsu · No +5: Crítico +4, Dano crítico +5% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20 (máximo): Crítico +15, Dano crítico +20% · alimenta Letalidade no total",
+            "✦ Ninjutsu · No +5: MATK +5%",
+            "✦ Ninjutsu · No +20 (máximo): MATK +20% no total"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 6,
+              "critDmg": 26
+            },
+            "ninjutsu": {
+              "matkPct": 15,
+              "int": 6,
+              "cdr": 10,
+              "elemMastery": 26
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +6",
+            "  Crítico +8",
+            "  Dano crítico +36% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +6",
+            "  MATK +25%",
+            "  Recarga -10%",
+            "  Maestria Elemental +26% · alimenta Elemental",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Crítico +8, Dano crítico +10% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +10%",
+            "⚔ Taijutsu · No +15: Crítico +3, Dano crítico +5% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Crítico +4, Dano crítico +5% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +5%",
+            "✦ Ninjutsu · No +20: MATK +5%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 6,
+              "critDmg": 36,
+              "crit": 8
+            },
+            "ninjutsu": {
+              "matkPct": 25,
+              "int": 6,
+              "cdr": 10,
+              "elemMastery": 26
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105",
+            "★10 Despertar: DEF +294 (+120%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +13.2",
+            "  Crítico +17.6",
+            "  Dano crítico +79.2% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +13.2",
+            "  MATK +55%",
+            "  Recarga -22%",
+            "  Maestria Elemental +57.2% · alimenta Elemental",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Crítico +8, Dano crítico +10% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +10%",
+            "⚔ Taijutsu · No +15: Crítico +3, Dano crítico +5% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Crítico +4, Dano crítico +5% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +5%",
+            "✦ Ninjutsu · No +20: MATK +5%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 13.2,
+              "critDmg": 79.2,
+              "crit": 17.6
+            },
+            "ninjutsu": {
+              "matkPct": 55,
+              "int": 13.2,
+              "cdr": 22,
+              "elemMastery": 57.2
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 294,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Ninja"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 450116,
+        "aegis": "Grace_Ninja_Suit_Cobica",
+        "name": "Traje Ninja da Graça",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 140,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Armor",
+        "weight": 0,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Imperial_Ninja_Suit",
+      "nome": "Traje Ninja Imperial",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Ninja",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +4",
+            "  Dano crítico +17% · alimenta Letalidade",
+            "  Esquiva +10",
+            "✦ Ninjutsu:",
+            "  INT +4",
+            "  MATK +5%",
+            "  MDEF +6",
+            "  Maestria Elemental +17% · alimenta Elemental",
+            "⚔ Taijutsu · No +10: Dano crítico +4% · alimenta Letalidade",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +10: MATK +1%",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +1%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 4,
+              "flee": 10,
+              "critDmg": 17
+            },
+            "ninjutsu": {
+              "int": 4,
+              "mdef": 6,
+              "matkPct": 5,
+              "elemMastery": 17
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +4",
+            "  Dano crítico +21% · alimenta Letalidade",
+            "  Esquiva +10",
+            "✦ Ninjutsu:",
+            "  INT +4",
+            "  MATK +6%",
+            "  MDEF +6",
+            "  Maestria Elemental +17% · alimenta Elemental",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +1%",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +1%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 4,
+              "flee": 10,
+              "critDmg": 21
+            },
+            "ninjutsu": {
+              "int": 4,
+              "mdef": 6,
+              "matkPct": 6,
+              "elemMastery": 17
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75",
+            "★10 Despertar: DEF +140 (+80%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  AGI +7.2",
+            "  Dano crítico +37.8% · alimenta Letalidade",
+            "  Esquiva +18",
+            "✦ Ninjutsu:",
+            "  INT +7.2",
+            "  MATK +10.8%",
+            "  MDEF +10.8",
+            "  Maestria Elemental +30.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +1%",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +1%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "agi": 7.2,
+              "flee": 18,
+              "critDmg": 37.8
+            },
+            "ninjutsu": {
+              "int": 7.2,
+              "mdef": 10.8,
+              "matkPct": 10.8,
+              "elemMastery": 30.6
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 140,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Ninja"
+      },
+      "jobsOriginais": [
+        "Ninja",
+        "KagerouOboro"
+      ],
+      "dadosItem": {
+        "id": 450082,
+        "aegis": "Imperial_Ninja_Suit",
+        "name": "Traje Ninja Imperial",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 100,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Golden_Scarf",
+      "nome": "Cachecol Dourado",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Linha Ninja",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  MDEF +6",
+            "  Dano crítico +17% · alimenta Letalidade",
+            "  Esquiva +15",
+            "✦ Ninjutsu:",
+            "  MATK +9%",
+            "  MDEF +6",
+            "  SP +15%",
+            "⚔ Taijutsu · No +10: Dano crítico +4% · alimenta Letalidade",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +10: MATK +2%",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +2%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "mdef": 6,
+              "flee": 15,
+              "critDmg": 17
+            },
+            "ninjutsu": {
+              "mdef": 6,
+              "maxSpPct": 15,
+              "matkPct": 9
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  MDEF +6",
+            "  Dano crítico +21% · alimenta Letalidade",
+            "  Esquiva +15",
+            "✦ Ninjutsu:",
+            "  MATK +11%",
+            "  MDEF +6",
+            "  SP +15%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +2%",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +2%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "mdef": 6,
+              "flee": 15,
+              "critDmg": 21
+            },
+            "ninjutsu": {
+              "mdef": 6,
+              "maxSpPct": 15,
+              "matkPct": 11
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  MDEF +10.8",
+            "  Dano crítico +37.8% · alimenta Letalidade",
+            "  Esquiva +27",
+            "✦ Ninjutsu:",
+            "  MATK +19.8%",
+            "  MDEF +10.8",
+            "  SP +27%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +2%",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +1%",
+            "✦ Ninjutsu · No +20: MATK +2%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "mdef": 10.8,
+              "flee": 27,
+              "critDmg": 37.8
+            },
+            "ninjutsu": {
+              "mdef": 10.8,
+              "maxSpPct": 27,
+              "matkPct": 19.8
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Ninja"
+      },
+      "jobsOriginais": [
+        "KagerouOboro",
+        "Ninja"
+      ],
+      "dadosItem": {
+        "id": 20821,
+        "aegis": "Golden_Scarf",
+        "name": "Cachecol Dourado",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Garment",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Ball_Of_Huuma_Cobica",
+      "nome": "Joia de Fuuma",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Ninja",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  ATK +12%",
+            "  Crítico +15",
+            "  Dano crítico +26% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +6",
+            "  MATK +28%",
+            "  Recarga -16%",
+            "⚔ Taijutsu · No +5: ATK +3%",
+            "⚔ Taijutsu · No +20 (máximo): ATK +12% no total",
+            "✦ Ninjutsu · No +5: MATK +4%",
+            "✦ Ninjutsu · No +20 (máximo): MATK +15% no total"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "atkPct": 12,
+              "crit": 15,
+              "critDmg": 26
+            },
+            "ninjutsu": {
+              "matkPct": 28,
+              "int": 6,
+              "cdr": 16
+            }
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  ATK +18%",
+            "  Crítico +15",
+            "  Dano crítico +26% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +6",
+            "  MATK +36%",
+            "  Recarga -16%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: ATK +6%",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +8%",
+            "⚔ Taijutsu · No +15: ATK +3%",
+            "⚔ Taijutsu · No +20: ATK +3%",
+            "✦ Ninjutsu · No +15: MATK +3%",
+            "✦ Ninjutsu · No +20: MATK +4%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "atkPct": 18,
+              "crit": 15,
+              "critDmg": 26
+            },
+            "ninjutsu": {
+              "matkPct": 36,
+              "int": 6,
+              "cdr": 16
+            }
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +24 (+120%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  ATK +39.6%",
+            "  Crítico +33",
+            "  Dano crítico +57.2% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +13.2",
+            "  MATK +79.2%",
+            "  Recarga -35.2%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: ATK +6%",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +8%",
+            "⚔ Taijutsu · No +15: ATK +3%",
+            "⚔ Taijutsu · No +20: ATK +3%",
+            "✦ Ninjutsu · No +15: MATK +3%",
+            "✦ Ninjutsu · No +20: MATK +4%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "atkPct": 39.6,
+              "crit": 33,
+              "critDmg": 57.2
+            },
+            "ninjutsu": {
+              "matkPct": 79.2,
+              "int": 13.2,
+              "cdr": 35.2
+            }
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Ninja"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 28301,
+        "aegis": "Ball_Of_Huuma_Cobica",
+        "name": "Joia de Fuuma",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 600,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Secret_Scroll_Of_Ninja",
+      "nome": "Tratado Secreto Shinobi",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Ninja",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Crítico +15",
+            "  Dano crítico +17% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +4",
+            "  ATK +8%",
+            "  MATK +19%",
+            "  Recarga -4%",
+            "⚔ Taijutsu · No +10: Dano crítico +4% · alimenta Letalidade",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +10: MATK +5%",
+            "✦ Ninjutsu · No +15: MATK +2%",
+            "✦ Ninjutsu · No +20: MATK +3%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "crit": 15,
+              "critDmg": 17
+            },
+            "ninjutsu": {
+              "matkPct": 19,
+              "int": 4,
+              "atkPct": 8,
+              "cdr": 4
+            }
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Crítico +15",
+            "  Dano crítico +21% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +4",
+            "  ATK +8%",
+            "  MATK +24%",
+            "  Recarga -4%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +5%",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +2%",
+            "✦ Ninjutsu · No +20: MATK +3%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "crit": 15,
+              "critDmg": 21
+            },
+            "ninjutsu": {
+              "matkPct": 24,
+              "int": 4,
+              "atkPct": 8,
+              "cdr": 4
+            }
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +16 (+80%)"
+          ],
+          "efeitos": [
+            "Item 2 em 1 — vale só o lado do ramo do seu Ninja:",
+            "⚔ Taijutsu:",
+            "  Crítico +27",
+            "  Dano crítico +37.8% · alimenta Letalidade",
+            "✦ Ninjutsu:",
+            "  INT +7.2",
+            "  ATK +14.4%",
+            "  MATK +43.2%",
+            "  Recarga -7.2%",
+            "✦ Já incluso do refino +10 · ⚔ Taijutsu: Dano crítico +4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10 · ✦ Ninjutsu: MATK +5%",
+            "⚔ Taijutsu · No +15: Dano crítico +2% · alimenta Letalidade",
+            "⚔ Taijutsu · No +20: Dano crítico +3% · alimenta Letalidade",
+            "✦ Ninjutsu · No +15: MATK +2%",
+            "✦ Ninjutsu · No +20: MATK +3%"
+          ],
+          "atributos": {
+            "taijutsu": {
+              "crit": 27,
+              "critDmg": 37.8
+            },
+            "ninjutsu": {
+              "matkPct": 43.2,
+              "int": 7.2,
+              "atkPct": 14.4,
+              "cdr": 7.2
+            }
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Ninja"
+      },
+      "jobsOriginais": [
+        "KagerouOboro"
+      ],
+      "dadosItem": {
+        "id": 28435,
+        "aegis": "Secret_Scroll_Of_Ninja",
+        "name": "Tratado Secreto Shinobi",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

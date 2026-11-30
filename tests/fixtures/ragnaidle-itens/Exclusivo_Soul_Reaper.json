@@ -1,0 +1,1427 @@
+{
+  "classe": "★ Exclusivo: Soul Reaper",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Ep172_1h_Wand_Cobica",
+      "nome": "Varinha da Avareza",
+      "raridade": "mythic",
+      "subtipo": "Staff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Soul Reaper",
+      "reqLv": 150,
+      "tipo": "Weapon · Staff",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "MATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "MATK +45%",
+            "Recarga -12%",
+            "Maestria Elemental +36% · alimenta Elemental",
+            "Dano vs Sagrado +50% · alimenta Elemental",
+            "Dano vs Sombrio +50% · alimenta Elemental",
+            "Dano vs Fantasma +50% · alimenta Elemental",
+            "Dano vs Morto-vivo +50% · alimenta Elemental",
+            "Dano de Espa +30%",
+            "✦ No +5: Maestria Elemental +10% · alimenta Elemental, Dano vs Sagrado +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano vs Fantasma +10% · alimenta Elemental, Dano vs Morto-vivo +10% · alimenta Elemental, Dano de Espa +20%",
+            "✦ No +20 (máximo): Maestria Elemental +40% · alimenta Elemental, Dano vs Sagrado +40% · alimenta Elemental, Dano vs Sombrio +40% · alimenta Elemental, Dano vs Fantasma +40% · alimenta Elemental, Dano vs Morto-vivo +40% · alimenta Elemental, Dano de Espa +160% no total"
+          ],
+          "atributos": {
+            "vsEle": {
+              "HOLY": 50,
+              "SHADOW": 50,
+              "GHOST": 50,
+              "UNDEAD": 50
+            },
+            "matkPct": 45,
+            "cdr": 12,
+            "skillAtk": {
+              "SP_SPA": 30
+            },
+            "elemMastery": 36
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.085,
+          "base": [
+            "ATK 130",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +323",
+            "Piso da arma mítica (+10): ATK/MATK +64 (+8%)"
+          ],
+          "efeitos": [
+            "MATK +48.8%",
+            "Recarga -13%",
+            "Maestria Elemental +60.8% · alimenta Elemental",
+            "Dano vs Sagrado +76% · alimenta Elemental",
+            "Dano vs Sombrio +76% · alimenta Elemental",
+            "Dano vs Fantasma +76% · alimenta Elemental",
+            "Dano vs Morto-vivo +76% · alimenta Elemental",
+            "Dano de Espa +76%",
+            "✦ Já incluso do refino +10: Maestria Elemental +20% · alimenta Elemental, Dano vs Sagrado +20% · alimenta Elemental, Dano vs Sombrio +20% · alimenta Elemental, Dano vs Fantasma +20% · alimenta Elemental, Dano vs Morto-vivo +20% · alimenta Elemental, Dano de Espa +40%",
+            "✦ No +15: Maestria Elemental +10% · alimenta Elemental, Dano vs Sagrado +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano vs Fantasma +10% · alimenta Elemental, Dano vs Morto-vivo +10% · alimenta Elemental, Dano de Espa +40%",
+            "✦ No +20: Maestria Elemental +10% · alimenta Elemental, Dano vs Sagrado +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano vs Fantasma +10% · alimenta Elemental, Dano vs Morto-vivo +10% · alimenta Elemental, Dano de Espa +80%"
+          ],
+          "atributos": {
+            "vsEle": {
+              "HOLY": 76,
+              "SHADOW": 76,
+              "GHOST": 76,
+              "UNDEAD": 76
+            },
+            "matkPct": 48.8,
+            "cdr": 13,
+            "skillAtk": {
+              "SP_SPA": 76
+            },
+            "elemMastery": 60.8
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 323,
+            "bonusDespertar": 64,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 130",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +323",
+            "★10 Despertar + piso do refino: ATK/MATK +1355 (+180%)"
+          ],
+          "efeitos": [
+            "MATK +126%",
+            "Recarga -33.6%",
+            "Maestria Elemental +156.8% · alimenta Elemental",
+            "Dano vs Sagrado +196% · alimenta Elemental",
+            "Dano vs Sombrio +196% · alimenta Elemental",
+            "Dano vs Fantasma +196% · alimenta Elemental",
+            "Dano vs Morto-vivo +196% · alimenta Elemental",
+            "Dano de Espa +196%",
+            "✦ Já incluso do refino +10: Maestria Elemental +20% · alimenta Elemental, Dano vs Sagrado +20% · alimenta Elemental, Dano vs Sombrio +20% · alimenta Elemental, Dano vs Fantasma +20% · alimenta Elemental, Dano vs Morto-vivo +20% · alimenta Elemental, Dano de Espa +40%",
+            "✦ No +15: Maestria Elemental +10% · alimenta Elemental, Dano vs Sagrado +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano vs Fantasma +10% · alimenta Elemental, Dano vs Morto-vivo +10% · alimenta Elemental, Dano de Espa +40%",
+            "✦ No +20: Maestria Elemental +10% · alimenta Elemental, Dano vs Sagrado +10% · alimenta Elemental, Dano vs Sombrio +10% · alimenta Elemental, Dano vs Fantasma +10% · alimenta Elemental, Dano vs Morto-vivo +10% · alimenta Elemental, Dano de Espa +80%"
+          ],
+          "atributos": {
+            "vsEle": {
+              "HOLY": 196,
+              "SHADOW": 196,
+              "GHOST": 196,
+              "UNDEAD": 196
+            },
+            "matkPct": 126,
+            "cdr": 33.6,
+            "skillAtk": {
+              "SP_SPA": 196
+            },
+            "elemMastery": 156.8
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 323,
+            "bonusDespertar": 1355,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Soul Reaper",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 550008,
+        "aegis": "Ep172_1h_Wand_Cobica",
+        "name": "Varinha da Avareza",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 130,
+        "matk": 300,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Soul_Harvest_Cobica",
+      "nome": "Colheita de Almas",
+      "raridade": "legendary",
+      "subtipo": "Staff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Soul Reaper",
+      "reqLv": 130,
+      "tipo": "Weapon · Staff",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 240",
+            "[2]"
+          ],
+          "efeitos": [
+            "MATK +23%",
+            "Potência de buffs +12% · alimenta Regência",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "Dano vs Sagrado +15% · alimenta Elemental",
+            "Dano vs Sombrio +15% · alimenta Elemental",
+            "Dano vs Fantasma +15% · alimenta Elemental",
+            "Dano vs Morto-vivo +15% · alimenta Elemental",
+            "Dano de Eswhoo +20%",
+            "✦ No +5: MATK +4%, Dano de Eswhoo +15%",
+            "✦ No +20 (máximo): MATK +15%, Dano de Eswhoo +60% no total"
+          ],
+          "atributos": {
+            "vsEle": {
+              "HOLY": 15,
+              "SHADOW": 15,
+              "GHOST": 15,
+              "UNDEAD": 15
+            },
+            "matkPct": 23,
+            "skillAtk": {
+              "SP_SWHOO": 20
+            },
+            "elemMastery": 17,
+            "buffPotency": 12
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +255"
+          ],
+          "efeitos": [
+            "MATK +31%",
+            "Potência de buffs +12% · alimenta Regência",
+            "Maestria Elemental +17% · alimenta Elemental",
+            "Dano vs Sagrado +15% · alimenta Elemental",
+            "Dano vs Sombrio +15% · alimenta Elemental",
+            "Dano vs Fantasma +15% · alimenta Elemental",
+            "Dano vs Morto-vivo +15% · alimenta Elemental",
+            "Dano de Eswhoo +50%",
+            "✦ Já incluso do refino +10: MATK +8%, Dano de Eswhoo +30%",
+            "✦ No +15: MATK +3%, Dano de Eswhoo +15%",
+            "✦ No +20: MATK +4%, Dano de Eswhoo +15%"
+          ],
+          "atributos": {
+            "vsEle": {
+              "HOLY": 15,
+              "SHADOW": 15,
+              "GHOST": 15,
+              "UNDEAD": 15
+            },
+            "matkPct": 31,
+            "skillAtk": {
+              "SP_SWHOO": 50
+            },
+            "elemMastery": 17,
+            "buffPotency": 12
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 255,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 100",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +255",
+            "★10 Despertar: ATK/MATK +714 (+120%)"
+          ],
+          "efeitos": [
+            "MATK +68.2%",
+            "Potência de buffs +26.4% · alimenta Regência",
+            "Maestria Elemental +37.4% · alimenta Elemental",
+            "Dano vs Sagrado +33% · alimenta Elemental",
+            "Dano vs Sombrio +33% · alimenta Elemental",
+            "Dano vs Fantasma +33% · alimenta Elemental",
+            "Dano vs Morto-vivo +33% · alimenta Elemental",
+            "Dano de Eswhoo +110%",
+            "✦ Já incluso do refino +10: MATK +8%, Dano de Eswhoo +30%",
+            "✦ No +15: MATK +3%, Dano de Eswhoo +15%",
+            "✦ No +20: MATK +4%, Dano de Eswhoo +15%"
+          ],
+          "atributos": {
+            "vsEle": {
+              "HOLY": 33,
+              "SHADOW": 33,
+              "GHOST": 33,
+              "UNDEAD": 33
+            },
+            "matkPct": 68.2,
+            "skillAtk": {
+              "SP_SWHOO": 110
+            },
+            "elemMastery": 37.4,
+            "buffPotency": 26.4
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 255,
+            "bonusDespertar": 714,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Soul Reaper",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 550093,
+        "aegis": "Soul_Harvest_Cobica",
+        "name": "Colheita de Almas",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 100,
+        "matk": 240,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 900,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Soul_Liberator_Cobica",
+      "nome": "Libertador de Almas",
+      "raridade": "legendary",
+      "subtipo": "Staff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Soul Reaper",
+      "reqLv": 130,
+      "tipo": "Weapon · Staff",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 70",
+            "MATK 240",
+            "[2]"
+          ],
+          "efeitos": [
+            "MATK +12%",
+            "Recarga -10%",
+            "Potência de buffs +12% · alimenta Regência",
+            "Maestria Elemental +32% · alimenta Elemental",
+            "Dano vs Sagrado +10% · alimenta Elemental",
+            "Dano vs Sombrio +10% · alimenta Elemental",
+            "Dano vs Fantasma +10% · alimenta Elemental",
+            "Dano vs Morto-vivo +10% · alimenta Elemental",
+            "Dano de Necroexplosão +20%",
+            "✦ No +5: MATK +3%, Dano de Necroexplosão +15%",
+            "✦ No +20 (máximo): MATK +12%, Dano de Necroexplosão +60% no total"
+          ],
+          "atributos": {
+            "matkPct": 12,
+            "cdr": 10,
+            "skillAtk": {
+              "SP_CURSEEXPLOSION": 20
+            },
+            "elemMastery": 32,
+            "buffPotency": 12,
+            "vsEle": {
+              "HOLY": 10,
+              "SHADOW": 10,
+              "GHOST": 10,
+              "UNDEAD": 10
+            }
+          },
+          "basico": {
+            "atk": 70,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 70",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +233"
+          ],
+          "efeitos": [
+            "MATK +18%",
+            "Recarga -10%",
+            "Potência de buffs +12% · alimenta Regência",
+            "Maestria Elemental +32% · alimenta Elemental",
+            "Dano vs Sagrado +10% · alimenta Elemental",
+            "Dano vs Sombrio +10% · alimenta Elemental",
+            "Dano vs Fantasma +10% · alimenta Elemental",
+            "Dano vs Morto-vivo +10% · alimenta Elemental",
+            "Dano de Necroexplosão +50%",
+            "✦ Já incluso do refino +10: MATK +6%, Dano de Necroexplosão +30%",
+            "✦ No +15: MATK +3%, Dano de Necroexplosão +15%",
+            "✦ No +20: MATK +3%, Dano de Necroexplosão +15%"
+          ],
+          "atributos": {
+            "matkPct": 18,
+            "cdr": 10,
+            "skillAtk": {
+              "SP_CURSEEXPLOSION": 50
+            },
+            "elemMastery": 32,
+            "buffPotency": 12,
+            "vsEle": {
+              "HOLY": 10,
+              "SHADOW": 10,
+              "GHOST": 10,
+              "UNDEAD": 10
+            }
+          },
+          "basico": {
+            "atk": 70,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 233,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 70",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +233",
+            "★10 Despertar: ATK/MATK +652 (+120%)"
+          ],
+          "efeitos": [
+            "MATK +39.6%",
+            "Recarga -22%",
+            "Potência de buffs +26.4% · alimenta Regência",
+            "Maestria Elemental +70.4% · alimenta Elemental",
+            "Dano vs Sagrado +22% · alimenta Elemental",
+            "Dano vs Sombrio +22% · alimenta Elemental",
+            "Dano vs Fantasma +22% · alimenta Elemental",
+            "Dano vs Morto-vivo +22% · alimenta Elemental",
+            "Dano de Necroexplosão +110%",
+            "✦ Já incluso do refino +10: MATK +6%, Dano de Necroexplosão +30%",
+            "✦ No +15: MATK +3%, Dano de Necroexplosão +15%",
+            "✦ No +20: MATK +3%, Dano de Necroexplosão +15%"
+          ],
+          "atributos": {
+            "matkPct": 39.6,
+            "cdr": 22,
+            "skillAtk": {
+              "SP_CURSEEXPLOSION": 110
+            },
+            "elemMastery": 70.4,
+            "buffPotency": 26.4,
+            "vsEle": {
+              "HOLY": 22,
+              "SHADOW": 22,
+              "GHOST": 22,
+              "UNDEAD": 22
+            }
+          },
+          "basico": {
+            "atk": 70,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 233,
+            "bonusDespertar": 652,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Soul Reaper",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 550094,
+        "aegis": "Soul_Liberator_Cobica",
+        "name": "Libertador de Almas",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 70,
+        "matk": 240,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 1100,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "SpiritStick_Furious",
+      "nome": "Bastão do Espírito Furioso",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Soul Reaper",
+      "reqLv": 100,
+      "tipo": "Weapon · Staff",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "MATK +5%",
+            "Ignora 20% de DEF e MDEF",
+            "Potência de buffs +15% · alimenta Regência",
+            "Maestria Elemental +22% · alimenta Elemental",
+            "✦ No +10: MATK +1%",
+            "✦ No +15: MATK +1%",
+            "✦ No +20: MATK +1%"
+          ],
+          "atributos": {
+            "defPierce": 20,
+            "elemMastery": 22,
+            "matkPct": 5,
+            "buffPotency": 15
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +188"
+          ],
+          "efeitos": [
+            "MATK +6%",
+            "Ignora 20% de DEF e MDEF",
+            "Potência de buffs +15% · alimenta Regência",
+            "Maestria Elemental +22% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +1%",
+            "✦ No +15: MATK +1%",
+            "✦ No +20: MATK +1%"
+          ],
+          "atributos": {
+            "defPierce": 20,
+            "elemMastery": 22,
+            "matkPct": 6,
+            "buffPotency": 15
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 188,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 100",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +188",
+            "★10 Despertar: ATK/MATK +350 (+80%)"
+          ],
+          "efeitos": [
+            "MATK +10.8%",
+            "Ignora 36% de DEF e MDEF",
+            "Potência de buffs +27% · alimenta Regência",
+            "Maestria Elemental +39.6% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +1%",
+            "✦ No +15: MATK +1%",
+            "✦ No +20: MATK +1%"
+          ],
+          "atributos": {
+            "defPierce": 36,
+            "elemMastery": 39.6,
+            "matkPct": 10.8,
+            "buffPotency": 27
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 188,
+            "bonusDespertar": 350,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Soul Reaper",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "SoulLinker"
+      ],
+      "dadosItem": {
+        "id": 550146,
+        "aegis": "SpiritStick_Furious",
+        "name": "Bastão do Espírito Furioso",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 100,
+        "matk": 150,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1100,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Soul_Furious",
+      "nome": "Cajado da Alma Furiosa",
+      "raridade": "epic",
+      "subtipo": "Staff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Soul Reaper",
+      "reqLv": 100,
+      "tipo": "Weapon · Staff",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "MATK +15%",
+            "Potência de buffs +15% · alimenta Regência",
+            "Maestria Elemental +22% · alimenta Elemental",
+            "Dano vs Sagrado +10% · alimenta Elemental",
+            "Dano vs Sombrio +10% · alimenta Elemental",
+            "Dano vs Fantasma +10% · alimenta Elemental",
+            "Dano vs Morto-vivo +10% · alimenta Elemental",
+            "✦ No +10: MATK +4%",
+            "✦ No +15: MATK +2%",
+            "✦ No +20: MATK +2%"
+          ],
+          "atributos": {
+            "matkPct": 15,
+            "elemMastery": 22,
+            "buffPotency": 15,
+            "vsEle": {
+              "HOLY": 10,
+              "SHADOW": 10,
+              "GHOST": 10,
+              "UNDEAD": 10
+            }
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +188"
+          ],
+          "efeitos": [
+            "MATK +19%",
+            "Potência de buffs +15% · alimenta Regência",
+            "Maestria Elemental +22% · alimenta Elemental",
+            "Dano vs Sagrado +10% · alimenta Elemental",
+            "Dano vs Sombrio +10% · alimenta Elemental",
+            "Dano vs Fantasma +10% · alimenta Elemental",
+            "Dano vs Morto-vivo +10% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +4%",
+            "✦ No +15: MATK +2%",
+            "✦ No +20: MATK +2%"
+          ],
+          "atributos": {
+            "matkPct": 19,
+            "elemMastery": 22,
+            "buffPotency": 15,
+            "vsEle": {
+              "HOLY": 10,
+              "SHADOW": 10,
+              "GHOST": 10,
+              "UNDEAD": 10
+            }
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 188,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 100",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +188",
+            "★10 Despertar: ATK/MATK +350 (+80%)"
+          ],
+          "efeitos": [
+            "MATK +34.2%",
+            "Potência de buffs +27% · alimenta Regência",
+            "Maestria Elemental +39.6% · alimenta Elemental",
+            "Dano vs Sagrado +18% · alimenta Elemental",
+            "Dano vs Sombrio +18% · alimenta Elemental",
+            "Dano vs Fantasma +18% · alimenta Elemental",
+            "Dano vs Morto-vivo +18% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +4%",
+            "✦ No +15: MATK +2%",
+            "✦ No +20: MATK +2%"
+          ],
+          "atributos": {
+            "matkPct": 34.2,
+            "elemMastery": 39.6,
+            "buffPotency": 27,
+            "vsEle": {
+              "HOLY": 18,
+              "SHADOW": 18,
+              "GHOST": 18,
+              "UNDEAD": 18
+            }
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 188,
+            "bonusDespertar": 350,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Soul Reaper",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "SoulLinker"
+      ],
+      "dadosItem": {
+        "id": 550145,
+        "aegis": "Soul_Furious",
+        "name": "Cajado da Alma Furiosa",
+        "type": "Weapon",
+        "subType": "Staff",
+        "atk": 100,
+        "matk": 150,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1100,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Hero_Token_SOA_Cobica",
+      "nome": "Anel da Expansão da Alma",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "★ Exclusivo: Soul Reaper",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +45",
+            "MATK +65%",
+            "Recarga -20%",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Potência de buffs +10% · alimenta Regência",
+            "Maestria Elemental +28% · alimenta Elemental",
+            "✦ No +5: MATK +8%, Maestria Elemental +4% · alimenta Elemental",
+            "✦ No +20 (máximo): MATK +30%, Maestria Elemental +15% · alimenta Elemental no total",
+            "★ Conjura Ceifar Alma automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "cdr": 20,
+            "int": 45,
+            "matkPct": 65,
+            "mdefPierce": 10,
+            "elemMastery": 28,
+            "buffPotency": 10
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "INT +45",
+            "MATK +81%",
+            "Recarga -20%",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Potência de buffs +10% · alimenta Regência",
+            "Maestria Elemental +36% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +16%, Maestria Elemental +8% · alimenta Elemental",
+            "✦ No +15: MATK +8%, Maestria Elemental +3% · alimenta Elemental",
+            "✦ No +20: MATK +6%, Maestria Elemental +4% · alimenta Elemental",
+            "★ Conjura Ceifar Alma automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "cdr": 20,
+            "int": 45,
+            "matkPct": 81,
+            "mdefPierce": 10,
+            "elemMastery": 36,
+            "buffPotency": 10
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +36 (+180%)"
+          ],
+          "efeitos": [
+            "INT +126",
+            "MATK +226.8%",
+            "Recarga -56%",
+            "Ignora 28% de MDEF (golpe mágico)",
+            "Potência de buffs +28% · alimenta Regência",
+            "Maestria Elemental +100.8% · alimenta Elemental",
+            "✦ Já incluso do refino +10: MATK +16%, Maestria Elemental +8% · alimenta Elemental",
+            "✦ No +15: MATK +8%, Maestria Elemental +3% · alimenta Elemental",
+            "✦ No +20: MATK +6%, Maestria Elemental +4% · alimenta Elemental",
+            "★ Conjura Ceifar Alma automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "cdr": 56,
+            "int": 126,
+            "matkPct": 226.8,
+            "mdefPierce": 28,
+            "elemMastery": 100.8,
+            "buffPotency": 28
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Soul Reaper",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 490186,
+        "aegis": "Hero_Token_SOA_Cobica",
+        "name": "Anel da Expansão da Alma",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

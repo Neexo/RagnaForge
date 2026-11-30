@@ -1,0 +1,611 @@
+# RagnaForge: visão geral do estado atual
+
+Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
+
+**Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo, ícone e fundo, e referências visuais; não é servida pelo app) e `docs/` (este documento e as capturas do README).
+Última atualização: 30/11/2026, depois da etapa "Revisão final de precisão, validação e desempenho" (§0).
+
+Legenda: **✅ completo** · **◐ parcial** (funciona, com lacunas descritas) · **✗ não implementado**.
+Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23 dizem o que foi e o que não foi.
+
+---
+
+## 0. Revisão final de precisão, validação e desempenho (resumo desta etapa)
+
+| Tema | Antes | Agora | Como foi validado |
+|---|---|---|---|
+| Party contra o oficial | 5/9 heróis exatos; Arch Bishop +0,17% e Warlock +1,31% aceitos por tolerância | **15/15 heróis exatos em 6 composições, sem tolerância** | modo GRUPO do simulador oficial (navegador) |
+| Builds individuais contra o oficial | 14 builds | **14 + 24 builds × 3 alvos = 86 comparações idênticas** em todos os campos exibidos | captura automatizada no simulador oficial |
+| Teto de penetração | dado errado (30, sem efeito) | **0,7 (70%), confirmado no código oficial** | §0.1 |
+| Atributos desperdiçados | só crítico | **recarga, redução de dano, crítico e penetração por Core**, com contribuição de cada fonte | valores brutos do motor (§0.3) |
+| Autoconjurações | 76/102 nomes; DPS separado por aproximação | **101/102 nomes; separação exata** | §0.4 |
+| Aprimoramentos (Edge) | até 301 ms de travamento por recálculo | **maior tarefa 73 ms** | Long Tasks medidas no Edge (§0.5) |
+| Testes de navegador | roteiros manuais | **`npm run test:e2e`** (inicia o app, navegador de teste, evidências) + workflow de CI | 6/6 roteiros no Edge |
+
+### 0.1 Causa das divergências de party (corrigida)
+- **Isolamento no oficial.** Pares de heróis no modo GRUPO: Warlock + Sorcerer bate exato, Warlock + Arch Bishop diverge, e o Arch Bishop diverge até só com os próprios buffs. A diferença vinha dos buffs **do Arch Bishop**.
+- **Isolamento no motor.** Variando cada buff: sem o **Expiatio** (penetração de DEF), o Warlock bate **exatamente** com o oficial; no Arch Bishop, o Expiatio só rende em parte.
+- **Hipóteses descartadas:**
+  - nível do Striking (não reproduz em nenhum nível inteiro);
+  - potência geral (o fator necessário difere por alvo);
+  - `janelaFx/yr` (é da conta do jogador, não do simulador);
+  - versão do bundle (o site serve o mesmo `gamedata-31piAdbb.js`);
+  - diferenças em `D0`, `Ve`, `n9s.apply` e na rotação (código idêntico ao porte).
+- **Causa real (bug de extração):** no código oficial, o teto de penetração de **combate** é `Fe = 0.7` (70%), aplicado à penetração total de cada Core (`Math.min(Fe + gemas, …)`, físico e mágico). O extrator usava a mesma chave `pierceCap` para dois valores diferentes: `Sa = 30` (teto de penetração **por item**, em %) e `Fe`. Por isso o 30 ia para `game.json → scalars.pierceCap`, e na prática não havia teto.
+- **Correção:**
+  - o limite por item ganhou chave própria (`itemPierceCap`) em `scripts/extract-gamedata.mjs`;
+  - os dados foram reextraídos do bundle em cache;
+  - comparando todos os arquivos, **só `scalars.pierceCap` mudou (30 → 0,7)**;
+  - **nenhuma fórmula foi alterada** e não há ajuste por classe.
+- **Por que passou antes:** nenhuma das 14 builds individuais (nem das 24 novas) passa de 70% de penetração. O teto só é atingido com Expiatio de potência alta vindo de outro herói.
+- **`party_size`:**
+  - O simulador oficial (Builder, modo grupo) calcula `combat(herói, alvo, [m6l(grupo) + comidas])` **sem** `party_size`. A conferência dá 15/15 exatos.
+  - No jogo, `party_size` existe na simulação de masmorra (`U5`, `party_size: e.length`), que afeta "dano contra chefe por membro" e as Core de cura aliada.
+  - O RagnaForge segue o simulador de builds, a referência que dá para validar. A mecânica de masmorra fica fora, documentada.
+- **Efeito na qualidade:**
+  - **Contra a etapa anterior:** o DPS de builds de dano caiu de 30% a 47% (Ranger, Guillotine Cross, Rune Knight). É correção de cálculo: elas passavam de 70% de penetração, e esse excedente não existe no jogo.
+  - **Mesmo motor corrigido:** o gerador atual contra o algoritmo antigo dá **13 configurações melhores, 5 iguais, 0 piores**.
+
+### 0.2 Novas referências do simulador oficial
+- **Script:** `scripts/official-capture.mjs` (`npm run capture:official`) roda uma instância de teste do Playwright, com 2 s entre builds.
+- **O que lê:**
+  - ficha, intervalo, DPS, dano por golpe, crítico e multiplicador;
+  - os 9 valores de "No combate";
+  - o arquétipo ativo e o multiplicador de **cada** arquétipo;
+  - o nível efetivo de cada buff (potência).
+- **Alvo:** pode ser escolhido pelo seletor do oficial.
+- **Fixtures:**
+  - `official-candidates.json`: 24 builds geradas: as 16 classes de 3ª e 8 de fases anteriores; refino +0/+5/+7/+10/+12/+15/+20; despertar ★0/★1/★3/★6/★9/★10; cartas sem/épicas/lendárias/míticas; com e sem míticos; armas de uma e duas mãos, escudos, vários encaixes.
+  - `official-builds-extra.json` (alvo padrão, Poring), `-ifrit.json` (chefe Nv 175) e `-comum.json` (Rigid Sky Deleter).
+  - Cada fixture guarda data, bundle e id dos dados.
+- **Resultado: 72/72 idênticos** (`tests/official-extra.test.ts`), mais as 14 antigas.
+- **Achado de método:** o oficial ignora a extensão `alvo` do link e usa o alvo escolhido na tela. Comparar com alvos diferentes era a causa das diferenças da primeira tentativa.
+
+### 0.3 Valores brutos e tetos confirmados
+- **Tetos lidos no código oficial e conferidos nos dados:**
+
+  | Atributo | Teto | Origem |
+  |---|---|---|
+  | Recarga | 60% | `CDR_MAX` |
+  | Redução de dano | 60% | `DMG_RED_MAX` |
+  | Penetração (por Core, físico e mágico) | 70% | `Fe` |
+  | Crítico | 95% | `j5` |
+
+  As gemas do jogo podem aumentar os tetos (`teto_gema`), mas não existem no simulador.
+- **`CombatSheet.raw`** (`calculator.ts`): bruto e teto de recarga, redução de dano e crítico, e penetração bruta por Core. Recarga e redução de dano também são limitadas **dentro** da aplicação dos buffs (`cdr_pct`, `dmg_red`); o excedente cortado ali é somado ao bruto (`cdr_lost`, `dmg_red_lost`). **O combate continua usando os efetivos** e todas as referências oficiais seguem idênticas.
+- **Analisar Build** (`capWaste` em `diagnose.ts`):
+  - **Por atributo acima do teto:** bruto, teto, usado, excesso, e cada fonte (peça, carta, Support, passiva) com a contribuição medida tirando só ela.
+  - **Classificação de cada fonte:** "totalmente desperdiçado" (sem ela ainda fica no teto) ou parcialmente.
+  - **Nunca sugere tirar a peça por isso:** a troca só aparece se a simulação de alternativas mostrar ganho.
+  - **Exemplo real:** o Warlock de referência tem **176% de recarga bruta para 60%**.
+- **Party** (`partyCapWaste` em `partySim.ts`): quanto de cada buff externo é desperdiçado no DPS principal. Separa o desperdício **permanente** (passa do teto só com os buffs de 100% de tempo ativo) do que só acontece **na sobreposição**. Exemplo testado: Sacramento num Warlock já no teto de recarga = totalmente desperdiçado para ele.
+
+### 0.4 Autoconjurações
+- **Regra do motor, conferida no código oficial (`D0`):**
+  - cada autoconjuração ao atacar soma `max(2%, chance) × (0,4 + 0,12 × nível)` a `autocast_pct`;
+  - as de `autocastSkills` viram atributo (ATK fixo ou crítico) em vez de dano;
+  - excluídas e "ao ser atingido" não entram;
+  - o dano de cada Core é `(golpes + automático) × (1 + autocast_pct) + DoT + invocação`.
+- **Separação exata** (`autocastSplit`): o motor recalcula o DPS com `autocast_pct = 0`.
+  - Como o DPS é **linear** nesse multiplicador (verificado numericamente nas 38 builds de referência), "total − sem autoconjuração" é a parcela exata.
+  - A divisão por fonte é proporcional à contribuição de cada uma.
+  - A parte de bônus de item sem habilidade própria aparece separada.
+  - Total = habilidades + autoconjurações, verificado.
+- **Nomes: 101 de 102** (eram 76).
+  - **42 em português**, do mapa de nomes do próprio bundle do RagnaIdle (ex.: `NPC_HELLJUDGEMENT` → "Julgamento Infernal"), lido por AST em `scripts/autocast-names.mjs`.
+  - **Ordem de preferência:** árvore → id legado → `autocastSkills` → nome em português → tabela clássica.
+  - **`AS_VENOM` continua sem associação confiável:** tem só a categoria, sem nome no bundle. A tela mantém a descrição neutra.
+
+### 0.5 Desempenho (Edge, instância de teste, `tests/e2e/desempenho.js`)
+| Operação | Tempo | Long Tasks (maior) |
+|---|---|---|
+| Gerar build (worker) | 4,0 s | nenhuma |
+| Comparação ao passar o mouse (15 peças) | 1,3 s | nenhuma |
+| Alternativas da arma / cartas / habilidade | 157 / 117 / 156 ms | nenhuma |
+| Prioridade de aprimoramento + 3 passos | **1.518 → 873 ms** | **4 (301 ms) → 1 (73 ms)** |
+| Analisar build completo | 1,0 s | 1 (61 ms) |
+| 10 alterações rápidas de atributo | 1,1 s | nenhuma |
+| Gerar party | 28,6 s | 2 (88 ms) |
+| Simulação: 4 interruptores | 0,8 s | nenhuma |
+| Aba Análise da party | 111 ms | 2 (76 ms) |
+
+- **Memória:** heap entre 19 e 36 MB.
+- **Otimização feita:** a lista de aprimoramentos é calculada em etapas, devolvendo o controle ao navegador a cada ~30 ms (`upgradeOptionsAsync`), e a escolha de traço usa só a nota do objetivo. O resultado é idêntico.
+- **Sem Web Worker novo:** nenhuma outra operação trava de forma perceptível.
+
+### 0.6 Testes desta etapa
+- **`npm run test:unit`:** **205 testes, todos aprovados**, em 21 arquivos (mais 2 suítes que só rodam sob demanda: benchmark e geração de candidatas).
+- **`npm run test:e2e`:** **6/6 roteiros** aprovados na instância de teste do Edge (`RF_BROWSER=msedge`). Inclui sem erro no console, sem imagem quebrada e sem rolagem.
+- **Layout:** 6 resoluções desktop sem rolagem e sem painel transbordando. Corrigido um transbordo antigo da lista de cartas nos slots a 1366 e 1600 px.
+- **Benchmark (`npm run test:bench`):** ver §0.1.
+- **Não executado:** o workflow de CI (`.github/workflows/tests.yml`) foi escrito, mas não rodou aqui, porque não há repositório remoto nem publicação.
+
+---
+
+## 1. Visão geral
+
+RagnaForge é uma aplicação **100% local** (React 18 + TypeScript + Vite, sem backend) para o **RagnaIdle**:
+
+- **Simulador:** o motor é um porte do motor do simulador oficial (`src/engine/calculator.ts`).
+- **Gerador automático** por classe, nível e objetivo (`src/engine/optimizer.ts`).
+- **Comparações:** peça, carta, habilidade, ordem das Core e build × build (`compare.ts`, `optimizer.ts`).
+- **Novas ferramentas:**
+  - Prioridade de Aprimoramento (`upgrades.ts`);
+  - Analisar Build (`diagnose.ts`).
+- **Party de até 3 heróis:**
+  - gerador com suportes especializados para o DPS principal;
+  - simulação ao vivo, análise e desfazer/refazer próprio (`party.ts`, `partySim.ts`).
+- **Importar/exportar:** link compatível com o oficial, JSON e PNG.
+
+É uma ferramenta não oficial, desenvolvida por @Matchuska. Os dados são extraídos do simulador oficial por **análise estática**: o JavaScript do site nunca é executado.
+
+---
+
+## 2. Tecnologias e dependências
+
+| Tipo | Pacote | Uso |
+|---|---|---|
+| Execução | `react`/`react-dom` 18.3.1, `@fontsource/cinzel` | interface, fonte local |
+| Desenvolvimento | `vite` 5.4.11, `@vitejs/plugin-react`, `typescript` 5.6.3, `vitest` 2.1.8, `acorn` 8.14.0 | build, tipos, testes, extrator |
+| Externa (não é dependência) | Playwright CLI via `npx` | roteiros de navegador (`tests/e2e/`) |
+
+Nenhuma dependência nova nesta etapa. A versão do app e a data do build são injetadas pelo Vite (`__APP_VERSION__`, `__BUILD_DATE__`, ver `vite.config.ts` e `src/env.d.ts`).
+
+**Tamanhos do build:**
+
+| Arquivo | Tamanho | Com gzip |
+|---|---|---|
+| JS principal | 407 KB | 135 KB |
+| Worker do gerador | 75 KB | — |
+
+---
+
+## 3. Dados do jogo, origem e versão
+
+**Origem:** `scripts/extract-gamedata.mjs` lê o bundle do simulador oficial (`gamedata-31piAdbb.js`, extraído em `2026-11-30T03:59:53Z`).
+
+| Arquivo | Conteúdo |
+|---|---|
+| `items.json` | 1070 equipamentos e 118 cartas |
+| `skills.json` | 371 habilidades |
+| `classes.json` | 66 classes (16 de 3ª) |
+| `targets.json` | 35 alvos |
+| `foods.json`, `companions.json`, `ascension.json`, `game.json`, `sprites.json` | comidas, companheiros, Ascensão, regras do jogo, sprites |
+
+**Novo nesta etapa:**
+
+| Arquivo | Status | O que faz |
+|---|---|---|
+| `scripts/data-version.mjs` → `public/data/version.json` | ✅ | O jogo não publica número de versão dos dados. O identificador é um hash SHA-256 (12 caracteres) do conteúdo dos dados, mais a data da extração e o nome do bundle. Roda no fim de `npm run extract`. Dados atuais: id `0d02883f2914`. |
+| `scripts/autocast-names.mjs` → `public/data/autocast.json` | ✅ | Nomes das habilidades autoconjuradas, lidos por AST de uma tabela clássica do próprio bundle oficial e de um mapa de categorias. |
+| Janela **Sobre o RagnaForge** (link no rodapé) | ✅ | Mostra a versão do app, a data do build, o id dos dados, a data da extração e o bundle de origem. |
+
+---
+
+## 4. Interface
+
+O layout de 3 colunas continua como estava: Forja, Personagem/Build e Resultado. Tudo o que é novo entra por botões discretos e janelas modais, sem painel permanente.
+
+| Onde | Botão novo | Abre |
+|---|---|---|
+| Rodapé do palco do personagem | **Aprimoramentos** (desabilitado sem equipamento) | Prioridade de Aprimoramento (§9) |
+| Rodapé do palco do personagem | **Analisar build** | Diagnóstico (§11) |
+| Ao lado de "Árvore de habilidades" | **Ordem das Core** | Comparação das 6 ordens (§10) |
+| Seletor de habilidade (clicar num slot) | comparação + **Melhores alternativas** | §10 |
+| Janela da party | ↶/↷, **Limpar party**, aba **Análise** | §13–§15 |
+| Rodapé | **Sobre o RagnaForge** | versão (§3) |
+
+**Resultado:**
+- Nova seção "Autoconjurações" (§17).
+- O indicador principal continua mudando com o objetivo.
+
+**Correção visual:** na coluna Resultado, a 1366 px, a tabela "Ficha" era cortada à direita. Agora os blocos encolhem até a largura útil (`.frame-body.stack { grid-template-columns: minmax(0,1fr) }`).
+
+---
+
+## 5. Motor de cálculo
+
+As fórmulas são as do porte validado: ficha `Ne`, combate `D0`, rotação, arquétipos `(1 + valor)²`, mitigação, velocidade e penalidade de nível. Nenhuma fórmula validada foi alterada nesta etapa.
+
+---
+
+## 6. Gerador automático (`src/engine/optimizer.ts` → `generate`)
+
+### 6.1 Fluxo atual
+1. **Base:** build vazia (ou a atual, com cadeados). Aprende todas as habilidades da árvore para poder escolher.
+2. **Rascunho:** atributos e equipamentos (2 passadas), como antes.
+3. **Rodadas conjuntas:** habilidades → atributos (várias sementes) → equipamentos. São 3 rodadas, ou 1 na busca rápida. **Ampliação:** na busca normal, as Core candidatas passam de 7 para 9 e as permutações, de 260 para 520.
+4. **Rotações alternativas** (busca normal).
+5. **Ajuste fino de atributos.**
+6. **Novo: refinamento conjunto de peça + cartas + marcos** (`optimizeGear(..., { jointLast: true })`), que só aceita melhora:
+   - **Duas rankings por slot:** "sem cartas" e "com potencial" (cartas compatíveis herdadas mais a melhor carta da categoria nos encaixes livres, e os marcos válidos).
+   - **Finalistas:** as melhores de cada ranking (5 na busca rápida, 8 na normal), mais 2 entre as 20 primeiras com mais encaixes.
+   - **Cada finalista** recebe marcos otimizados (`bestTraits`) e cartas otimizadas (`bestCards`, com uma lista curta das 8 melhores cartas da categoria) **antes** da escolha.
+   - **Arquétipo mudou?** Uma rodada extra de habilidades, atributos e equipamentos, e fica a melhor versão.
+7. **Habilidades:** enxuga para as equipadas mais os pré-requisitos e as sinergias, e cabe nos pontos do jogo (`fitSkillPoints`).
+8. **Novo: etapa com os níveis reais** (`optimizeRealLevels`), sempre dentro do orçamento e com os pré-requisitos:
+   - gasta os pontos livres onde a nota mais sobe, um nível por vez;
+   - move 1 nível de uma habilidade para outra enquanto melhorar;
+   - troca cada Support/Passiva/Core não fixada por qualquer outra da árvore, já no maior nível que cabe;
+   - testa a ordem das Core (permutações; as fixadas à mão ficam no lugar).
+9. **Conferência:**
+   - **Pontos:** uma build que não cabe nos pontos do jogo é marcada como incompleta.
+   - **Slot vazio (novo):** se alguma peça mantém a nota, ela entra; se todas pioram, o slot fica vazio com a explicação "vazio de propósito", sem marcar a build como inválida.
+10. **Cache de avaliações (novo):** builds idênticas não são recalculadas (chave = conteúdo da build).
+
+### 6.2 Por que o refinamento conjunto ficou no fim (decisão medida)
+A primeira versão aplicava a etapa conjunta desde o rascunho. Isso **piorou** o Rune Knight em 21% (a trajetória mudou para arma + escudo e parou num ótimo local pior) e o Warlock em 2%. Movida para o fim, como refinamento que só aceita melhora, nenhuma configuração do benchmark piorou (§6.4).
+
+### 6.3 Critérios por objetivo
+- **Sem mudança nas notas** de DPS, Suporte, Cura e Tanque.
+- **Party, com beneficiário:** a nota de **Suporte** agora é `L(DPS do principal) + 0,25·vida efetiva + 0,15·L(sustentação) + … + 0,02·L(DPS próprio)`. O dano próprio só desempata; antes ele somava. **Cura** usa `L(1 + cura) + 0,5·L(DPS do principal) + …`. **Híbrido** continua somando os dois.
+
+### 6.4 Benchmark antes × depois (`tests/perf/bench.test.ts`, mesmas condições)
+São 18 configurações: 9 classes/objetivos × busca normal e rápida. Os arquivos estão em `tests/perf/bench-antes.json` e `bench-depois.json`.
+
+| Resultado | Valor |
+|---|---|
+| Eficiência para o objetivo | **14 melhores, 4 iguais, 0 piores** |
+| Maiores ganhos | Swordman 2ª (nível 60) +335%/+342%; Mechanic suporte +12%; Rune Knight (busca rápida) +12%; Ranger +6,8%; Arch Bishop cura +5,5% |
+| Sem ganho | Rune Knight, Warlock, Guillotine Cross e Royal Guard na busca normal (iguais) |
+| Tempo total | 74,0 s → 93,5 s (**+26%**); por geração na busca normal ≈ 7,6 → 8,5 s em média |
+| Avaliações do motor | 153 396 → 195 382 (+27%) |
+
+O ganho grande do Swordman de 2ª vem principalmente da etapa de níveis reais (trocas de habilidade já no nível que cabe). Onde não houve ganho, a busca antiga já tinha chegado na mesma configuração.
+
+---
+
+## 7. Eficiência para o objetivo e diferenças (✅)
+
+- **"Desempenho relativo" virou "Eficiência para o objetivo"** (selo "efic. 103,2%"). O tooltip (`EFFICIENCY_HELP`) explica que é a nota composta do gerador, não o DPS. DPS, HP, cura, potência e os outros indicadores aparecem separados.
+- **`deltaOf`/`formatDelta` (`compare.ts`):**
+  - taxas aparecem em **pontos percentuais**, o resto em %;
+  - base zero, negativa ou desprezível mostra a diferença **absoluta**, como "+5.000 (antes 0)", em vez de % infinita;
+  - NaN e infinito são tratados;
+  - continua suportando "menor é melhor".
+
+---
+
+## 8. Comparação de equipamentos e cartas, e alternativas (✅, sem mudança de comportamento)
+
+Funciona como antes, com o novo selo de eficiência (`SlotEditor.tsx`, `compare.ts`).
+
+---
+
+## 9. Prioridade de Aprimoramento (✅) — `src/engine/upgrades.ts`, `src/components/UpgradeModal.tsx`
+
+**Opções simuladas na build inteira para cada peça equipada:**
+
+| Tipo | Imediato | Marco | Máximo |
+|---|---|---|---|
+| Refino | +1 | próximo nível em que o bônus de refino da peça muda (`nextRefineMark`, lendo `item.refine`) | +20 |
+| Despertar | +1 | próximo marco ★3/★6/★9 | ★10 |
+
+**Regras usadas:** os limites são os do jogo (`game.refine.max`, `game.awaken.max`). Ao cruzar um marco de despertar, o melhor traço válido para a peça é escolhido e aparece como efeito novo.
+
+**Na tela:**
+- **Cada opção mostra:** ícone, nome, slot, refino e despertar atuais, sugestão, eficiência, DPS absoluto e em %, principais ganhos e perdas, e efeitos desbloqueados.
+- **Filtros:** Todos, Refino ou Despertar.
+- **Visões:** "Próximo nível" ou "Até o marco / máximo".
+- **Simulação acumulada:** cada passo é aplicado sobre o anterior e a lista é recalculada.
+
+A aplicação pede confirmação e entra no desfazer. Não considera preço, materiais nem chance de falha.
+
+---
+
+## 10. Habilidades: comparação, alternativas e ordem das Core (✅)
+
+- **`swapSkill` (`compare.ts`):**
+  - **Pontos reais:** a habilidade que entra é aprendida, com os pré-requisitos, no maior nível que cabe nos pontos do jogo (`totalSkillPoints`). A que sai libera os pontos dela, se nenhuma outra depender dela.
+  - **Não cabe nem no nível 1:** a comparação diz quantos pontos faltam e não permite equipar.
+  - **Já equipada em outro slot:** só troca as posições.
+- **`skillAlternatives`:** as alternativas que cabem vêm primeiro, ordenadas pela eficiência.
+- **Tela (`SkillPicker.tsx`):**
+  - **Passar o mouse** mostra um resumo; **clicar** abre a comparação completa, com tabela de diferenças, DPS por habilidade e avisos de pontos.
+  - **Confirmação:** a troca só vale depois de "Equipar esta habilidade".
+  - **"Melhores alternativas":** até 5, com nível simulado, eficiência, impacto em DPS, vida efetiva, cura e potência, e ganhos e perdas.
+- **Ordem das Core (`coreOrders` em `optimizer.ts`, `CoreOrderModal.tsx`):** compara as 6 ordens pela eficiência e pelo DPS e aplica só a ordem, com confirmação.
+
+---
+
+## 11. Analisar Build (✅, com limitações) — `src/engine/diagnose.ts`, `src/components/DiagnoseModal.tsx`
+
+O resultado vem em três categorias (problemas, oportunidades e pontos positivos), cada item com o que foi encontrado, por que importa, o impacto calculado e a correção (aplicada só com confirmação, e no desfazer). Elementos travados não recebem correção.
+
+- **Problemas:**
+  - peça incompatível ou item que não existe mais;
+  - carta que não encaixa ou cartas demais;
+  - refino ou despertar fora do limite;
+  - marco inválido para a peça;
+  - atributo acima do teto ou pontos além do total;
+  - pontos de habilidade além do jogo;
+  - pré-requisito não atendido;
+  - arquétipo travado inativo.
+- **Oportunidades** (só acima de um limiar: equipamento 5%, habilidade 3%, carta 2%, atributos e ordem das Core 1%):
+  - marco atingido e vazio;
+  - bônus `skillAtk` de item ou carta para uma habilidade que não está nas Core;
+  - pontos de atributo livres (só se distribuir rende algo);
+  - 10 pontos de um atributo que rendem mais em outro;
+  - pontos de habilidade livres;
+  - nenhum arquétipo ativo (diz quanto falta para o mais próximo);
+  - arquétipo travado menor que outro válido;
+  - **crítico acima do teto** (mensurável: valor bruto do motor contra `critCap` 95%);
+  - falta de SP;
+  - ordem das Core;
+  - habilidade, slot vazio, encaixe livre, alternativa de peça ou carta claramente melhor.
+- **Pontos positivos:**
+  - arquétipo ativo, com condição e mínimo;
+  - SP sustenta a rotação;
+  - recarga no teto;
+  - slots e encaixes preenchidos;
+  - pontos dentro do jogo;
+  - nenhuma incompatibilidade.
+- **Limitações:**
+  - **Excesso de recarga, redução de dano, crítico e penetração:** resolvido nesta etapa (§0.3).
+  - **Não detecta "bônus de conjunto incompleto":** não há estrutura de conjunto nos dados extraídos.
+  - **Tempo:** a análise leva de 0,5 a 1,2 s no Node e roda na thread principal, em etapas, com progresso e cancelar.
+
+---
+
+## 12. Comparação entre builds (✅)
+
+Sem mudança de comportamento. O selo agora diz "Eficiência para o objetivo (B ÷ A)".
+
+---
+
+## 13. Gerador de party (✅, até 3 heróis)
+
+**Regra do RagnaIdle:** uma party tem até três personagens e **não pode repetir classe**. A geração automática do RagnaForge segue essa regra (os heróis automáticos nunca repetem a classe de outro membro). A escolha manual de classe ainda não bloqueia uma classe repetida (§24).
+
+- **Base:** 3 vagas, objetivo sempre DPS. As funções automáticas são DPS e Suporte; Cura, Tanque e Híbrido só escolhendo à mão.
+- **Geração:** candidatos em paralelo (até 4 Web Workers); avaliação conjunta das combinações com classes diferentes; refaz quem causa dano já com os buffs da equipe.
+- **Suportes contextuais e conjuntos:**
+  - **Nota:** cada suporte é refeito com a nota "DPS do principal" (§6.3), já com o outro suporte presente, em 2 voltas.
+  - **Aceitação:** fica a versão se o DPS do principal sobe (Cura: se a nota da equipe sobe).
+  - **Consequência:** buffs só próprios e atributos no teto não rendem nada e saem naturalmente.
+  - **Exemplo medido:** Sura marcado como Suporte passou de "buffs só dele" para Bênção ao Rune Knight (+64,5% de DPS do principal com a party, contra +53,2% antes).
+- **DPS com o grupo alinhado ao simulador oficial (mudança desta etapa):** o modo grupo do oficial calcula `combat(herói, alvo, [buffs do grupo + comidas])` **sem `party_size`**. O RagnaForge usava `party_size = 3`, o que fazia o Arch Bishop contar a Core de cura aliada como dano (+15% acima do oficial). Foi retirado de `party.ts`, `partySim.ts` e `optimizer.ts`.
+
+---
+
+## 14. Simulação ao vivo e análise da party (✅)
+
+- **Simulação** (`partySim.ts`, `PartySimPanel.tsx`): como antes.
+  - DPS sem buffs externos, com cada suporte e com todos;
+  - ganho e multiplicador;
+  - antes e depois;
+  - máximo contra médio (estimado);
+  - contribuição marginal por buff;
+  - interruptores por herói e por buff;
+  - atualização automática ao editar o herói vinculado no simulador.
+- **Nova aba "Análise"** (`diagnoseParty`, mesmas três categorias):
+  - buff repetido entre heróis (o oficial soma; é só sugestão de variar);
+  - buff que chega no principal mas não muda o DPS dele (com explicação para buffs de proteção);
+  - buff "self" num herói de suporte;
+  - buff que exige parceiro ausente;
+  - suporte que contribui menos de 2% sem buff de proteção;
+  - falta de SP por herói;
+  - nenhuma cura;
+  - buffs com tempo ativo abaixo de 70% (médio contra máximo);
+  - só heróis de dano;
+  - contribuição positiva de cada suporte.
+
+---
+
+## 15. Histórico de alterações
+
+- **Build** (`App.tsx`, `utils/history.ts`): como antes, até 30 estados. **Correções:**
+  - abrir um herói da party agora é uma entrada própria, já incluindo o reset de cadeados por troca de classe;
+  - carregar a página com outra classe não cria mais uma entrada falsa;
+  - desfazer até antes da abertura desvincula o herói, sem gravar a build antiga na party.
+- **Party (novo, ✅):** hook `useUndoable` (`utils/history.ts`). Guarda a composição, a configuração das vagas (classe, função, nível, habilidade, uso da build atual, travas) e os interruptores de buff.
+  - **Granularidade:** uma geração completa é uma entrada; limpar a party, importar e carregar também.
+  - **Atalhos e botões:** ↶/↷ na janela; Ctrl+Z, Ctrl+Y e Ctrl+Shift+Z valem para a party enquanto a janela está aberta.
+  - **Fora do histórico:** a sincronização do herói vinculado (que já está no histórico da build).
+
+---
+
+## 16. Logo, favicon e sprites
+
+- **Logo e ícones** (gerados a partir dos originais, em `assets/originais/`):
+
+  | Arquivo | Tamanho | Uso |
+  |---|---|---|
+  | `logo-header.webp` | 53 KB | cabeçalho (`<picture>`) |
+  | `logo-header.png` | 149 KB | reserva do cabeçalho |
+  | `logo-export.png` (320 px de altura) | 293 KB | imagens PNG exportadas |
+  | `icon-16`, `icon-32`, `icon-48` | 0,6 / 1,6 / 2,6 KB | favicons |
+  | `icon-180` | 24 KB | Apple |
+  | `icon-192` | 27 KB | tela de carregamento |
+
+  **Antes:** logo de 1,2 MB e ícone de 0,9 MB.
+- **Sprites:**
+  - **Já estava certo:** carregamento sob demanda só do que a aparência usa; cache por arquivo, sem requisição duplicada; respostas de carregamentos anteriores descartadas em trocas rápidas; o PNG espera tudo carregar.
+  - **Novo:** indicador discreto "carregando…" no palco.
+
+---
+
+## 17. Autoconjurações (✅ nomes 101/102 · ✅ separação exata — ver §0.4)
+
+- **Nome amigável** (`autocastInfo` em `rules.ts`), só de fontes confiáveis, nesta ordem:
+  1. árvore do RagnaIdle;
+  2. id legado do jogo (`legacyAlias` lido ao contrário);
+  3. `autocastSkills`;
+  4. tabela clássica do bundle oficial (`autocast.json`).
+
+  **Cobertura:** 101 de 102 (ver §0.4). Só `AS_VENOM` aparece como "habilidade sem nome nos dados (ID · categoria)".
+- **Tooltip** do item ou carta: nome, chance, condição (ao atacar ou ao ser atingido) e contribuição pela regra do motor: `max(2%, chance) × (0,4 + 0,12 × nível)`, sem contar as excluídas e as "ao ser atingido".
+- **Resultado:** seção "Autoconjurações" com o DPS das habilidades equipadas contra o das autoconjurações e a lista por fonte, **exata** (§0.4).
+
+---
+
+## 18. Importação, exportação e armazenamento (✅)
+
+- **Formatos e chaves:** os mesmos de antes. Builds e parties antigas continuam abrindo; parties salvas com outro objetivo abrem como DPS.
+- **Novo teste de robustez (`tests/import-robust.test.ts`):**
+  - **Builds:** 13 objetos malformados nunca derrubam o `unpackBuild` e, quando aceitos, a build é avaliável.
+  - **Textos e links:** JSON, links `#z=`/`#p=`/`#a=` e parties malformados devolvem nulo ou lista vazia.
+
+---
+
+## 19. Código removido (confirmado sem uso)
+
+- **Restos do Farm:** `farmKillsPerMinute`, `FARM_PACK`, `TRAVEL`, `dpsPack`, `killsPerMin`, `teamDpsPack`.
+- **Modo "otimizar"** do `ForgePanel` (sem botão desde que foi removido a pedido).
+- **Temporários:** a pasta `.playwright-cli` (42 capturas e logs dos testes), agora no `.gitignore`.
+
+Uma varredura de exportações não encontrou nenhuma exportação sem uso.
+
+---
+
+## 20. Responsividade (desktop)
+
+Testado nesta etapa em 1366×768, 1600×900, 1920×1080, 2560×1080, 2560×1440 e 3840×2160:
+- sem rolagem vertical ou horizontal da página;
+- nenhum painel com conteúdo transbordando (medido no DOM);
+- botões do cabeçalho em uma linha.
+
+Não há interface mobile, por decisão do projeto.
+
+---
+
+## 21. Desempenho
+
+| Operação | Tempo medido |
+|---|---|
+| Gerar build, busca normal (Node, benchmark) | ≈ 3 a 10,6 s; média +26% contra antes |
+| Gerar build, busca rápida (Node) | ≈ 1,8 a 5,4 s |
+| Gerar build (navegador, roteiro de 10 classes) | 3,9 a 8,5 s |
+| Prioridade de aprimoramento (Node) | 0,5 a 0,9 s |
+| Analisar build (Node) | 0,5 a 1,2 s |
+| Comparação e alternativas de peça, carta e habilidade | instantâneo na prática (13 testes de comparação em 1,5 s) |
+| Party com 2 suportes especializados (navegador) | ≈ 21 a 22 s |
+| Party com 2 suportes especializados (Node, sem paralelismo) | ≈ 50 a 70 s |
+
+O gerador roda em Web Worker; a party usa vários workers. As outras ferramentas rodam na thread principal, sob demanda, com "Calculando…" e cancelar onde demoram.
+
+---
+
+## 22. Testes executados nesta etapa
+
+### 22.1 Automatizados (`npm test` / `npm run test:unit`): **205 testes em 21 arquivos, todos passando** (+2 suítes sob demanda: benchmark e geração de candidatas). Números atualizados na §0.6
+
+| Arquivo | Novo? | O que cobre |
+|---|---|---|
+| `official-builds.test.ts` | | 14 builds do oficial: ficha, DPS e arquétipo idênticos |
+| `items.test.ts` | | os 1070 itens e as 118 cartas contra os dados raspados |
+| `party-official.test.ts` | **sim** | **party contra o simulador oficial** (§23.1) |
+| `classes/part0-3.test.ts` | **sim** | **gerador nas 66 classes** (§22.3) |
+| `advanced.test.ts` | **sim** | aprimoramentos (limites, ordenação, marco, simulação acumulada), troca e alternativas de habilidade com pontos reais, ordem das Core, diagnóstico (problemas, correções, travas), deltas com base zero |
+| `party-more.test.ts` | **sim** | DPS elemental, DPS + suporte + cura, DPS + suporte + tanque, vários DPS, diagnóstico (repetido, contribuição, parceiro ausente) |
+| `import-robust.test.ts` | **sim** | importação malformada |
+| `optimizer`, `compare`, `history`, `party`, `partySim`, `rules`, `share` | | como antes (ajustados ao `party_size` e às notas novas) |
+
+### 22.2 Navegador (`npm run test:e2e`, `tests/e2e/`)
+
+| Roteiro | Resultado |
+|---|---|
+| `avancado.js` (**novo**) | **24/24**: aprimoramentos (filtros, simulação acumulada, aplicar com confirmação, Ctrl+Z); alternativas e comparação de habilidade sem alterar a build; 6 ordens das Core; análise em 3 categorias; Sobre com o id dos dados; party (geração, Análise, desfazer/refazer de interruptor, limpar e desfazer); **nenhuma imagem quebrada, nenhum erro no console**, sem rolagem |
+| `novas-funcoes.js` | 22/22 |
+| `party.js` | 8/8 |
+| `party-sim.js` | 14/14 |
+| `travas-e-persistencia.js` | cadeados mantidos, recarregar e importar iguais |
+| `gerar-builds.js` | 10 gerações com 3/3, 2/2, 3/3 habilidades e 9–10 slots (9 quando a arma é de duas mãos) |
+
+### 22.3 Gerador em todas as classes
+As 66 classes, cada uma com uma combinação diferente de:
+- objetivo (os 4) e nível (máximo ou meio da faixa);
+- com ou sem míticos;
+- cartas (nenhuma, épicas, lendárias, míticas);
+- refino (+20, +15, +7, +0) e despertar (★10, ★6, ★3, ★0);
+- Core escolhida à mão (1/3 das classes);
+- arma e FOR travadas numa segunda geração (1/4 das classes).
+
+**Checagens:** orçamento de pontos de habilidade; pré-requisitos; Core/Support/Passivas cheios até o disponível; habilidades equipadas aprendidas; pontos e teto de atributo; peça equipável; raridade; refino e despertar dentro dos limites; cartas que encaixam e no limite de raridade; marcos válidos e atingidos; Core manual presente; cadeados preservados.
+
+**Resultado:** todas passam. Duas gerações (Gunslinger 2ª e Taekwon, objetivo Cura) deixavam a arma vazia por regra do objetivo. Agora isso é explicado em vez de marcar a build como incompleta.
+
+---
+
+## 23. Fórmulas e mecânicas: validadas × estimadas
+
+### 23.1 Validadas contra o simulador oficial
+- **Builds individuais:** 14 builds antigas e **24 novas × 3 alvos (72)**, idênticas em todos os campos exibidos pelo oficial; os 1070 itens e as 118 cartas idênticos.
+- **Rotação híbrida** (Core físicas e mágicas na mesma rotação): Rune Knight (Ignition + Dragon Breath) e Genetic (Cart Cannon/Tornado + Acid Demon) estão entre as referências idênticas, inclusive o Rune Knight numa party com dois suportes. Nenhuma Core do jogo tem componente físico e mágico ao mesmo tempo: o "híbrido" existente é a rotação mista.
+- **Party (modo GRUPO do oficial, 6 composições, 15 heróis):**
+  - **DPS "sozinho seria" e "com o grupo":** **15/15 idênticos, sem tolerância** (depois da correção do teto de penetração, §0.1).
+  - **Buffs repetidos:** o caso com Bênção vinda de dois heróis confirma que **buffs iguais de heróis diferentes somam**.
+
+### 23.2 Estimativas do RagnaForge
+- notas de objetivo e "eficiência para o objetivo";
+- cura/s;
+- sobrevivência e nota da equipe;
+- desempenho médio da simulação;
+- cura recebida;
+- nível escolhível e limite de pontos de habilidade (o oficial deixa livres).
+
+---
+
+## 24. Limitações conhecidas
+
+1. **Gerador:**
+   - é busca local, sem garantia de ótimo global;
+   - a etapa conjunta de peça e cartas roda só como refinamento final, por ter piorado resultados quando aplicada antes (§6.2);
+   - o tempo de geração subiu 26%.
+2. **Party:**
+   - a simulação de masmorra do jogo (que usa `party_size`) não é reproduzida; o RagnaForge segue o simulador de builds oficial (§0.1);
+   - a regra do RagnaIdle é que a party não repete classe; a geração automática respeita, mas a escolha manual ainda permite selecionar a mesma classe em dois espaços.
+3. **Precisão:**
+   - **Mecânicas sem referência dedicada:** dano baseado em SP, em DEF e em MDEF não aparece nas 24 builds geradas. As rotações escolhidas pelo gerador não usam essas Core, e não forcei builds artificiais.
+   - **Teto de penetração (70%):** validado pela party, não por build individual.
+4. **Análise:** não detecta bônus de conjunto (não há estrutura de conjunto nos dados).
+5. **Autoconjurações:** `AS_VENOM` sem nome confiável.
+6. **Thread principal:** comparações, alternativas, análise e simulação rodam nela. As medições no Edge mostram tarefas de no máximo ~90 ms (§0.5).
+7. **CI:** o workflow está pronto, mas não foi executado (sem repositório remoto).
+8. **Tema e plataforma:** só tema escuro; só desktop, por decisão.
+
+---
+
+## 25. Status consolidado
+
+| Funcionalidade | Status |
+|---|---|
+| Motor de cálculo | ✅ validado: 86 comparações individuais e 15 heróis em party, todos idênticos ao oficial |
+| Gerador (conjunto peça/cartas/marcos, níveis reais, ordem das Core) | ✅ |
+| Eficiência para o objetivo / deltas | ✅ |
+| Prioridade de aprimoramento | ✅ |
+| Comparação e alternativas de habilidades, ordem das Core | ✅ |
+| Analisar build | ✅ com desperdício por teto (sem bônus de conjunto, que não existe nos dados) |
+| Party: suportes contextuais e conjuntos, análise, histórico | ✅ |
+| Versão dos dados / Sobre | ✅ |
+| Logo e favicons otimizados | ✅ |
+| Sprites sob demanda e indicador | ✅ |
+| Nomes de autoconjuração | ✅ (101/102) · separação de DPS ✅ exata |
+| Remoção de código morto | ✅ |
+| Gerador validado em todas as classes | ✅ |
+| Novas builds individuais conferidas no oficial | ✅ 72/72 idênticas (24 builds × 3 alvos, §0.2) |
+| Testes de navegador em CI | ✗ |
+| Quarto herói, mobile, backend, preços, inventário | ✗ fora do escopo |
+
+---
+
+## 26. Arquivos novos e principais funções desta etapa
+
+```text
+scripts/data-version.mjs          writeDataVersion → public/data/version.json
+scripts/autocast-names.mjs        writeAutocastNames → public/data/autocast.json
+src/engine/optimizer.ts           optimizeGear (jointLast), optimizeRealLevels, bestCoreOrder, coreOrders, cache de avaliação
+src/engine/upgrades.ts            upgradeOptions, nextRefineMark, nextAwakenMark
+src/engine/compare.ts             swapSkill, skillAlternatives, EFFICIENCY_HELP, deltaOf/formatDelta (absoluto)
+src/engine/diagnose.ts            diagnose
+src/engine/partySim.ts            diagnoseParty (+ remoção de party_size)
+src/engine/rules.ts               autocastInfo, autocastPct
+src/utils/history.ts              useUndoable
+src/components/UpgradeModal.tsx, SkillPicker.tsx, CoreOrderModal.tsx, DiagnoseModal.tsx (DiagList)
+src/env.d.ts, vite.config.ts      versão e data do build
+tests/perf/bench.test.ts          benchmark do gerador (RF_BENCH)
+tests/classes/*                   66 classes
+tests/party-official.test.ts      party contra o oficial (fixtures/official-party.json)
+tests/advanced.test.ts, party-more.test.ts, import-robust.test.ts
+tests/e2e/avancado.js
+```

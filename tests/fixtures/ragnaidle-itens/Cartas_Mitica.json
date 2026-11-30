@@ -1,0 +1,1492 @@
+{
+  "raridade": "mythic",
+  "raridadePt": "Mitica",
+  "total": 27,
+  "itens": [
+    {
+      "aegis": "EP18_Demi_Freyja_Card",
+      "nome": "Carta da Deusa Freya",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +35%",
+            "Dano crítico +60% · alimenta Letalidade",
+            "Dano vs Boss +40%",
+            "Redução de dano -12%",
+            "Dano vs Demônio +90%"
+          ],
+          "atributos": {
+            "matkPct": 35,
+            "critDmg": 60,
+            "bossDmg": 40,
+            "race": {
+              "DEMON": 90
+            },
+            "dmgRed": -12
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 300228,
+        "aegis": "EP18_Demi_Freyja_Card",
+        "name": "Carta da Deusa Freya",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "EP18_Demi_Freyja_Card_Selada",
+      "nome": "Carta da Deusa Freya (Selada)",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +35%",
+            "Dano crítico +60% · alimenta Letalidade",
+            "Dano vs Boss +40%",
+            "Redução de dano -12%",
+            "Dano vs Demônio +90%"
+          ],
+          "atributos": {
+            "matkPct": 35,
+            "critDmg": 60,
+            "bossDmg": 40,
+            "race": {
+              "DEMON": 90
+            },
+            "dmgRed": -12
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 300228,
+        "aegis": "EP18_Demi_Freyja_Card_Selada",
+        "name": "Carta da Deusa Freya (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Faceworm_Q_Card",
+      "nome": "Carta da Rainha Faceworm",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +20%",
+            "HP -10% · alimenta Guardião (pela metade)",
+            "Dano crítico +100% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "critDmg": 100,
+            "atkPct": 20,
+            "hpPct": -10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 27164,
+        "aegis": "Faceworm_Q_Card",
+        "name": "Carta da Rainha Faceworm",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Baphomet_Card",
+      "nome": "Carta de Baphomet",
+      "raridade": "mythic",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +15%",
+            "Esquiva -25",
+            "Dano vs Boss +60%"
+          ],
+          "atributos": {
+            "bossDmg": 60,
+            "atkPct": 15,
+            "flee": -25
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4147,
+        "aegis": "Baphomet_Card",
+        "name": "Carta de Baphomet",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Baphomet_Card_Selada",
+      "nome": "Carta de Baphomet (Selada)",
+      "raridade": "mythic",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +15%",
+            "Esquiva -25",
+            "Dano vs Boss +60%"
+          ],
+          "atributos": {
+            "bossDmg": 60,
+            "atkPct": 15,
+            "flee": -25
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4147,
+        "aegis": "Baphomet_Card_Selada",
+        "name": "Carta de Baphomet (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Berzebub_Card",
+      "nome": "Carta de Belzebu",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP -20% · alimenta Guardião (pela metade)",
+            "ASPD +12%",
+            "Dano vs Boss +20%",
+            "Dano de invocação +90% · alimenta Invocador",
+            "Rouba 3% do dano como HP"
+          ],
+          "atributos": {
+            "summonDmg": 90,
+            "aspdPct": 12,
+            "bossDmg": 20,
+            "hpPct": -20
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4145,
+        "aegis": "Berzebub_Card",
+        "name": "Carta de Belzebu",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Berzebub_Card_Selada",
+      "nome": "Carta de Belzebu (Selada)",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP -20% · alimenta Guardião (pela metade)",
+            "ASPD +12%",
+            "Dano vs Boss +20%",
+            "Dano de invocação +90% · alimenta Invocador",
+            "Rouba 3% do dano como HP"
+          ],
+          "atributos": {
+            "summonDmg": 90,
+            "aspdPct": 12,
+            "bossDmg": 20,
+            "hpPct": -20
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4145,
+        "aegis": "Berzebub_Card_Selada",
+        "name": "Carta de Belzebu (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Daehyon_Card",
+      "nome": "Carta de Daehyun",
+      "raridade": "mythic",
+      "subtipo": "shield",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +20%",
+            "HP +25% · alimenta Guardião (pela metade)",
+            "Esquiva -30",
+            "Dano vs Boss +35%"
+          ],
+          "atributos": {
+            "bossDmg": 35,
+            "atkPct": 20,
+            "hpPct": 25,
+            "flee": -30
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4574,
+        "aegis": "Daehyon_Card",
+        "name": "Carta de Daehyun",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Daehyon_Card_Selada",
+      "nome": "Carta de Daehyun (Selada)",
+      "raridade": "mythic",
+      "subtipo": "shield",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +20%",
+            "HP +25% · alimenta Guardião (pela metade)",
+            "Esquiva -30",
+            "Dano vs Boss +35%"
+          ],
+          "atributos": {
+            "bossDmg": 35,
+            "atkPct": 20,
+            "hpPct": 25,
+            "flee": -30
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4574,
+        "aegis": "Daehyon_Card_Selada",
+        "name": "Carta de Daehyun (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Detale_Card",
+      "nome": "Carta de Detardeurus",
+      "raridade": "mythic",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MDEF -20",
+            "HP +100% · alimenta Guardião (pela metade)",
+            "Redução de dano +15%"
+          ],
+          "atributos": {
+            "hpPct": 100,
+            "dmgRed": 15,
+            "mdef": -20
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4386,
+        "aegis": "Detale_Card",
+        "name": "Carta de Detardeurus",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Gioia_Card",
+      "nome": "Carta de Gioia",
+      "raridade": "mythic",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +25%",
+            "Recarga -10%",
+            "Redução de dano -12%",
+            "Dano elemental +25% (todos os elementos) · alimenta Elemental"
+          ],
+          "atributos": {
+            "matkPct": 25,
+            "vsEle": {
+              "NEUTRAL": 25,
+              "FIRE": 25,
+              "WATER": 25,
+              "WIND": 25,
+              "EARTH": 25,
+              "HOLY": 25,
+              "SHADOW": 25,
+              "POISON": 25,
+              "UNDEAD": 25,
+              "GHOST": 25,
+              "MULTI": 25
+            },
+            "cdr": 10,
+            "dmgRed": -12
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4576,
+        "aegis": "Gioia_Card",
+        "name": "Carta de Gioia",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Gioia_Card_Selada",
+      "nome": "Carta de Gioia (Selada)",
+      "raridade": "mythic",
+      "subtipo": "shoes",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +25%",
+            "Recarga -10%",
+            "Redução de dano -12%",
+            "Dano elemental +25% (todos os elementos) · alimenta Elemental"
+          ],
+          "atributos": {
+            "matkPct": 25,
+            "vsEle": {
+              "NEUTRAL": 25,
+              "FIRE": 25,
+              "WATER": 25,
+              "WIND": 25,
+              "EARTH": 25,
+              "HOLY": 25,
+              "SHADOW": 25,
+              "POISON": 25,
+              "UNDEAD": 25,
+              "GHOST": 25,
+              "MULTI": 25
+            },
+            "cdr": 10,
+            "dmgRed": -12
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4576,
+        "aegis": "Gioia_Card_Selada",
+        "name": "Carta de Gioia (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Gopinich_Card",
+      "nome": "Carta de Gopinich",
+      "raridade": "mythic",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK -15%",
+            "HP +80% · alimenta Guardião (pela metade)",
+            "Recarga -12%",
+            "Redução de dano +15%",
+            "Maestria do Guardião +40% · alimenta Guardião"
+          ],
+          "atributos": {
+            "hpPct": 80,
+            "dmgRed": 15,
+            "cdr": 12,
+            "guardMastery": 40,
+            "atkPct": -15
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 27162,
+        "aegis": "Gopinich_Card",
+        "name": "Carta de Gopinich",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Gopinich_Card_Selada",
+      "nome": "Carta de Gopinich (Selada)",
+      "raridade": "mythic",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK -15%",
+            "HP +80% · alimenta Guardião (pela metade)",
+            "Recarga -12%",
+            "Redução de dano +15%",
+            "Maestria do Guardião +40% · alimenta Guardião"
+          ],
+          "atributos": {
+            "hpPct": 80,
+            "dmgRed": 15,
+            "cdr": 12,
+            "guardMastery": 40,
+            "atkPct": -15
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 27162,
+        "aegis": "Gopinich_Card_Selada",
+        "name": "Carta de Gopinich (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Ifrit_Card",
+      "nome": "Carta de Ifrit",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "MATK +50%",
+            "Dano crítico +40% · alimenta Letalidade",
+            "Dano vs Boss +50%",
+            "Dano de invocação +40% · alimenta Invocador"
+          ],
+          "atributos": {
+            "matkPct": 50,
+            "bossDmg": 50,
+            "critDmg": 40,
+            "summonDmg": 40
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4430,
+        "aegis": "Ifrit_Card",
+        "name": "Carta de Ifrit",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Kades_Card",
+      "nome": "Carta de Kades",
+      "raridade": "mythic",
+      "subtipo": "garment",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +10%",
+            "MATK +10%",
+            "HP +50% · alimenta Guardião (pela metade)",
+            "Redução de dano +15%",
+            "Reflete 20% do dano recebido"
+          ],
+          "atributos": {
+            "dmgRed": 15,
+            "hpPct": 50,
+            "reflect": 20,
+            "atkPct": 10,
+            "matkPct": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4580,
+        "aegis": "Kades_Card",
+        "name": "Carta de Kades",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Kades_Card_Selada",
+      "nome": "Carta de Kades (Selada)",
+      "raridade": "mythic",
+      "subtipo": "garment",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +10%",
+            "MATK +10%",
+            "HP +50% · alimenta Guardião (pela metade)",
+            "Redução de dano +15%",
+            "Reflete 20% do dano recebido"
+          ],
+          "atributos": {
+            "dmgRed": 15,
+            "hpPct": 50,
+            "reflect": 20,
+            "atkPct": 10,
+            "matkPct": 10
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4580,
+        "aegis": "Kades_Card_Selada",
+        "name": "Carta de Kades (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Pyuriel_Card",
+      "nome": "Carta de Pyuriel",
+      "raridade": "mythic",
+      "subtipo": "headgear",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +15%",
+            "Dano corpo-a-corpo +10%",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Redução de dano -8%"
+          ],
+          "atributos": {
+            "critDmg": 25,
+            "atkPct": 15,
+            "shortAtk": 10,
+            "dmgRed": -8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4578,
+        "aegis": "Pyuriel_Card",
+        "name": "Carta de Pyuriel",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Pyuriel_Card_Selada",
+      "nome": "Carta de Pyuriel (Selada)",
+      "raridade": "mythic",
+      "subtipo": "headgear",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +15%",
+            "Dano corpo-a-corpo +10%",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Redução de dano -8%"
+          ],
+          "atributos": {
+            "critDmg": 25,
+            "atkPct": 15,
+            "shortAtk": 10,
+            "dmgRed": -8
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4578,
+        "aegis": "Pyuriel_Card_Selada",
+        "name": "Carta de Pyuriel (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Satan_Morocc_Card",
+      "nome": "Carta de Satan Morroc",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +35%",
+            "HP -30% · alimenta Guardião (pela metade)",
+            "Dano crítico +60% · alimenta Letalidade",
+            "Dano vs Boss +40%",
+            "Dano vs Anjo +90%"
+          ],
+          "atributos": {
+            "atkPct": 35,
+            "critDmg": 60,
+            "bossDmg": 40,
+            "race": {
+              "ANGEL": 90
+            },
+            "hpPct": -30
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 6645,
+        "aegis": "Satan_Morocc_Card",
+        "name": "Carta de Satan Morroc",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": null,
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Satan_Morocc_Card_Selada",
+      "nome": "Carta de Satan Morroc (Selada)",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +35%",
+            "HP -30% · alimenta Guardião (pela metade)",
+            "Dano crítico +60% · alimenta Letalidade",
+            "Dano vs Boss +40%",
+            "Dano vs Anjo +90%"
+          ],
+          "atributos": {
+            "atkPct": 35,
+            "critDmg": 60,
+            "bossDmg": 40,
+            "race": {
+              "ANGEL": 90
+            },
+            "hpPct": -30
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 6646,
+        "aegis": "Satan_Morocc_Card_Selada",
+        "name": "Carta de Satan Morroc (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": null,
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Archangeling_Card",
+      "nome": "Carta do Arc Angeling",
+      "raridade": "mythic",
+      "subtipo": "headgear",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP +30% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +25%",
+            "Redução de dano -20%",
+            "Potência de buffs +15% · alimenta Regência",
+            "Dano vs Demônio +40%",
+            "Dano vs Morto-vivo +40%",
+            "⚠️ race, Dano vs Boss, Potência de buffs não acumula com outra Carta do Arc Angeling (nem com a Selada) — a segunda cópia dá todo o resto, menos essa linha.",
+            "★ Conjura Santuário a cada 30s: cura toda a party em 15% da vida máxima de cada um (dois na mesma party não acumulam; no Coliseu, só os atributos valem)"
+          ],
+          "atributos": {
+            "hpPct": 30,
+            "race": {
+              "DEMON": 40,
+              "UNDEAD": 40
+            },
+            "bossDmg": 25,
+            "buffPotency": 15,
+            "dmgRed": -20
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4241,
+        "aegis": "Archangeling_Card",
+        "name": "Carta do Arc Angeling",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Head_Low",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Boitata_Card",
+      "nome": "Carta do Boitatá",
+      "raridade": "mythic",
+      "subtipo": "armor",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "HP -20% · alimenta Guardião (pela metade)",
+            "Dano crítico +60% · alimenta Letalidade",
+            "Dano vs Boss +60%"
+          ],
+          "atributos": {
+            "bossDmg": 60,
+            "critDmg": 60,
+            "hpPct": -20
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 27126,
+        "aegis": "Boitata_Card",
+        "name": "Carta do Boitatá",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Knight_Of_Abyss_Card",
+      "nome": "Carta do Cavaleiro do Abismo",
+      "raridade": "mythic",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano corpo-a-corpo +10%",
+            "HP -25% · alimenta Guardião (pela metade)",
+            "Dano crítico +60% · alimenta Letalidade",
+            "Ignora 10% de DEF e MDEF"
+          ],
+          "atributos": {
+            "critDmg": 60,
+            "defPierce": 10,
+            "shortAtk": 10,
+            "hpPct": -25
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4140,
+        "aegis": "Knight_Of_Abyss_Card",
+        "name": "Carta do Cavaleiro do Abismo",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Knight_Of_Abyss_Card_Selada",
+      "nome": "Carta do Cavaleiro do Abismo (Selada)",
+      "raridade": "mythic",
+      "subtipo": "accessory",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "Dano corpo-a-corpo +10%",
+            "HP -25% · alimenta Guardião (pela metade)",
+            "Dano crítico +60% · alimenta Letalidade",
+            "Ignora 10% de DEF e MDEF"
+          ],
+          "atributos": {
+            "critDmg": 60,
+            "defPierce": 10,
+            "shortAtk": 10,
+            "hpPct": -25
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4140,
+        "aegis": "Knight_Of_Abyss_Card_Selada",
+        "name": "Carta do Cavaleiro do Abismo (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "DespairGodMorocc_Card",
+      "nome": "Carta do Deus do Desespero",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "ATK +40%",
+            "HP -35% · alimenta Guardião (pela metade)",
+            "Dano crítico +30% · alimenta Letalidade",
+            "Dano vs Boss +50%",
+            "Dano vs Pequeno +6%",
+            "Dano vs Médio +6%",
+            "Dano vs Grande +6%"
+          ],
+          "atributos": {
+            "atkPct": 40,
+            "bossDmg": 50,
+            "critDmg": 30,
+            "size": {
+              "SMALL": 6,
+              "MEDIUM": 6,
+              "LARGE": 6
+            },
+            "hpPct": -35
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 27321,
+        "aegis": "DespairGodMorocc_Card",
+        "name": "Carta do Deus do Desespero",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Thanatos_Card_Selada",
+      "nome": "Carta Memória de Thanatos (Selada)",
+      "raridade": "mythic",
+      "subtipo": "weapon",
+      "encaixes": 0,
+      "slotsBuilder": [
+        "card"
+      ],
+      "classe": "Todas as classes",
+      "reqLv": 0,
+      "tipo": "Card",
+      "descricao": "Um pedaço da memória de Thanatos, arrancado por quem venceu o 5.000º andar da Torre. Encaixa na arma. Selada: fica na sua conta para sempre.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [],
+          "efeitos": [
+            "🗼 Na Torre de Thanatos: os golpes do herói que a carrega ignoram TODA a DEF e a MDEF dos monstros — skill e auto-ataque, físico e mágico, qualquer classe.",
+            "Fora da Torre (Chefe Mundial, Guilda, Covil, Coliseu, mapas), esse efeito não existe.",
+            "DEF -30",
+            "Esquiva -30"
+          ],
+          "atributos": {
+            "def": -30,
+            "flee": -30
+          }
+        }
+      },
+      "marcosDespertar": null,
+      "exclusivo": null,
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 4399,
+        "aegis": "Thanatos_Card_Selada",
+        "name": "Carta Memória de Thanatos (Selada)",
+        "type": "Card",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Right_Hand",
+        "weight": 10,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

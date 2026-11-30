@@ -1,0 +1,150 @@
+{
+  "classe": "Espadachim, Arqueiro, Ladrão, Mercador, Justiceiro, Taekwon",
+  "total": 1,
+  "itens": [
+    {
+      "aegis": "Boots_",
+      "nome": "Botas",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Espadachim, Arqueiro, Ladrão, Mercador, Justiceiro, Taekwon",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Calçado de couro grosso que cobre parte da perna. Tem a borda revestida com o pêlo branco de um Lunático. É bem pesada, de modo que apenas quem tem treinamento de combate consegue usá-las.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 16",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +11 (+30%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 11,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist",
+        "Archer",
+        "Assassin",
+        "BardDancer",
+        "Blacksmith",
+        "Crusader",
+        "Gunslinger",
+        "Hunter",
+        "Knight",
+        "Merchant",
+        "Rebellion",
+        "Rogue",
+        "StarGladiator",
+        "Swordman",
+        "Taekwon",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2406,
+        "aegis": "Boots_",
+        "name": "Boots",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 16,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Shoes",
+        "weight": 600,
+        "rarity": "common"
+      }
+    }
+  ]
+}

@@ -1,0 +1,1822 @@
+{
+  "classe": "★ Exclusivo: Warlock",
+  "total": 8,
+  "itens": [
+    {
+      "aegis": "Ep172_Bh_Staff_Cobica",
+      "nome": "Cajado do Orgulho",
+      "raridade": "mythic",
+      "subtipo": "2hStaff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Warlock",
+      "reqLv": 150,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 180",
+            "MATK 420",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +10",
+            "MATK +25%",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Recarga -15%",
+            "Dano vs Boss +20%",
+            "Maestria Elemental +25% · alimenta Elemental",
+            "Dano de Cometa +50%",
+            "✦ No +5: MATK +8%, Dano crítico +8% · alimenta Letalidade, Dano de Cometa +20%",
+            "✦ No +20 (máximo): MATK +32%, Dano crítico +32% · alimenta Letalidade, Dano de Cometa +160% no total"
+          ],
+          "atributos": {
+            "int": 10,
+            "matkPct": 25,
+            "cdr": 15,
+            "critDmg": 45,
+            "bossDmg": 20,
+            "skillAtk": {
+              "WL_COMET": 50
+            },
+            "elemMastery": 25
+          },
+          "basico": {
+            "atk": 180,
+            "matk": 420,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.043,
+          "base": [
+            "ATK 180",
+            "MATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +450",
+            "Piso da arma mítica (+10): ATK/MATK +45 (+4%)"
+          ],
+          "efeitos": [
+            "INT +10.4",
+            "MATK +42.8%",
+            "Dano crítico +63.6% · alimenta Letalidade",
+            "Recarga -15.6%",
+            "Dano vs Boss +20.9%",
+            "Maestria Elemental +26.1% · alimenta Elemental",
+            "Dano de Cometa +93.9%",
+            "✦ Já incluso do refino +10: MATK +16%, Dano crítico +16% · alimenta Letalidade, Dano de Cometa +40%",
+            "✦ No +15: MATK +8%, Dano crítico +8% · alimenta Letalidade, Dano de Cometa +40%",
+            "✦ No +20: MATK +8%, Dano crítico +8% · alimenta Letalidade, Dano de Cometa +80%"
+          ],
+          "atributos": {
+            "int": 10.4,
+            "matkPct": 42.8,
+            "cdr": 15.6,
+            "critDmg": 63.6,
+            "bossDmg": 20.9,
+            "skillAtk": {
+              "WL_COMET": 93.9
+            },
+            "elemMastery": 26.1
+          },
+          "basico": {
+            "atk": 180,
+            "matk": 420,
+            "def": 0,
+            "bonusRefino": 450,
+            "bonusDespertar": 45,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 180",
+            "MATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +450",
+            "★10 Despertar + piso do refino: ATK/MATK +1890 (+180%)"
+          ],
+          "efeitos": [
+            "INT +28",
+            "MATK +114.8%",
+            "Dano crítico +170.8% · alimenta Letalidade",
+            "Recarga -42%",
+            "Dano vs Boss +56%",
+            "Maestria Elemental +70% · alimenta Elemental",
+            "Dano de Cometa +252%",
+            "✦ Já incluso do refino +10: MATK +16%, Dano crítico +16% · alimenta Letalidade, Dano de Cometa +40%",
+            "✦ No +15: MATK +8%, Dano crítico +8% · alimenta Letalidade, Dano de Cometa +40%",
+            "✦ No +20: MATK +8%, Dano crítico +8% · alimenta Letalidade, Dano de Cometa +80%"
+          ],
+          "atributos": {
+            "int": 28,
+            "matkPct": 114.8,
+            "cdr": 42,
+            "critDmg": 170.8,
+            "bossDmg": 56,
+            "skillAtk": {
+              "WL_COMET": 252
+            },
+            "elemMastery": 70
+          },
+          "basico": {
+            "atk": 180,
+            "matk": 420,
+            "def": 0,
+            "bonusRefino": 450,
+            "bonusDespertar": 1890,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Warlock",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 640005,
+        "aegis": "Ep172_Bh_Staff_Cobica",
+        "name": "Cajado do Orgulho",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 180,
+        "matk": 420,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Both_Hand",
+        "weight": 2000,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Destruction_Rod_Cobica",
+      "nome": "Cajado da Destruição",
+      "raridade": "legendary",
+      "subtipo": "2hStaff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Warlock",
+      "reqLv": 130,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Cajado de duas mãos que parece possuir um poder tremendo. O dono do cajado deve ter uma grande força espiritual para usar este cajado corretamente.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "MATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "MATK +12%",
+            "Crítico +15",
+            "Dano crítico +32% · alimenta Letalidade",
+            "Dano de Esquife de Gelo +20%",
+            "✦ No +5: Dano crítico +6% · alimenta Letalidade, Dano de Esquife de Gelo +15%",
+            "✦ No +20 (máximo): Dano crítico +25% · alimenta Letalidade, Dano de Esquife de Gelo +60% no total"
+          ],
+          "atributos": {
+            "matkPct": 12,
+            "skillAtk": {
+              "WL_JACKFROST": 20
+            },
+            "critDmg": 32,
+            "crit": 15
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 130",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +323"
+          ],
+          "efeitos": [
+            "MATK +12%",
+            "Crítico +15",
+            "Dano crítico +44% · alimenta Letalidade",
+            "Dano de Esquife de Gelo +50%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Dano de Esquife de Gelo +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Dano de Esquife de Gelo +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Dano de Esquife de Gelo +15%"
+          ],
+          "atributos": {
+            "matkPct": 12,
+            "skillAtk": {
+              "WL_JACKFROST": 50
+            },
+            "critDmg": 44,
+            "crit": 15
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 323,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 130",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +323",
+            "★10 Despertar: ATK/MATK +904 (+120%)"
+          ],
+          "efeitos": [
+            "MATK +26.4%",
+            "Crítico +33",
+            "Dano crítico +96.8% · alimenta Letalidade",
+            "Dano de Esquife de Gelo +110%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Dano de Esquife de Gelo +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Dano de Esquife de Gelo +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Dano de Esquife de Gelo +15%"
+          ],
+          "atributos": {
+            "matkPct": 26.4,
+            "skillAtk": {
+              "WL_JACKFROST": 110
+            },
+            "critDmg": 96.8,
+            "crit": 33
+          },
+          "basico": {
+            "atk": 130,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 323,
+            "bonusDespertar": 904,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Warlock",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2000,
+        "aegis": "Destruction_Rod_Cobica",
+        "name": "Cajado da Destruição",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 130,
+        "matk": 300,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 2500,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Sinister_Staff_Cobica",
+      "nome": "Cajado Sinistro",
+      "raridade": "legendary",
+      "subtipo": "2hStaff",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Warlock",
+      "reqLv": 130,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Arma sinistra que vicia a mente do usuário. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "MATK +12%",
+            "Crítico +15",
+            "Dano crítico +40% · alimenta Letalidade",
+            "Recarga -10%",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Maestria Elemental +60% · alimenta Elemental",
+            "Dano de Impacto Espiritual +120%",
+            "✦ No +5: MATK +3%, Dano crítico +6% · alimenta Letalidade, Maestria Elemental +6% · alimenta Elemental, Dano de Impacto Espiritual +15%",
+            "✦ No +20 (máximo): MATK +12%, Dano crítico +25% · alimenta Letalidade, Maestria Elemental +25% · alimenta Elemental, Dano de Impacto Espiritual +60% no total"
+          ],
+          "atributos": {
+            "matkPct": 12,
+            "cdr": 10,
+            "critDmg": 40,
+            "elemMastery": 60,
+            "crit": 15,
+            "skillAtk": {
+              "WL_SOULEXPANSION": 120
+            },
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 100",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +300"
+          ],
+          "efeitos": [
+            "MATK +18%",
+            "Crítico +15",
+            "Dano crítico +52% · alimenta Letalidade",
+            "Recarga -10%",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Maestria Elemental +72% · alimenta Elemental",
+            "Dano de Impacto Espiritual +150%",
+            "✦ Já incluso do refino +10: MATK +6%, Dano crítico +12% · alimenta Letalidade, Maestria Elemental +12% · alimenta Elemental, Dano de Impacto Espiritual +30%",
+            "✦ No +15: MATK +3%, Dano crítico +6% · alimenta Letalidade, Maestria Elemental +6% · alimenta Elemental, Dano de Impacto Espiritual +15%",
+            "✦ No +20: MATK +3%, Dano crítico +7% · alimenta Letalidade, Maestria Elemental +7% · alimenta Elemental, Dano de Impacto Espiritual +15%"
+          ],
+          "atributos": {
+            "matkPct": 18,
+            "cdr": 10,
+            "critDmg": 52,
+            "elemMastery": 72,
+            "crit": 15,
+            "skillAtk": {
+              "WL_SOULEXPANSION": 150
+            },
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 300,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 100",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +300",
+            "★10 Despertar: ATK/MATK +840 (+120%)"
+          ],
+          "efeitos": [
+            "MATK +39.6%",
+            "Crítico +33",
+            "Dano crítico +114.4% · alimenta Letalidade",
+            "Recarga -22%",
+            "Ignora 22% de MDEF (golpe mágico)",
+            "Maestria Elemental +158.4% · alimenta Elemental",
+            "Dano de Impacto Espiritual +330%",
+            "✦ Já incluso do refino +10: MATK +6%, Dano crítico +12% · alimenta Letalidade, Maestria Elemental +12% · alimenta Elemental, Dano de Impacto Espiritual +30%",
+            "✦ No +15: MATK +3%, Dano crítico +6% · alimenta Letalidade, Maestria Elemental +6% · alimenta Elemental, Dano de Impacto Espiritual +15%",
+            "✦ No +20: MATK +3%, Dano crítico +7% · alimenta Letalidade, Maestria Elemental +7% · alimenta Elemental, Dano de Impacto Espiritual +15%"
+          ],
+          "atributos": {
+            "matkPct": 39.6,
+            "cdr": 22,
+            "critDmg": 114.4,
+            "elemMastery": 158.4,
+            "crit": 33,
+            "skillAtk": {
+              "WL_SOULEXPANSION": 330
+            },
+            "mdefPierce": 22
+          },
+          "basico": {
+            "atk": 100,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 300,
+            "bonusDespertar": 840,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Warlock",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2026,
+        "aegis": "Sinister_Staff_Cobica",
+        "name": "Cajado Sinistro",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 100,
+        "matk": 300,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 1000,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Golden_Rod_Staff2",
+      "nome": "Cajado Áureo",
+      "raridade": "epic",
+      "subtipo": "2hStaff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Warlock",
+      "reqLv": 100,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Poderoso cajado feito em ouro com um açoite amarrado em seu bastão. Emana o poder do vento. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +22% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano vs Vento +50% · alimenta Elemental",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WIND": 50
+            },
+            "critDmg": 22,
+            "crit": 10,
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +28% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano vs Vento +50% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WIND": 50
+            },
+            "critDmg": 28,
+            "crit": 10,
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203",
+            "★10 Despertar: ATK/MATK +378 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +18",
+            "Dano crítico +50.4% · alimenta Letalidade",
+            "Ignora 18% de MDEF (golpe mágico)",
+            "Dano vs Vento +90% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WIND": 90
+            },
+            "critDmg": 50.4,
+            "crit": 18,
+            "mdefPierce": 18
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 378,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Warlock",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2011,
+        "aegis": "Golden_Rod_Staff2",
+        "name": "Cajado Áureo",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 30,
+        "matk": 240,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 900,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Crimson_Staff2",
+      "nome": "Cajado Carmesim",
+      "raridade": "epic",
+      "subtipo": "2hStaff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Warlock",
+      "reqLv": 100,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Poderoso cajado que inflama o poder do fogo. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +22% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano vs Fogo +50% · alimenta Elemental",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "FIRE": 50
+            },
+            "critDmg": 22,
+            "crit": 10,
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +28% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano vs Fogo +50% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "FIRE": 50
+            },
+            "critDmg": 28,
+            "crit": 10,
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203",
+            "★10 Despertar: ATK/MATK +378 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +18",
+            "Dano crítico +50.4% · alimenta Letalidade",
+            "Ignora 18% de MDEF (golpe mágico)",
+            "Dano vs Fogo +90% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "FIRE": 90
+            },
+            "critDmg": 50.4,
+            "crit": 18,
+            "mdefPierce": 18
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 378,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Warlock",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2013,
+        "aegis": "Crimson_Staff2",
+        "name": "Cajado Carmesim",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 30,
+        "matk": 240,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 900,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Forest_Staff2",
+      "nome": "Cajado da Floresta",
+      "raridade": "epic",
+      "subtipo": "2hStaff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Warlock",
+      "reqLv": 100,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Poderoso cajado inspirado na essência da terra. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +22% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano vs Terra +50% · alimenta Elemental",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "EARTH": 50
+            },
+            "critDmg": 22,
+            "crit": 10,
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +28% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano vs Terra +50% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "EARTH": 50
+            },
+            "critDmg": 28,
+            "crit": 10,
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203",
+            "★10 Despertar: ATK/MATK +378 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +18",
+            "Dano crítico +50.4% · alimenta Letalidade",
+            "Ignora 18% de MDEF (golpe mágico)",
+            "Dano vs Terra +90% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "EARTH": 90
+            },
+            "critDmg": 50.4,
+            "crit": 18,
+            "mdefPierce": 18
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 378,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Warlock",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2014,
+        "aegis": "Forest_Staff2",
+        "name": "Cajado da Floresta",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 30,
+        "matk": 240,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 900,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Aqua_Staff2",
+      "nome": "Cajado das Marés",
+      "raridade": "epic",
+      "subtipo": "2hStaff",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Warlock",
+      "reqLv": 100,
+      "tipo": "Weapon · 2hStaff",
+      "descricao": "Poderoso cajado encantado com o poder da água. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +22% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano vs Água +50% · alimenta Elemental",
+            "✦ No +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WATER": 50
+            },
+            "critDmg": 22,
+            "crit": 10,
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano crítico +28% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano vs Água +50% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WATER": 50
+            },
+            "critDmg": 28,
+            "crit": 10,
+            "mdefPierce": 10
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 30",
+            "MATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +203",
+            "★10 Despertar: ATK/MATK +378 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +18",
+            "Dano crítico +50.4% · alimenta Letalidade",
+            "Ignora 18% de MDEF (golpe mágico)",
+            "Dano vs Água +90% · alimenta Elemental",
+            "✦ Já incluso do refino +10: Dano crítico +6% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vsEle": {
+              "WATER": 90
+            },
+            "critDmg": 50.4,
+            "crit": 18,
+            "mdefPierce": 18
+          },
+          "basico": {
+            "atk": 30,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 203,
+            "bonusDespertar": 378,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Warlock",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2012,
+        "aegis": "Aqua_Staff2",
+        "name": "Cajado das Marés",
+        "type": "Weapon",
+        "subType": "2hStaff",
+        "atk": 30,
+        "matk": 240,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 900,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Wing_Of_Eagle_Cobica",
+      "nome": "Manto do Arcano",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "★ Exclusivo: Warlock",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Um robe que um dia ajudou o deus Odin a escapar de uma ameaça fatal.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +10",
+            "MATK +25%",
+            "MDEF +15",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Recarga -12%",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +25% · alimenta Elemental",
+            "✦ No +5: INT +10, MATK +6%",
+            "✦ No +20 (máximo): INT +25, MATK +25% no total",
+            "★ Conjura Amplificação Mística automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "int": 10,
+            "matkPct": 25,
+            "cdr": 12,
+            "maxSpPct": 0,
+            "mdef": 15,
+            "elemMastery": 25,
+            "critDmg": 45,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38"
+          ],
+          "efeitos": [
+            "INT +25",
+            "MATK +37%",
+            "MDEF +15",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Recarga -12%",
+            "Ignora 3% de MDEF (golpe mágico)",
+            "Maestria Elemental +25% · alimenta Elemental",
+            "✦ Já incluso do refino +10: INT +15, MATK +12%",
+            "✦ No +15: INT +5, MATK +6%",
+            "✦ No +20: INT +5, MATK +7%",
+            "★ Conjura Amplificação Mística automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "int": 25,
+            "matkPct": 37,
+            "cdr": 12,
+            "maxSpPct": 0,
+            "mdef": 15,
+            "elemMastery": 25,
+            "critDmg": 45,
+            "mdefPierce": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38",
+            "★10 Despertar: DEF +158 (+180%)"
+          ],
+          "efeitos": [
+            "INT +70",
+            "MATK +103.6%",
+            "MDEF +42",
+            "Dano crítico +126% · alimenta Letalidade",
+            "Recarga -33.6%",
+            "Ignora 8.4% de MDEF (golpe mágico)",
+            "Maestria Elemental +70% · alimenta Elemental",
+            "✦ Já incluso do refino +10: INT +15, MATK +12%",
+            "✦ No +15: INT +5, MATK +6%",
+            "✦ No +20: INT +5, MATK +7%",
+            "★ Conjura Amplificação Mística automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "int": 70,
+            "matkPct": 103.6,
+            "cdr": 33.6,
+            "maxSpPct": 0,
+            "mdef": 42,
+            "elemMastery": 70,
+            "critDmg": 126,
+            "mdefPierce": 8.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 158,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Warlock",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2515,
+        "aegis": "Wing_Of_Eagle_Cobica",
+        "name": "Manto do Arcano",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 50,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Garment",
+        "weight": 300,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}

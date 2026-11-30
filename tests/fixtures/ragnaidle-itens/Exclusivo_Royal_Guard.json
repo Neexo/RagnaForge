@@ -1,0 +1,1365 @@
+{
+  "classe": "★ Exclusivo: Royal Guard",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Frozen_Breastplate_Cobica",
+      "nome": "Couraça do Guardião",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "★ Exclusivo: Royal Guard",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Um peitoral congelado que cria um vapor frio. Esta armadura está perpetuamente encantada com a Propriedade Agua.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 180",
+            "[2]"
+          ],
+          "efeitos": [
+            "DEF +40",
+            "MDEF +20",
+            "HP +40% · alimenta Guardião (pela metade)",
+            "Redução de dano +10%",
+            "Maestria do Guardião +111% · alimenta Guardião",
+            "Dano por HP +35% · alimenta Guardião",
+            "Reflete 25% do dano recebido",
+            "✦ No +5: HP +10% · alimenta Guardião (pela metade), Dano por HP +12% · alimenta Guardião, Reflete 6% do dano recebido",
+            "✦ No +20 (máximo): HP +40% · alimenta Guardião (pela metade), Dano por HP +30% · alimenta Guardião, Reflete 25% do dano recebido no total",
+            "★ Conjura Provocar automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "hpPct": 40,
+            "def": 40,
+            "dmgRed": 10,
+            "reflect": 25,
+            "mdef": 20,
+            "guardMastery": 111,
+            "hpDmg": 35
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 180,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 180",
+            "[2]",
+            "✦ Refino +10: DEF +135"
+          ],
+          "efeitos": [
+            "DEF +40",
+            "MDEF +20",
+            "HP +60% · alimenta Guardião (pela metade)",
+            "Redução de dano +10%",
+            "Maestria do Guardião +111% · alimenta Guardião",
+            "Dano por HP +53% · alimenta Guardião",
+            "Reflete 37% do dano recebido",
+            "✦ Já incluso do refino +10: HP +20% · alimenta Guardião (pela metade), Dano por HP +18% · alimenta Guardião, Reflete 12% do dano recebido",
+            "✦ No +15: HP +10% · alimenta Guardião (pela metade), Dano por HP +6% · alimenta Guardião, Reflete 6% do dano recebido",
+            "✦ No +20: HP +10% · alimenta Guardião (pela metade), Dano por HP +6% · alimenta Guardião, Reflete 7% do dano recebido",
+            "★ Conjura Provocar automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "hpPct": 60,
+            "def": 40,
+            "dmgRed": 10,
+            "reflect": 37,
+            "mdef": 20,
+            "guardMastery": 111,
+            "hpDmg": 53
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 180,
+            "bonusRefino": 135,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 180",
+            "[2]",
+            "✦ Refino +10: DEF +135",
+            "★10 Despertar: DEF +567 (+180%)"
+          ],
+          "efeitos": [
+            "DEF +112",
+            "MDEF +56",
+            "HP +168% · alimenta Guardião (pela metade)",
+            "Redução de dano +28%",
+            "Maestria do Guardião +310.8% · alimenta Guardião",
+            "Dano por HP +148.4% · alimenta Guardião",
+            "Reflete 103.6% do dano recebido",
+            "✦ Já incluso do refino +10: HP +20% · alimenta Guardião (pela metade), Dano por HP +18% · alimenta Guardião, Reflete 12% do dano recebido",
+            "✦ No +15: HP +10% · alimenta Guardião (pela metade), Dano por HP +6% · alimenta Guardião, Reflete 6% do dano recebido",
+            "✦ No +20: HP +10% · alimenta Guardião (pela metade), Dano por HP +6% · alimenta Guardião, Reflete 7% do dano recebido",
+            "★ Conjura Provocar automaticamente a cada 30s (efeito cresce com o refino)"
+          ],
+          "atributos": {
+            "hpPct": 168,
+            "def": 112,
+            "dmgRed": 28,
+            "reflect": 103.6,
+            "mdef": 56,
+            "guardMastery": 310.8,
+            "hpDmg": 148.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 180,
+            "bonusRefino": 135,
+            "bonusDespertar": 567,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Royal Guard",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 15100,
+        "aegis": "Frozen_Breastplate_Cobica",
+        "name": "Couraça do Guardião",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 180,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Armor",
+        "weight": 1500,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Ep172_1h_Spear_Cobica",
+      "nome": "Alabarda da Gula",
+      "raridade": "mythic",
+      "subtipo": "1hSpear",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Royal Guard",
+      "reqLv": 150,
+      "tipo": "Weapon · 1hSpear",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "MATK 200",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +25%",
+            "DEF +40",
+            "HP +25% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +20%",
+            "Redução de dano +12%",
+            "Maestria do Guardião +120% · alimenta Guardião",
+            "Dano por HP +35% · alimenta Guardião",
+            "Reflete 20% do dano recebido",
+            "Dano vs Pequeno +40%",
+            "Dano vs Médio +40%",
+            "Dano vs Grande +40%",
+            "Dano de Lança do Destino +60%",
+            "✦ No +5: Dano corpo-a-corpo +6%, Maestria do Guardião +15% · alimenta Guardião, Dano por HP +12% · alimenta Guardião, Dano de Lança do Destino +15%",
+            "✦ No +20 (máximo): Dano corpo-a-corpo +25%, Maestria do Guardião +60% · alimenta Guardião, Dano por HP +30% · alimenta Guardião, Dano de Lança do Destino +120% no total"
+          ],
+          "atributos": {
+            "dmgRed": 12,
+            "def": 40,
+            "shortAtk": 25,
+            "reflect": 20,
+            "hpPct": 25,
+            "bossDmg": 20,
+            "hpDmg": 35,
+            "guardMastery": 120,
+            "size": {
+              "SMALL": 40,
+              "MEDIUM": 40,
+              "LARGE": 40
+            },
+            "skillAtk": {
+              "LG_OVERBRAND": 60
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.128,
+          "base": [
+            "ATK 300",
+            "MATK 200",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +375",
+            "Piso da arma mítica (+10): ATK/MATK +112 (+13%)"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +41.7%",
+            "DEF +45.1",
+            "HP +28.2% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +22.6%",
+            "Redução de dano +13.5%",
+            "Maestria do Guardião +169.2% · alimenta Guardião",
+            "Dano por HP +59.8% · alimenta Guardião",
+            "Reflete 22.6% do dano recebido",
+            "Dano vs Pequeno +45.1%",
+            "Dano vs Médio +45.1%",
+            "Dano vs Grande +45.1%",
+            "Dano de Lança do Destino +101.5%",
+            "✦ Já incluso do refino +10: Dano corpo-a-corpo +12%, Maestria do Guardião +30% · alimenta Guardião, Dano por HP +18% · alimenta Guardião, Dano de Lança do Destino +30%",
+            "✦ No +15: Dano corpo-a-corpo +6%, Maestria do Guardião +15% · alimenta Guardião, Dano por HP +6% · alimenta Guardião, Dano de Lança do Destino +30%",
+            "✦ No +20: Dano corpo-a-corpo +7%, Maestria do Guardião +15% · alimenta Guardião, Dano por HP +6% · alimenta Guardião, Dano de Lança do Destino +60%"
+          ],
+          "atributos": {
+            "dmgRed": 13.5,
+            "def": 45.1,
+            "shortAtk": 41.7,
+            "reflect": 22.6,
+            "hpPct": 28.2,
+            "bossDmg": 22.6,
+            "hpDmg": 59.8,
+            "guardMastery": 169.2,
+            "size": {
+              "SMALL": 45.1,
+              "MEDIUM": 45.1,
+              "LARGE": 45.1
+            },
+            "skillAtk": {
+              "LG_OVERBRAND": 101.5
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 375,
+            "bonusDespertar": 112,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 300",
+            "MATK 200",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +375",
+            "★10 Despertar + piso do refino: ATK/MATK +1575 (+180%)"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +103.6%",
+            "DEF +112",
+            "HP +70% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +56%",
+            "Redução de dano +33.6%",
+            "Maestria do Guardião +420% · alimenta Guardião",
+            "Dano por HP +148.4% · alimenta Guardião",
+            "Reflete 56% do dano recebido",
+            "Dano vs Pequeno +112%",
+            "Dano vs Médio +112%",
+            "Dano vs Grande +112%",
+            "Dano de Lança do Destino +252%",
+            "✦ Já incluso do refino +10: Dano corpo-a-corpo +12%, Maestria do Guardião +30% · alimenta Guardião, Dano por HP +18% · alimenta Guardião, Dano de Lança do Destino +30%",
+            "✦ No +15: Dano corpo-a-corpo +6%, Maestria do Guardião +15% · alimenta Guardião, Dano por HP +6% · alimenta Guardião, Dano de Lança do Destino +30%",
+            "✦ No +20: Dano corpo-a-corpo +7%, Maestria do Guardião +15% · alimenta Guardião, Dano por HP +6% · alimenta Guardião, Dano de Lança do Destino +60%"
+          ],
+          "atributos": {
+            "dmgRed": 33.6,
+            "def": 112,
+            "shortAtk": 103.6,
+            "reflect": 56,
+            "hpPct": 70,
+            "bossDmg": 56,
+            "hpDmg": 148.4,
+            "guardMastery": 420,
+            "size": {
+              "SMALL": 112,
+              "MEDIUM": 112,
+              "LARGE": 112
+            },
+            "skillAtk": {
+              "LG_OVERBRAND": 252
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 200,
+            "def": 0,
+            "bonusRefino": 375,
+            "bonusDespertar": 1575,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Royal Guard",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 530002,
+        "aegis": "Ep172_1h_Spear_Cobica",
+        "name": "Alabarda da Gula",
+        "type": "Weapon",
+        "subType": "1hSpear",
+        "atk": 300,
+        "matk": 200,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Right_Hand",
+        "weight": 2000,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Hunting_Spear_Cobica",
+      "nome": "Lança do Oblívio",
+      "raridade": "legendary",
+      "subtipo": "1hSpear",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Royal Guard",
+      "reqLv": 130,
+      "tipo": "Weapon · 1hSpear",
+      "descricao": "Uma lança com uma lâmina em forma de folha na ponta, feita para caçar. Em vez de perfurar, ela causa dano com seu grande peso.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[2]"
+          ],
+          "efeitos": [
+            "ATK +12%",
+            "HP +15% · alimenta Guardião (pela metade)",
+            "Maestria do Guardião +86% · alimenta Guardião",
+            "Dano de Toque do Oblívio +50%",
+            "✦ No +5: ATK +3%, Dano de Toque do Oblívio +15%",
+            "✦ No +20 (máximo): ATK +12%, Dano de Toque do Oblívio +60% no total"
+          ],
+          "atributos": {
+            "atkPct": 12,
+            "hpPct": 15,
+            "skillAtk": {
+              "LG_BANISHINGPOINT": 50
+            },
+            "guardMastery": 86
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "ATK +18%",
+            "HP +15% · alimenta Guardião (pela metade)",
+            "Maestria do Guardião +86% · alimenta Guardião",
+            "Dano de Toque do Oblívio +80%",
+            "✦ Já incluso do refino +10: ATK +6%, Dano de Toque do Oblívio +30%",
+            "✦ No +15: ATK +3%, Dano de Toque do Oblívio +15%",
+            "✦ No +20: ATK +3%, Dano de Toque do Oblívio +15%"
+          ],
+          "atributos": {
+            "atkPct": 18,
+            "hpPct": 15,
+            "skillAtk": {
+              "LG_BANISHINGPOINT": 80
+            },
+            "guardMastery": 86
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +504 (+120%)"
+          ],
+          "efeitos": [
+            "ATK +39.6%",
+            "HP +33% · alimenta Guardião (pela metade)",
+            "Maestria do Guardião +189.2% · alimenta Guardião",
+            "Dano de Toque do Oblívio +176%",
+            "✦ Já incluso do refino +10: ATK +6%, Dano de Toque do Oblívio +30%",
+            "✦ No +15: ATK +3%, Dano de Toque do Oblívio +15%",
+            "✦ No +20: ATK +3%, Dano de Toque do Oblívio +15%"
+          ],
+          "atributos": {
+            "atkPct": 39.6,
+            "hpPct": 33,
+            "skillAtk": {
+              "LG_BANISHINGPOINT": 176
+            },
+            "guardMastery": 189.2
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 504,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Royal Guard",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1422,
+        "aegis": "Hunting_Spear_Cobica",
+        "name": "Lança do Oblívio",
+        "type": "Weapon",
+        "subType": "1hSpear",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 4200,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Imperial_Spear_Cobica",
+      "nome": "Lança Imperial",
+      "raridade": "legendary",
+      "subtipo": "1hSpear",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Royal Guard",
+      "reqLv": 130,
+      "tipo": "Weapon · 1hSpear",
+      "descricao": "Uma bela lança feita nos exatos padrões exigidos pelo reino.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 40",
+            "[2]"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +20%",
+            "DEF +40",
+            "Redução de dano +8%",
+            "Potência de buffs +15% · alimenta Regência",
+            "Maestria do Guardião +93% · alimenta Guardião",
+            "Reflete 15% do dano recebido",
+            "Dano de Disparo Perfurante +100%",
+            "✦ No +5: Dano corpo-a-corpo +5%, Dano de Disparo Perfurante +15%",
+            "✦ No +20 (máximo): Dano corpo-a-corpo +20%, Dano de Disparo Perfurante +60% no total"
+          ],
+          "atributos": {
+            "shortAtk": 20,
+            "dmgRed": 8,
+            "def": 40,
+            "reflect": 15,
+            "skillAtk": {
+              "LG_CANNONSPEAR": 100
+            },
+            "buffPotency": 15,
+            "guardMastery": 93
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 40,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 40",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +210"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +30%",
+            "DEF +40",
+            "Redução de dano +8%",
+            "Potência de buffs +15% · alimenta Regência",
+            "Maestria do Guardião +93% · alimenta Guardião",
+            "Reflete 15% do dano recebido",
+            "Dano de Disparo Perfurante +130%",
+            "✦ Já incluso do refino +10: Dano corpo-a-corpo +10%, Dano de Disparo Perfurante +30%",
+            "✦ No +15: Dano corpo-a-corpo +5%, Dano de Disparo Perfurante +15%",
+            "✦ No +20: Dano corpo-a-corpo +5%, Dano de Disparo Perfurante +15%"
+          ],
+          "atributos": {
+            "shortAtk": 30,
+            "dmgRed": 8,
+            "def": 40,
+            "reflect": 15,
+            "skillAtk": {
+              "LG_CANNONSPEAR": 130
+            },
+            "buffPotency": 15,
+            "guardMastery": 93
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 40,
+            "def": 0,
+            "bonusRefino": 210,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "MATK 40",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +210",
+            "★10 Despertar: ATK/MATK +588 (+120%)"
+          ],
+          "efeitos": [
+            "Dano corpo-a-corpo +66%",
+            "DEF +88",
+            "Redução de dano +17.6%",
+            "Potência de buffs +33% · alimenta Regência",
+            "Maestria do Guardião +204.6% · alimenta Guardião",
+            "Reflete 33% do dano recebido",
+            "Dano de Disparo Perfurante +286%",
+            "✦ Já incluso do refino +10: Dano corpo-a-corpo +10%, Dano de Disparo Perfurante +30%",
+            "✦ No +15: Dano corpo-a-corpo +5%, Dano de Disparo Perfurante +15%",
+            "✦ No +20: Dano corpo-a-corpo +5%, Dano de Disparo Perfurante +15%"
+          ],
+          "atributos": {
+            "shortAtk": 66,
+            "dmgRed": 17.6,
+            "def": 88,
+            "reflect": 33,
+            "skillAtk": {
+              "LG_CANNONSPEAR": 286
+            },
+            "buffPotency": 33,
+            "guardMastery": 204.6
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 40,
+            "def": 0,
+            "bonusRefino": 210,
+            "bonusDespertar": 588,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Royal Guard",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1433,
+        "aegis": "Imperial_Spear_Cobica",
+        "name": "Lança Imperial",
+        "type": "Weapon",
+        "subType": "1hSpear",
+        "atk": 240,
+        "matk": 40,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 1800,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Krieger_Onehand_Spear1",
+      "nome": "Lança Gloriosa",
+      "raridade": "epic",
+      "subtipo": "1hSpear",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Royal Guard",
+      "reqLv": 100,
+      "tipo": "Weapon · 1hSpear",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Ignora 20% de DEF e MDEF",
+            "Maestria do Guardião +64% · alimenta Guardião",
+            "✦ No +10: Ignora 5% de DEF e MDEF",
+            "✦ No +15: Ignora 2% de DEF e MDEF",
+            "✦ No +20: Ignora 3% de DEF e MDEF",
+            "ao atacar: 10% de conjurar Pressão Divina nv 5"
+          ],
+          "atributos": {
+            "defPierce": 20,
+            "guardMastery": 64
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Ignora 25% de DEF e MDEF",
+            "Maestria do Guardião +64% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Ignora 5% de DEF e MDEF",
+            "✦ No +15: Ignora 2% de DEF e MDEF",
+            "✦ No +20: Ignora 3% de DEF e MDEF",
+            "ao atacar: 10% de conjurar Pressão Divina nv 5"
+          ],
+          "atributos": {
+            "defPierce": 25,
+            "guardMastery": 64
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +210 (+80%)"
+          ],
+          "efeitos": [
+            "Ignora 45% de DEF e MDEF",
+            "Maestria do Guardião +115.2% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Ignora 5% de DEF e MDEF",
+            "✦ No +15: Ignora 2% de DEF e MDEF",
+            "✦ No +20: Ignora 3% de DEF e MDEF",
+            "ao atacar: 10% de conjurar Pressão Divina nv 5"
+          ],
+          "atributos": {
+            "defPierce": 45,
+            "guardMastery": 115.2
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 210,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Royal Guard",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Crusader",
+        "Knight",
+        "Swordman"
+      ],
+      "dadosItem": {
+        "id": 1426,
+        "aegis": "Krieger_Onehand_Spear1",
+        "name": "Lança Gloriosa",
+        "type": "Weapon",
+        "subType": "1hSpear",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 0,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Cannon_Spear",
+      "nome": "Lança-Canhão",
+      "raridade": "epic",
+      "subtipo": "1hSpear",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Royal Guard",
+      "reqLv": 100,
+      "tipo": "Weapon · 1hSpear",
+      "descricao": "Lança comprida e extremamente fina.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano vs Boss +10%",
+            "Potência de buffs +10% · alimenta Regência",
+            "Maestria do Guardião +64% · alimenta Guardião",
+            "✦ No +10: Dano vs Boss +3%",
+            "✦ No +15: Dano vs Boss +1%",
+            "✦ No +20: Dano vs Boss +1%"
+          ],
+          "atributos": {
+            "bossDmg": 10,
+            "buffPotency": 10,
+            "guardMastery": 64
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113"
+          ],
+          "efeitos": [
+            "Dano vs Boss +13%",
+            "Potência de buffs +10% · alimenta Regência",
+            "Maestria do Guardião +64% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano vs Boss +3%",
+            "✦ No +15: Dano vs Boss +1%",
+            "✦ No +20: Dano vs Boss +1%"
+          ],
+          "atributos": {
+            "bossDmg": 13,
+            "buffPotency": 10,
+            "guardMastery": 64
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +113",
+            "★10 Despertar: ATK/MATK +210 (+80%)"
+          ],
+          "efeitos": [
+            "Dano vs Boss +23.4%",
+            "Potência de buffs +18% · alimenta Regência",
+            "Maestria do Guardião +115.2% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano vs Boss +3%",
+            "✦ No +15: Dano vs Boss +1%",
+            "✦ No +20: Dano vs Boss +1%"
+          ],
+          "atributos": {
+            "bossDmg": 23.4,
+            "buffPotency": 18,
+            "guardMastery": 115.2
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 113,
+            "bonusDespertar": 210,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Royal Guard",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Crusader"
+      ],
+      "dadosItem": {
+        "id": 1435,
+        "aegis": "Cannon_Spear",
+        "name": "Lança-Canhão",
+        "type": "Weapon",
+        "subType": "1hSpear",
+        "atk": 150,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1600,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

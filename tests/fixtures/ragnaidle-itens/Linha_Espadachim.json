@@ -1,0 +1,1498 @@
+{
+  "classe": "Linha Espadachim",
+  "total": 8,
+  "itens": [
+    {
+      "aegis": "Viking_Helm",
+      "nome": "Elmo de Guerra",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Linha Espadachim",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Elmo feito pelos Orcs. Tem a forma muito semelhante aos usados pelos antigos Vikings.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]"
+          ],
+          "efeitos": [
+            "VIT +4",
+            "Crítico +8",
+            "Dano crítico +17% · alimenta Letalidade",
+            "Redução de dano +3%",
+            "✦ No +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vit": 4,
+            "dmgRed": 3,
+            "critDmg": 17,
+            "crit": 8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "VIT +4",
+            "Crítico +8",
+            "Dano crítico +21% · alimenta Letalidade",
+            "Redução de dano +3%",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vit": 4,
+            "dmgRed": 3,
+            "critDmg": 21,
+            "crit": 8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 12",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +26 (+80%)"
+          ],
+          "efeitos": [
+            "VIT +7.2",
+            "Crítico +14.4",
+            "Dano crítico +37.8% · alimenta Letalidade",
+            "Redução de dano +5.4%",
+            "✦ Já incluso do refino +10: Dano crítico +4% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +3% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vit": 7.2,
+            "dmgRed": 5.4,
+            "critDmg": 37.8,
+            "crit": 14.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 12,
+            "bonusRefino": 20,
+            "bonusDespertar": 26,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Swordman"
+      },
+      "jobsOriginais": [
+        "Alchemist",
+        "Assassin",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Merchant",
+        "Rogue",
+        "Swordman",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2299,
+        "aegis": "Viking_Helm",
+        "name": "Elmo de Guerra",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 12,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Head_Top",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Ebone_Armor_Cobica",
+      "nome": "Cota de Batalha",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Espadachim",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Uma armadura feita de um material conhecido como Opcidium. A decoração com cristais negros é impressionante.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +6",
+            "ATK +10%",
+            "HP +25% · alimenta Guardião (pela metade)",
+            "Dano crítico +13% · alimenta Letalidade",
+            "Maestria do Guardião +63% · alimenta Guardião",
+            "✦ No +5: ATK +3%, HP +5% · alimenta Guardião (pela metade)",
+            "✦ No +20 (máximo): ATK +10%, HP +20% · alimenta Guardião (pela metade) no total"
+          ],
+          "atributos": {
+            "hpPct": 25,
+            "atkPct": 10,
+            "str": 6,
+            "guardMastery": 63,
+            "critDmg": 13
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105"
+          ],
+          "efeitos": [
+            "FOR +6",
+            "ATK +15%",
+            "HP +35% · alimenta Guardião (pela metade)",
+            "Dano crítico +13% · alimenta Letalidade",
+            "Maestria do Guardião +63% · alimenta Guardião",
+            "✦ Já incluso do refino +10: ATK +5%, HP +10% · alimenta Guardião (pela metade)",
+            "✦ No +15: ATK +3%, HP +5% · alimenta Guardião (pela metade)",
+            "✦ No +20: ATK +2%, HP +5% · alimenta Guardião (pela metade)"
+          ],
+          "atributos": {
+            "hpPct": 35,
+            "atkPct": 15,
+            "str": 6,
+            "guardMastery": 63,
+            "critDmg": 13
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "DEF 140",
+            "[2]",
+            "✦ Refino +10: DEF +105",
+            "★10 Despertar: DEF +294 (+120%)"
+          ],
+          "efeitos": [
+            "FOR +13.2",
+            "ATK +33%",
+            "HP +77% · alimenta Guardião (pela metade)",
+            "Dano crítico +28.6% · alimenta Letalidade",
+            "Maestria do Guardião +138.6% · alimenta Guardião",
+            "✦ Já incluso do refino +10: ATK +5%, HP +10% · alimenta Guardião (pela metade)",
+            "✦ No +15: ATK +3%, HP +5% · alimenta Guardião (pela metade)",
+            "✦ No +20: ATK +2%, HP +5% · alimenta Guardião (pela metade)"
+          ],
+          "atributos": {
+            "hpPct": 77,
+            "atkPct": 33,
+            "str": 13.2,
+            "guardMastery": 138.6,
+            "critDmg": 28.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 140,
+            "bonusRefino": 105,
+            "bonusDespertar": 294,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Swordman"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 15014,
+        "aegis": "Ebone_Armor_Cobica",
+        "name": "Cota de Batalha",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 140,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Armor",
+        "weight": 4500,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Ur_Plate",
+      "nome": "Peitoral de Placas",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Linha Espadachim",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Armadura criada ao purificar uma Runa Ur.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]"
+          ],
+          "efeitos": [
+            "VIT +4",
+            "HP +8% · alimenta Guardião (pela metade)",
+            "Dano crítico +6% · alimenta Letalidade",
+            "Maestria do Guardião +45% · alimenta Guardião",
+            "✦ No +10: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vit": 4,
+            "hpPct": 8,
+            "guardMastery": 45,
+            "critDmg": 6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75"
+          ],
+          "efeitos": [
+            "VIT +4",
+            "HP +8% · alimenta Guardião (pela metade)",
+            "Dano crítico +8% · alimenta Letalidade",
+            "Maestria do Guardião +45% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vit": 4,
+            "hpPct": 8,
+            "guardMastery": 45,
+            "critDmg": 8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 100",
+            "[1]",
+            "✦ Refino +10: DEF +75",
+            "★10 Despertar: DEF +140 (+80%)"
+          ],
+          "efeitos": [
+            "VIT +7.2",
+            "HP +14.4% · alimenta Guardião (pela metade)",
+            "Dano crítico +14.4% · alimenta Letalidade",
+            "Maestria do Guardião +81% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "vit": 7.2,
+            "hpPct": 14.4,
+            "guardMastery": 81,
+            "critDmg": 14.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 100,
+            "bonusRefino": 75,
+            "bonusDespertar": 140,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Swordman"
+      },
+      "jobsOriginais": [
+        "Knight"
+      ],
+      "dadosItem": {
+        "id": 15036,
+        "aegis": "Ur_Plate",
+        "name": "Peitoral de Placas",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 100,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Armor",
+        "weight": 3000,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Violet_Fear_Cobica",
+      "nome": "Terror Violeta",
+      "raridade": "mythic",
+      "subtipo": "1hSword",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Linha Espadachim",
+      "reqLv": 150,
+      "tipo": "Weapon · 1hSword",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "MATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "ATK +30%",
+            "MATK +30%",
+            "HP +30% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +30%",
+            "Dano por HP +15% · alimenta Guardião",
+            "Dano de Bafo do Dragão +80%",
+            "Dano de Escudo Compressor +80%",
+            "✦ No +5: ATK +5%",
+            "✦ No +20 (máximo): ATK +20% no total",
+            "ao atacar: 10% de conjurar Chuva de Meteoros nv 3",
+            "ao atacar: 10% de conjurar Congelar nv 5"
+          ],
+          "atributos": {
+            "atkPct": 30,
+            "matkPct": 30,
+            "bossDmg": 30,
+            "hpPct": 30,
+            "hpDmg": 15,
+            "skillAtk": {
+              "RK_DRAGONBREATH_WATER": 80,
+              "LG_SHIELDPRESS": 80
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +450"
+          ],
+          "efeitos": [
+            "ATK +40%",
+            "MATK +30%",
+            "HP +30% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +30%",
+            "Dano por HP +15% · alimenta Guardião",
+            "Dano de Bafo do Dragão +80%",
+            "Dano de Escudo Compressor +80%",
+            "✦ Já incluso do refino +10: ATK +10%",
+            "✦ No +15: ATK +5%",
+            "✦ No +20: ATK +5%",
+            "ao atacar: 10% de conjurar Chuva de Meteoros nv 3",
+            "ao atacar: 10% de conjurar Congelar nv 5"
+          ],
+          "atributos": {
+            "atkPct": 40,
+            "matkPct": 30,
+            "bossDmg": 30,
+            "hpPct": 30,
+            "hpDmg": 15,
+            "skillAtk": {
+              "RK_DRAGONBREATH_WATER": 80,
+              "LG_SHIELDPRESS": 80
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 450,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 300",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +450",
+            "★10 Despertar: ATK/MATK +1890 (+180%)"
+          ],
+          "efeitos": [
+            "ATK +112%",
+            "MATK +84%",
+            "HP +84% · alimenta Guardião (pela metade)",
+            "Dano vs Boss +84%",
+            "Dano por HP +42% · alimenta Guardião",
+            "Dano de Bafo do Dragão +224%",
+            "Dano de Escudo Compressor +224%",
+            "✦ Já incluso do refino +10: ATK +10%",
+            "✦ No +15: ATK +5%",
+            "✦ No +20: ATK +5%",
+            "ao atacar: 10% de conjurar Chuva de Meteoros nv 3",
+            "ao atacar: 10% de conjurar Congelar nv 5"
+          ],
+          "atributos": {
+            "atkPct": 112,
+            "matkPct": 84,
+            "bossDmg": 84,
+            "hpPct": 84,
+            "hpDmg": 42,
+            "skillAtk": {
+              "RK_DRAGONBREATH_WATER": 224,
+              "LG_SHIELDPRESS": 224
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 450,
+            "bonusDespertar": 1890,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Swordman"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1185,
+        "aegis": "Violet_Fear_Cobica",
+        "name": "Terror Violeta",
+        "type": "Weapon",
+        "subType": "1hSword",
+        "atk": 300,
+        "matk": 300,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Right_Hand",
+        "weight": 2200,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Piece_Of_Angent_Skin",
+      "nome": "Manto do Espadachim",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Linha Espadachim",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Roupa feita com uma escama da sombra de Nidhogg. Ainda possui um poder muito forte.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "SP +15%",
+            "Dano crítico +6% · alimenta Letalidade",
+            "Redução de dano +5%",
+            "Maestria do Guardião +49% · alimenta Guardião",
+            "✦ No +10: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade",
+            "Rouba 0.01% do dano como SP"
+          ],
+          "atributos": {
+            "maxSpPct": 15,
+            "dmgRed": 5,
+            "guardMastery": 49,
+            "critDmg": 6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "SP +15%",
+            "Dano crítico +8% · alimenta Letalidade",
+            "Redução de dano +5%",
+            "Maestria do Guardião +49% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade",
+            "Rouba 0.01% do dano como SP"
+          ],
+          "atributos": {
+            "maxSpPct": 15,
+            "dmgRed": 5,
+            "guardMastery": 49,
+            "critDmg": 8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "SP +27%",
+            "Dano crítico +14.4% · alimenta Letalidade",
+            "Redução de dano +9%",
+            "Maestria do Guardião +88.2% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade",
+            "Rouba 0.01% do dano como SP"
+          ],
+          "atributos": {
+            "maxSpPct": 27,
+            "dmgRed": 9,
+            "guardMastery": 88.2,
+            "critDmg": 14.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Swordman"
+      },
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2554,
+        "aegis": "Piece_Of_Angent_Skin",
+        "name": "Manto do Espadachim",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Garment",
+        "weight": 400,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Siege_Boots",
+      "nome": "Botas Reforçadas",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Linha Espadachim",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Calçado ideal para usar em conflitos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]"
+          ],
+          "efeitos": [
+            "HP +15% · alimenta Guardião (pela metade)",
+            "Dano crítico +6% · alimenta Letalidade",
+            "Maestria do Guardião +42% · alimenta Guardião",
+            "✦ No +10: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "hpPct": 15,
+            "guardMastery": 42,
+            "critDmg": 6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "HP +15% · alimenta Guardião (pela metade)",
+            "Dano crítico +8% · alimenta Letalidade",
+            "Maestria do Guardião +42% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "hpPct": 15,
+            "guardMastery": 42,
+            "critDmg": 8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "DEF 30",
+            "[1]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +42 (+80%)"
+          ],
+          "efeitos": [
+            "HP +27% · alimenta Guardião (pela metade)",
+            "Dano crítico +14.4% · alimenta Letalidade",
+            "Maestria do Guardião +75.6% · alimenta Guardião",
+            "✦ Já incluso do refino +10: Dano crítico +2% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "hpPct": 27,
+            "guardMastery": 75.6,
+            "critDmg": 14.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 42,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Swordman"
+      },
+      "jobsOriginais": [
+        "Alchemist",
+        "Archer",
+        "Assassin",
+        "BardDancer",
+        "Blacksmith",
+        "Crusader",
+        "Gunslinger",
+        "Hunter",
+        "KagerouOboro",
+        "Knight",
+        "Merchant",
+        "Ninja",
+        "Rebellion",
+        "Rogue",
+        "StarGladiator",
+        "Swordman",
+        "Taekwon",
+        "Thief"
+      ],
+      "dadosItem": {
+        "id": 2484,
+        "aegis": "Siege_Boots",
+        "name": "Botas Reforçadas",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Shoes",
+        "weight": 500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Pendant_Of_Harmony_Cobica",
+      "nome": "Pingente da Guerra",
+      "raridade": "legendary",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Espadachim",
+      "reqLv": 130,
+      "tipo": "Armor",
+      "descricao": "Um pingente dourado que simboliza a harmonia.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]"
+          ],
+          "efeitos": [
+            "FOR +6",
+            "ATK +12%",
+            "Dano corpo-a-corpo +15%",
+            "Crítico +15",
+            "Dano crítico +26% · alimenta Letalidade",
+            "✦ No +5: ATK +3%",
+            "✦ No +20 (máximo): ATK +12% no total"
+          ],
+          "atributos": {
+            "str": 6,
+            "atkPct": 12,
+            "shortAtk": 15,
+            "critDmg": 26,
+            "crit": 15
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +6",
+            "ATK +18%",
+            "Dano corpo-a-corpo +15%",
+            "Crítico +15",
+            "Dano crítico +26% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "str": 6,
+            "atkPct": 18,
+            "shortAtk": 15,
+            "critDmg": 26,
+            "crit": 15
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "[2]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +24 (+120%)"
+          ],
+          "efeitos": [
+            "FOR +13.2",
+            "ATK +39.6%",
+            "Dano corpo-a-corpo +33%",
+            "Crítico +33",
+            "Dano crítico +57.2% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: ATK +6%",
+            "✦ No +15: ATK +3%",
+            "✦ No +20: ATK +3%"
+          ],
+          "atributos": {
+            "str": 13.2,
+            "atkPct": 39.6,
+            "shortAtk": 33,
+            "critDmg": 57.2,
+            "crit": 33
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Swordman"
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2990,
+        "aegis": "Pendant_Of_Harmony_Cobica",
+        "name": "Pingente da Guerra",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 130,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Pendant_Of_Chaos",
+      "nome": "Anel do Bravo",
+      "raridade": "epic",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Linha Espadachim",
+      "reqLv": 100,
+      "tipo": "Armor",
+      "descricao": "Um pingente dourado que simboliza o caos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +4",
+            "ATK +5%",
+            "Crítico +8",
+            "Dano crítico +30% · alimenta Letalidade",
+            "✦ No +10: Dano crítico +8% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +4% · alimenta Letalidade",
+            "ao ser atingido: 3% de conjurar Confusão Ampla nv 2"
+          ],
+          "atributos": {
+            "str": 4,
+            "atkPct": 5,
+            "critDmg": 30,
+            "crit": 8
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +4",
+            "ATK +5%",
+            "Crítico +8",
+            "Dano crítico +38% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +8% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +4% · alimenta Letalidade",
+            "ao ser atingido: 3% de conjurar Confusão Ampla nv 2"
+          ],
+          "atributos": {
+            "str": 4,
+            "atkPct": 5,
+            "critDmg": 38,
+            "crit": 8
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +16 (+80%)"
+          ],
+          "efeitos": [
+            "FOR +7.2",
+            "ATK +9%",
+            "Crítico +14.4",
+            "Dano crítico +68.4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +8% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +4% · alimenta Letalidade",
+            "ao ser atingido: 3% de conjurar Confusão Ampla nv 2"
+          ],
+          "atributos": {
+            "str": 7.2,
+            "atkPct": 9,
+            "critDmg": 68.4,
+            "crit": 14.4
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": null,
+        "onlyLine": "Swordman"
+      },
+      "jobsOriginais": [
+        "Alchemist",
+        "Assassin",
+        "BardDancer",
+        "Blacksmith",
+        "Crusader",
+        "Hunter",
+        "Knight",
+        "Monk",
+        "Priest",
+        "Rogue",
+        "Sage",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2991,
+        "aegis": "Pendant_Of_Chaos",
+        "name": "Anel do Bravo",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 100,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

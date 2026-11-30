@@ -1,0 +1,31 @@
+# dependências e build
+node_modules/
+dist/
+*.tsbuildinfo
+
+# caches locais (bundles do simulador oficial baixados pelo extrator)
+.cache/
+
+# testes: evidências e sessões do navegador de teste
+test-results/
+.playwright-cli/
+.playwright/
+coverage/
+
+# logs e temporários
+*.log
+*.tmp
+*.temp
+
+# ambiente e credenciais
+.env
+.env.*
+*.pem
+*.key
+
+# editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

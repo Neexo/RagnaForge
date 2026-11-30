@@ -1,0 +1,322 @@
+{
+  "classe": "Mago, Arqueiro, Acólito",
+  "total": 2,
+  "itens": [
+    {
+      "aegis": "Diabolus_Robe",
+      "nome": "Manto de Diabolus",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Mago, Arqueiro, Acólito",
+      "reqLv": 60,
+      "tipo": "Armor",
+      "descricao": "Uma vestimenta em que símbolos misteriosos estão gravados.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 57",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "SP +150",
+            "Recarga -10%",
+            "Poder de cura +6%"
+          ],
+          "atributos": {
+            "maxSp": 150,
+            "mdef": 5,
+            "cdr": 10
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 57,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 57",
+            "[1]",
+            "✦ Refino +10: DEF +43"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "SP +150",
+            "Recarga -10%",
+            "Poder de cura +6%"
+          ],
+          "atributos": {
+            "maxSp": 150,
+            "mdef": 5,
+            "cdr": 10
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 57,
+            "bonusRefino": 43,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 57",
+            "[1]",
+            "✦ Refino +10: DEF +43",
+            "★10 Despertar: DEF +50 (+50%)"
+          ],
+          "efeitos": [
+            "MDEF +7.5",
+            "SP +225",
+            "Recarga -15%",
+            "Poder de cura +6%"
+          ],
+          "atributos": {
+            "maxSp": 225,
+            "mdef": 7.5,
+            "cdr": 15
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 57,
+            "bonusRefino": 43,
+            "bonusDespertar": 50,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Archer",
+        "BardDancer",
+        "Hunter",
+        "Mage",
+        "Monk",
+        "Priest",
+        "Sage",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2374,
+        "aegis": "Diabolus_Robe",
+        "name": "Diabolus Robe",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 57,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 60,
+        "loc": "Armor",
+        "weight": 300,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Mithril_Magic_Cape_M",
+      "nome": "Manto Mágico de Mithril",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Mago, Arqueiro, Acólito",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 3",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +3",
+            "ao ser atingido: 20% de conjurar Antimagia nv 6"
+          ],
+          "atributos": {
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 3,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 3",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MDEF +3",
+            "ao ser atingido: 20% de conjurar Antimagia nv 6"
+          ],
+          "atributos": {
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 3,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 3",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +9 (+40%)"
+          ],
+          "efeitos": [
+            "MDEF +4.2",
+            "ao ser atingido: 20% de conjurar Antimagia nv 6"
+          ],
+          "atributos": {
+            "mdef": 4.2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 3,
+            "bonusRefino": 20,
+            "bonusDespertar": 9,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Acolyte",
+        "Archer",
+        "BardDancer",
+        "Hunter",
+        "Mage",
+        "Monk",
+        "Priest",
+        "Sage",
+        "Wizard"
+      ],
+      "dadosItem": {
+        "id": 2552,
+        "aegis": "Mithril_Magic_Cape_M",
+        "name": "Mithril Magic Manteau",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 3,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Garment",
+        "weight": 400,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

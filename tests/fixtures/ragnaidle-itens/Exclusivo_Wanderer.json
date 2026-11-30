@@ -1,0 +1,1331 @@
+{
+  "classe": "★ Exclusivo: Wanderer",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Ganster_Mask_Cobica",
+      "nome": "Véu da Dançarina",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "headLow"
+      ],
+      "classe": "★ Exclusivo: Wanderer",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Máscara com um X bordado. Pode ser útil para demonstrar um voto de silêncio.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +10",
+            "Crítico +15",
+            "Dano crítico +45% · alimenta Letalidade",
+            "ASPD +15%",
+            "Recarga -12%",
+            "Esquiva +30",
+            "Potência de buffs +50% · alimenta Regência",
+            "✦ No +5: Dano crítico +6% · alimenta Letalidade, Potência de buffs +7% · alimenta Regência",
+            "✦ No +20 (máximo): Dano crítico +25% · alimenta Letalidade, Potência de buffs +30% · alimenta Regência no total"
+          ],
+          "atributos": {
+            "flee": 30,
+            "crit": 15,
+            "int": 10,
+            "buffPotency": 50,
+            "aspdPct": 15,
+            "critDmg": 45,
+            "cdr": 12
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 30",
+            "[2]",
+            "✦ Refino +10: DEF +23"
+          ],
+          "efeitos": [
+            "INT +10",
+            "Crítico +15",
+            "Dano crítico +57% · alimenta Letalidade",
+            "ASPD +15%",
+            "Recarga -12%",
+            "Esquiva +30",
+            "Potência de buffs +65% · alimenta Regência",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +15% · alimenta Regência",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +7% · alimenta Regência",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +8% · alimenta Regência"
+          ],
+          "atributos": {
+            "flee": 30,
+            "crit": 15,
+            "int": 10,
+            "buffPotency": 65,
+            "aspdPct": 15,
+            "critDmg": 57,
+            "cdr": 12
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 30",
+            "[2]",
+            "✦ Refino +10: DEF +23",
+            "★10 Despertar: DEF +95 (+180%)"
+          ],
+          "efeitos": [
+            "INT +28",
+            "Crítico +42",
+            "Dano crítico +159.6% · alimenta Letalidade",
+            "ASPD +42%",
+            "Recarga -33.6%",
+            "Esquiva +84",
+            "Potência de buffs +182% · alimenta Regência",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +15% · alimenta Regência",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +7% · alimenta Regência",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +8% · alimenta Regência"
+          ],
+          "atributos": {
+            "flee": 84,
+            "crit": 42,
+            "int": 28,
+            "buffPotency": 182,
+            "aspdPct": 42,
+            "critDmg": 159.6,
+            "cdr": 33.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 30,
+            "bonusRefino": 23,
+            "bonusDespertar": 95,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Wanderer",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2265,
+        "aegis": "Ganster_Mask_Cobica",
+        "name": "Véu da Dançarina",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 30,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Head_Low",
+        "weight": 100,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Ep172_1h_Whip_Cobica",
+      "nome": "Açoite da Preguiça",
+      "raridade": "mythic",
+      "subtipo": "Whip",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Wanderer",
+      "reqLv": 150,
+      "tipo": "Weapon · Whip",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "MATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "INT +10",
+            "Crítico +20",
+            "Dano mágico +40% (golpe mágico)",
+            "Potência de buffs +50% · alimenta Regência",
+            "Dano de Arremesso Giratório +30%",
+            "✦ No +5: Potência de buffs +10% · alimenta Regência, Dano de Arremesso Giratório +20%",
+            "✦ No +20 (máximo): Potência de buffs +40% · alimenta Regência, Dano de Arremesso Giratório +160% no total"
+          ],
+          "atributos": {
+            "int": 10,
+            "buffPotency": 50,
+            "magicDmg": 40,
+            "crit": 20,
+            "skillAtk": {
+              "WA_THROWARROW": 30
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.201,
+          "base": [
+            "ATK 300",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +450",
+            "Piso da arma mítica (+10): ATK/MATK +211 (+20%)"
+          ],
+          "efeitos": [
+            "INT +12",
+            "Crítico +24",
+            "Dano mágico +48% (golpe mágico)",
+            "Potência de buffs +84% · alimenta Regência",
+            "Dano de Arremesso Giratório +84%",
+            "✦ Já incluso do refino +10: Potência de buffs +20% · alimenta Regência, Dano de Arremesso Giratório +40%",
+            "✦ No +15: Potência de buffs +10% · alimenta Regência, Dano de Arremesso Giratório +40%",
+            "✦ No +20: Potência de buffs +10% · alimenta Regência, Dano de Arremesso Giratório +80%"
+          ],
+          "atributos": {
+            "int": 12,
+            "buffPotency": 84,
+            "magicDmg": 48,
+            "crit": 24,
+            "skillAtk": {
+              "WA_THROWARROW": 84
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 450,
+            "bonusDespertar": 211,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 300",
+            "MATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +450",
+            "★10 Despertar + piso do refino: ATK/MATK +1890 (+180%)"
+          ],
+          "efeitos": [
+            "INT +28",
+            "Crítico +56",
+            "Dano mágico +112% (golpe mágico)",
+            "Potência de buffs +196% · alimenta Regência",
+            "Dano de Arremesso Giratório +196%",
+            "✦ Já incluso do refino +10: Potência de buffs +20% · alimenta Regência, Dano de Arremesso Giratório +40%",
+            "✦ No +15: Potência de buffs +10% · alimenta Regência, Dano de Arremesso Giratório +40%",
+            "✦ No +20: Potência de buffs +10% · alimenta Regência, Dano de Arremesso Giratório +80%"
+          ],
+          "atributos": {
+            "int": 28,
+            "buffPotency": 196,
+            "magicDmg": 112,
+            "crit": 56,
+            "skillAtk": {
+              "WA_THROWARROW": 196
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 300,
+            "def": 0,
+            "bonusRefino": 450,
+            "bonusDespertar": 1890,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Wanderer",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 580005,
+        "aegis": "Ep172_1h_Whip_Cobica",
+        "name": "Açoite da Preguiça",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 300,
+        "matk": 300,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Right_Hand",
+        "weight": 700,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Sinister_Wire_Cobica",
+      "nome": "Fio Sinistro",
+      "raridade": "legendary",
+      "subtipo": "Whip",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Wanderer",
+      "reqLv": 130,
+      "tipo": "Weapon · Whip",
+      "descricao": "Arma sinistra que vicia a mente do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 240",
+            "[2]"
+          ],
+          "efeitos": [
+            "MATK +25%",
+            "Crítico +15",
+            "Dano crítico +32% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano mágico +20% (golpe mágico)",
+            "Potência de buffs +32% · alimenta Regência",
+            "Dano de Temporal de Flechas +20%",
+            "✦ No +5: Dano crítico +6% · alimenta Letalidade, Potência de buffs +6% · alimenta Regência, Dano de Temporal de Flechas +15%",
+            "✦ No +20 (máximo): Dano crítico +25% · alimenta Letalidade, Potência de buffs +25% · alimenta Regência, Dano de Temporal de Flechas +60% no total"
+          ],
+          "atributos": {
+            "buffPotency": 32,
+            "matkPct": 25,
+            "mdefPierce": 10,
+            "skillAtk": {
+              "WM_SEVERE_RAINSTORM": 20
+            },
+            "critDmg": 32,
+            "crit": 15,
+            "magicDmg": 20
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +360"
+          ],
+          "efeitos": [
+            "MATK +25%",
+            "Crítico +15",
+            "Dano crítico +44% · alimenta Letalidade",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano mágico +20% (golpe mágico)",
+            "Potência de buffs +44% · alimenta Regência",
+            "Dano de Temporal de Flechas +50%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +12% · alimenta Regência, Dano de Temporal de Flechas +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +6% · alimenta Regência, Dano de Temporal de Flechas +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +7% · alimenta Regência, Dano de Temporal de Flechas +15%"
+          ],
+          "atributos": {
+            "buffPotency": 44,
+            "matkPct": 25,
+            "mdefPierce": 10,
+            "skillAtk": {
+              "WM_SEVERE_RAINSTORM": 50
+            },
+            "critDmg": 44,
+            "crit": 15,
+            "magicDmg": 20
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 360,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +360",
+            "★10 Despertar: ATK/MATK +1008 (+120%)"
+          ],
+          "efeitos": [
+            "MATK +55%",
+            "Crítico +33",
+            "Dano crítico +96.8% · alimenta Letalidade",
+            "Ignora 22% de MDEF (golpe mágico)",
+            "Dano mágico +44% (golpe mágico)",
+            "Potência de buffs +96.8% · alimenta Regência",
+            "Dano de Temporal de Flechas +110%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +12% · alimenta Regência, Dano de Temporal de Flechas +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +6% · alimenta Regência, Dano de Temporal de Flechas +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +7% · alimenta Regência, Dano de Temporal de Flechas +15%"
+          ],
+          "atributos": {
+            "buffPotency": 96.8,
+            "matkPct": 55,
+            "mdefPierce": 22,
+            "skillAtk": {
+              "WM_SEVERE_RAINSTORM": 110
+            },
+            "critDmg": 96.8,
+            "crit": 33,
+            "magicDmg": 44
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 360,
+            "bonusDespertar": 1008,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Wanderer",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1996,
+        "aegis": "Sinister_Wire_Cobica",
+        "name": "Fio Sinistro",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 240,
+        "matk": 240,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 1300,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Stem_Whip_Cobica",
+      "nome": "Vinha Ressonante",
+      "raridade": "legendary",
+      "subtipo": "Whip",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Wanderer",
+      "reqLv": 130,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um chicote muito flexível feito de uma grossa raiz.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 240",
+            "[2]"
+          ],
+          "efeitos": [
+            "MATK +20%",
+            "Esquiva +20",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano mágico +20% (golpe mágico)",
+            "Potência de buffs +32% · alimenta Regência",
+            "Dano de Ressonância +20%",
+            "✦ No +5: Dano crítico +6% · alimenta Letalidade, Potência de buffs +4% · alimenta Regência, Dano de Ressonância +15%",
+            "✦ No +20 (máximo): Dano crítico +25% · alimenta Letalidade, Potência de buffs +15% · alimenta Regência, Dano de Ressonância +60% no total"
+          ],
+          "atributos": {
+            "buffPotency": 32,
+            "flee": 20,
+            "skillAtk": {
+              "WM_REVERBERATION": 20
+            },
+            "matkPct": 20,
+            "mdefPierce": 10,
+            "magicDmg": 20
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +360"
+          ],
+          "efeitos": [
+            "MATK +20%",
+            "Dano crítico +12% · alimenta Letalidade",
+            "Esquiva +20",
+            "Ignora 10% de MDEF (golpe mágico)",
+            "Dano mágico +20% (golpe mágico)",
+            "Potência de buffs +40% · alimenta Regência",
+            "Dano de Ressonância +50%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +8% · alimenta Regência, Dano de Ressonância +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +3% · alimenta Regência, Dano de Ressonância +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +4% · alimenta Regência, Dano de Ressonância +15%"
+          ],
+          "atributos": {
+            "buffPotency": 40,
+            "flee": 20,
+            "skillAtk": {
+              "WM_REVERBERATION": 50
+            },
+            "matkPct": 20,
+            "mdefPierce": 10,
+            "magicDmg": 20,
+            "critDmg": 12
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 360,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 240",
+            "MATK 240",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +360",
+            "★10 Despertar: ATK/MATK +1008 (+120%)"
+          ],
+          "efeitos": [
+            "MATK +44%",
+            "Dano crítico +26.4% · alimenta Letalidade",
+            "Esquiva +44",
+            "Ignora 22% de MDEF (golpe mágico)",
+            "Dano mágico +44% (golpe mágico)",
+            "Potência de buffs +88% · alimenta Regência",
+            "Dano de Ressonância +110%",
+            "✦ Já incluso do refino +10: Dano crítico +12% · alimenta Letalidade, Potência de buffs +8% · alimenta Regência, Dano de Ressonância +30%",
+            "✦ No +15: Dano crítico +6% · alimenta Letalidade, Potência de buffs +3% · alimenta Regência, Dano de Ressonância +15%",
+            "✦ No +20: Dano crítico +7% · alimenta Letalidade, Potência de buffs +4% · alimenta Regência, Dano de Ressonância +15%"
+          ],
+          "atributos": {
+            "buffPotency": 88,
+            "flee": 44,
+            "skillAtk": {
+              "WM_REVERBERATION": 110
+            },
+            "matkPct": 44,
+            "mdefPierce": 22,
+            "magicDmg": 44,
+            "critDmg": 26.4
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 240,
+            "def": 0,
+            "bonusRefino": 360,
+            "bonusDespertar": 1008,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Wanderer",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1984,
+        "aegis": "Stem_Whip_Cobica",
+        "name": "Vinha Ressonante",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 240,
+        "matk": 240,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 800,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Gymnastics_Ribbon",
+      "nome": "Fita Rítmica",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Wanderer",
+      "reqLv": 100,
+      "tipo": "Weapon · Whip",
+      "descricao": "Um componente essencial da ginástica rítmica. É composta de duas partes, o estilete e a fita. Serpentinas, espirais e lançamentos exigem de seu usuário grande coordenação, leveza, agilidade e flexibilidade.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano crítico +10% · alimenta Letalidade",
+            "ASPD +10%",
+            "Potência de buffs +22% · alimenta Regência",
+            "✦ No +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "aspdPct": 10,
+            "buffPotency": 22,
+            "critDmg": 10
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Dano crítico +13% · alimenta Letalidade",
+            "ASPD +10%",
+            "Potência de buffs +22% · alimenta Regência",
+            "✦ Já incluso do refino +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "aspdPct": 10,
+            "buffPotency": 22,
+            "critDmg": 13
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +420 (+80%)"
+          ],
+          "efeitos": [
+            "Dano crítico +23.4% · alimenta Letalidade",
+            "ASPD +18%",
+            "Potência de buffs +39.6% · alimenta Regência",
+            "✦ Já incluso do refino +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "aspdPct": 18,
+            "buffPotency": 39.6,
+            "critDmg": 23.4
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 420,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Wanderer",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1989,
+        "aegis": "Gymnastics_Ribbon",
+        "name": "Fita Rítmica",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 150,
+        "matk": 150,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 300,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Floral_Mic_Of_Igu",
+      "nome": "Microfone Floral",
+      "raridade": "epic",
+      "subtipo": "Whip",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Wanderer",
+      "reqLv": 100,
+      "tipo": "Weapon · Whip",
+      "descricao": "O fio do microfone é utilizado como chicote. Parece bem ameaçador.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 150",
+            "[1]"
+          ],
+          "efeitos": [
+            "Ignora 6% de MDEF (golpe mágico)",
+            "Potência de buffs +22% · alimenta Regência",
+            "✦ No +10: Ignora 2% de MDEF (golpe mágico)",
+            "✦ No +20: Ignora 1% de MDEF (golpe mágico)"
+          ],
+          "atributos": {
+            "mdefPierce": 6,
+            "buffPotency": 22
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 150",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Ignora 8% de MDEF (golpe mágico)",
+            "Potência de buffs +22% · alimenta Regência",
+            "✦ Já incluso do refino +10: Ignora 2% de MDEF (golpe mágico)",
+            "✦ No +20: Ignora 1% de MDEF (golpe mágico)"
+          ],
+          "atributos": {
+            "mdefPierce": 8,
+            "buffPotency": 22
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 150",
+            "MATK 150",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +420 (+80%)"
+          ],
+          "efeitos": [
+            "Ignora 14.4% de MDEF (golpe mágico)",
+            "Potência de buffs +39.6% · alimenta Regência",
+            "✦ Já incluso do refino +10: Ignora 2% de MDEF (golpe mágico)",
+            "✦ No +20: Ignora 1% de MDEF (golpe mágico)"
+          ],
+          "atributos": {
+            "mdefPierce": 14.4,
+            "buffPotency": 39.6
+          },
+          "basico": {
+            "atk": 150,
+            "matk": 150,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 420,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Wanderer",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "BardDancer"
+      ],
+      "dadosItem": {
+        "id": 1990,
+        "aegis": "Floral_Mic_Of_Igu",
+        "name": "Microfone Floral",
+        "type": "Weapon",
+        "subType": "Whip",
+        "atk": 150,
+        "matk": 150,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Right_Hand",
+        "weight": 1000,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

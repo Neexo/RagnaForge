@@ -1,0 +1,200 @@
+{
+  "classe": "Espadachim, Acólito, Mercador (2ª classe ou superior)",
+  "total": 1,
+  "itens": [
+    {
+      "aegis": "Robot's_Arm",
+      "nome": "Braço Robótico",
+      "raridade": "epic",
+      "subtipo": "Mace",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "Espadachim, Acólito, Mercador (2ª classe ou superior)",
+      "reqLv": 130,
+      "tipo": "Weapon · Mace",
+      "descricao": "Um braço danificado de robô que funciona tão efetivamente quanto qualquer arma comum. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 195",
+            "[2]"
+          ],
+          "efeitos": [
+            "Crítico +20"
+          ],
+          "atributos": {
+            "crit": 20
+          },
+          "basico": {
+            "atk": 195,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 195",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +146"
+          ],
+          "efeitos": [
+            "Crítico +20"
+          ],
+          "atributos": {
+            "crit": 20
+          },
+          "basico": {
+            "atk": 195,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 146,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 195",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +146",
+            "★10 Despertar: ATK/MATK +273 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +36"
+          ],
+          "atributos": {
+            "crit": 36
+          },
+          "basico": {
+            "atk": 195,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 146,
+            "bonusDespertar": 273,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Alchemist",
+        "Blacksmith",
+        "Crusader",
+        "Knight",
+        "Monk",
+        "Priest"
+      ],
+      "dadosItem": {
+        "id": 16033,
+        "aegis": "Robot's_Arm",
+        "name": "Robot's Arm",
+        "type": "Weapon",
+        "subType": "Mace",
+        "atk": 195,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Right_Hand",
+        "weight": 3000,
+        "rarity": "epic"
+      }
+    }
+  ]
+}

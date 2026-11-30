@@ -1,0 +1,3701 @@
+{
+  "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+  "total": 23,
+  "itens": [
+    {
+      "aegis": "Cursed_Book",
+      "nome": "Livro Amaldiçoado",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "headTop"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 99,
+      "tipo": "Armor",
+      "descricao": "Um livro vermelho de tanto absorver o sangue de seus oponentes.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 3",
+            "[1]"
+          ],
+          "efeitos": [
+            "Rouba 0.16% do dano como HP",
+            "Rouba 0.01% do dano como SP"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 3,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 3",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Rouba 0.16% do dano como HP",
+            "Rouba 0.01% do dano como SP"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 3,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 3",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +9 (+40%)"
+          ],
+          "efeitos": [
+            "Rouba 0.16% do dano como HP",
+            "Rouba 0.01% do dano como SP"
+          ],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 3,
+            "bonusRefino": 20,
+            "bonusDespertar": 9,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "crit",
+            "nome": "Mira",
+            "efeito": "Crítico +3",
+            "atributos": {
+              "crit": 3
+            }
+          },
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 18752,
+        "aegis": "Cursed_Book",
+        "name": "Cursed Book",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 3,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 99,
+        "loc": "Head_Top",
+        "weight": 300,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Valkyrie_Armor",
+      "nome": "Armadura das Valquírias",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 1,
+      "tipo": "Armor",
+      "descricao": "Um brilhante conjunto de armadura usada pelas Valquírias, as donzelas guerreiras que servem ao deus Odin. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 55",
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "AGI +1",
+            "VIT +1",
+            "INT +1",
+            "DES +1",
+            "SOR +1"
+          ],
+          "atributos": {
+            "str": 1,
+            "agi": 1,
+            "vit": 1,
+            "int": 1,
+            "dex": 1,
+            "luk": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 55,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 55",
+            "[1]",
+            "✦ Refino +10: DEF +41"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "AGI +1",
+            "VIT +1",
+            "INT +1",
+            "DES +1",
+            "SOR +1"
+          ],
+          "atributos": {
+            "str": 1,
+            "agi": 1,
+            "vit": 1,
+            "int": 1,
+            "dex": 1,
+            "luk": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 55,
+            "bonusRefino": 41,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 55",
+            "[1]",
+            "✦ Refino +10: DEF +41",
+            "★10 Despertar: DEF +38 (+40%)"
+          ],
+          "efeitos": [
+            "FOR +1.4",
+            "AGI +1.4",
+            "VIT +1.4",
+            "INT +1.4",
+            "DES +1.4",
+            "SOR +1.4"
+          ],
+          "atributos": {
+            "str": 1.4,
+            "agi": 1.4,
+            "vit": 1.4,
+            "int": 1.4,
+            "dex": 1.4,
+            "luk": 1.4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 55,
+            "bonusRefino": 41,
+            "bonusDespertar": 38,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2357,
+        "aegis": "Valkyrie_Armor",
+        "name": "Valkyrian Armor",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 55,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 1,
+        "loc": "Armor",
+        "weight": 2800,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Claire_Suits",
+      "nome": "Trajes",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 22,
+      "tipo": "Armor",
+      "descricao": "Trajes para aventureiros que desejam melhorar a defesa.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 58",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 58,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 58",
+            "[1]",
+            "✦ Refino +10: DEF +44"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 58,
+            "bonusRefino": 44,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 58",
+            "[1]",
+            "✦ Refino +10: DEF +44",
+            "★10 Despertar: DEF +41 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 58,
+            "bonusRefino": 44,
+            "bonusDespertar": 41,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 15013,
+        "aegis": "Claire_Suits",
+        "name": "Claire Suits",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 58,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 22,
+        "loc": "Armor",
+        "weight": 2800,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Divine_Cloth",
+      "nome": "Vestimenta Divina",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 55,
+      "tipo": "Armor",
+      "descricao": "Um traje sagrado, produzido por uma série de rituais religiosos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[1]",
+            "✦ Refino +10: DEF +38"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 50",
+            "[1]",
+            "✦ Refino +10: DEF +38",
+            "★10 Despertar: DEF +35 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 35,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2366,
+        "aegis": "Divine_Cloth",
+        "name": "Divine Cloth",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 50,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 55,
+        "loc": "Armor",
+        "weight": 1500,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Orleans_Gown",
+      "nome": "Bata de Orleans",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 55,
+      "tipo": "Armor",
+      "descricao": "Um uniforme que pertenceu a um cozinheiro que adorava limpeza. Ninguém o fazia parar de falar sobre sua cozinha higiênica. A conjuração não pode ser interrompida.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 15",
+            "[1]"
+          ],
+          "efeitos": [
+            "Recarga +8% (Conjuração +15%)"
+          ],
+          "atributos": {
+            "cast": 15
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 15,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 15",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Recarga +8% (Conjuração +15%)"
+          ],
+          "atributos": {
+            "cast": 15
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 15,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 15",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +11 (+30%)"
+          ],
+          "efeitos": [
+            "Recarga +10% (Conjuração +19.5%)"
+          ],
+          "atributos": {
+            "cast": 19.5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 15,
+            "bonusRefino": 20,
+            "bonusDespertar": 11,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2365,
+        "aegis": "Orleans_Gown",
+        "name": "Orleans's Gown",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 15,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 55,
+        "loc": "Armor",
+        "weight": 300,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Dragon_Vest",
+      "nome": "Colete do Dragão",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "armor"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Vestimenta de baixo, feita com crina de dragão.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 20",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +3"
+          ],
+          "atributos": {
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 20,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 20",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MDEF +3"
+          ],
+          "atributos": {
+            "mdef": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 20,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 20",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +12 (+30%)"
+          ],
+          "efeitos": [
+            "MDEF +3.9"
+          ],
+          "atributos": {
+            "mdef": 3.9
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 20,
+            "bonusRefino": 20,
+            "bonusDespertar": 12,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2399,
+        "aegis": "Dragon_Vest",
+        "name": "Dragon Vest",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 20,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Armor",
+        "weight": 500,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Platinum_Shield",
+      "nome": "Escudo de Platina",
+      "raridade": "rare",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 68,
+      "tipo": "Armor",
+      "descricao": "Um magnífico escudo de platina.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 95"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "Redução de dano +10%",
+            "ao ser atingido: 15% de conjurar Espelho Mágico nv 7"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "dmgRed": 10
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 95,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 95",
+            "✦ Refino +10: DEF +71"
+          ],
+          "efeitos": [
+            "MDEF +5",
+            "Redução de dano +10%",
+            "ao ser atingido: 15% de conjurar Espelho Mágico nv 7"
+          ],
+          "atributos": {
+            "mdef": 5,
+            "dmgRed": 10
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 95,
+            "bonusRefino": 71,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.5,
+          "base": [
+            "DEF 95",
+            "✦ Refino +10: DEF +71",
+            "★10 Despertar: DEF +83 (+50%)"
+          ],
+          "efeitos": [
+            "MDEF +7.5",
+            "Redução de dano +15%",
+            "ao ser atingido: 15% de conjurar Espelho Mágico nv 7"
+          ],
+          "atributos": {
+            "mdef": 7.5,
+            "dmgRed": 15
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 95,
+            "bonusRefino": 71,
+            "bonusDespertar": 83,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue",
+        "SoulLinker"
+      ],
+      "dadosItem": {
+        "id": 2122,
+        "aegis": "Platinum_Shield",
+        "name": "Platinum Shield",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 95,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 68,
+        "loc": "Left_Hand",
+        "weight": 1200,
+        "rarity": "rare"
+      }
+    },
+    {
+      "aegis": "Thorny_Buckler",
+      "nome": "Escudo Farpado",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 55,
+      "tipo": "Armor",
+      "descricao": "Um escudo bruto, com dúzias de estacas. Um agressor pode ficar muito machucado.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 85",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +2"
+          ],
+          "atributos": {
+            "mdef": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 85,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 85",
+            "[1]",
+            "✦ Refino +10: DEF +64"
+          ],
+          "efeitos": [
+            "MDEF +2"
+          ],
+          "atributos": {
+            "mdef": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 85,
+            "bonusRefino": 64,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 85",
+            "[1]",
+            "✦ Refino +10: DEF +64",
+            "★10 Despertar: DEF +60 (+40%)"
+          ],
+          "efeitos": [
+            "MDEF +2.8"
+          ],
+          "atributos": {
+            "mdef": 2.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 85,
+            "bonusRefino": 64,
+            "bonusDespertar": 60,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue",
+        "SoulLinker"
+      ],
+      "dadosItem": {
+        "id": 2124,
+        "aegis": "Thorny_Buckler",
+        "name": "Thorny Buckler",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 85,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 55,
+        "loc": "Left_Hand",
+        "weight": 1000,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Round_Buckler",
+      "nome": "Escudo Redondo",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 22,
+      "tipo": "Armor",
+      "descricao": "Escudo redondo fortalecido com Elunium muito usado por diversos exércitos.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 90",
+            "[1]"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 90,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 90",
+            "[1]",
+            "✦ Refino +10: DEF +68"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 90,
+            "bonusRefino": 68,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 90",
+            "[1]",
+            "✦ Refino +10: DEF +68",
+            "★10 Despertar: DEF +63 (+40%)"
+          ],
+          "efeitos": [],
+          "atributos": {},
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 90,
+            "bonusRefino": 68,
+            "bonusDespertar": 63,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue",
+        "SoulLinker"
+      ],
+      "dadosItem": {
+        "id": 2147,
+        "aegis": "Round_Buckler",
+        "name": "Round Buckleer",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 90,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 22,
+        "loc": "Left_Hand",
+        "weight": 600,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Orleans_Server",
+      "nome": "Travessa de Orleans",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "leftHand"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 55,
+      "tipo": "Armor",
+      "descricao": "Uma placa de aço redonda e brilhante, usada para servir comida.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 75",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +2"
+          ],
+          "atributos": {
+            "mdef": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 75,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 75",
+            "[1]",
+            "✦ Refino +10: DEF +56"
+          ],
+          "efeitos": [
+            "MDEF +2"
+          ],
+          "atributos": {
+            "mdef": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 75,
+            "bonusRefino": 56,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 75",
+            "[1]",
+            "✦ Refino +10: DEF +56",
+            "★10 Despertar: DEF +52 (+40%)"
+          ],
+          "efeitos": [
+            "MDEF +2.8"
+          ],
+          "atributos": {
+            "mdef": 2.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 75,
+            "bonusRefino": 56,
+            "bonusDespertar": 52,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "dmg_red",
+            "nome": "Baluarte",
+            "efeito": "Dano recebido −5%",
+            "atributos": {
+              "dmgRed": 5
+            }
+          },
+          {
+            "key": "reflect",
+            "nome": "Espinhos",
+            "efeito": "Reflete 3% do dano",
+            "atributos": {
+              "reflect": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue",
+        "SoulLinker"
+      ],
+      "dadosItem": {
+        "id": 2123,
+        "aegis": "Orleans_Server",
+        "name": "Orleans's Server",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 75,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 55,
+        "loc": "Left_Hand",
+        "weight": 1000,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Flame_Manteau",
+      "nome": "Manteau de Chamas de Naght Sieger",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 70,
+      "tipo": "Armor",
+      "descricao": "Manteau criado das chamas e usado por Naght Sieger.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16",
+            "[1]"
+          ],
+          "efeitos": [
+            "MATK +1%",
+            "MDEF +2",
+            "HP +5% · alimenta Guardião (pela metade)",
+            "Dano vs Fogo +2% · alimenta Elemental"
+          ],
+          "atributos": {
+            "hpPct": 5,
+            "mdef": 2,
+            "matkPct": 1,
+            "vsEle": {
+              "FIRE": 2
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MATK +1%",
+            "MDEF +2",
+            "HP +5% · alimenta Guardião (pela metade)",
+            "Dano vs Fogo +2% · alimenta Elemental"
+          ],
+          "atributos": {
+            "hpPct": 5,
+            "mdef": 2,
+            "matkPct": 1,
+            "vsEle": {
+              "FIRE": 2
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 16",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +14 (+40%)"
+          ],
+          "efeitos": [
+            "MATK +1.4%",
+            "MDEF +2.8",
+            "HP +7% · alimenta Guardião (pela metade)",
+            "Dano vs Fogo +2.8% · alimenta Elemental"
+          ],
+          "atributos": {
+            "hpPct": 7,
+            "mdef": 2.8,
+            "matkPct": 1.4,
+            "vsEle": {
+              "FIRE": 2.8
+            }
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 14,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2542,
+        "aegis": "Flame_Manteau",
+        "name": "Flame Manteau of Naght Sieger",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 16,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 70,
+        "loc": "Garment",
+        "weight": 500,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Dragon_Breath",
+      "nome": "Sopro do Dragão",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 48,
+      "tipo": "Armor",
+      "descricao": "Uma capa que causa uma grande sensação de calor, como um sopro de dragão.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16",
+            "[1]"
+          ],
+          "efeitos": [
+            "Redução de dano +4%"
+          ],
+          "atributos": {
+            "dmgRed": 4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Redução de dano +4%"
+          ],
+          "atributos": {
+            "dmgRed": 4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 16",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +14 (+40%)"
+          ],
+          "efeitos": [
+            "Redução de dano +5.6%"
+          ],
+          "atributos": {
+            "dmgRed": 5.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 14,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2527,
+        "aegis": "Dragon_Breath",
+        "name": "Dragon Breath",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 16,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 48,
+        "loc": "Garment",
+        "weight": 600,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Wool_Scarf",
+      "nome": "Cachecol de Lã",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 55,
+      "tipo": "Armor",
+      "descricao": "Um cachecol feito de lã de alta qualidade. Quente e confortável quando usada.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 11",
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +4"
+          ],
+          "atributos": {
+            "mdef": 4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 11,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 11",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MDEF +4"
+          ],
+          "atributos": {
+            "mdef": 4
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 11,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 11",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +9 (+30%)"
+          ],
+          "efeitos": [
+            "MDEF +5.2"
+          ],
+          "atributos": {
+            "mdef": 5.2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 11,
+            "bonusRefino": 20,
+            "bonusDespertar": 9,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2528,
+        "aegis": "Wool_Scarf",
+        "name": "Wool Scarf",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 11,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 55,
+        "loc": "Garment",
+        "weight": 500,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Rider_Insignia_",
+      "nome": "Insígnia do Cavaleiro",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 55,
+      "tipo": "Armor",
+      "descricao": "Um símbolo usado pelas pessoas que adoram correr. Basta usá-lo para ficar com vontade de correr.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 13",
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +2"
+          ],
+          "atributos": {
+            "agi": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 13,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 13",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "AGI +2"
+          ],
+          "atributos": {
+            "agi": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 13,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 13",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +10 (+30%)"
+          ],
+          "efeitos": [
+            "AGI +2.6"
+          ],
+          "atributos": {
+            "agi": 2.6
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 13,
+            "bonusRefino": 20,
+            "bonusDespertar": 10,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2530,
+        "aegis": "Rider_Insignia_",
+        "name": "Rider Insignia",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 13,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 55,
+        "loc": "Garment",
+        "weight": 500,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Valkyrie_Manteau",
+      "nome": "Manto das Valquírias",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "garment"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Um manto usado pelas Valquírias, as donzelas guerreiras de Odin. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 10",
+            "[1]"
+          ],
+          "efeitos": [
+            "Esquiva +5",
+            "✦ No +1: Esquiva +2",
+            "✦ No +10 (máximo): Esquiva +20 no total"
+          ],
+          "atributos": {
+            "flee": 5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 10,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 10",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Esquiva +25",
+            "✦ Já incluso do refino +10: Esquiva +20"
+          ],
+          "atributos": {
+            "flee": 25
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 10,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 10",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +9 (+30%)"
+          ],
+          "efeitos": [
+            "Esquiva +32.5",
+            "✦ Já incluso do refino +10: Esquiva +20"
+          ],
+          "atributos": {
+            "flee": 32.5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 10,
+            "bonusRefino": 20,
+            "bonusDespertar": 9,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "flee",
+            "nome": "Evasão",
+            "efeito": "Esquiva +3",
+            "atributos": {
+              "flee": 3
+            }
+          },
+          {
+            "key": "mdef",
+            "nome": "Barreira",
+            "efeito": "MDEF +6",
+            "atributos": {
+              "mdef": 6
+            }
+          },
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2524,
+        "aegis": "Valkyrie_Manteau",
+        "name": "Valkyrian Manteau",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 10,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Garment",
+        "weight": 500,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Vital_Tree_Shoes",
+      "nome": "Sapatos da Árvore da Vida",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 60,
+      "tipo": "Armor",
+      "descricao": "Sapatos feitos de um ramo da Árvore da Vida. São confortáveis e oferecem ao usuário a energia da vida.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16"
+          ],
+          "efeitos": [
+            "VIT +2",
+            "MDEF +3",
+            "HP +10% · alimenta Guardião (pela metade)",
+            "Poder de cura +5%"
+          ],
+          "atributos": {
+            "hpPct": 10,
+            "mdef": 3,
+            "vit": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "VIT +2",
+            "MDEF +3",
+            "HP +10% · alimenta Guardião (pela metade)",
+            "Poder de cura +5%"
+          ],
+          "atributos": {
+            "hpPct": 10,
+            "mdef": 3,
+            "vit": 2
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "DEF 16",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +14 (+40%)"
+          ],
+          "efeitos": [
+            "VIT +2.8",
+            "MDEF +4.2",
+            "HP +14% · alimenta Guardião (pela metade)",
+            "Poder de cura +5%"
+          ],
+          "atributos": {
+            "hpPct": 14,
+            "mdef": 4.2,
+            "vit": 2.8
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 14,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2450,
+        "aegis": "Vital_Tree_Shoes",
+        "name": "Vital Tree Shoes",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 16,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 60,
+        "loc": "Shoes",
+        "weight": 500,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Black_Leather_Boots",
+      "nome": "Botas Pretas de Couro",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 0,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 55,
+      "tipo": "Armor",
+      "descricao": "Botas feitas de couro leve, mas firme. Basta usá-las para ficar com vontade de correr.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16"
+          ],
+          "efeitos": [
+            "AGI +1",
+            "✦ No +9: AGI +2"
+          ],
+          "atributos": {
+            "agi": 1
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 16",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "AGI +3",
+            "✦ Já incluso do refino +10: AGI +2"
+          ],
+          "atributos": {
+            "agi": 3
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 16",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +11 (+30%)"
+          ],
+          "efeitos": [
+            "AGI +3.9",
+            "✦ Já incluso do refino +10: AGI +2"
+          ],
+          "atributos": {
+            "agi": 3.9
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 16,
+            "bonusRefino": 20,
+            "bonusDespertar": 11,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2425,
+        "aegis": "Black_Leather_Boots",
+        "name": "Black Leather Boots",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 16,
+        "slots": 0,
+        "weaponLevel": 0,
+        "reqLv": 55,
+        "loc": "Shoes",
+        "weight": 500,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Valkyrie_Shoes",
+      "nome": "Sapatos das Valquírias",
+      "raridade": "common",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 1,
+      "tipo": "Armor",
+      "descricao": "Um par de sapatos usado pelas Valquírias, as donzelas guerreiras de Odin. Esses sapatos tornam-se mais poderosos à medida que o usuário desenvolve suas próprias habilidades. Indestrutível em batalha.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 13",
+            "[1]"
+          ],
+          "efeitos": [
+            "HP +5"
+          ],
+          "atributos": {
+            "hp": 5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 13,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 13",
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "HP +5"
+          ],
+          "atributos": {
+            "hp": 5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 13,
+            "bonusRefino": 20,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.3,
+          "base": [
+            "DEF 13",
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +10 (+30%)"
+          ],
+          "efeitos": [
+            "HP +6.5"
+          ],
+          "atributos": {
+            "hp": 6.5
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 13,
+            "bonusRefino": 20,
+            "bonusDespertar": 10,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2421,
+        "aegis": "Valkyrie_Shoes",
+        "name": "Valkyrian Shoes",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 13,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 1,
+        "loc": "Shoes",
+        "weight": 500,
+        "rarity": "common"
+      }
+    },
+    {
+      "aegis": "Bradium_Ring",
+      "nome": "Anel de Bradium",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 0,
+      "tipo": "Armor",
+      "descricao": "Anel de Bradium muito duro.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "VIT +1",
+            "ATK +5"
+          ],
+          "atributos": {
+            "str": 1,
+            "vit": 1,
+            "atk": 5
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "FOR +1",
+            "VIT +1",
+            "ATK +5"
+          ],
+          "atributos": {
+            "str": 1,
+            "vit": 1,
+            "atk": 5
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "FOR +1.4",
+            "VIT +1.4",
+            "ATK +7"
+          ],
+          "atributos": {
+            "str": 1.4,
+            "vit": 1.4,
+            "atk": 7
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2789,
+        "aegis": "Bradium_Ring",
+        "name": "Bradium Ring",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 0,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Expert_Ring",
+      "nome": "Anel do Especialista",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 50,
+      "tipo": "Armor",
+      "descricao": "Seres com o maior dos poderes encontraram uma maneira de maximizar suas habilidades através de um maior autoconhecimento. Mas lembre-se que há sempre os prós e contras.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "Recarga -5%"
+          ],
+          "atributos": {
+            "cdr": 5
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "Recarga -5%"
+          ],
+          "atributos": {
+            "cdr": 5
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "Recarga -7%"
+          ],
+          "atributos": {
+            "cdr": 7
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2703,
+        "aegis": "Expert_Ring",
+        "name": "Expert Ring",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 50,
+        "loc": "Both_Accessory",
+        "weight": 150,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Waterdrop_Brooch",
+      "nome": "Broche da Gota d'Água",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 1,
+      "tipo": "Armor",
+      "descricao": "Broche feito com lágrimas do Elemental de Água.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "MDEF +2",
+            "HP +1% · alimenta Guardião (pela metade)",
+            "Redução de dano +1%"
+          ],
+          "atributos": {
+            "mdef": 2,
+            "hpPct": 1,
+            "dmgRed": 1
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "MDEF +2",
+            "HP +1% · alimenta Guardião (pela metade)",
+            "Redução de dano +1%"
+          ],
+          "atributos": {
+            "mdef": 2,
+            "hpPct": 1,
+            "dmgRed": 1
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "MDEF +2.8",
+            "HP +1.4% · alimenta Guardião (pela metade)",
+            "Redução de dano +1.4%"
+          ],
+          "atributos": {
+            "mdef": 2.8,
+            "hpPct": 1.4,
+            "dmgRed": 1.4
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2787,
+        "aegis": "Waterdrop_Brooch",
+        "name": "Waterdrop Brooch",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 1,
+        "loc": "Both_Accessory",
+        "weight": 200,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Bison_Horn",
+      "nome": "Chifre de Bisão",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 90,
+      "tipo": "Armor",
+      "descricao": "Uma decoração feita com chifres de bisão selvagem.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "AGI +2"
+          ],
+          "atributos": {
+            "agi": 2
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "AGI +2"
+          ],
+          "atributos": {
+            "agi": 2
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "AGI +2.8"
+          ],
+          "atributos": {
+            "agi": 2.8
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2702,
+        "aegis": "Bison_Horn",
+        "name": "Bison Horn",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 90,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "uncommon"
+      }
+    },
+    {
+      "aegis": "Orleans_Glove",
+      "nome": "Luvas de Orleans",
+      "raridade": "uncommon",
+      "subtipo": null,
+      "encaixes": 1,
+      "slotsBuilder": [
+        "acc1",
+        "acc2"
+      ],
+      "classe": "Espadachim, Mago, Arqueiro, Acólito, Ladrão, Mercador",
+      "reqLv": 90,
+      "tipo": "Armor",
+      "descricao": "Um par de luvas que já foi usado por um cozinheiro de palácio. Parece que você pode imitar a precisão dos gestos do cozinheiro com estas luvas.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]"
+          ],
+          "efeitos": [
+            "DES +2",
+            "MATK +3%"
+          ],
+          "atributos": {
+            "dex": 2,
+            "matkPct": 3
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20"
+          ],
+          "efeitos": [
+            "DES +2",
+            "MATK +3%"
+          ],
+          "atributos": {
+            "dex": 2,
+            "matkPct": 3
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.4,
+          "base": [
+            "[1]",
+            "✦ Refino +10: DEF +20",
+            "★10 Despertar: DEF +8 (+40%)"
+          ],
+          "efeitos": [
+            "DES +2.8",
+            "MATK +4.2%"
+          ],
+          "atributos": {
+            "dex": 2.8,
+            "matkPct": 4.2
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "cdr",
+            "nome": "Celeridade",
+            "efeito": "Recarga de skills −3%",
+            "atributos": {
+              "cdr": 3
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          },
+          {
+            "key": "boss_dmg",
+            "nome": "Algoz",
+            "efeito": "Dano em chefes +5%",
+            "atributos": {
+              "bossDmg": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": null,
+      "jobsOriginais": [
+        "Swordman",
+        "Mage",
+        "Archer",
+        "Acolyte",
+        "Merchant",
+        "Thief",
+        "Crusader",
+        "Knight",
+        "Wizard",
+        "Sage",
+        "Hunter",
+        "BardDancer",
+        "Priest",
+        "Monk",
+        "Alchemist",
+        "Blacksmith",
+        "Assassin",
+        "Rogue"
+      ],
+      "dadosItem": {
+        "id": 2701,
+        "aegis": "Orleans_Glove",
+        "name": "Orleans's Glove",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 0,
+        "reqLv": 90,
+        "loc": "Both_Accessory",
+        "weight": 100,
+        "rarity": "uncommon"
+      }
+    }
+  ]
+}

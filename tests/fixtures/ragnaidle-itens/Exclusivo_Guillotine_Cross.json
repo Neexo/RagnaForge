@@ -1,0 +1,1297 @@
+{
+  "classe": "★ Exclusivo: Guillotine Cross",
+  "total": 6,
+  "itens": [
+    {
+      "aegis": "Ep172_Bh_Katar_Cobica",
+      "nome": "Katar da Avareza",
+      "raridade": "mythic",
+      "subtipo": "Katar",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Guillotine Cross",
+      "reqLv": 150,
+      "tipo": "Weapon · Katar",
+      "descricao": null,
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 420",
+            "[2]"
+          ],
+          "efeitos": [
+            "AGI +10",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Ignora 30% de DEF e MDEF",
+            "Dano vs Pequeno +35%",
+            "Dano vs Médio +35%",
+            "Dano vs Grande +35%",
+            "Dano de Lâminas de Loki +15%",
+            "Dano de Castigo de Loki +15%",
+            "✦ No +5: Dano crítico +12% · alimenta Letalidade, Dano de Lâminas de Loki +10%, Dano de Castigo de Loki +10%",
+            "✦ No +20 (máximo): Dano crítico +50% · alimenta Letalidade, Dano de Lâminas de Loki +80%, Dano de Castigo de Loki +80% no total"
+          ],
+          "atributos": {
+            "agi": 10,
+            "critDmg": 45,
+            "defPierce": 30,
+            "size": {
+              "SMALL": 35,
+              "MEDIUM": 35,
+              "LARGE": 35
+            },
+            "skillAtk": {
+              "GC_ROLLINGCUTTER": 15,
+              "GC_CROSSRIPPERSLASHER": 15
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1.198,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "Piso da arma mítica (+10): ATK/MATK +145 (+20%)"
+          ],
+          "efeitos": [
+            "AGI +12",
+            "Dano crítico +83.8% · alimenta Letalidade",
+            "Ignora 35.9% de DEF e MDEF",
+            "Dano vs Pequeno +41.9%",
+            "Dano vs Médio +41.9%",
+            "Dano vs Grande +41.9%",
+            "Dano de Lâminas de Loki +42%",
+            "Dano de Castigo de Loki +42%",
+            "✦ Já incluso do refino +10: Dano crítico +25% · alimenta Letalidade, Dano de Lâminas de Loki +20%, Dano de Castigo de Loki +20%",
+            "✦ No +15: Dano crítico +12% · alimenta Letalidade, Dano de Lâminas de Loki +20%, Dano de Castigo de Loki +20%",
+            "✦ No +20: Dano crítico +13% · alimenta Letalidade, Dano de Lâminas de Loki +40%, Dano de Castigo de Loki +40%"
+          ],
+          "atributos": {
+            "agi": 12,
+            "critDmg": 83.8,
+            "defPierce": 35.9,
+            "size": {
+              "SMALL": 41.9,
+              "MEDIUM": 41.9,
+              "LARGE": 41.9
+            },
+            "skillAtk": {
+              "GC_ROLLINGCUTTER": 42,
+              "GC_CROSSRIPPERSLASHER": 42
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 145,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "ATK 420",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +315",
+            "★10 Despertar + piso do refino: ATK/MATK +1323 (+180%)"
+          ],
+          "efeitos": [
+            "AGI +28",
+            "Dano crítico +196% · alimenta Letalidade",
+            "Ignora 84% de DEF e MDEF",
+            "Dano vs Pequeno +98%",
+            "Dano vs Médio +98%",
+            "Dano vs Grande +98%",
+            "Dano de Lâminas de Loki +98%",
+            "Dano de Castigo de Loki +98%",
+            "✦ Já incluso do refino +10: Dano crítico +25% · alimenta Letalidade, Dano de Lâminas de Loki +20%, Dano de Castigo de Loki +20%",
+            "✦ No +15: Dano crítico +12% · alimenta Letalidade, Dano de Lâminas de Loki +20%, Dano de Castigo de Loki +20%",
+            "✦ No +20: Dano crítico +13% · alimenta Letalidade, Dano de Lâminas de Loki +40%, Dano de Castigo de Loki +40%"
+          ],
+          "atributos": {
+            "agi": 28,
+            "critDmg": 196,
+            "defPierce": 84,
+            "size": {
+              "SMALL": 98,
+              "MEDIUM": 98,
+              "LARGE": 98
+            },
+            "skillAtk": {
+              "GC_ROLLINGCUTTER": 98,
+              "GC_CROSSRIPPERSLASHER": 98
+            }
+          },
+          "basico": {
+            "atk": 420,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 315,
+            "bonusDespertar": 1323,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Guillotine Cross",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 610006,
+        "aegis": "Ep172_Bh_Katar_Cobica",
+        "name": "Katar da Avareza",
+        "type": "Weapon",
+        "subType": "Katar",
+        "atk": 420,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 150,
+        "loc": "Both_Hand",
+        "weight": 1800,
+        "rarity": "mythic"
+      }
+    },
+    {
+      "aegis": "Durga_Cobica",
+      "nome": "Katar Durga",
+      "raridade": "legendary",
+      "subtipo": "Katar",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Guillotine Cross",
+      "reqLv": 130,
+      "tipo": "Weapon · Katar",
+      "descricao": "Uma Katar desenhada para grandes velocidades de ataque.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "ATK +12%",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Dano vs Boss +30%",
+            "Dano de Garra Sombria +120%",
+            "✦ No +5: ATK +3%, Dano de Garra Sombria +15%",
+            "✦ No +20 (máximo): ATK +12%, Dano de Garra Sombria +60% no total"
+          ],
+          "atributos": {
+            "critDmg": 25,
+            "atkPct": 12,
+            "bossDmg": 30,
+            "skillAtk": {
+              "GC_DARKCROW": 120
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "ATK +18%",
+            "Dano crítico +25% · alimenta Letalidade",
+            "Dano vs Boss +30%",
+            "Dano de Garra Sombria +150%",
+            "✦ Já incluso do refino +10: ATK +6%, Dano de Garra Sombria +30%",
+            "✦ No +15: ATK +3%, Dano de Garra Sombria +15%",
+            "✦ No +20: ATK +3%, Dano de Garra Sombria +15%"
+          ],
+          "atributos": {
+            "critDmg": 25,
+            "atkPct": 18,
+            "bossDmg": 30,
+            "skillAtk": {
+              "GC_DARKCROW": 150
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "ATK +39.6%",
+            "Dano crítico +55% · alimenta Letalidade",
+            "Dano vs Boss +66%",
+            "Dano de Garra Sombria +330%",
+            "✦ Já incluso do refino +10: ATK +6%, Dano de Garra Sombria +30%",
+            "✦ No +15: ATK +3%, Dano de Garra Sombria +15%",
+            "✦ No +20: ATK +3%, Dano de Garra Sombria +15%"
+          ],
+          "atributos": {
+            "critDmg": 55,
+            "atkPct": 39.6,
+            "bossDmg": 66,
+            "skillAtk": {
+              "GC_DARKCROW": 330
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Guillotine Cross",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1287,
+        "aegis": "Durga_Cobica",
+        "name": "Katar Durga",
+        "type": "Weapon",
+        "subType": "Katar",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 1200,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Guillotine_Katar_Cobica",
+      "nome": "Katar Guilhotina",
+      "raridade": "legendary",
+      "subtipo": "Katar",
+      "encaixes": 2,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Guillotine Cross",
+      "reqLv": 130,
+      "tipo": "Weapon · Katar",
+      "descricao": "Katar utilizado por sicários para punir traidores em suas guildas a muito tempo atrás.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]"
+          ],
+          "efeitos": [
+            "Crítico +15",
+            "Dano crítico +30% · alimenta Letalidade",
+            "Ignora 20% de DEF e MDEF",
+            "Dano de Lâminas Retalhadoras +70%",
+            "✦ No +5: Dano crítico +7% · alimenta Letalidade, Dano de Lâminas Retalhadoras +15%",
+            "✦ No +20 (máximo): Dano crítico +30% · alimenta Letalidade, Dano de Lâminas Retalhadoras +60% no total"
+          ],
+          "atributos": {
+            "crit": 15,
+            "critDmg": 30,
+            "defPierce": 20,
+            "skillAtk": {
+              "GC_CROSSIMPACT": 70
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225"
+          ],
+          "efeitos": [
+            "Crítico +15",
+            "Dano crítico +45% · alimenta Letalidade",
+            "Ignora 20% de DEF e MDEF",
+            "Dano de Lâminas Retalhadoras +100%",
+            "✦ Já incluso do refino +10: Dano crítico +15% · alimenta Letalidade, Dano de Lâminas Retalhadoras +30%",
+            "✦ No +15: Dano crítico +7% · alimenta Letalidade, Dano de Lâminas Retalhadoras +15%",
+            "✦ No +20: Dano crítico +8% · alimenta Letalidade, Dano de Lâminas Retalhadoras +15%"
+          ],
+          "atributos": {
+            "crit": 15,
+            "critDmg": 45,
+            "defPierce": 20,
+            "skillAtk": {
+              "GC_CROSSIMPACT": 100
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.2,
+          "base": [
+            "ATK 300",
+            "[2]",
+            "✦ Refino +10: ATK/MATK +225",
+            "★10 Despertar: ATK/MATK +630 (+120%)"
+          ],
+          "efeitos": [
+            "Crítico +33",
+            "Dano crítico +99% · alimenta Letalidade",
+            "Ignora 44% de DEF e MDEF",
+            "Dano de Lâminas Retalhadoras +220%",
+            "✦ Já incluso do refino +10: Dano crítico +15% · alimenta Letalidade, Dano de Lâminas Retalhadoras +30%",
+            "✦ No +15: Dano crítico +7% · alimenta Letalidade, Dano de Lâminas Retalhadoras +15%",
+            "✦ No +20: Dano crítico +8% · alimenta Letalidade, Dano de Lâminas Retalhadoras +15%"
+          ],
+          "atributos": {
+            "crit": 33,
+            "critDmg": 99,
+            "defPierce": 44,
+            "skillAtk": {
+              "GC_CROSSIMPACT": 220
+            }
+          },
+          "basico": {
+            "atk": 300,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 225,
+            "bonusDespertar": 630,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Guillotine Cross",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 1291,
+        "aegis": "Guillotine_Katar_Cobica",
+        "name": "Katar Guilhotina",
+        "type": "Weapon",
+        "subType": "Katar",
+        "atk": 300,
+        "matk": 0,
+        "def": 0,
+        "slots": 2,
+        "weaponLevel": 4,
+        "reqLv": 130,
+        "loc": "Both_Hand",
+        "weight": 1500,
+        "rarity": "legendary"
+      }
+    },
+    {
+      "aegis": "Katar_170",
+      "nome": "Katar Feroz",
+      "raridade": "epic",
+      "subtipo": "Katar",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Guillotine Cross",
+      "reqLv": 100,
+      "tipo": "Weapon · Katar",
+      "descricao": "Essa arma pertenceu ao sicário Cheongeun. Ele nomeou a katar em homenagem à sua amada, que estava proibida de vê-lo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Dano crítico +10% · alimenta Letalidade",
+            "✦ No +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "critDmg": 10
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Dano crítico +13% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "critDmg": 13
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Dano crítico +23.4% · alimenta Letalidade",
+            "✦ Já incluso do refino +10: Dano crítico +3% · alimenta Letalidade",
+            "✦ No +15: Dano crítico +1% · alimenta Letalidade",
+            "✦ No +20: Dano crítico +1% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "critDmg": 23.4
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Guillotine Cross",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Assassin"
+      ],
+      "dadosItem": {
+        "id": 28010,
+        "aegis": "Katar_170",
+        "name": "Katar Feroz",
+        "type": "Weapon",
+        "subType": "Katar",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 2500,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Sinister_Katar",
+      "nome": "Katar Sinistro",
+      "raridade": "epic",
+      "subtipo": "Katar",
+      "encaixes": 1,
+      "slotsBuilder": [
+        "rightHand"
+      ],
+      "classe": "★ Exclusivo: Guillotine Cross",
+      "reqLv": 100,
+      "tipo": "Weapon · Katar",
+      "descricao": "Arma sinistra que vicia a mente do usuário.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]"
+          ],
+          "efeitos": [
+            "Crítico +10",
+            "Dano de Castigo de Loki +25%",
+            "✦ No +10: Crítico +3",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "crit": 10,
+            "skillAtk": {
+              "GC_CROSSRIPPERSLASHER": 25
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180"
+          ],
+          "efeitos": [
+            "Crítico +13",
+            "Dano de Castigo de Loki +25%",
+            "✦ Já incluso do refino +10: Crítico +3",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "crit": 13,
+            "skillAtk": {
+              "GC_CROSSRIPPERSLASHER": 25
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 0,
+            "alvo": "ATK/MATK"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 1.8,
+          "base": [
+            "ATK 240",
+            "[1]",
+            "✦ Refino +10: ATK/MATK +180",
+            "★10 Despertar: ATK/MATK +336 (+80%)"
+          ],
+          "efeitos": [
+            "Crítico +23.4",
+            "Dano de Castigo de Loki +45%",
+            "✦ Já incluso do refino +10: Crítico +3",
+            "✦ No +15: Crítico +1",
+            "✦ No +20: Crítico +1"
+          ],
+          "atributos": {
+            "crit": 23.4,
+            "skillAtk": {
+              "GC_CROSSRIPPERSLASHER": 45
+            }
+          },
+          "basico": {
+            "atk": 240,
+            "matk": 0,
+            "def": 0,
+            "bonusRefino": 180,
+            "bonusDespertar": 336,
+            "alvo": "ATK/MATK"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "atk_pct",
+            "nome": "Fúria",
+            "efeito": "ATK +5%",
+            "atributos": {
+              "atkPct": 5
+            }
+          },
+          {
+            "key": "matk_pct",
+            "nome": "Arcano",
+            "efeito": "MATK +5%",
+            "atributos": {
+              "matkPct": 5
+            }
+          },
+          {
+            "key": "crit_dmg",
+            "nome": "Precisão",
+            "efeito": "Dano crítico +8%",
+            "atributos": {
+              "critDmg": 8
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "summon_dmg",
+            "nome": "Matilha",
+            "efeito": "Maestria do Invocador +8%",
+            "atributos": {
+              "summonDmg": 8
+            }
+          },
+          {
+            "key": "dot_mastery",
+            "nome": "Regência",
+            "efeito": "Maestria da Regência +8%",
+            "atributos": {
+              "buffPotency": 8
+            }
+          },
+          {
+            "key": "combo_mastery",
+            "nome": "Cadeia",
+            "efeito": "Maestria de Combo +8%",
+            "atributos": {
+              "comboMastery": 8
+            }
+          },
+          {
+            "key": "elem_mastery",
+            "nome": "Afinidade",
+            "efeito": "Maestria Elemental +8%",
+            "atributos": {
+              "elemMastery": 8
+            }
+          },
+          {
+            "key": "guard_mastery",
+            "nome": "Guardião",
+            "efeito": "Maestria do Guardião +8%",
+            "atributos": {
+              "guardMastery": 8
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Guillotine Cross",
+        "onlyLine": null
+      },
+      "jobsOriginais": [
+        "Assassin"
+      ],
+      "dadosItem": {
+        "id": 28008,
+        "aegis": "Sinister_Katar",
+        "name": "Katar Sinistro",
+        "type": "Weapon",
+        "subType": "Katar",
+        "atk": 240,
+        "matk": 0,
+        "def": 0,
+        "slots": 1,
+        "weaponLevel": 3,
+        "reqLv": 100,
+        "loc": "Both_Hand",
+        "weight": 1800,
+        "rarity": "epic"
+      }
+    },
+    {
+      "aegis": "Shadow_Walk__Cobica",
+      "nome": "Passos Silenciosos",
+      "raridade": "mythic",
+      "subtipo": null,
+      "encaixes": 2,
+      "slotsBuilder": [
+        "shoes"
+      ],
+      "classe": "★ Exclusivo: Guillotine Cross",
+      "reqLv": 150,
+      "tipo": "Armor",
+      "descricao": "Estas botas das sombras são feitas com forças das trevas. Seu criador colocou um feitiço para proteger o usuário do perigo.",
+      "efeitos": {
+        "+0": {
+          "refino": 0,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]"
+          ],
+          "efeitos": [
+            "AGI +10",
+            "ATK +16%",
+            "Crítico +15",
+            "Dano crítico +25% · alimenta Letalidade",
+            "ASPD +15%",
+            "Esquiva +25",
+            "✦ No +5: ATK +4%, Dano crítico +10% · alimenta Letalidade",
+            "✦ No +20 (máximo): ATK +25%, Dano crítico +50% · alimenta Letalidade no total"
+          ],
+          "atributos": {
+            "flee": 25,
+            "crit": 15,
+            "atkPct": 16,
+            "critDmg": 25,
+            "aspdPct": 15,
+            "agi": 10
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 0,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10": {
+          "refino": 10,
+          "despertar": 0,
+          "multiplicador": 1,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38"
+          ],
+          "efeitos": [
+            "AGI +10",
+            "ATK +24%",
+            "Crítico +15",
+            "Dano crítico +45% · alimenta Letalidade",
+            "ASPD +15%",
+            "Esquiva +25",
+            "✦ Já incluso do refino +10: ATK +8%, Dano crítico +20% · alimenta Letalidade",
+            "✦ No +15: ATK +7%, Dano crítico +10% · alimenta Letalidade",
+            "✦ No +20: ATK +10%, Dano crítico +20% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "flee": 25,
+            "crit": 15,
+            "atkPct": 24,
+            "critDmg": 45,
+            "aspdPct": 15,
+            "agi": 10
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 0,
+            "alvo": "DEF"
+          }
+        },
+        "+10 ★10": {
+          "refino": 10,
+          "despertar": 10,
+          "multiplicador": 2.8,
+          "base": [
+            "DEF 50",
+            "[2]",
+            "✦ Refino +10: DEF +38",
+            "★10 Despertar: DEF +158 (+180%)"
+          ],
+          "efeitos": [
+            "AGI +28",
+            "ATK +67.2%",
+            "Crítico +42",
+            "Dano crítico +126% · alimenta Letalidade",
+            "ASPD +42%",
+            "Esquiva +70",
+            "✦ Já incluso do refino +10: ATK +8%, Dano crítico +20% · alimenta Letalidade",
+            "✦ No +15: ATK +7%, Dano crítico +10% · alimenta Letalidade",
+            "✦ No +20: ATK +10%, Dano crítico +20% · alimenta Letalidade"
+          ],
+          "atributos": {
+            "flee": 70,
+            "crit": 42,
+            "atkPct": 67.2,
+            "critDmg": 126,
+            "aspdPct": 42,
+            "agi": 28
+          },
+          "basico": {
+            "atk": 0,
+            "matk": 0,
+            "def": 50,
+            "bonusRefino": 38,
+            "bonusDespertar": 158,
+            "alvo": "DEF"
+          }
+        }
+      },
+      "marcosDespertar": {
+        "estrelas": [
+          3,
+          6,
+          9
+        ],
+        "opcoes": [
+          {
+            "key": "hp_pct",
+            "nome": "Vigor",
+            "efeito": "HP máximo +5%",
+            "atributos": {
+              "hpPct": 5
+            }
+          },
+          {
+            "key": "aspd",
+            "nome": "Ímpeto",
+            "efeito": "Vel. de ataque +5%",
+            "atributos": {
+              "aspdPct": 5
+            }
+          },
+          {
+            "key": "max_sp_pct",
+            "nome": "Sabedoria",
+            "efeito": "SP máximo +5%",
+            "atributos": {
+              "maxSpPct": 5
+            }
+          }
+        ]
+      },
+      "exclusivo": {
+        "onlyClass": "Guillotine Cross",
+        "onlyLine": null
+      },
+      "jobsOriginais": null,
+      "dadosItem": {
+        "id": 2486,
+        "aegis": "Shadow_Walk__Cobica",
+        "name": "Passos Silenciosos",
+        "type": "Armor",
+        "subType": null,
+        "atk": 0,
+        "matk": 0,
+        "def": 50,
+        "slots": 2,
+        "weaponLevel": 0,
+        "reqLv": 150,
+        "loc": "Shoes",
+        "weight": 2000,
+        "rarity": "mythic"
+      }
+    }
+  ]
+}
