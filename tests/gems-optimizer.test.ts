@@ -1,0 +1,212 @@
+// Otimizador de gemas do herói inteiro (src/engine/gemOpt.ts), sobre builds fixas.
+// Reproduz os problemas relatados (casas vazias, peças de 2 casas com 1 gema) e confere regras do jogo,
+// cadeados, distribuição entre peças e a qualidade contra busca exaustiva em cenários reduzidos.
+import { beforeAll, describe, expect, it } from 'vitest';
+import { loadData } from './helpers';
+import { generate, measure, objectiveTargets, score, secondaryScore, type GenOptions, type Objective } from '../src/engine/optimizer';
+import { buildSockets, layoutLines, lexGt, materialize, optimizeHeroGems, type Pair } from '../src/engine/gemOpt';
+import { gemHasEffect, gemLineCount, gemProblems, gemScale, gemSockets, gemStatus, gemStatusFor, gemTypeOfItem } from '../src/engine/gems';
+import { gd } from '../src/engine/data';
+import { toHero, type BuildState } from '../src/engine/build';
+import type { EquipSlot, GemRarity } from '../src/types/game';
+
+loadData();
+const opts = (chave: string, objective: Objective): GenOptions => ({
+  chave, gender: 'm', objective, allowMythicEquip: true, allowMythicCards: true, maxRefine: 20, maxAwaken: 10, speedPriority: 1, depth: 1,
+});
+function evaluator(o: GenOptions, b: BuildState) {
+  const tg = objectiveTargets(o, toHero(b).baseLevel);
+  return (x: BuildState): Pair => { const m = measure(x, o, tg); return [score(m, o), secondaryScore(m)]; };
+}
+const allGems = (b: BuildState) => Object.entries(b.eq).flatMap(([slot, p]) => (p?.gemas ?? []).map((g, i) => ({ slot: slot as EquipSlot, i, g, aegis: p!.aegis })));
+function expectLegal(b: BuildState, R: GemRarity) {
+  for (const [slot, p] of Object.entries(b.eq) as [EquipSlot, NonNullable<BuildState['eq'][EquipSlot]>][]) {
+    const gs = p.gemas ?? [];
+    expect(gs.length, slot).toBeLessThanOrEqual(gemSockets(p.aegis));
+    const t = gemTypeOfItem(p.aegis);
+    gs.forEach((g, i) => {
+      expect(gemProblems(g, t!, gs.filter((_, k) => k !== i)), `${slot} ${i}`).toEqual([]);
+      expect(g.l.length).toBeLessThanOrEqual(gemLineCount(g.r));
+      if (g.r !== R) return;
+    });
+  }
+}
+
+const builds: Record<string, { o: GenOptions; b: BuildState }> = {};
+beforeAll(async () => {
+  for (const [chave, obj] of [['Mage|A|third', 'dps'], ['Acolyte|A|third', 'cura'], ['Swordman|B|third', 'tanque']] as [string, Objective][]) {
+    const o = opts(chave, obj);
+    const r = await generate(o);
+    builds[`${chave}|${obj}`] = { o, b: r.build };
+  }
+}, 300000);
+
+describe('preenchimento das casas', () => {
+  for (const key of ['Mage|A|third|dps', 'Acolyte|A|third|cura', 'Swordman|B|third|tanque']) {
+    for (const R of ['epic', 'legendary', 'mythic'] as GemRarity[]) {
+      it(`${key} · ${R}: toda casa recebe gema; casa/linha livre só com motivo`, () => {
+        const { o, b } = builds[key];
+        const res = optimizeHeroGems({ build: b, rarity: R, evalBoth: evaluator(o, b) });
+        expectLegal(res.build, R);
+        // cada peça recebe tantas gemas quanto casas (Épica 1; Lendária e Mítica 2), salvo motivo registrado
+        for (const [slot, p] of Object.entries(res.build.eq) as [EquipSlot, NonNullable<BuildState['eq'][EquipSlot]>][]) {
+          const n = gemSockets(p.aegis);
+          const got = p.gemas?.length ?? 0;
+          const why = res.report.free.filter((f) => f.slot === slot);
+          if (got < n) expect(why.length, `${slot}: ${got}/${n} sem motivo`).toBeGreaterThan(0);
+        }
+        // linhas livres têm motivo
+        const freeLines = res.report.capacity - res.report.lines;
+        expect(res.report.free.reduce((a, f) => a + f.lines, 0)).toBe(freeLines);
+        // nunca pior que sem gemas
+        const none = JSON.parse(JSON.stringify(b)) as BuildState;
+        for (const p of Object.values(none.eq)) if (p) delete p.gemas;
+        expect(lexGt(evaluator(o, b)(none), res.score)).toBe(false);
+      });
+    }
+  }
+
+  it('peça Épica (1 casa) recebe gema; Lendária e Mítica recebem as 2', () => {
+    const { o, b } = builds['Mage|A|third|dps'];
+    const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: evaluator(o, b) });
+    const byRarity: Record<string, number[]> = {};
+    for (const p of Object.values(res.build.eq)) {
+      if (!p || !gemSockets(p.aegis)) continue;
+      const rar = gd().items.equip[p.aegis].rarity;
+      (byRarity[rar] ??= []).push((p.gemas?.length ?? 0) - gemSockets(p.aegis));
+    }
+    for (const [rar, diffs] of Object.entries(byRarity)) expect(diffs.every((d) => d === 0), rar).toBe(true);
+    expect(res.report.free.filter((f) => f.lines === gemLineCount('mythic'))).toEqual([]);
+  });
+});
+
+describe('regras e distribuição', () => {
+  it('status exclusivo da posição não perde a vaga para status que cabe em qualquer peça (fluxo)', () => {
+    const { b } = builds['Mage|A|third|dps'];
+    const sockets = buildSockets(b, 'epic').filter((k) => k.slot === 'rightHand' || k.slot === 'acc1');
+    const arma = sockets.filter((k) => k.slot === 'rightHand').length * 2;
+    // 4 status só da Arma + INT e crítico (cabem no Acessório também), exatamente a capacidade
+    const only = ['def_pierce', 'mdef_pierce', 'tam_large', 'tam_medium'].slice(0, arma);
+    const chosen = new Map([...only, 'int', 'crit'].slice(0, sockets.reduce((a, k) => a + k.cap, 0)).map((s) => [s, 1]));
+    const lay = layoutLines(sockets, chosen);
+    expect(lay).not.toBeNull();
+    lay!.forEach((ls, k) => ls.forEach((s) => expect(gemStatus(s)!.tipos).toContain(sockets[k].t)));
+    for (const s of only) expect(lay!.some((ls, k) => sockets[k].slot === 'rightHand' && ls.includes(s))).toBe(true);
+  });
+
+  it('elementos em gemas diferentes quando cabe (maestria elemental soma o maior de cada gema)', () => {
+    const { b } = builds['Mage|A|third|dps'];
+    const sockets = buildSockets(b, 'mythic').filter((k) => k.t === 'topo');
+    if (sockets.length < 2) return;
+    const lay = layoutLines(sockets, new Map([['ele_fire', 1], ['ele_water', 1]]))!;
+    expect(lay.filter((ls) => ls.some((s) => s.startsWith('ele_'))).length).toBe(2);
+  });
+
+  it('Mítica: o mesmo status não se repete à toa (o teto da soma é uma linha Mítica)', () => {
+    const { o, b } = builds['Mage|A|third|dps'];
+    const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: evaluator(o, b) });
+    const cnt = new Map<string, number>();
+    for (const { g } of allGems(res.build)) for (const l of g.l) cnt.set(l.s, (cnt.get(l.s) ?? 0) + 1);
+    // só quem quebra o teto (crítico de quem não tem crítico cheio) pode passar de uma linha
+    for (const [s, c] of cnt) if (c > 1) expect(['crit', 'cdr', 'def_pierce', 'mdef_pierce', 'refletir'], s).toContain(s);
+  });
+
+  it('Épica: o mesmo status em gemas diferentes até chegar ao teto da soma, sem passar à toa', () => {
+    const { o, b } = builds['Mage|A|third|dps'];
+    const res = optimizeHeroGems({ build: b, rarity: 'epic', evalBoth: evaluator(o, b) });
+    const sum = new Map<string, number>(), cnt = new Map<string, number>();
+    for (const { g } of allGems(res.build)) for (const l of g.l) { sum.set(l.s, (sum.get(l.s) ?? 0) + l.v); cnt.set(l.s, (cnt.get(l.s) ?? 0) + 1); }
+    expect([...cnt.values()].some((c) => c > 1)).toBe(true);
+    for (const [s, v] of sum) {
+      const st = gemStatus(s)!;
+      const cap = st.faixa.mythic![1];
+      if (['crit', 'cdr', 'def_pierce', 'mdef_pierce', 'refletir'].includes(s)) continue;
+      // excesso menor que o mínimo da faixa (a última linha para no teto)
+      expect(v - cap, s).toBeLessThan(st.faixa.epic![0] + 1e-9);
+    }
+  });
+
+  it('1º status no teto (travado), os outros continuam sendo escolhidos', () => {
+    const { o, b } = builds['Mage|A|third|dps'];
+    const x = JSON.parse(JSON.stringify(b)) as BuildState;
+    x.eq.rightHand!.gemas = [{ r: 'mythic', l: [{ s: 'int', v: 12 }] }];
+    const res = optimizeHeroGems({ build: x, rarity: 'mythic', evalBoth: evaluator(o, x), locked: new Set(['rightHand:0:0']) });
+    const g0 = res.build.eq.rightHand!.gemas![0];
+    expect(g0.l[0]).toEqual({ s: 'int', v: 12 });
+    expect(g0.l.length).toBeGreaterThan(1);
+    // INT não é repetido (já no teto), e a família de atributos não é estourada
+    expect(allGems(res.build).flatMap(({ g }) => g.l).filter((l) => l.s === 'int').length).toBe(1);
+    const sc = gemScale(toHero(res.build)) ?? {};
+    expect(sc.int ?? 1).toBe(1);
+  });
+
+  it('gema travada fica igual e no mesmo índice; linha travada fica no mesmo índice', () => {
+    const { o, b } = builds['Mage|A|third|dps'];
+    const x = JSON.parse(JSON.stringify(b)) as BuildState;
+    const weak = { r: 'epic' as const, l: [{ s: 'sp', v: 120 }] };
+    x.eq.rightHand!.gemas = [weak, { r: 'mythic', l: [{ s: 'hp', v: 2000 }, { s: 'flee', v: 1 }, { s: 'luk', v: 12 }] }];
+    // flee não nasce na Arma: só para garantir que a linha 2 (luk) é a travada e fica no índice 2
+    x.eq.rightHand!.gemas[1].l[1] = { s: 'sp', v: 350 };
+    const res = optimizeHeroGems({ build: x, rarity: 'mythic', evalBoth: evaluator(o, x), locked: new Set(['rightHand:0', 'rightHand:1:2']) });
+    const gs = res.build.eq.rightHand!.gemas!;
+    expect(gs[0]).toEqual(weak);
+    expect(gs[1].l[2]).toEqual({ s: 'luk', v: 12 });
+    expectLegal(res.build, 'mythic');
+  });
+
+  it('linha sem efeito no combate nunca é escolhida', () => {
+    for (const { o, b } of Object.values(builds)) {
+      const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: evaluator(o, b) });
+      for (const { g } of allGems(res.build)) for (const l of g.l) expect(gemHasEffect(l.s), l.s).toBe(true);
+    }
+  });
+
+  it('partir das gemas atuais nunca piora o resultado', () => {
+    const { o, b } = builds['Swordman|B|third|tanque'];
+    const ev = evaluator(o, b);
+    const a = optimizeHeroGems({ build: b, rarity: 'legendary', evalBoth: ev });
+    const c = optimizeHeroGems({ build: a.build, rarity: 'legendary', evalBoth: ev, fromCurrent: true });
+    expect(lexGt(a.score, c.score)).toBe(false);
+  });
+});
+
+describe('qualidade: busca exaustiva em cenário reduzido', () => {
+  // só a Arma com casas (as outras peças saem): todas as combinações de linhas Épicas que cabem
+  for (const key of ['Mage|A|third|dps', 'Swordman|B|third|tanque']) {
+    it(`${key}: o otimizador chega ao melhor da busca exaustiva (Arma, gemas Épicas)`, () => {
+      const { o, b } = builds[key];
+      const x = JSON.parse(JSON.stringify(b)) as BuildState;
+      for (const s of Object.keys(x.eq) as EquipSlot[]) if (s !== 'rightHand') delete x.eq[s];
+      const ev = evaluator(o, x);
+      const res = optimizeHeroGems({ build: x, rarity: 'epic', evalBoth: ev });
+      const sockets = buildSockets(x, 'epic');
+      const cap = sockets.reduce((a, k) => a + k.cap, 0);
+      const pool = [...new Set(sockets.flatMap((k) => gemStatusFor(k.t, 'epic').map((s) => s.s)))].filter(gemHasEffect);
+      let best: Pair = ev(x);
+      let n = 0;
+      const rec = (from: number, chosen: Map<string, number>, size: number) => {
+        if (size > 0) {
+          const lay = layoutLines(sockets, chosen);
+          if (lay) {
+            // mesmos valores ideais do otimizador: avalia pela própria rotina (gemas montadas no lugar)
+            const y = materialize(x, sockets, lay);
+            const v = ev(y);
+            n++;
+            if (lexGt(v, best)) best = v;
+          }
+        }
+        if (size === cap) return;
+        for (let i = from; i < pool.length; i++) {
+          const c = chosen.get(pool[i]) ?? 0;
+          if (c >= sockets.length) continue;
+          const m = new Map(chosen); m.set(pool[i], c + 1);
+          rec(i, m, size + 1);
+        }
+      };
+      rec(0, new Map(), 0);
+      expect(n).toBeGreaterThan(100);
+      console.log(`${key}: ${n} combinações; exaustiva ${best[0].toFixed(6)} · otimizador ${res.score[0].toFixed(6)}`);
+      expect(res.score[0]).toBeGreaterThanOrEqual(best[0] - 1e-9);
+    }, 300000);
+  }
+});
