@@ -621,3 +621,5 @@ details.more > summary:hover { color: var(--gold-hi); }
 .party-count { color: var(--text-muted); }
 .party-x { min-width: 1.6rem; padding: 0 0.35rem; font-size: 1.05rem; line-height: 1; }
 .party-main { max-width: 26rem; }
+.gem-sec .lock { position: static; opacity: 0.6; flex: none; }
+.gem-sec .lock.on { opacity: 1; }
