@@ -529,12 +529,12 @@ details.more > summary:hover { color: var(--gold-hi); }
 
 /* ---------- party ---------- */
 .party-cfg { display: grid; gap: 0.75rem; }
-.party-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.party-slots { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 0.75rem; }
 .party-slot { display: grid; gap: 0.5rem; align-content: start; padding: 0.7rem; border: 1px solid var(--line-hi); border-radius: var(--radius); background: linear-gradient(180deg, #1d1914, #13110d); }
 .party-slot.locked { border-color: var(--gold-dim); }
 .party-res { display: grid; gap: 0.9rem; border-top: 1px solid var(--line); padding-top: 0.9rem; }
 .party-res .hl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
-.party-members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.party-members { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 0.75rem; }
 .party-card { display: grid; gap: 0.4rem; justify-items: center; text-align: center; padding: 0.7rem; border: 1px solid var(--line-hi); border-radius: var(--radius); background: #15120e; }
 .party-card.on { border-color: var(--gold); }
 .party-card b.gold-t { font-family: var(--serif); font-size: 1.1rem; }
@@ -618,3 +618,6 @@ details.more > summary:hover { color: var(--gold-hi); }
 .up-warn { color: var(--warning); font-size: 0.9rem; }
 .gem-casa > .row > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .gem-casa > .row > select.input { flex: 0 0 auto; width: auto; }
+.party-count { color: var(--text-muted); }
+.party-x { min-width: 1.6rem; padding: 0 0.35rem; font-size: 1.05rem; line-height: 1; }
+.party-main { max-width: 26rem; }

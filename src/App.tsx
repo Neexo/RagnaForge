@@ -7,7 +7,7 @@ import { initHistory, record, redo, replacePresent, undo, isTextTarget, shortcut
 import { snapshot, type CompareCtx } from './engine/compare';
 import { downloadCanvas, indicatorsFor, renderBuildImage } from './utils/exportImage';
 import { CompareModal } from './components/CompareModal';
-import { PartyModal, defaultSlots, noToggles, type PartyUi } from './components/PartyModal';
+import { PartyModal, defaultSlots, noToggles, slotsFromParty, type PartyUi } from './components/PartyModal';
 import { ForgePanel, DEFAULT_GEN, type GenSettings } from './components/ForgePanel';
 import { CharacterPanel } from './components/CharacterPanel';
 import { ResultPanel } from './components/ResultPanel';
@@ -18,6 +18,8 @@ const LAST = 'ragnaforge.last.v1';
 const PREFS = 'ragnaforge.prefs.v2';
 const REF = 'ragnaforge.ref.v1';
 const PARTY = 'ragnaforge.party.last.v1';
+/** vagas, principal e interruptores da party (a composição fica em PARTY) */
+const PARTY_UI = 'ragnaforge.party.ui.v1';
 type Snap = { b: BuildState; locks: Required<GenLocks> };
 /** true quando só a aparência mudou (não entra no histórico). */
 const onlyLook = (x: BuildState, y: BuildState) => JSON.stringify({ ...x, look: undefined }) === JSON.stringify({ ...y, look: undefined });
@@ -123,7 +125,17 @@ export default function App() {
         }
         setReferenceState(readStored(REF, (raw) => importJson(raw)?.build ?? null));
         const lastParty = readStored(PARTY, (raw) => raw);
-        if (lastParty) importPartyText(lastParty).then((p) => p && setPartyState(p, false));
+        const ui = readStored(PARTY_UI, (raw) => JSON.parse(raw) as { slots?: PartyUi['slots']; main?: number | null; off?: number[]; buffsOff?: string[] });
+        if (lastParty) importPartyText(lastParty).then((p) => {
+          if (!p) return;
+          // a quantidade de vagas acompanha a party salva (parties antigas de 3 continuam iguais)
+          const slots = ui?.slots && ui.slots.length >= p.members.length && ui.slots.length <= 4 ? ui.slots : slotsFromParty(p);
+          partyU.set(() => ({
+            party: p, slots, main: ui?.main ?? p.main ?? null,
+            toggles: { providersOff: new Set((ui?.off ?? []).filter((k) => k < p.members.length)), buffsOff: new Set(ui?.buffsOff ?? []) },
+          }), false);
+        });
+        else if (ui?.slots?.length && ui.slots.length <= 4) partyU.set((u) => ({ ...u, slots: ui.slots!, main: ui.main ?? null }), false);
         setReady(true);
       } catch (e) {
         setLoadError(e instanceof Error ? e.message : String(e));
@@ -223,7 +235,9 @@ export default function App() {
   // a última party fica salva no navegador (qualquer mudança, inclusive desfazer)
   useEffect(() => {
     if (ready) writeStored(PARTY, party ? exportPartyJson(party) : null);
-  }, [party, ready]);
+    if (ready) writeStored(PARTY_UI, JSON.stringify({ slots: partyU.state.slots, main: partyU.state.main ?? null, off: [...partyU.state.toggles.providersOff], buffsOff: [...partyU.state.toggles.buffsOff] }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [party, partyU.state.slots, partyU.state.main, partyU.state.toggles, ready]);
   // vínculo simulador ↔ party: cada mudança na build vai para o herói da party
   useEffect(() => {
     if (partyEdit == null || !party || !party.members[partyEdit]) return;

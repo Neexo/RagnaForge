@@ -1,17 +1,17 @@
-// Composição e otimização de party (até 3 heróis). Janela própria, sem mexer
+// Composição e otimização de party (de 1 a 4 heróis, sem repetir classe). Janela própria, sem mexer
 // na tela do simulador individual; abrir um herói no simulador pede confirmação.
 import { Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { gd } from '../engine/data';
 import { classOf, evaluate, type BuildState } from '../engine/build';
 import { classList, equipped, levelRange, skillTree, STAT_KEYS } from '../engine/rules';
 import {
-  evalParty, generateParty, mainDpsIndex, partyLimits, partySynergies, soloDpsBoss, PARTY_SIZE, ROLES,
+  evalParty, generateParty, mainDpsIndex, partyLimits, partySynergies, soloDpsBoss, PARTY_DEFAULT, PARTY_MAX, PARTY_MIN, ROLES,
   type FixedRole, type MemberCfg, type PartyEval, type PartyLimits, type Role, type TeamObjective,
 } from '../engine/party';
 import { createGenPool, type GenPool } from '../engine/pool';
 import { spriteSet, DEFAULT_LOOK } from '../engine/sprites';
 import {
-  deleteSavedParty, encodePartyHash, exportPartyJson, importPartyText, listSavedParties, saveParty, type PartySet, type SavedParty,
+  deleteSavedParty, encodePartyHash, exportPartyJson, hasGems, importPartyText, listSavedParties, partyRuleProblems, saveParty, type PartySet, type SavedParty,
 } from '../utils/share';
 import { downloadCanvas, renderPartyImage } from '../utils/exportImage';
 import { compact, fmt1, mult, SLOT_LABEL, STAT_LABEL } from '../utils/format';
@@ -21,6 +21,8 @@ import { DiagList } from './DiagnoseModal';
 import { diagnoseParty } from '../engine/partySim';
 import type { SimToggles } from '../engine/partySim';
 import { IconCtx, ItemIcon, Modal, SkillIcon } from './common';
+import { GemStrip } from './Gems';
+import { gemRarities } from '../engine/gems';
 import type { EquipSlot } from '../types/game';
 
 const ROLE_NAME: Record<string, string> = Object.fromEntries(ROLES.map((r) => [r.key, r.nome]));
@@ -36,11 +38,28 @@ export interface SlotCfg {
   locked: boolean;
 }
 const emptySlot = (): SlotCfg => ({ chave: 'auto', role: 'auto', lv: '', core: '', useCurrent: 'nao', locked: false });
-/** Vagas padrão: o 1º herói é a build atual (mantida). */
-export const defaultSlots = (current: BuildState): SlotCfg[] => [{ ...emptySlot(), chave: current.chave, useCurrent: 'manter' }, emptySlot(), emptySlot()];
+/** Vagas padrão (3, como antes): o 1º herói é a build atual (mantida). */
+export const defaultSlots = (current: BuildState): SlotCfg[] => [{ ...emptySlot(), chave: current.chave, useCurrent: 'manter' }, ...Array.from({ length: PARTY_DEFAULT - 1 }, emptySlot)];
 export const noToggles = (): SimToggles => ({ providersOff: new Set(), buffsOff: new Set() });
-/** Tudo o que o desfazer/refazer da party guarda. */
-export interface PartyUi { party: PartySet | null; slots: SlotCfg[]; toggles: SimToggles }
+/** Tudo o que o desfazer/refazer da party guarda (adicionar/remover herói entra no histórico). */
+export interface PartyUi { party: PartySet | null; slots: SlotCfg[]; toggles: SimToggles; /** DPS principal escolhido (índice) ou null = automático */ main?: number | null }
+/** vagas a partir de uma party carregada (mesma quantidade de heróis) */
+export const slotsFromParty = (p: PartySet): SlotCfg[] => p.members.map((m) => ({ ...emptySlot(), chave: m.build.chave, role: m.role }));
+/** tira o herói i: a party, os interruptores e o principal acompanham (índices dos de trás caem 1) */
+export function removeMember(u: PartyUi, i: number): PartyUi {
+  if (u.slots.length <= PARTY_MIN) return u;
+  const shift = (k: number) => (k > i ? k - 1 : k);
+  const providersOff = new Set([...u.toggles.providersOff].filter((k) => k !== i).map(shift));
+  const buffsOff = new Set([...u.toggles.buffsOff].flatMap((key) => {
+    const [c, ...rest] = key.split(':');
+    const n = +c;
+    return n === i ? [] : [`${shift(n)}:${rest.join(':')}`];
+  }));
+  const main = u.main == null || u.main === i ? null : shift(u.main);
+  const party = u.party && u.party.members[i] ? { ...u.party, members: u.party.members.filter((_, k) => k !== i), main: u.party.main == null || u.party.main === i ? undefined : shift(u.party.main) } : u.party;
+  const slots = u.slots.filter((_, k) => k !== i).map((x, k) => (k === 0 || x.useCurrent === 'nao' ? x : { ...x, useCurrent: 'nao' as const }));
+  return { ...u, slots, party: party && party.members.length ? party : null, toggles: { providersOff, buffsOff }, main };
+}
 
 interface Props {
   current: BuildState;
@@ -57,11 +76,12 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
   const icons = useContext(IconCtx);
   const objective: TeamObjective = 'dps';
   const { party, slots, toggles } = ui;
+  const n = slots.length;
   const setSlots = (fn: (s: SlotCfg[]) => SlotCfg[]) => setUi((u) => ({ ...u, slots: fn(u.slots) }));
   /** nova composição: os interruptores de buff deixam de valer (os heróis mudaram) */
   const setParty = (p: PartySet | null) => setUi((u) => ({ ...u, party: p, toggles: noToggles() }));
   const [confirmClear, setConfirmClear] = useState(false);
-  const [limits, setLimits] = useState<PartyLimits>({ eqMax: 'mythic', cardMax: 'mythic', maxRefine: 20, maxAwaken: 10 });
+  const [limits, setLimits] = useState<PartyLimits>({ eqMax: 'mythic', cardMax: 'mythic', gemMax: 'none', maxRefine: 20, maxAwaken: 10 });
   const [busy, setBusy] = useState<{ stage: string; pct: number } | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [runnersUp, setRunnersUp] = useState<{ chaves: string[]; roles: FixedRole[]; rel: number }[]>([]);
@@ -80,6 +100,13 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
   const evalRes = useMemo<PartyEval | null>(() => (party ? evalParty(party.members.map((m) => m.build), party.objective) : null), [party]);
   const solo = useMemo(() => party?.members.map((m) => soloDpsBoss(m.build)) ?? [], [party]);
   const setSlot = (i: number, p: Partial<SlotCfg>) => setSlots((s) => s.map((x, k) => (k === i ? { ...x, ...p } : x)));
+  /** classe efetiva de cada vaga (para não repetir classe) */
+  const slotClass = (x: SlotCfg, k: number) => (k === 0 && x.useCurrent !== 'nao' ? current.chave : x.locked && party?.members[k] ? party.members[k].build.chave : x.chave);
+  const addMember = () => setUi((u) => (u.slots.length >= PARTY_MAX ? u : { ...u, slots: [...u.slots, emptySlot()] }));
+  const delMember = (i: number) => setUi((u) => removeMember(u, i));
+  // DPS principal efetivo: o escolhido ou o de maior DPS
+  const effMain = party && evalRes ? (party.main != null && party.main < party.members.length ? party.main : mainDpsIndex(party.members.map((m) => m.role), evalRes)) : 0;
+  const pending = party ? Math.max(0, n - party.members.length) : 0;
 
   const run = async () => {
     pool.current?.cancel();
@@ -88,6 +115,13 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
     cancelled.current = false;
     setError(null);
     setBusy({ stage: 'Preparando', pct: 0 });
+    const used = slots.map(slotClass).filter((c) => c !== 'auto');
+    const dupe = used.find((c, k) => used.indexOf(c) !== k);
+    if (dupe) {
+      setBusy(null);
+      setError(`${classes.find((c) => c.chave === dupe)?.nome ?? dupe} está em duas vagas: o RagnaIdle não deixa repetir classe na party.`);
+      return;
+    }
     const members: MemberCfg[] = slots.map((s, i) => {
       const prev = party?.members[i];
       if (s.locked && prev) return { chave: prev.build.chave, role: prev.role, keep: prev.build };
@@ -97,11 +131,11 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
     });
     try {
       const res = await generateParty(
-        { objective, gender: current.gender, lv: current.lv, members, limits },
+        { objective, gender: current.gender, lv: current.lv, members, limits, main: ui.main ?? undefined },
         { generate: p.generate, progress: (stage, pct) => setBusy({ stage, pct }), cancelled: () => cancelled.current },
       );
       if (res && !cancelled.current) {
-        setParty({ objective, members: res.members.map((m) => ({ role: m.role, build: m.build })) });
+        setParty({ objective, members: res.members.map((m) => ({ role: m.role, build: m.build })), ...(ui.main != null ? { main: ui.main } : {}) });
         setRunnersUp(res.runnersUp);
         setDetail(0);
         flash(`Party gerada (${res.seconds.toFixed(0)} s)`);
@@ -122,11 +156,19 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
   return (
     <Modal title="Party" onClose={onClose} wide>
       <div className="party-cfg">
-        <div className="party-slots">
+        <div className="spread">
+          <span className="party-count" aria-live="polite"><b className="num">{n}/{PARTY_MAX}</b> personagens · sem repetir classe</span>
+          <button className="btn sm" onClick={addMember} disabled={n >= PARTY_MAX || !!busy} title={n >= PARTY_MAX ? 'A party vai até 4 personagens' : 'Adicionar mais um personagem'}>+ Adicionar personagem</button>
+        </div>
+        <div className="party-slots" style={{ '--cols': n } as React.CSSProperties}>
           {slots.map((s, i) => (
-            <SlotCard key={i} i={i} s={s} set={(p) => setSlot(i, p)} classes={phaseClasses} current={current} hasResult={!!party?.members[i]} range={[lo, hi]} />
+            <SlotCard key={i} i={i} s={s} set={(p) => setSlot(i, p)} classes={phaseClasses} current={current} hasResult={!!party?.members[i]} range={[lo, hi]}
+              taken={new Set(slots.map(slotClass).filter((c, k) => k !== i && c !== 'auto'))}
+              canRemove={n > PARTY_MIN && !busy} onRemove={() => delMember(i)}
+              main={ui.main === i} onMain={() => setUi((u) => ({ ...u, main: u.main === i ? null : i, party: u.party ? { ...u.party, main: u.main === i ? undefined : i } : u.party }))} />
           ))}
         </div>
+        {pending > 0 && <p className="notice warn" style={{ margin: 0 }}>{pending === 1 ? 'O novo personagem entra' : `Os ${pending} novos personagens entram`} quando você gerar a party de novo (trave os que quiser manter).</p>}
         <div className="grid2">
           <div className="field">
             Equipamentos (raridade máxima)
@@ -141,6 +183,14 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
             <div className="seg four" role="radiogroup">
               {([['none', 'Sem'], ['epic', 'Épicas'], ['legendary', 'Lendárias'], ['mythic', 'Míticas']] as const).map(([k, l]) => (
                 <button key={k} role="radio" aria-checked={limits.cardMax === k} className={limits.cardMax === k ? 'on' : ''} onClick={() => setLimits((x) => ({ ...x, cardMax: k }))}>{l}</button>
+              ))}
+            </div>
+          </div>
+          <div className="field">
+            Gemas (raridade máxima)
+            <div className="seg four" role="radiogroup" aria-label="raridade máxima das gemas da party">
+              {([['none', 'Sem'], ...gemRarities().map((r) => [r, { epic: 'Épicas', legendary: 'Lendárias', mythic: 'Míticas', rare: 'Raras' }[r]])] as [NonNullable<PartyLimits['gemMax']>, string][]).map(([k, l]) => (
+                <button key={k} role="radio" aria-checked={limits.gemMax === k} className={limits.gemMax === k ? 'on' : ''} onClick={() => setLimits((x) => ({ ...x, gemMax: k }))}>{l}</button>
               ))}
             </div>
           </div>
@@ -172,7 +222,7 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
               <button className="btn icon-btn" onClick={history.redo} disabled={!history.canRedo} title="Refazer na party (Ctrl+Y)" aria-label="Refazer na party">↷</button>
             </span>
             <button className={`btn ${confirmClear ? 'on' : ''}`} disabled={!party}
-              onClick={() => { if (!confirmClear) { setConfirmClear(true); setTimeout(() => setConfirmClear(false), 3500); return; } setConfirmClear(false); setUi((u) => ({ party: null, slots: defaultSlots(current), toggles: noToggles() })); }}>
+              onClick={() => { if (!confirmClear) { setConfirmClear(true); setTimeout(() => setConfirmClear(false), 3500); return; } setConfirmClear(false); setUi(() => ({ party: null, slots: defaultSlots(current), toggles: noToggles(), main: null })); }}>
               {confirmClear ? 'Confirmar limpeza' : 'Limpar party'}
             </button>
           </div>
@@ -180,9 +230,9 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
         {error && <p className="notice err">{error}</p>}
       </div>
 
-      {io === 'import' && <PartyImport onClose={() => setIo(null)} onLoad={(p) => { setParty(p); setIo(null); flash('Party importada'); }} />}
+      {io === 'import' && <PartyImport onClose={() => setIo(null)} onLoad={(p) => { setUi((u) => ({ ...u, party: { objective: p.objective, members: p.members, ...(p.main != null ? { main: p.main } : {}) }, slots: slotsFromParty(p), toggles: noToggles(), main: p.main ?? null })); setIo(null); flash(p.avisos?.length ? `Party importada. ${p.avisos.join(' ')}` : 'Party importada'); }} />}
       {io === 'export' && party && evalRes && <PartyExport party={party} ev={evalRes} icons={icons} onClose={() => setIo(null)} />}
-      {io === 'saved' && <PartySaved party={party} onClose={() => setIo(null)} onLoad={(p) => { setParty(p); setIo(null); }} flash={flash} />}
+      {io === 'saved' && <PartySaved party={party} onClose={() => setIo(null)} onLoad={(p) => { setUi((u) => ({ ...u, party: { objective: p.objective, members: p.members, ...(p.main != null ? { main: p.main } : {}) }, slots: slotsFromParty(p), toggles: noToggles(), main: p.main ?? null })); setIo(null); }} flash={flash} />}
 
       {party && evalRes && (
         <div className="party-res">
@@ -191,6 +241,12 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
             <div className="hl"><span>Sobrevivência<span className="est">est.</span></span><b className="num">{compact(evalRes.survival)}</b></div>
             <div className="hl"><span>Cura da equipe/s<span className="est">est.</span></span><b className="num">{compact(evalRes.teamHeal)}</b></div>
           </div>
+          <label className="field party-main">DPS principal
+            <select className="input" value={party.main ?? 'auto'} onChange={(e) => { const v = e.target.value === 'auto' ? null : +e.target.value; setUi((u) => ({ ...u, main: v, party: u.party ? { ...u.party, main: v ?? undefined } : u.party })); }}>
+              <option value="auto">Automático (o de maior DPS: {classOf(party.members[effMain]?.build ?? current).nome})</option>
+              {party.members.map((m, k) => <option key={k} value={k}>{classOf(m.build).nome} ({ROLE_NAME[m.role]})</option>)}
+            </select>
+          </label>
           <div className="seg three" role="tablist">
             <button role="tab" aria-selected={view === 'resumo'} className={view === 'resumo' ? 'on' : ''} onClick={() => setView('resumo')}>Resumo</button>
             <button role="tab" aria-selected={view === 'sim'} className={view === 'sim' ? 'on' : ''} onClick={() => setView('sim')}>Simulação ao vivo</button>
@@ -199,15 +255,15 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
           {view === 'analise' && (
             <div className="stack">
               <p className="faint" style={{ margin: 0 }}>Análise da composição pelo motor, com os interruptores da simulação. "Buff repetido" não é erro: o simulador oficial soma buffs iguais; é só uma sugestão de variar.</p>
-              <DiagList items={diagnoseParty(party.members.map((m) => m.build), party.members.map((m) => m.role), mainDpsIndex(party.members.map((m) => m.role), evalRes), toggles)} />
+              <DiagList items={diagnoseParty(party.members.map((m) => m.build), party.members.map((m) => m.role), effMain, toggles)} />
             </div>
           )}
           {view === 'sim' && (
-            <PartySimPanel builds={party.members.map((m) => m.build)} initialFocus={mainDpsIndex(party.members.map((m) => m.role), evalRes)}
+            <PartySimPanel key={`${party.members.length}-${effMain}`} builds={party.members.map((m) => m.build)} initialFocus={effMain}
               toggles={toggles} setToggles={(fn) => setUi((u) => ({ ...u, toggles: fn(u.toggles) }))} />
           )}
           {view === 'resumo' && (<>
-          <div className="party-members">
+          <div className="party-members" style={{ '--cols': party.members.length } as React.CSSProperties}>
             {party.members.map((m, i) => {
               const e = evalRes.members[i];
               const hero = evaluate(m.build).hero;
@@ -216,7 +272,7 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
                 <div key={i} className={`party-card ${detail === i ? 'on' : ''}`}>
                   <div className="party-sprite">{icons.sprites ? <Character sprites={spriteSet(hero, m.build.look ?? DEFAULT_LOOK)} size={130} scale={1.6} /> : null}</div>
                   <b className="gold-t">{hero.job}</b>
-                  <div className="faint">{ROLE_NAME[m.role]} · Nv {hero.baseLevel}{slots[i]?.locked ? ' · travado' : ''}</div>
+                  <div className="faint">{ROLE_NAME[m.role]} · Nv {hero.baseLevel}{slots[i]?.locked ? ' · travado' : ''}{i === effMain ? ' · ★ principal' : ''}</div>
                   <div className="kv-mini">
                     <span>DPS (chefe)</span><b className="num">{compact(e.dpsBoss)}</b>
                     <span>ganho com a party</span><b className={`num ${gain > 0.0005 ? 'up' : 'same'}`}>{gain > 0.0005 ? `+${fmt1(gain * 100)}%` : '-'}</b>
@@ -269,7 +325,10 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
   );
 }
 
-function SlotCard({ i, s, set, classes, current, hasResult, range }: { i: number; s: SlotCfg; set: (p: Partial<SlotCfg>) => void; classes: ReturnType<typeof classList>; current: BuildState; hasResult: boolean; range: [number, number] }) {
+function SlotCard({ i, s, set, classes, current, hasResult, range, taken, canRemove, onRemove, main, onMain }: {
+  i: number; s: SlotCfg; set: (p: Partial<SlotCfg>) => void; classes: ReturnType<typeof classList>; current: BuildState; hasResult: boolean; range: [number, number];
+  taken: Set<string>; canRemove: boolean; onRemove: () => void; main: boolean; onMain: () => void;
+}) {
   const usingCurrent = i === 0 && s.useCurrent !== 'nao';
   const cores = useMemo(() => {
     if (s.chave === 'auto' || usingCurrent) return [];
@@ -278,7 +337,14 @@ function SlotCard({ i, s, set, classes, current, hasResult, range }: { i: number
   }, [s.chave, usingCurrent, current.gender]);
   return (
     <div className={`party-slot ${s.locked ? 'locked' : ''}`}>
-      <div className="spread"><b>{i === 0 ? 'Personagem principal' : `Personagem ${i + 1}`}</b>{s.locked && hasResult && <span className="faint">travado</span>}</div>
+      <div className="spread">
+        <b>{i === 0 ? 'Personagem 1' : `Personagem ${i + 1}`}</b>
+        <span className="row" style={{ gap: 4 }}>
+          {s.locked && hasResult && <span className="faint">travado</span>}
+          <button className={`chip ${main ? 'on' : ''}`} aria-pressed={main} onClick={onMain} title="DPS principal: os suportes são especializados para ele (sem escolher, é o de maior DPS)">★ principal</button>
+          <button className="btn sm ghost party-x" onClick={onRemove} disabled={!canRemove} aria-label={`Remover personagem ${i + 1}`} title={canRemove ? 'Remover este personagem' : 'A party precisa de pelo menos 1 personagem'}>×</button>
+        </span>
+      </div>
       {i === 0 && (
         <div className="field">
           Build atual
@@ -292,7 +358,7 @@ function SlotCard({ i, s, set, classes, current, hasResult, range }: { i: number
       <label className="field">Classe
         <select className="input" value={usingCurrent ? current.chave : s.chave} disabled={usingCurrent || s.locked} onChange={(e) => set({ chave: e.target.value, core: '' })}>
           <option value="auto">Automático</option>
-          {classes.map((c) => <option key={c.chave} value={c.chave}>{c.nome}</option>)}
+          {classes.map((c) => <option key={c.chave} value={c.chave} disabled={taken.has(c.chave)}>{c.nome}{taken.has(c.chave) ? ' (já na party)' : ''}</option>)}
         </select>
       </label>
       <label className="field">Função
@@ -331,9 +397,10 @@ function MemberDetail({ b }: { b: BuildState }) {
             const it = p ? gd().items.equip[p.aegis] : undefined;
             return (
               <div key={s} className="row" style={{ flexWrap: 'nowrap', gap: 6 }}>
-                <ItemIcon aegis={p?.aegis} sm refine={p?.refino} awaken={p?.estrelas} cards={p?.cards.length} />
+                <ItemIcon aegis={p?.aegis} sm refine={p?.refino} awaken={p?.estrelas} cards={p?.cards.length} gems={p?.gemas} />
                 <span><small className="faint">{SLOT_LABEL[s]}</small><br />{it ? <span className={`rtext r-${it.rarity}`}>{it.name}</span> : <span className="faint">vazio</span>}
-                  {p?.cards.length ? <small className="faint"> · {p.cards.map((c) => gd().items.cards[c]?.name ?? c).join(', ')}</small> : null}</span>
+                  {p?.cards.length ? <small className="faint"> · {p.cards.map((c) => gd().items.cards[c]?.name ?? c).join(', ')}</small> : null}
+                  {p?.gemas?.length ? <> <GemStrip aegis={p.aegis} gemas={p.gemas} hero={ev.hero} /></> : null}</span>
               </div>
             );
           })}
@@ -362,8 +429,10 @@ function PartyImport({ onClose, onLoad }: { onClose: () => void; onLoad: (p: Par
   const [err, setErr] = useState<string | null>(null);
   const go = async () => {
     const p = await importPartyText(text);
-    if (!p) setErr('Não consegui ler essa party (JSON do RagnaForge ou link com várias builds).');
-    else onLoad({ ...p, members: p.members.slice(0, PARTY_SIZE) });
+    if (!p) return setErr('Não consegui ler essa party (JSON do RagnaForge ou link com várias builds).');
+    const probs = partyRuleProblems(p).filter((x) => /repetida/.test(x));
+    if (probs.length) return setErr(probs.join(' ') + ' Ajuste a party antes de importar.');
+    onLoad(p);
   };
   return (
     <div className="cmp-panel">
@@ -382,6 +451,7 @@ function PartyExport({ party, ev, icons, onClose }: { party: PartySet; ev: Party
   const json = exportPartyJson(party);
   const [png, setPng] = useState<HTMLCanvasElement | null>(null);
   const [busy, setBusy] = useState(false);
+  const [linkMsg, setLinkMsg] = useState<string | null>(null);
   const download = () => {
     const url = URL.createObjectURL(new Blob([json], { type: 'application/json' }));
     const a = document.createElement('a');
@@ -393,6 +463,7 @@ function PartyExport({ party, ev, icons, onClose }: { party: PartySet; ev: Party
   const copyLink = async () => {
     const h = await encodePartyHash(party);
     await navigator.clipboard.writeText(location.origin + location.pathname + h).catch(() => {});
+    setLinkMsg(party.members.some((m) => hasGems(m.build)) ? 'Link copiado (modo grupo com todos os heróis). O simulador oficial não tem gemas: lá a party abre sem elas.' : 'Link copiado (modo grupo com todos os heróis).');
   };
   const image = async () => {
     setBusy(true);
@@ -428,6 +499,7 @@ function PartyExport({ party, ev, icons, onClose }: { party: PartySet; ev: Party
         <button className="btn sm" onClick={copyLink} title="formato da mesa do simulador oficial (várias builds)">Copiar link</button>
         <button className="btn sm" onClick={image} disabled={busy}>{busy ? 'Desenhando…' : 'Imagem PNG'}</button>
       </div>
+      {linkMsg && <div className="faint">{linkMsg}</div>}
       {png && (
         <div className="stack">
           <img className="png-preview" src={png.toDataURL('image/png')} alt="prévia da imagem da party" />

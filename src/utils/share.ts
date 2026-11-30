@@ -213,8 +213,9 @@ async function streamBytes(stream: TransformStream<Uint8Array, Uint8Array>, inpu
 }
 
 /** Xo: hash compartilhável (#z=, igual ao oficial). Várias builds = a "mesa" do oficial (party). */
-export async function encodeHashMany(bs: BuildState[]): Promise<string> {
-  const payload = { b: bs.map(packBuild), g: 1, c: null };
+export async function encodeHashMany(bs: BuildState[], grupo = 1): Promise<string> {
+  // g = tamanho do grupo no simulador oficial (1 = sozinho; party: modo GRUPO com todos os heróis, até 4)
+  const payload = { b: bs.map(packBuild), g: Math.max(1, Math.min(4, grupo)), c: null };
   if (typeof CompressionStream !== 'function') return '#p=' + textB64(JSON.stringify({ v: 2, b: payload.b.map((o) => textB64(JSON.stringify(o))), g: 1, c: null }));
   const z = await streamBytes(new CompressionStream('deflate-raw') as unknown as TransformStream<Uint8Array, Uint8Array>, new TextEncoder().encode(JSON.stringify({ v: 3, ...payload })));
   return '#z=' + b64url(z);
@@ -323,22 +324,39 @@ export type PartyObjective = 'dps';
 export interface PartySet {
   objective: PartyObjective;
   members: { role: PartyRole; build: BuildState }[];
+  /** DPS principal escolhido (índice); ausente = automático (o de maior DPS) */
+  main?: number;
+  /** avisos da importação (não gravados): heróis a mais, classes repetidas */
+  avisos?: string[];
+}
+/** problemas de uma party contra as regras do RagnaIdle (até 4 heróis, sem repetir classe) */
+export function partyRuleProblems(p: PartySet): string[] {
+  const out: string[] = [];
+  const seen = new Map<string, number>();
+  for (const m of p.members) seen.set(m.build.chave, (seen.get(m.build.chave) ?? 0) + 1);
+  const rep = [...seen].filter(([, n]) => n > 1).map(([c]) => classList(p.members[0]?.build.gender ?? 'm').find((x) => x.chave === c)?.nome ?? c);
+  if (rep.length) out.push(`Classe repetida: ${rep.join(', ')}. O RagnaIdle não deixa repetir classe na party.`);
+  if (p.members.length > 4) out.push(`${p.members.length} heróis: a party vai até 4.`);
+  return out;
 }
 const ROLES_OK = new Set(['dps', 'suporte', 'cura', 'tanque', 'hibrido']);
 
 export function exportPartyJson(p: PartySet, nome?: string): string {
-  return JSON.stringify({ ragnaforge: 1, nome: nome ?? undefined, party: { objetivo: p.objective, membros: p.members.map((m) => ({ funcao: m.role, build: packBuild(m.build) })) } }, null, 2);
+  return JSON.stringify({ ragnaforge: 1, nome: nome ?? undefined, party: { objetivo: p.objective, ...(p.main != null ? { principal: p.main } : {}), membros: p.members.map((m) => ({ funcao: m.role, build: packBuild(m.build) })) } }, null, 2);
 }
 
 function partyFromJson(j: any): PartySet | null {
   const p = j?.party;
   if (!p || !Array.isArray(p.membros) || !p.membros.length) return null;
+  const avisos: string[] = [];
+  if (p.membros.length > 4) avisos.push(`O arquivo tem ${p.membros.length} heróis; a party vai até 4, então só os 4 primeiros foram abertos.`);
   const members = p.membros.slice(0, 4).map((m: any) => {
     const r = unpackBuild(m?.build);
     return r ? { role: (ROLES_OK.has(m?.funcao) ? m.funcao : 'dps') as PartyRole, build: r.build } : null;
   }).filter(Boolean) as PartySet['members'];
   if (!members.length) return null;
-  return { objective: 'dps', members };
+  const main = Number.isInteger(p.principal) && p.principal >= 0 && p.principal < members.length ? p.principal : undefined;
+  return { objective: 'dps', members, ...(main != null ? { main } : {}), ...(avisos.length ? { avisos } : {}) };
 }
 
 /** Lê uma party de JSON exportado ou de um link com várias builds (funções viram DPS). */
@@ -355,10 +373,12 @@ export async function importPartyText(text: string): Promise<PartySet | null> {
   const hash = hashFromText(s);
   if (!hash) return null;
   const all = await decodeHashAll(hash);
-  return all.length ? { objective: 'dps', members: all.slice(0, 4).map((r) => ({ role: 'dps' as PartyRole, build: r.build })) } : null;
+  if (!all.length) return null;
+  const avisos = all.length > 4 ? [`O link tem ${all.length} builds; a party vai até 4, então só as 4 primeiras foram abertas.`] : [];
+  return { objective: 'dps', members: all.slice(0, 4).map((r) => ({ role: 'dps' as PartyRole, build: r.build })), ...(avisos.length ? { avisos } : {}) };
 }
 
-export const encodePartyHash = (p: PartySet) => encodeHashMany(p.members.map((m) => m.build));
+export const encodePartyHash = (p: PartySet) => encodeHashMany(p.members.map((m) => m.build), p.members.length);
 
 const PKEY = 'ragnaforge.parties.v1';
 export interface SavedParty { nome: string; salvoEm: string; json: string }
