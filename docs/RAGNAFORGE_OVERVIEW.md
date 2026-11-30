@@ -115,10 +115,16 @@ Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23
 
 ### 0.6 Testes desta etapa
 - **`npm run test:unit`:** **205 testes, todos aprovados**, em 21 arquivos (mais 2 suítes que só rodam sob demanda: benchmark e geração de candidatas).
-- **`npm run test:e2e`:** **6/6 roteiros** aprovados na instância de teste do Edge (`RF_BROWSER=msedge`). Inclui sem erro no console, sem imagem quebrada e sem rolagem.
+- **`npm run test:e2e`:** **7/7 roteiros** (o 7º, `publicacao`, foi adicionado na publicação); na revisão eram 6/6 aprovados na instância de teste do Edge (`RF_BROWSER=msedge`). Inclui sem erro no console, sem imagem quebrada e sem rolagem.
 - **Layout:** 6 resoluções desktop sem rolagem e sem painel transbordando. Corrigido um transbordo antigo da lista de cartas nos slots a 1366 e 1600 px.
 - **Benchmark (`npm run test:bench`):** ver §0.1.
-- **Não executado:** o workflow de CI (`.github/workflows/tests.yml`) foi escrito, mas não rodou aqui, porque não há repositório remoto nem publicação.
+- **CI (GitHub Actions):** executado. A primeira publicação passou nos 4 jobs: TypeScript e unitários (2 min 18 s), navegador (7 min 54 s), build e publicação.
+
+### 0.7 Publicação (v1.0.0-beta.1)
+- **Repositório:** https://github.com/Neexo/RagnaForge (público, licença MIT para o código original; os recursos do RagnaIdle não são cobertos pela licença).
+- **Site:** https://neexo.github.io/RagnaForge/, publicado pelo workflow `pages.yml` a cada envio para a `main`, depois que `tests.yml` passa.
+- **Caminho base:** o build usa `base: '/RagnaForge/'` (`vite.config.ts`); dados, sprites, ícones, worker, fontes e favicons usam `import.meta.env.BASE_URL` ou são reescritos pelo Vite. O servidor de desenvolvimento e os testes continuam na raiz.
+- **Validação do site publicado:** os 7 roteiros de navegador rodaram no Edge (instância de teste) contra o endereço público com `RF_URL`, todos aprovados. `tests/e2e/publicacao.js` confere requisições com erro, Web Worker, logo, fonte, ícones, sprite, link compartilhado aberto numa página limpa e persistência.
 
 ---
 
@@ -561,7 +567,7 @@ As 66 classes, cada uma com uma combinação diferente de:
 4. **Análise:** não detecta bônus de conjunto (não há estrutura de conjunto nos dados).
 5. **Autoconjurações:** `AS_VENOM` sem nome confiável.
 6. **Thread principal:** comparações, alternativas, análise e simulação rodam nela. As medições no Edge mostram tarefas de no máximo ~90 ms (§0.5).
-7. **CI:** o workflow está pronto, mas não foi executado (sem repositório remoto).
+7. **CI:** as ações `checkout` e `setup-node` v4 geram um aviso de depreciação do Node 20 no GitHub Actions (não afeta o resultado).
 8. **Tema e plataforma:** só tema escuro; só desktop, por decisão.
 
 ---
@@ -584,7 +590,8 @@ As 66 classes, cada uma com uma combinação diferente de:
 | Remoção de código morto | ✅ |
 | Gerador validado em todas as classes | ✅ |
 | Novas builds individuais conferidas no oficial | ✅ 72/72 idênticas (24 builds × 3 alvos, §0.2) |
-| Testes de navegador em CI | ✗ |
+| Testes de navegador em CI | ✅ (GitHub Actions, antes de cada publicação) |
+| Publicação no GitHub Pages | ✅ https://neexo.github.io/RagnaForge/ |
 | Quarto herói, mobile, backend, preços, inventário | ✗ fora do escopo |
 
 ---
