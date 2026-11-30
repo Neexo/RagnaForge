@@ -4,13 +4,15 @@
 // máximos, marcos válidos por peça, encaixe de cartas por categoria, teto de crítico
 // (game.scalars.critCap) e as condições/mínimos de arquétipo do motor.
 // Limiares de "oportunidade" (para não chamar de erro uma diferença pequena): equipamento ≥ 5%,
-// habilidade ≥ 3%, carta ≥ 2%, atributos/ordem das Core ≥ 1% de eficiência para o objetivo.
+// habilidade ≥ 3%, carta ≥ 2%, gema ≥ 2% (casa vazia ≥ 1%), atributos/ordem das Core ≥ 1% de eficiência
+// para o objetivo. Gemas sugeridas são a configuração IDEAL (valores no máximo da faixa).
 import { gd } from './data';
 import { baseHero, classOf, statBudget, toHero, type BuildState } from './build';
 import { combatSheet, partyBuffs } from './calculator';
 import {
-  alternatives, cardAlternatives, relative, skillAlternatives, snapshot, type CompareCtx, type Snap,
+  alternatives, cardAlternatives, gemAlternatives, relative, skillAlternatives, snapshot, type CompareCtx, type Snap,
 } from './compare';
+import { gemHasEffect, gemLineText, gemName, gemOverCap, gemProblems, gemSockets, gemStatus, gemTypeOfItem } from './gems';
 import { coreOrders, type GenLocks } from './optimizer';
 import {
   canEquip, cardFits, equipped, foodBuffs, isTwoHanded, learnWithPrereqs, skillTotalCost, skillTree, STAT_KEYS, statCap, statSteps, totalSkillPoints, traitOptions,
@@ -57,6 +59,9 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
   const scoreOf = (x: BuildState) => snapshot(x, c).score;
   const lockedSlot = (s: EquipSlot) => (locks.slots ?? []).includes(s);
   const lockedCards = (s: EquipSlot) => (locks.cards ?? []).includes(s);
+  const lockedGem = (s: EquipSlot, i: number) => (locks.gems ?? []).some((k) => k === `${s}:${i}` || k.startsWith(`${s}:${i}:`));
+  const useGems = !!c.gemMax && c.gemMax !== 'none';
+  let gemSlotsFree = 0, gemCount = 0;
 
   // ---------------------------------------------------------------- estrutura
   say('Conferindo equipamentos e cartas', 5);
@@ -254,10 +259,50 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
         if (best && best.rel >= 1.02)
           out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: carta pouco eficiente`, what: `${itemName(best.card)} no lugar de ${itemName(p.cards[i])}.`, why: 'Outra carta que encaixa rende mais para este objetivo.', impact: pctTxt(best.rel), fix: { label: `Trocar por ${itemName(best.card)}`, build: best.build }, gain: best.rel });
       }
+      // ---- gemas da peça
+      const gt = gemTypeOfItem(p.aegis);
+      const nGem = gemSockets(p.aegis);
+      const gemas = p.gemas ?? [];
+      gemCount += gemas.length;
+      if (gemas.length && (!gt || gemas.length > nGem)) {
+        const keep = gt ? gemas.slice(0, nGem) : [];
+        out.push({ level: 'problema', title: `${SLOT_PT[slot]}: gemas a mais`, what: `${itemName(p.aegis)} tem ${nGem} casa(s) de gema e a build tem ${gemas.length}.`, why: 'O jogo só engasta até o número de casas da peça (Épica 1, Lendária e Mítica 2).', fix: { label: 'Tirar as gemas a mais', build: { ...b, eq: { ...b.eq, [slot]: { ...p, gemas: keep } } } } });
+      }
+      if (gt) gemas.slice(0, nGem).forEach((g, i) => {
+        const probs = gemProblems(g, gt, gemas.filter((_, k) => k !== i));
+        if (probs.length) out.push({ level: 'problema', title: `${SLOT_PT[slot]}: gema ${i + 1} impossível no jogo`, what: probs.map((x) => x.msg).join('; ') + '.', why: 'A combinação não existe no jogo (posição, raridade, número de linhas, faixa ou status repetido).', locked: lockedGem(slot, i) });
+      });
+      if (gt && nGem > gemas.length && useGems) {
+        gemSlotsFree += nGem - gemas.length;
+        const best = gemAlternatives(b, slot, gemas.length, c, 1).list[0];
+        if (best && best.rel >= 1.01) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: casa de gema livre`, what: `${itemName(p.aegis)} tem ${nGem - gemas.length} casa(s) vazia(s). Gema ideal sugerida: ${gemName(gt, best.gem.r)} (${best.gem.l.map(gemLineText).join(', ')}).`, why: 'Casa vazia é bônus que fica de fora. A sugestão usa o máximo de cada faixa: no jogo os valores são sorteados (chance não publicada).', impact: pctTxt(best.rel), fix: { label: 'Engastar a gema ideal', build: best.build }, gain: best.rel });
+      }
+      if (gt && useGems) gemas.slice(0, nGem).forEach((g, i) => {
+        if (lockedGem(slot, i)) return;
+        const best = gemAlternatives(b, slot, i, c, 1).list[0];
+        if (best && best.rel >= 1.02) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: gema ${i + 1} pouco eficiente`, what: `Gema ideal com ${best.gem.l.map(gemLineText).join(', ')} no lugar de ${g.l.map(gemLineText).join(', ') || 'linhas vazias'}.`, why: 'Outras linhas para esta posição rendem mais para este objetivo (build inteira). Configuração ideal: no jogo é sorteada.', impact: pctTxt(best.rel), fix: { label: 'Usar a gema ideal', build: best.build }, gain: best.rel });
+      });
     }
     if (opt.cancelled?.()) return null;
     await yieldNow();
   }
+  // ---- gemas no herói: teto da soma, linhas sem efeito e aumento de teto não aproveitado
+  const gemOver = gemOverCap(hero);
+  if (gemOver.length) out.push({ level: 'oportunidade', title: 'Gemas acima do teto da soma', what: gemOver.map((o) => `${gemStatus(o.s)?.nome}: soma ${o.soma}, rende ${Math.round(o.rende * 10) / 10}`).join('; ') + '.', why: 'Regra do jogo: o mesmo status, somado em todas as gemas do herói, rende no máximo o topo de uma linha Mítica (os 6 atributos juntos, 2 linhas; HP, HP% e VIT juntos, 1). O excedente não rende; outra linha rende mais no lugar.', impact: `${gemOver.length} status no teto` });
+  const noFx = new Map<string, number>();
+  for (const p of Object.values(b.eq)) for (const g of p?.gemas ?? []) for (const l of g.l) if (!gemHasEffect(l.s)) noFx.set(l.s, (noFx.get(l.s) ?? 0) + 1);
+  if (noFx.size) out.push({ level: 'oportunidade', title: 'Linhas de gema sem efeito no combate', what: [...noFx].map(([sx, k]) => `${gemStatus(sx)?.nome} (${k}×)`).join(', ') + '.', why: 'Essas linhas não mudam DPS, HP, defesa, cura nem potência no motor do jogo (são de PvP ou efeitos que o motor de combate não usa). Podem valer em situações que o simulador não cobre.' });
+  {
+    const raw = ev.fight.sheet.raw!;
+    const gc = raw.gemCaps, bc = raw.baseCaps;
+    const unused: string[] = [];
+    if (gc.cdr > 0 && raw.cdr < bc.cdr) unused.push(`recarga: teto ${pc(bc.cdr)} → ${pc(raw.cdrCap)}, mas a recarga bruta é ${pc(raw.cdr)}`);
+    if (gc.crit > 0 && raw.crit < bc.crit) unused.push(`crítico: teto ${pc(bc.crit)} → ${pc(raw.critCap)}, mas o crítico bruto é ${pc(raw.crit)}`);
+    if ((gc.pierce > 0 || gc.pierceMag > 0) && raw.pierce.length && raw.pierce.every((x) => x.raw < bc.pierce)) unused.push(`penetração: teto ${pc(bc.pierce)} → ${pc(Math.max(...raw.pierce.map((x) => x.cap)))}, mas a penetração bruta é ${pc(Math.max(...raw.pierce.map((x) => x.raw)))}`);
+    if (unused.length) out.push({ level: 'oportunidade', title: 'Aumento de teto das gemas não aproveitado', what: unused.join('; ') + '.', why: 'As linhas de recarga, crítico e perfuração das gemas sobem o teto do herói, mas só faz diferença quando o valor bruto passa do teto normal. A linha continua somando o próprio valor.' });
+  }
+  if (useGems && gemCount && !gemSlotsFree && !gemOver.length) out.push({ level: 'positivo', title: 'Casas de gema usadas', what: `${gemCount} gema(s), sem status passando do teto da soma.`, why: 'Nenhum bônus de gema ficando de fora ou desperdiçado.' });
+
   if (filled >= SL.length - (b.eq.rightHand && isTwoHanded(b.eq.rightHand.aegis) ? 1 : 0))
     out.push({ level: 'positivo', title: 'Todos os slots de equipamento preenchidos', what: `${filled} peças.`, why: 'Nenhum slot sem atributo.' });
   if (filled && !slotsFree) out.push({ level: 'positivo', title: 'Encaixes de carta usados', what: 'Todas as peças com encaixe têm carta.', why: 'Nenhum bônus de carta ficando de fora.' });
@@ -343,6 +388,7 @@ function sources(b: BuildState): { label: string; without: BuildState }[] {
     if (!p) continue;
     out.push({ label: `Peça ${itemName(p.aegis)} (${SLOT_PT[slot]})`, without: { ...b, eq: { ...b.eq, [slot]: undefined } } });
     p.cards.forEach((c, i) => out.push({ label: `Carta ${itemName(c)} (${SLOT_PT[slot]})`, without: { ...b, eq: { ...b.eq, [slot]: { ...p, cards: p.cards.filter((_, k) => k !== i) } } } }));
+    (p.gemas ?? []).forEach((_, i) => out.push({ label: `Gema ${i + 1} (${SLOT_PT[slot]})`, without: { ...b, eq: { ...b.eq, [slot]: { ...p, gemas: (p.gemas ?? []).filter((__, k) => k !== i) } } } }));
   }
   const h = toHero(b);
   for (const k of ['support', 'passive'] as LoadoutKind[]) {
@@ -351,6 +397,14 @@ function sources(b: BuildState): { label: string; without: BuildState }[] {
     for (const id of list) out.push({ label: `${k === 'support' ? 'Support' : 'Passiva'} ${name(id)}`, without: { ...b, lo: { ...b.lo, [key]: list.filter((x) => x !== id) } } });
   }
   return out;
+}
+
+/** "(60% do jogo + 3 p.p. das gemas)" quando as gemas sobem o teto */
+function capNote(key: string, raw: RawSheet): string {
+  const extra = key === 'cdr' ? raw.gemCaps.cdr : key === 'crit' ? raw.gemCaps.crit : 0;
+  if (!extra) return '';
+  const base = key === 'cdr' ? raw.baseCaps.cdr : raw.baseCaps.crit;
+  return ` (${pc(base)} do jogo + ${pp(extra)} das gemas)`;
 }
 
 export function capWaste(b: BuildState): Diag[] {
@@ -374,7 +428,7 @@ export function capWaste(b: BuildState): Diag[] {
     });
     out.push({
       level: 'oportunidade', title: `${st.label} acima do teto`,
-      what: `Bruto ${pc(v)} · teto ${pc(cap)} · usado ${pc(cap)} · excesso ${pp(v - cap)}.${lines.length ? ' Fontes: ' + lines.join('; ') + '.' : ''}`,
+      what: `Bruto ${pc(v)} · teto ${pc(cap)}${capNote(st.key, raw)} · usado ${pc(cap)} · excesso ${pp(v - cap)}.${lines.length ? ' Fontes: ' + lines.join('; ') + '.' : ''}`,
       why: `O que passa do teto não conta no combate. Isso não quer dizer trocar a peça: ela pode dar outros bônus importantes. Só vale trocar se uma alternativa simulada render mais (aparece em "alternativa melhor", quando houver).${fully ? ` ${fully} fonte(s) estão inteiramente acima do teto.` : ''}`,
       impact: `excesso de ${pp(v - cap)}`,
     });
