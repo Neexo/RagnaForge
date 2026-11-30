@@ -18,8 +18,6 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 
 É uma ferramenta **não oficial, gratuita e open source**, feita por um jogador para a comunidade do RagnaIdle. Funciona inteiramente no navegador, sem cadastro e sem servidor: suas builds ficam só no seu computador.
 
-### Acesse: **https://neexo.github.io/RagnaForge/**
-
 ![Build gerada para Warlock](docs/screenshots/build.png)
 
 ## Funcionalidades
