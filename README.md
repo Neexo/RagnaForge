@@ -5,7 +5,7 @@
 <p align="center"><b>Simulador e gerador de builds e parties para RagnaIdle</b></p>
 
 <p align="center">
-  <a href="https://neexo.github.io/RagnaForge/"><b>▶ Abrir o RagnaForge</b></a>
+  <a href="https://neexo.github.io/RagnaForge/"><b>Abrir o RagnaForge</b></a>
   &nbsp;·&nbsp;
   <a href="https://github.com/Neexo/RagnaForge/releases">Versões</a>
   &nbsp;·&nbsp;
