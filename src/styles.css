@@ -606,7 +606,9 @@ details.more > summary:hover { color: var(--gold-hi); }
 .gem-strip { display: inline-flex; gap: 2px; vertical-align: middle; }
 .gem-sec { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
 .gem-casa { display: grid; gap: 6px; padding: 6px 8px; border: 1px solid var(--line); border-left: 3px solid var(--rc, var(--line-hi)); background: #13110d; border-radius: var(--radius); }
-.gem-casa.vazia { display: flex; align-items: center; gap: 8px; border-left-color: var(--line-hi); }
+.gem-casa.vazia { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-left-color: var(--line-hi); }
+.gem-casa.vazia .gem-why { flex-basis: 100%; font-size: 12px; }
+.gem-contrib { margin: 4px 0; display: grid; gap: 2px; font-size: 12px; }
 .gem-rows { display: grid; gap: 4px; }
 .gem-row { display: flex; align-items: center; gap: 6px; }
 .gem-row > select { flex: 1 1 auto; min-width: 0; }

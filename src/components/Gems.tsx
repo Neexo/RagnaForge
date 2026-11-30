@@ -8,7 +8,8 @@ import {
   gemAegis, gemCapBreak, gemHasEffect, gemLineCount, gemLineText, gemName, gemOverCap, gemProblems, gemRarities, gemRarityInfo,
   gemSockets, gemStatus, gemStatusFor, gemTypeOfItem, gemValues,
 } from '../engine/gems';
-import { gemAlternatives, gemCompareRarity, gemLineAlternatives, relative, setGem, snapshot, topChanges, type CompareCtx, type Snap } from '../engine/compare';
+import { gemAlternatives, gemCompareRarity, gemContribution, gemFreeReason, gemLineAlternatives, relative, setGem, snapshot, topChanges, type CompareCtx, type Snap } from '../engine/compare';
+import { FREE_REASON_TEXT } from '../engine/gemOpt';
 import { DeltaTable, GainsLosses, RelBadge } from './CompareParts';
 import { LockBtn, Tip } from './common';
 import { RARITY } from '../utils/format';
@@ -18,7 +19,8 @@ const BASE = import.meta.env.BASE_URL;
 type Locks = Required<GenLocks>;
 export const gemLockKey = (slot: EquipSlot, i: number, j?: number) => (j === undefined ? `${slot}:${i}` : `${slot}:${i}:${j}`);
 const pct = (x: number) => `${Math.round(x * 1000) / 10}`.replace('.', ',') + '%';
-const FREE_LINE = 'nenhum status rende mais para este objetivo (os úteis já estão no teto da soma no herói); no jogo, qualquer status serve';
+const FREE_LINE = 'nenhum status melhora esta build agora; no jogo, qualquer status serve';
+const sgn = (x: number) => `${x >= 0 ? '+' : ''}${pct(x)}`;
 const TETO_LABEL = { cdr: 'recarga', pierce: 'penetração', reflect: 'reflexão', crit: 'crítico' } as const;
 /** teto normal de cada atributo, em % (dados do jogo) */
 const baseCap = (k: keyof typeof TETO_LABEL) => {
@@ -45,7 +47,7 @@ function CapBadge({ s }: { s: string }) {
 }
 
 /** Linhas de uma gema com faixa, efeito e selos. */
-export function GemLines({ g, t }: { g: Gem; t?: GemType }) {
+export function GemLines({ g, t, reason }: { g: Gem; t?: GemType; reason?: string }) {
   return (
     <ul className="gem-lines">
       {g.l.map((x, j) => {
@@ -60,26 +62,60 @@ export function GemLines({ g, t }: { g: Gem; t?: GemType }) {
           </li>
         );
       })}
-      {t && g.l.length < gemLineCount(g.r) && <li className="faint">{gemLineCount(g.r) - g.l.length} linha(s) livre(s): {FREE_LINE}</li>}
+      {t && g.l.length < gemLineCount(g.r) && <li className="faint">{gemLineCount(g.r) - g.l.length} linha(s) livre(s): {reason ?? FREE_LINE}</li>}
     </ul>
   );
 }
 
 /** Tooltip de uma gema engastada. */
-export function GemTip({ g, t, hero }: { g: Gem; t: GemType; hero?: Hero }) {
+export function GemTip({ g, t, hero, at }: { g: Gem; t: GemType; hero?: Hero; at?: { b: BuildState; slot: EquipSlot; i: number; cmp: CompareCtx } }) {
   const info = gemRarityInfo(g.r);
   const over = hero ? gemOverCap(hero).filter((o) => g.l.some((l) => l.s === o.s)) : [];
+  const c = at ? gemContribution(at.b, at.slot, at.i, at.cmp) : null;
+  const why = at && g.l.length < gemLineCount(g.r) ? gemFreeReason(at.b, at.slot, at.i, at.cmp) : null;
   return (
     <>
       <div className="t-title row" style={{ gap: 6 }}><GemIcon t={t} r={g.r} sm /><span className={`rtext r-${g.r}`}>{gemName(t, g.r)}</span></div>
       <div className="t-sub">Gema {info?.nome} · {gd().gems.tipos.find((x) => x.id === t)?.nome} · {info?.linhas} linhas · até {info?.rolagens} rolagens de Transmutar no jogo</div>
-      <GemLines g={g} t={t} />
+      <GemLines g={g} t={t} reason={why ? FREE_REASON_TEXT[why] : undefined} />
+      {c && <GemContrib c={c} objective={at!.cmp.objective} />}
       {over.map((o) => (
         <div key={o.s} className="up-warn">Teto no herói: {gemStatus(o.s)?.nome} soma {o.soma} nas gemas e rende {Math.round(o.rende * 10) / 10} (cada linha rende proporcionalmente menos).</div>
       ))}
       <div className="faint">A chance de sortear cada status e valor não é publicada pelo jogo (o sorteio acontece no servidor).</div>
     </>
   );
+}
+
+/** Contribuição individual da gema (build com × sem ela, o resto igual) e linhas aproveitadas/desperdiçadas. */
+function GemContrib({ c, objective }: { c: NonNullable<ReturnType<typeof gemContribution>>; objective: CompareCtx['objective'] }) {
+  const parts: string[] = [`DPS ${sgn(c.dps)}`];
+  if (objective === 'cura' || c.heal) parts.push(`cura ${sgn(c.heal)}`);
+  if (objective === 'suporte' || c.potency) parts.push(`potência ${sgn(c.potency)}`);
+  parts.push(`vida efetiva ${sgn(c.ehp)} física / ${sgn(c.ehpMag)} mágica`);
+  const waste = c.lines.filter((l) => l.effect && l.rende < l.v - 1e-9);
+  const noFx = c.lines.filter((l) => !l.effect);
+  return (
+    <div className="gem-contrib">
+      <div><b>Esta gema:</b> objetivo {sgn(c.rel - 1)} · {parts.join(' · ')}</div>
+      <div className="faint">Build com a gema × sem ela, todo o resto igual (contribuição só desta gema, não de todas juntas).</div>
+      {waste.map((l) => <div key={l.s} className="faint">{gemStatus(l.s)?.nome}: rende {Math.round(l.rende * 10) / 10} de {l.v} (teto da soma no herói).</div>)}
+      {noFx.length > 0 && <div className="faint">Sem efeito no combate: {noFx.map((l) => gemStatus(l.s)?.nome).join(', ')}.</div>}
+    </div>
+  );
+}
+
+/** Motivo de a casa estar vazia (calculado depois do desenho, sem travar a tela). */
+function EmptyReason({ b, slot, i, cmp }: { b: BuildState; slot: EquipSlot; i: number; cmp: CompareCtx }) {
+  const [why, setWhy] = useState<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (cmp.gemMax === 'none') { setWhy(null); return; }
+    setWhy(undefined);
+    const h = setTimeout(() => { const r = gemFreeReason(b, slot, i, cmp); setWhy(r ? FREE_REASON_TEXT[r] : null); }, 60);
+    return () => clearTimeout(h);
+  }, [b, slot, i, cmp]);
+  if (!why) return null;
+  return <div className="faint gem-why">Vazia porque {why}.</div>;
 }
 
 /** Ícones pequenos das gemas de uma peça (para o slot e listas). */
@@ -161,6 +197,7 @@ export function GemSockets({ slot, b, set, locks, setLocks, cmp, hero, base }: {
               <span className="faint" style={{ flex: 1 }}>Casa {i + 1}: livre</span>
               <button className="btn sm" onClick={() => write(i, { r: defR, l: [] })}>Adicionar gema</button>
               <button className={`btn sm ${alt?.i === i && alt.j === undefined ? 'on' : ''}`} onClick={() => setAlt(alt?.i === i && alt.j === undefined ? null : { i })}>Melhores gemas</button>
+              {i === gemas.length && <EmptyReason b={b} slot={slot} i={i} cmp={cmp} />}
             </div>
           );
         }
@@ -170,7 +207,7 @@ export function GemSockets({ slot, b, set, locks, setLocks, cmp, hero, base }: {
         return (
           <div key={i} className={`gem-casa r-${g.r}`}>
             <div className="row" style={{ flexWrap: 'nowrap', gap: 8 }}>
-              <Tip content={() => <GemTip g={g} t={t} hero={hero} />}><GemIcon t={t} r={g.r} sm /></Tip>
+              <Tip content={() => <GemTip g={g} t={t} hero={hero} at={{ b, slot, i, cmp }} />}><GemIcon t={t} r={g.r} sm /></Tip>
               <b className={`rtext r-${g.r}`} style={{ flex: 1 }}>Casa {i + 1}: {gemName(t, g.r)}</b>
               <select className="input sm" aria-label={`raridade da gema ${i + 1}`} value={g.r} disabled={lk(i)}
                 onChange={(e) => write(i, changeRarity(g, e.target.value as GemRarity, t))}>
@@ -255,7 +292,7 @@ function GemAltPanel({ b, base, slot, i, cmp, t, hero, onEquip }: { b: BuildStat
       </div>
       {cmp.gemMax === 'none' && <div className="notice warn">A forja está em "sem gemas"; a lista usa gemas Míticas, só para comparar.</div>}
       <p className="faint" style={{ margin: 0 }}>
-        Configurações <b>ideais</b> {res ? `(${gemRarityInfo(res.rarity)?.nome}, ` : '('}valores no máximo da faixa), avaliadas na build inteira. No jogo as linhas e os valores são sorteados no servidor e a chance não é publicada: não é uma combinação garantida nem fácil de obter.
+        Configurações <b>ideais</b> {res ? `(${gemRarityInfo(res.rarity)?.nome}, ` : '('}valores no máximo da faixa, ou no menor que já chega ao teto da soma), avaliadas na build inteira. No jogo as linhas e os valores são sorteados no servidor e a chance não é publicada: não é uma combinação garantida nem fácil de obter.
       </p>
       {!res && <div className="faint">Calculando…</div>}
       {res?.list.map((a, k) => <GemAltRow key={k} k={k} a={a} t={t} base={base} cmp={cmp} hero={hero} onEquip={onEquip} onCompare={() => setCmpWith(cmpWith === k ? null : k)} open={cmpWith === k} />)}

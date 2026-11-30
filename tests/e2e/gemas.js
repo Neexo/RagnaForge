@@ -31,10 +31,18 @@ async page => {
   ok(badges > 0, `selos de gema nos slots (${badges})`);
   const brokenGem = await page.evaluate(() => [...document.querySelectorAll('img[src*="assets/gems/"]')].filter((i) => i.complete && i.naturalWidth === 0).length);
   ok(brokenGem === 0, 'imagens originais das gemas carregadas nos slots');
+  // todas as casas consideradas: a nota do gerador diz quantas casas têm gema (vazia só com motivo)
+  const cov = (await page.locator('body').innerText()).match(/Gemas: (\d+) de (\d+) casa\(s\) com gema/);
+  ok(!!cov && +cov[1] >= +cov[2] - 1, `casas com gema na nota do gerador (${cov ? cov[1] + '/' + cov[2] : 'sem nota'})`);
+  ok(badges >= 12, `selos de gema em quase todas as casas (${badges})`);
 
   // 3) editor da arma: casas, linhas, valores, cadeado
   await page.locator('.slot').nth(5).click(); await page.waitForSelector('.modal .gem-sec');
   const casas = await page.locator('.modal .gem-casa').count();
+  await page.locator('.modal .gem-casa .gem-ico').first().hover(); await page.waitForTimeout(400);
+  const tipTxt = await page.locator('.tip').innerText().catch(() => '');
+  ok(/Esta gema:/.test(tipTxt) && /sem ela/.test(tipTxt), 'tooltip da gema com a contribuição individual (com × sem a gema)');
+  await page.mouse.move(5, 5);
   ok(casas >= 1, `casas de gema no editor (${casas})`);
   const valSel = page.locator('.modal .gem-row select.gem-v').first();
   const opts = await valSel.locator('option').allInnerTexts();
@@ -81,6 +89,7 @@ async page => {
   await page.locator('button:has-text("Analisar build")').click(); await page.waitForSelector('.diag', { timeout: 120000 });
   const diagTxt = await page.locator('.modal').innerText();
   ok(/gema|Gema/.test(diagTxt), 'Analisar build fala das gemas');
+  ok(/Contribuição das gemas/.test(diagTxt) && /Todas juntas/.test(diagTxt), 'Analisar build: contribuição conjunta e individual das gemas');
   await close();
 
   // 8) PNG completa com gemas

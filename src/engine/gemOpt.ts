@@ -69,6 +69,8 @@ export interface GemOptInput {
   locked?: Set<string>;
   /** parte também das gemas atuais (além do zero) */
   fromCurrent?: boolean;
+  /** parte SÓ das gemas atuais (polimento: mais barato) */
+  onlyCurrent?: boolean;
   /** limite de avaliações do refino (B) por partida */
   refineBudget?: number;
 }
@@ -282,16 +284,17 @@ export function optimizeHeroGems(inp: GemOptInput): GemOptResult {
     return { chosen, lay, cur };
   };
 
-  let best = run(new Map());
-  if (inp.fromCurrent) {
+  let best: ReturnType<typeof run> | null = inp.onlyCurrent ? null : run(new Map());
+  if (inp.fromCurrent || inp.onlyCurrent) {
     const cur = new Map<string, number>();
     sockets.forEach((k) => {
       if (k.whole) return;
       const g = inp.build.eq[k.slot]?.gemas?.[k.i];
       g?.l.forEach((l, j) => { if (!k.fixed.has(j) && gemHasEffect(l.s)) cur.set(l.s, (cur.get(l.s) ?? 0) + 1); });
     });
-    if (cur.size) { const r = run(cur); if (lexGt(r.cur.v, best.cur.v)) best = r; }
+    if (cur.size || !best) { const r = run(cur); if (!best || lexGt(r.cur.v, best.cur.v)) best = r; }
   }
+  if (!best) best = run(new Map());
 
   // relatório: motivo das linhas livres e status úteis sem vaga
   const { chosen, lay } = best;

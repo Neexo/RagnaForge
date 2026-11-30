@@ -10,10 +10,11 @@ import { gd } from './data';
 import { baseHero, classOf, statBudget, toHero, type BuildState } from './build';
 import { combatSheet, partyBuffs } from './calculator';
 import {
-  alternatives, cardAlternatives, gemAlternatives, relative, skillAlternatives, snapshot, type CompareCtx, type Snap,
+  alternatives, cardAlternatives, gemAlternatives, gemContribution, gemFreeReason, relative, skillAlternatives, snapshot, type CompareCtx, type Snap,
 } from './compare';
 import { gemHasEffect, gemLineText, gemName, gemOverCap, gemProblems, gemSockets, gemStatus, gemTypeOfItem } from './gems';
 import { coreOrders, type GenLocks } from './optimizer';
+import { FREE_REASON_TEXT } from './gemOpt';
 import {
   canEquip, cardFits, equipped, foodBuffs, isTwoHanded, learnWithPrereqs, skillTotalCost, skillTree, STAT_KEYS, statCap, statSteps, totalSkillPoints, traitOptions,
 } from './rules';
@@ -37,6 +38,7 @@ export interface Diag {
 
 const SLOT_PT: Record<string, string> = { headTop: 'Topo', headMid: 'Meio', headLow: 'Baixo', rightHand: 'Arma', leftHand: 'Escudo', armor: 'Armadura', garment: 'Capa', shoes: 'Botas', acc1: 'Acessório 1', acc2: 'Acessório 2' };
 const pctTxt = (rel: number) => `${rel >= 1 ? '+' : ''}${((rel - 1) * 100).toFixed(1).replace('.', ',')}% de eficiência para o objetivo`;
+const pctShort = (rel: number) => `${rel >= 1 ? "+" : ""}${((rel - 1) * 100).toFixed(1).replace(".", ",")}%`;
 const name = (id: string) => gd().skillById[id]?.name ?? id;
 const itemName = (a: string) => gd().items.equip[a]?.name ?? gd().items.cards[a]?.name ?? a;
 const clone = (b: BuildState): BuildState => JSON.parse(JSON.stringify(b));
@@ -62,6 +64,7 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
   const lockedGem = (s: EquipSlot, i: number) => (locks.gems ?? []).some((k) => k === `${s}:${i}` || k.startsWith(`${s}:${i}:`));
   const useGems = !!c.gemMax && c.gemMax !== 'none';
   let gemSlotsFree = 0, gemCount = 0;
+  const emptyWhy: string[] = [];
 
   // ---------------------------------------------------------------- estrutura
   say('Conferindo equipamentos e cartas', 5);
@@ -276,7 +279,11 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
         await yieldNow();
         gemSlotsFree += nGem - gemas.length;
         const best = gemAlternatives(b, slot, gemas.length, c, 1).list[0];
-        if (best && best.rel >= 1.01) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: casa de gema livre`, what: `${itemName(p.aegis)} tem ${nGem - gemas.length} casa(s) vazia(s). Gema ideal sugerida: ${gemName(gt, best.gem.r)} (${best.gem.l.map(gemLineText).join(', ')}).`, why: 'Casa vazia é bônus que fica de fora. A sugestão usa o máximo de cada faixa: no jogo os valores são sorteados (chance não publicada).', impact: pctTxt(best.rel), fix: { label: 'Engastar a gema ideal', build: best.build }, gain: best.rel });
+        if (best && best.rel >= 1.01) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: casa de gema livre`, what: `${itemName(p.aegis)} tem ${nGem - gemas.length} casa(s) vazia(s). Gema ideal sugerida: ${gemName(gt, best.gem.r)} (${best.gem.l.map(gemLineText).join(', ')}).`, why: 'Casa vazia é bônus que fica de fora. A sugestão usa o máximo de cada faixa (ou o menor valor que já chega ao teto da soma): no jogo os valores são sorteados (chance não publicada).', impact: pctTxt(best.rel), fix: { label: 'Engastar a gema ideal', build: best.build }, gain: best.rel });
+        else if (!best || best.rel < 1.0001) {
+          const why = gemFreeReason(b, slot, gemas.length, c);
+          if (why) emptyWhy.push(`${SLOT_PT[slot]}: ${FREE_REASON_TEXT[why]}`);
+        }
       }
       if (gt && useGems) for (const [i, g] of gemas.slice(0, nGem).entries()) {
         await yieldNow(); // uma gema por vez: a tela não trava (medido no Edge)
@@ -302,6 +309,20 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
     if (gc.crit > 0 && raw.crit < bc.crit) unused.push(`crítico: teto ${pc(bc.crit)} → ${pc(raw.critCap)}, mas o crítico bruto é ${pc(raw.crit)}`);
     if ((gc.pierce > 0 || gc.pierceMag > 0) && raw.pierce.length && raw.pierce.every((x) => x.raw < bc.pierce)) unused.push(`penetração: teto ${pc(bc.pierce)} → ${pc(Math.max(...raw.pierce.map((x) => x.cap)))}, mas a penetração bruta é ${pc(Math.max(...raw.pierce.map((x) => x.raw)))}`);
     if (unused.length) out.push({ level: 'oportunidade', title: 'Aumento de teto das gemas não aproveitado', what: unused.join('; ') + '.', why: 'As linhas de recarga, crítico e perfuração das gemas sobem o teto do herói, mas só faz diferença quando o valor bruto passa do teto normal. A linha continua somando o próprio valor.' });
+  }
+  if (emptyWhy.length) out.push({ level: 'positivo', title: 'Casas de gema vazias com motivo', what: emptyWhy.join('; ') + '.', why: 'Nenhuma gema dessas posições melhora o objetivo nem a sobrevivência, SP, velocidade, cura ou buffs desta build (avaliado pelo motor com a build inteira).' });
+  // contribuição: conjunta (todas as gemas × nenhuma) e individual (cada gema × sem ela, resto igual)
+  if (gemCount) {
+    const none = clone(b);
+    for (const p of Object.values(none.eq)) if (p) delete p.gemas;
+    const joint = relative(scoreOf(none), base.score);
+    const each: { label: string; rel: number }[] = [];
+    for (const [slot, p] of Object.entries(b.eq) as [EquipSlot, NonNullable<BuildState['eq'][EquipSlot]>][]) {
+      for (let i = 0; i < (p?.gemas?.length ?? 0); i++) { const r = gemContribution(b, slot, i, c); if (r) each.push({ label: `${SLOT_PT[slot]} gema ${i + 1}`, rel: r.rel }); }
+    }
+    each.sort((u, v) => v.rel - u.rel);
+    const sum = each.reduce((a, x) => a + (x.rel - 1), 0);
+    out.push({ level: 'positivo', title: 'Contribuição das gemas', what: `Todas juntas: ${pctTxt(joint)}. Maiores individuais: ${each.slice(0, 3).map((x) => `${x.label} ${pctShort(x.rel)}`).join('; ')}.`, why: `Individual = build com a gema × sem ela, todo o resto igual. A soma das individuais (${(sum * 100).toFixed(1).replace('.', ',')}%) difere do conjunto porque as gemas dividem tetos (teto da soma, famílias, recarga) e se multiplicam no dano.` });
   }
   if (useGems && gemCount && !gemSlotsFree && !gemOver.length) out.push({ level: 'positivo', title: 'Casas de gema usadas', what: `${gemCount} gema(s), sem status passando do teto da soma.`, why: 'Nenhum bônus de gema ficando de fora ou desperdiçado.' });
 
