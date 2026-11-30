@@ -21,9 +21,9 @@ import {
 } from './rules';
 import { buffPotency, combatSheet, computeSheet, defenseOnSheet, fightOnSheet, partyBuffs, supportBuffs } from './calculator';
 import { emptyBuild, toHero, baseHero, type BuildPiece, type BuildState } from './build';
-import { gemHasEffect, gemLineCount, gemRarities, gemSockets, gemStatus, gemStatusFor, gemTypeOfItem } from './gems';
+import { gemHasEffect, gemIdealValue, gemLineCount, gemRarities, gemSockets, gemStatus, gemStatusFor, gemStatusSum, gemTypeOfItem } from './gems';
 import { healPerSecond } from './estimates';
-import type { EquipSlot, Gem, GemRarity, LoadoutKind, Ramo, Stats, StatKey, Target } from '../types/game';
+import type { EquipSlot, Gem, GemLine, GemRarity, LoadoutKind, Ramo, Stats, StatKey, Target } from '../types/game';
 
 /** 'hibrido' é interno (funções de party): dano e buffs de grupo juntos. */
 export type Objective = 'dps' | 'suporte' | 'cura' | 'tanque' | 'hibrido';
@@ -212,6 +212,22 @@ export function score(m: Metrics, o: Pick<GenOptions, 'objective' | 'speedPriori
   }
 }
 
+/**
+ * Nota SECUNDÁRIA (heurística do RagnaForge): só desempata quando a nota do objetivo fica igual. Serve para
+ * escolher, entre opções que não mudam o objetivo (ex.: uma linha de gema de HP numa build de DPS cujo dano
+ * não depende de HP), a que ajuda em algo real no motor: sobrevivência, SP, velocidade, dano, cura e buffs.
+ * Nunca troca uma opção melhor para o objetivo por outra melhor só aqui.
+ */
+export function secondaryScore(m: Metrics): number {
+  return 0.35 * L(m.ehp) + 0.25 * L(m.ehpMag) + 0.1 * L(m.sustain) + 0.1 * L(m.speed) + 0.1 * L(m.dpsBoss) + 0.05 * L(1 + m.heal) + 0.05 * L(m.potency);
+}
+/** a é melhor que b? (objetivo primeiro; a nota secundária só desempata) */
+export function lexBetter(a: readonly [number, number], b: readonly [number, number], eps = 1e-12): boolean {
+  if (a[0] > b[0] + eps) return true;
+  if (a[0] < b[0] - eps) return false;
+  return a[1] > b[1] + eps;
+}
+
 // ---------------------------------------------------------------------------
 // Utilidades
 // ---------------------------------------------------------------------------
@@ -245,6 +261,8 @@ function perms<T>(list: T[], k: number, limit = 400): T[][] {
 interface Ctx {
   o: GenOptions;
   evalB: (x: BuildState) => number;
+  /** [nota do objetivo, nota secundária] (a secundária só desempata: ver secondaryScore) */
+  evalBoth: (x: BuildState) => [number, number];
   slots: Record<LoadoutKind, number>;
   /** habilidades fixas por tipo (escolhidas à mão ou travadas), na ordem */
   fixed: Record<LoadoutKind, string[]>;
@@ -281,17 +299,20 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
     await new Promise((r) => setTimeout(r, 0));
   };
   // cache: a mesma build (mesmo conteúdo) não é recalculada
-  const memo = new Map<string, number>();
-  const evalB = (x: BuildState) => {
+  // (nota do objetivo e nota secundária de desempate, calculadas da mesma medição)
+  const memo = new Map<string, [number, number]>();
+  const evalBoth = (x: BuildState): [number, number] => {
     const k = JSON.stringify(x);
     const hit = memo.get(k);
     if (hit !== undefined) return hit;
     evals++;
-    const v = score(measure(x, o, tg), o);
+    const m = measure(x, o, tg);
+    const v: [number, number] = [score(m, o), secondaryScore(m)];
     if (memo.size > 60000) memo.clear();
     memo.set(k, v);
     return v;
   };
+  const evalB = (x: BuildState) => evalBoth(x)[0];
 
   // ---- bloqueios vindos da build atual --------------------------------------
   const lockedSlots = new Set<EquipSlot>((locks.slots ?? []).filter((s) => o.base?.eq[s]));
@@ -334,7 +355,7 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
   const lockedGems = new Set<string>((locks.gems ?? []).filter((k) => { const [s, i] = k.split(':'); return !!o.base?.eq[s as EquipSlot]?.gemas?.[+i]; }));
   // gemas: as travadas ficam; as demais saem (com "Sem") ou são refeitas no fim
   for (const s of Object.keys(b.eq) as EquipSlot[]) b.eq[s] = keepLockedGems(b.eq[s]!, s, lockedGems);
-  const ctx: Ctx = { o, evalB, slots, fixed, lockedStats, lockedSlots, lockedCards, lockedGems, progress };
+  const ctx: Ctx = { o, evalB, evalBoth, slots, fixed, lockedStats, lockedSlots, lockedCards, lockedGems, progress };
 
   // ---- rascunho de atributos e equipamentos --------------------------------
   await progress('Distribuindo atributos (rascunho)', 5);
@@ -406,7 +427,7 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
     gb = await swapStats(gb, ctx, 5, 20);
     gb = await optimizeGear(gb, ctx, 1, () => Promise.resolve());
     gb = optimizeGems(gb, ctx);
-    if (evalB(gb) > evalB(b) + 1e-12) b = gb;
+    if (lexBetter(ctx.evalBoth(gb), ctx.evalBoth(b))) b = gb;
   }
 
   // ---- enxuga níveis: equipadas + pré-requisitos + sinergias ----------------
@@ -992,10 +1013,9 @@ function carryGems(prev: BuildPiece | undefined, aegis: string): { gemas?: Gem[]
 function optimizeGems(b: BuildState, ctx: Ctx): BuildState {
   const R = gemMaxRarity(ctx.o);
   if (!R) return b;
-  const { evalB } = ctx;
+  const { evalBoth } = ctx;
   let cur = clone(b);
   const nLines = gemLineCount(R);
-  const capBreak = new Set(['cdr', 'crit', 'def_pierce', 'mdef_pierce', 'refletir']);
   for (const slot of SLOTS) {
     const p = cur.eq[slot];
     if (!p) continue;
@@ -1003,7 +1023,6 @@ function optimizeGems(b: BuildState, ctx: Ctx): BuildState {
     const n = gemSockets(p.aegis);
     if (!t || !n) { if (p.gemas?.length) delete cur.eq[slot]!.gemas; continue; }
     const old = p.gemas ?? [];
-    const maxOf = (s: string) => gemStatus(s)!.faixa[R]![1];
     const lockedLine = (i: number, j: number) => ctx.lockedGems.has(gk(slot, i)) || ctx.lockedGems.has(gk(slot, i, j));
     // ponto de partida: só o que está travado
     const gems: Gem[] = Array.from({ length: n }, (_, i) => {
@@ -1014,17 +1033,18 @@ function optimizeGems(b: BuildState, ctx: Ctx): BuildState {
     });
     const fixedGem = (i: number) => ctx.lockedGems.has(gk(slot, i)) && !!old[i];
     const fixedLines = gems.map((g, i) => (fixedGem(i) ? g.l.length : g.l.length));
-    const evalGems = (gs: Gem[]) => { const x = clone(cur); const k = gs.filter((g) => g.l.length); if (k.length) x.eq[slot]!.gemas = k; else delete x.eq[slot]!.gemas; return evalB(x); };
-    // pré-seleção: ganho de cada status sozinho numa casa livre (uma avaliação por status)
-    const s0 = evalGems(gems);
-    const free = gems.findIndex((g, i) => !fixedGem(i) && g.l.length < nLines);
-    if (free < 0) continue;
-    const ranked = gemStatusFor(t, R).filter((x) => gemHasEffect(x.s)).map((st) => {
-      if (gems[free].l.some((l) => l.s === st.s)) return { s: st.s, g: -Infinity };
-      const trial = gems.map((g, k) => (k === free ? { ...g, l: [...g.l, { s: st.s, v: maxOf(st.s) }] } : g));
-      return { s: st.s, g: evalGems(trial) - s0 };
-    }).sort((u, v) => v.g - u.g);
-    const pool = [...new Set([...ranked.slice(0, 12).map((r) => r.s), ...ranked.filter((r) => capBreak.has(r.s) && r.g > 0).map((r) => r.s)])];
+    const evalGems = (gs: Gem[]) => { const x = clone(cur); const k = gs.filter((g) => g.l.length); if (k.length) x.eq[slot]!.gemas = k; else delete x.eq[slot]!.gemas; return evalBoth(x); };
+    if (!gems.some((g, i) => !fixedGem(i) && g.l.length < nLines)) continue;
+    // todos os status com efeito no motor que nascem nessa posição e raridade (sem corte prévio)
+    const pool = gemStatusFor(t, R).filter((x) => gemHasEffect(x.s)).map((x) => x.s);
+    // soma do status no herói sem a linha (i, j) — base do valor ideal da linha
+    const sumWithout = (gs: Gem[], s: string, i = -1, j = -1) => {
+      let tot = 0;
+      for (const [sl, pc] of Object.entries(cur.eq) as [EquipSlot, BuildPiece][]) if (sl !== slot) tot += gemStatusSum({ x: pc }, s);
+      gs.forEach((g, k) => g.l.forEach((l, q) => { if (l.s === s && !(k === i && q === j)) tot += l.v; }));
+      return tot;
+    };
+    const line = (gs: Gem[], s: string, i = -1, j = -1) => ({ s, v: gemIdealValue(s, R, sumWithout(gs, s, i, j)) });
     const legal = (gs: Gem[], i: number, s: string) => {
       if (gs[i].l.some((l) => l.s === s)) return false;
       if (gemStatus(s)!.unico && gs.some((g, k) => k !== i && g.l.some((l) => l.s === s))) return false;
@@ -1036,21 +1056,23 @@ function optimizeGems(b: BuildState, ctx: Ctx): BuildState {
       for (const [sl, pc] of Object.entries(cur.eq) as [EquipSlot, BuildPiece][]) for (const g of sl === slot ? gs : pc?.gemas ?? []) for (const l of g.l) if (l.s === st) tot += l.v;
       return tot / (gemStatus(st)!.faixa.mythic?.[1] ?? 1);
     };
-    // 1) preenche as linhas livres, uma de cada vez, com o status que mais rende agora
+    // 1) preenche as linhas livres, uma de cada vez, com o status que mais rende agora (objetivo; a nota
+    //    secundária só desempata). Um status no teto não interrompe a busca: os outros continuam na disputa.
     for (let i = 0; i < n; i++) {
       if (fixedGem(i)) continue;
       while (gems[i].l.length < nLines) {
         const now = evalGems(gems);
-        let best: string | null = null, bestS = -Infinity, bestU = Infinity;
+        let best: GemLine | null = null, bestS: [number, number] = now, bestU = Infinity;
         for (const s of pool) {
           if (!legal(gems, i, s)) continue;
-          const v = evalGems(gems.map((g, k) => (k === i ? { ...g, l: [...g.l, { s, v: maxOf(s) }] } : g)));
+          const ln = line(gems, s);
+          const v = evalGems(gems.map((g, k) => (k === i ? { ...g, l: [...g.l, ln] } : g)));
           const u = usage(gems, s);
-          if (v > bestS + 1e-12 || (Math.abs(v - bestS) <= 1e-12 && u < bestU)) { bestS = v; best = s; bestU = u; }
+          if (lexBetter(v, bestS) || (best && !lexBetter(bestS, v) && u < bestU)) { bestS = v; best = ln; bestU = u; }
         }
-        // nenhum status rende mais nada (os úteis já estão no teto da soma no herói): a linha fica livre
-        if (!best || bestS <= now + 1e-12) break;
-        gems[i] = { ...gems[i], l: [...gems[i].l, { s: best, v: maxOf(best) }] };
+        // nenhum status muda o objetivo nem a nota secundária: a linha fica livre (qualquer status serve)
+        if (!best) break;
+        gems[i] = { ...gems[i], l: [...gems[i].l, best] };
       }
     }
     // 2) troca cada linha livre pela melhor alternativa (interações entre linhas e gemas)
@@ -1063,9 +1085,10 @@ function optimizeGems(b: BuildState, ctx: Ctx): BuildState {
           if (s === gems[i].l[j].s) continue;
           const without = gems.map((g, k) => (k === i ? { ...g, l: g.l.filter((_, q) => q !== j) } : g));
           if (!legal(without, i, s)) continue;
-          const trial = gems.map((g, k) => (k === i ? { ...g, l: g.l.map((l, q) => (q === j ? { s, v: maxOf(s) } : l)) } : g));
+          const ln = line(gems, s, i, j);
+          const trial = gems.map((g, k) => (k === i ? { ...g, l: g.l.map((l, q) => (q === j ? ln : l)) } : g));
           const v = evalGems(trial);
-          if (v > curV + 1e-12) { gems[i] = trial[i]; curV = v; }
+          if (lexBetter(v, curV)) { gems[i] = trial[i]; curV = v; }
         }
       }
     }

@@ -206,6 +206,31 @@ export function gemHasEffect(s: string): boolean {
   const m = gemStatus(s)?.motor;
   return !!m && m !== 'dotDmg' && m !== 'pvpSpd';
 }
+/**
+ * Valor ideal de uma linha nova do status `s` (raridade r) quando o herói já soma `sum` desse status nas
+ * outras linhas: o máximo da faixa; se o máximo passaria do teto da soma (y1), o menor valor da faixa que
+ * ainda chega ao teto (o excedente não rende: a linha fica mais fácil de conseguir e nada se perde).
+ * Status que quebram o teto (f1) ficam sempre no máximo: o aumento de teto usa a soma bruta.
+ */
+export function gemIdealValue(s: string, r: GemRarity, sum = 0): number {
+  const st = gemStatus(s);
+  const f = st?.faixa[r];
+  if (!st || !f) return NaN;
+  const top = st.faixa.mythic?.[1];
+  const t = G().somaLinhas;
+  if (gemCapBreak(s) || t == null || !top) return f[1];
+  const room = t * top - sum;
+  if (room >= f[1]) return f[1];
+  if (room <= f[0]) return f[0];
+  const step = st.passo || 1;
+  return Math.min(f[1], Math.round((f[0] + Math.ceil((room - f[0]) / step - 1e-9) * step) * 10) / 10);
+}
+/** soma bruta de um status em todas as gemas da build (formato BuildState/Hero: peças com `gemas`) */
+export function gemStatusSum(eq: Record<string, { gemas?: Gem[] } | undefined>, s: string): number {
+  let t = 0;
+  for (const p of Object.values(eq)) for (const g of p?.gemas ?? []) for (const l of g.l) if (l.s === s && Number.isFinite(l.v)) t += l.v;
+  return t;
+}
 /** status que passam do teto normal do herói com a parte das gemas (f1) e o tamanho do aumento */
 export function gemCapBreak(s: string): { teto: 'cdr' | 'pierce' | 'reflect' | 'crit'; extra: number } | null {
   const t = G().tetoExtra;
