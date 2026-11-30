@@ -28,13 +28,23 @@ export function ResultPanel({ b, ev, set, objective, speedPriority }: Props) {
   const sups = ev.activeBuffs;
   const groupBuffs = sups.filter((y) => (skillDef(y.id)?.scope ?? 'party') === 'party');
   const uptime = sups.length ? sups.reduce((t, y) => t + Math.min(1, y.durationS / Math.max(1, y.cooldownS)), 0) / sups.length : 0;
+  // tetos com a parte das gemas (regra do jogo: só a parte das gemas passa do teto normal)
+  const raw = f.sheet.raw;
+  const capTip = (k: 'cdr' | 'crit' | 'pierce') => {
+    if (!raw) return undefined;
+    if (k === 'cdr' && raw.gemCaps.cdr > 0) return `teto ${pct(raw.cdrCap)} = ${pct(raw.baseCaps.cdr)} do jogo + ${pct(raw.gemCaps.cdr)} das gemas`;
+    if (k === 'crit' && raw.gemCaps.crit > 0) return `teto ${pct(raw.critCap)} = ${pct(raw.baseCaps.crit)} do jogo + ${pct(raw.gemCaps.crit)} das gemas`;
+    if (k === 'pierce' && (raw.gemCaps.pierce > 0 || raw.gemCaps.pierceMag > 0)) return `teto ${pct(raw.baseCaps.pierce + raw.gemCaps.pierce)} (DEF) / ${pct(raw.baseCaps.pierce + raw.gemCaps.pierceMag)} (MDEF) = ${pct(raw.baseCaps.pierce)} do jogo + perfuração das gemas`;
+    return undefined;
+  };
+  const gemUp = (k: 'cdr' | 'crit' | 'pierce') => (capTip(k) ? ' ⇡' : '');
   const T: Record<string, { label: string; value: string; est?: boolean; title?: string }> = {
     dps: { label: 'DPS estimado', value: compact(f.dps) },
     boss: { label: 'DPS contra chefe', value: compact(est.dpsBoss), title: `chefe da faixa do nível` },
-    crit: { label: 'Chance de crítico', value: pct(ev.ind.com.crit) },
+    crit: { label: 'Chance de crítico', value: pct(ev.ind.com.crit) + gemUp('crit'), title: capTip('crit') },
     critDmg: { label: 'Multiplicador crítico', value: mult(ev.ind.com.critDmg) },
-    pen: { label: 'Penetração DEF / MDEF', value: `${pct(x.pierceDef)} / ${pct(x.pierceMag)}` },
-    cdr: { label: 'Redução de recarga', value: pct(ev.ind.com.cdr) },
+    pen: { label: 'Penetração DEF / MDEF', value: `${pct(x.pierceDef)} / ${pct(x.pierceMag)}` + gemUp('pierce'), title: capTip('pierce') },
+    cdr: { label: 'Redução de recarga', value: pct(ev.ind.com.cdr) + gemUp('cdr'), title: capTip('cdr') },
     speed: { label: 'Vel. de movimento', value: fmt1(ev.sheet.speed) },
     hp: { label: 'HP máximo', value: compact(L.total.maxHp) },
     def: { label: 'DEF', value: fmt(L.total.def) },
