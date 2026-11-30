@@ -2,7 +2,7 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'r
 import { loadGameData, gd } from './engine/data';
 import { emptyBuild, evaluate, type BuildState } from './engine/build';
 import { OBJECTIVES, type GenLocks, type GenResult } from './engine/optimizer';
-import { decodeHash, encodeHash, exportJson, hashFromText, importJson, listSaved, saveBuild, deleteSaved, importPartyText, exportPartyJson, type PartySet, type SavedBuild, type UnpackReport } from './utils/share';
+import { decodeHash, encodeHash, exportJson, hasGems, hashFromText, importJson, listSaved, saveBuild, deleteSaved, importPartyText, exportPartyJson, type PartySet, type SavedBuild, type UnpackReport } from './utils/share';
 import { initHistory, record, redo, replacePresent, undo, isTextTarget, shortcut, useUndoable, type History } from './utils/history';
 import { snapshot, type CompareCtx } from './engine/compare';
 import { downloadCanvas, indicatorsFor, renderBuildImage } from './utils/exportImage';
@@ -286,7 +286,7 @@ export default function App() {
     const url = location.origin + location.pathname + (lastHash.current || (await encodeHash(b)));
     try {
       await navigator.clipboard.writeText(url);
-      flash('Link copiado. Abre igual no RagnaForge e no simulador oficial');
+      flash(hasGems(b) ? 'Link copiado. No RagnaForge abre igual, com as gemas; o simulador oficial não tem gemas e abre a build sem elas' : 'Link copiado. Abre igual no RagnaForge e no simulador oficial');
     } catch {
       flash('Não consegui copiar; o link está na barra de endereço');
     }
@@ -349,7 +349,7 @@ export default function App() {
           <div className="notice warn">
             {report.perdidos.length > 0 && <div>Itens que não existem mais no jogo (fora da conta): {report.perdidos.join(', ')}.</div>}
             {report.vetados.length > 0 && <div>Peças que esta classe não pode usar: {report.vetados.map((v) => `${v.nome} (${v.motivo})`).join(', ')}.</div>}
-            {report.desencaixadas.length > 0 && <div>Cartas em peça errada: {report.desencaixadas.map((v) => `${v.nome} (${v.motivo})`).join(', ')}.</div>}
+            {report.desencaixadas.length > 0 && <div>Cartas ou gemas que não valem nesta peça: {report.desencaixadas.map((v) => `${v.nome} (${v.motivo})`).join(', ')}.</div>}
             {report.aparadas.length > 0 && <div>Habilidades reduzidas por pré-requisito/teto: {report.aparadas.length}.</div>}
             <button className="btn sm" style={{ marginTop: 6 }} onClick={() => setReport(null)}>ok</button>
           </div>

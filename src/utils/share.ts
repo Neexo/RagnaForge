@@ -2,12 +2,13 @@
 //
 // Link: mesmo formato do simulador oficial (#z= deflate-raw + base64url, v3;
 // também lê #p= v2 e #a=/#b= v1). Um link do RagnaForge abre no simulador
-// oficial e vice-versa. Campos extras do RagnaForge (lv, alvo) são ignorados
-// pelo oficial.
+// oficial e vice-versa. Campos extras do RagnaForge (lv, alvo, gm = gemas) são
+// ignorados pelo oficial (o simulador oficial não tem gemas).
 import { gd, equipItem, cardItem } from '../engine/data';
 import { canEquip, cardFits, classList, createHero, findClass, kindOfSkill, limitFoods, pruneSkillLevels, traitOptions } from '../engine/rules';
 import { emptyBuild, type BuildState, type BuildPiece } from '../engine/build';
-import type { EquipSlot, Stats } from '../types/game';
+import type { EquipSlot, Gem, Stats } from '../types/game';
+import { gemProblems, gemSockets, gemTypeOfItem } from '../engine/gems';
 
 const STATS: (keyof Stats)[] = ['str', 'agi', 'vit', 'int', 'dex', 'luk'];
 const SLOTS: EquipSlot[] = ['headTop', 'headMid', 'headLow', 'rightHand', 'leftHand', 'armor', 'garment', 'shoes', 'acc1', 'acc2'];
@@ -52,8 +53,15 @@ export function packBuild(a: BuildState): Record<string, unknown> {
   }
   if (a.lv != null) e.lv = a.lv;
   if (a.alvo) e.alvo = a.alvo;
+  // gemas (extensão do RagnaForge): { slot: [[raridade, [[status, valor], …]], …] }
+  const gm: Record<string, [string, [string, number][]][]> = {};
+  for (const [h, f] of o) if (f!.gemas?.length) gm[h] = f!.gemas.map((g) => [g.r, g.l.map((l) => [l.s, l.v] as [string, number])]);
+  if (Object.keys(gm).length) e.gm = gm;
   return e;
 }
+
+/** a build tem gemas? (o simulador oficial não tem gemas: o link abre lá sem elas) */
+export const hasGems = (b: BuildState) => Object.values(b.eq).some((p) => p?.gemas?.length);
 
 export interface UnpackReport {
   build: BuildState;
@@ -119,6 +127,22 @@ export function unpackBuild(a: any): UnpackReport | null {
       cards,
       ...(marcos.some(Boolean) ? { marcos } : {}),
     };
+    // gemas: só as que valem no jogo (posição da peça, casas, raridade, linhas e faixas)
+    const gemRaw = a.gm && typeof a.gm === 'object' ? (a.gm as Record<string, unknown>)[g] : undefined;
+    if (Array.isArray(gemRaw) && gemRaw.length) {
+      const t = gemTypeOfItem(d);
+      const n0 = gemSockets(d);
+      const ok: Gem[] = [];
+      gemRaw.forEach((x, k) => {
+        const r = Array.isArray(x) ? x[0] : undefined;
+        const lines = Array.isArray(x) && Array.isArray(x[1]) ? (x[1] as unknown[]).filter((l): l is [string, number] => Array.isArray(l) && typeof l[0] === 'string' && typeof l[1] === 'number').map(([sx, vx]) => ({ s: sx, v: vx })) : [];
+        const gem = { r, l: lines } as Gem;
+        const why = !t || !n0 ? 'a peça não tem casa de gema' : ok.length >= n0 ? `a peça tem só ${n0} casa(s)` : gemProblems(gem, t, ok).map((p) => p.msg).join('; ');
+        if (why) desencaixadas.push({ nome: `gema ${k + 1} de ${itemName(d)}`, motivo: why });
+        else ok.push(gem);
+      });
+      if (ok.length) piece.gemas = ok;
+    }
     n.eq[g] = piece;
   }
   for (const [v, g] of Array.isArray(a.k) ? a.k : []) if (typeof v === 'string' && g > 0) n.skillLv[v] = clampInt(g, 0, 20, 0);
