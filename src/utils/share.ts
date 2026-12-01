@@ -2,12 +2,13 @@
 //
 // Link: mesmo formato do simulador oficial (#z= deflate-raw + base64url, v3;
 // também lê #p= v2 e #a=/#b= v1). Um link do RagnaForge abre no simulador
-// oficial e vice-versa. Campos extras do RagnaForge (lv, alvo) são ignorados
-// pelo oficial.
+// oficial e vice-versa. Campos extras do RagnaForge (lv, alvo, gm = gemas) são
+// ignorados pelo oficial (o simulador oficial não tem gemas).
 import { gd, equipItem, cardItem } from '../engine/data';
 import { canEquip, cardFits, classList, createHero, findClass, kindOfSkill, limitFoods, pruneSkillLevels, traitOptions } from '../engine/rules';
 import { emptyBuild, type BuildState, type BuildPiece } from '../engine/build';
-import type { EquipSlot, Stats } from '../types/game';
+import type { EquipSlot, Gem, Stats } from '../types/game';
+import { gemProblems, gemSockets, gemTypeOfItem } from '../engine/gems';
 
 const STATS: (keyof Stats)[] = ['str', 'agi', 'vit', 'int', 'dex', 'luk'];
 const SLOTS: EquipSlot[] = ['headTop', 'headMid', 'headLow', 'rightHand', 'leftHand', 'armor', 'garment', 'shoes', 'acc1', 'acc2'];
@@ -52,8 +53,15 @@ export function packBuild(a: BuildState): Record<string, unknown> {
   }
   if (a.lv != null) e.lv = a.lv;
   if (a.alvo) e.alvo = a.alvo;
+  // gemas (extensão do RagnaForge): { slot: [[raridade, [[status, valor], …]], …] }
+  const gm: Record<string, [string, [string, number][]][]> = {};
+  for (const [h, f] of o) if (f!.gemas?.length) gm[h] = f!.gemas.map((g) => [g.r, g.l.map((l) => [l.s, l.v] as [string, number])]);
+  if (Object.keys(gm).length) e.gm = gm;
   return e;
 }
+
+/** a build tem gemas? (o simulador oficial não tem gemas: o link abre lá sem elas) */
+export const hasGems = (b: BuildState) => Object.values(b.eq).some((p) => p?.gemas?.length);
 
 export interface UnpackReport {
   build: BuildState;
@@ -119,6 +127,22 @@ export function unpackBuild(a: any): UnpackReport | null {
       cards,
       ...(marcos.some(Boolean) ? { marcos } : {}),
     };
+    // gemas: só as que valem no jogo (posição da peça, casas, raridade, linhas e faixas)
+    const gemRaw = a.gm && typeof a.gm === 'object' ? (a.gm as Record<string, unknown>)[g] : undefined;
+    if (Array.isArray(gemRaw) && gemRaw.length) {
+      const t = gemTypeOfItem(d);
+      const n0 = gemSockets(d);
+      const ok: Gem[] = [];
+      gemRaw.forEach((x, k) => {
+        const r = Array.isArray(x) ? x[0] : undefined;
+        const lines = Array.isArray(x) && Array.isArray(x[1]) ? (x[1] as unknown[]).filter((l): l is [string, number] => Array.isArray(l) && typeof l[0] === 'string' && typeof l[1] === 'number').map(([sx, vx]) => ({ s: sx, v: vx })) : [];
+        const gem = { r, l: lines } as Gem;
+        const why = !t || !n0 ? 'a peça não tem casa de gema' : ok.length >= n0 ? `a peça tem só ${n0} casa(s)` : gemProblems(gem, t, ok).map((p) => p.msg).join('; ');
+        if (why) desencaixadas.push({ nome: `gema ${k + 1} de ${itemName(d)}`, motivo: why });
+        else ok.push(gem);
+      });
+      if (ok.length) piece.gemas = ok;
+    }
     n.eq[g] = piece;
   }
   for (const [v, g] of Array.isArray(a.k) ? a.k : []) if (typeof v === 'string' && g > 0) n.skillLv[v] = clampInt(g, 0, 20, 0);
@@ -189,8 +213,9 @@ async function streamBytes(stream: TransformStream<Uint8Array, Uint8Array>, inpu
 }
 
 /** Xo: hash compartilhável (#z=, igual ao oficial). Várias builds = a "mesa" do oficial (party). */
-export async function encodeHashMany(bs: BuildState[]): Promise<string> {
-  const payload = { b: bs.map(packBuild), g: 1, c: null };
+export async function encodeHashMany(bs: BuildState[], grupo = 1): Promise<string> {
+  // g = tamanho do grupo no simulador oficial (1 = sozinho; party: modo GRUPO com todos os heróis, até 4)
+  const payload = { b: bs.map(packBuild), g: Math.max(1, Math.min(4, grupo)), c: null };
   if (typeof CompressionStream !== 'function') return '#p=' + textB64(JSON.stringify({ v: 2, b: payload.b.map((o) => textB64(JSON.stringify(o))), g: 1, c: null }));
   const z = await streamBytes(new CompressionStream('deflate-raw') as unknown as TransformStream<Uint8Array, Uint8Array>, new TextEncoder().encode(JSON.stringify({ v: 3, ...payload })));
   return '#z=' + b64url(z);
@@ -299,22 +324,39 @@ export type PartyObjective = 'dps';
 export interface PartySet {
   objective: PartyObjective;
   members: { role: PartyRole; build: BuildState }[];
+  /** DPS principal escolhido (índice); ausente = automático (o de maior DPS) */
+  main?: number;
+  /** avisos da importação (não gravados): heróis a mais, classes repetidas */
+  avisos?: string[];
+}
+/** problemas de uma party contra as regras do RagnaIdle (até 4 heróis, sem repetir classe) */
+export function partyRuleProblems(p: PartySet): string[] {
+  const out: string[] = [];
+  const seen = new Map<string, number>();
+  for (const m of p.members) seen.set(m.build.chave, (seen.get(m.build.chave) ?? 0) + 1);
+  const rep = [...seen].filter(([, n]) => n > 1).map(([c]) => classList(p.members[0]?.build.gender ?? 'm').find((x) => x.chave === c)?.nome ?? c);
+  if (rep.length) out.push(`Classe repetida: ${rep.join(', ')}. O RagnaIdle não deixa repetir classe na party.`);
+  if (p.members.length > 4) out.push(`${p.members.length} heróis: a party vai até 4.`);
+  return out;
 }
 const ROLES_OK = new Set(['dps', 'suporte', 'cura', 'tanque', 'hibrido']);
 
 export function exportPartyJson(p: PartySet, nome?: string): string {
-  return JSON.stringify({ ragnaforge: 1, nome: nome ?? undefined, party: { objetivo: p.objective, membros: p.members.map((m) => ({ funcao: m.role, build: packBuild(m.build) })) } }, null, 2);
+  return JSON.stringify({ ragnaforge: 1, nome: nome ?? undefined, party: { objetivo: p.objective, ...(p.main != null ? { principal: p.main } : {}), membros: p.members.map((m) => ({ funcao: m.role, build: packBuild(m.build) })) } }, null, 2);
 }
 
 function partyFromJson(j: any): PartySet | null {
   const p = j?.party;
   if (!p || !Array.isArray(p.membros) || !p.membros.length) return null;
+  const avisos: string[] = [];
+  if (p.membros.length > 4) avisos.push(`O arquivo tem ${p.membros.length} heróis; a party vai até 4, então só os 4 primeiros foram abertos.`);
   const members = p.membros.slice(0, 4).map((m: any) => {
     const r = unpackBuild(m?.build);
     return r ? { role: (ROLES_OK.has(m?.funcao) ? m.funcao : 'dps') as PartyRole, build: r.build } : null;
   }).filter(Boolean) as PartySet['members'];
   if (!members.length) return null;
-  return { objective: 'dps', members };
+  const main = Number.isInteger(p.principal) && p.principal >= 0 && p.principal < members.length ? p.principal : undefined;
+  return { objective: 'dps', members, ...(main != null ? { main } : {}), ...(avisos.length ? { avisos } : {}) };
 }
 
 /** Lê uma party de JSON exportado ou de um link com várias builds (funções viram DPS). */
@@ -331,10 +373,12 @@ export async function importPartyText(text: string): Promise<PartySet | null> {
   const hash = hashFromText(s);
   if (!hash) return null;
   const all = await decodeHashAll(hash);
-  return all.length ? { objective: 'dps', members: all.slice(0, 4).map((r) => ({ role: 'dps' as PartyRole, build: r.build })) } : null;
+  if (!all.length) return null;
+  const avisos = all.length > 4 ? [`O link tem ${all.length} builds; a party vai até 4, então só as 4 primeiras foram abertas.`] : [];
+  return { objective: 'dps', members: all.slice(0, 4).map((r) => ({ role: 'dps' as PartyRole, build: r.build })), ...(avisos.length ? { avisos } : {}) };
 }
 
-export const encodePartyHash = (p: PartySet) => encodeHashMany(p.members.map((m) => m.build));
+export const encodePartyHash = (p: PartySet) => encodeHashMany(p.members.map((m) => m.build), p.members.length);
 
 const PKEY = 'ragnaforge.parties.v1';
 export interface SavedParty { nome: string; salvoEm: string; json: string }

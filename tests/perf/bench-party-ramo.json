@@ -1,0 +1,74 @@
+[
+  {
+    "gemMax": "none",
+    "n": 1,
+    "seconds": 0.010372799999999984,
+    "generations": 0,
+    "evaluations": 1,
+    "teamDps": 6068781.692777231,
+    "mainDps": 6068781.692777231
+  },
+  {
+    "gemMax": "none",
+    "n": 2,
+    "seconds": 24.3016201,
+    "generations": 2,
+    "evaluations": 2,
+    "teamDps": 318730397565.59674,
+    "mainDps": 11000212.53839073
+  },
+  {
+    "gemMax": "none",
+    "n": 3,
+    "seconds": 46.3743695,
+    "generations": 5,
+    "evaluations": 4,
+    "teamDps": 62888561102294.984,
+    "mainDps": 11541237.842437744
+  },
+  {
+    "gemMax": "none",
+    "n": 4,
+    "seconds": 75.41073019999999,
+    "generations": 8,
+    "evaluations": 7,
+    "teamDps": 157250369856849.06,
+    "mainDps": 11541237.842437744
+  },
+  {
+    "gemMax": "mythic",
+    "n": 1,
+    "seconds": 0.002605299999995623,
+    "generations": 0,
+    "evaluations": 1,
+    "teamDps": 6068781.692777231,
+    "mainDps": 6068781.692777231
+  },
+  {
+    "gemMax": "mythic",
+    "n": 2,
+    "seconds": 27.716943399999987,
+    "generations": 2,
+    "evaluations": 2,
+    "teamDps": 574284501033.4956,
+    "mainDps": 11000212.53839073
+  },
+  {
+    "gemMax": "mythic",
+    "n": 3,
+    "seconds": 58.72498149999999,
+    "generations": 5,
+    "evaluations": 4,
+    "teamDps": 114477432026706.84,
+    "mainDps": 11547271.58188808
+  },
+  {
+    "gemMax": "mythic",
+    "n": 4,
+    "seconds": 101.46795519999999,
+    "generations": 8,
+    "evaluations": 7,
+    "teamDps": 272675594075483.53,
+    "mainDps": 11547271.58188808
+  }
+]

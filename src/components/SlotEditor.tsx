@@ -11,6 +11,7 @@ import {
 } from '../engine/compare';
 import { ItemIcon, ItemTip, Modal, Tip } from './common';
 import { DeltaTable, GainsLosses, RelBadge } from './CompareParts';
+import { GemSockets } from './Gems';
 import { fmt1, mult, RARITY, SLOT_LABEL } from '../utils/format';
 import type { EquipSlot } from '../types/game';
 
@@ -137,6 +138,7 @@ export function SlotEditor({ slot, b, ev, set, locks, setLocks, cmp, onClose }: 
             ))}
           </div>
           {cardOpen !== null && <CardCompare b={b} base={base} slot={slot} index={cardOpen} cmp={cmp} onEquip={(nb) => { set(() => nb); setCardOpen(null); }} />}
+          <GemSockets slot={slot} b={b} set={set} locks={locks} setLocks={setLocks} cmp={cmp} hero={hero} base={base} />
         </div>
       )}
 

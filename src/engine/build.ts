@@ -10,7 +10,7 @@ import {
 } from './calculator';
 import { equipped } from './rules';
 import { healPerSecond } from './estimates';
-import type { EquipSlot, Hero, Ramo, Stats, Target } from '../types/game';
+import type { EquipSlot, Hero, Ramo, Stats, Target, Gem } from '../types/game';
 
 export interface BuildPiece {
   aegis: string;
@@ -18,6 +18,8 @@ export interface BuildPiece {
   estrelas: number;
   cards: string[];
   marcos?: string[];
+  /** Extensão do RagnaForge: gemas engastadas (formato do jogo: { r, l: [{ s, v }] }); o link oficial não tem gemas */
+  gemas?: Gem[];
 }
 
 export interface BuildState {
@@ -66,6 +68,7 @@ export function toHero(b: BuildState, id = 'h0'): Hero {
     h = equipPiece(h, slot, {
       aegis: p.aegis, refine: p.refino, awaken: p.estrelas, cards: p.cards,
       awakenTraits: activeTraits({ aegis: p.aegis, refine: p.refino, awaken: p.estrelas, cards: p.cards, awakenTraits: p.marcos }),
+      ...(p.gemas?.length ? { gemas: p.gemas } : {}),
     });
   }
   h.loadout = makeLoadout(b.skillLv, b.arq, b.lo, b.cia, entry.line === 'Ninja' ? (b.ramo ?? 'TAI') : undefined);

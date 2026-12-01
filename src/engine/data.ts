@@ -25,7 +25,7 @@ export function gd(): GameData {
   return G;
 }
 
-export const DATA_FILES = ['items', 'skills', 'classes', 'game', 'ascension', 'foods', 'companions', 'targets', 'sprites', 'autocast'] as const;
+export const DATA_FILES = ['items', 'skills', 'classes', 'game', 'ascension', 'foods', 'companions', 'targets', 'sprites', 'autocast', 'gems'] as const;
 
 export function buildGameData(raw: RawData): GameData {
   const skillById: Record<string, Skill> = {};

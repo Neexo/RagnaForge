@@ -8,7 +8,8 @@ import { spriteSet, DEFAULT_LOOK } from '../engine/sprites';
 import { loadSpriteSet, drawCharacter } from '../components/Character';
 import type { IconManifest } from '../components/common';
 import { compact, fmt, fmt1, mult, pct, RARITY, SLOT_LABEL, STAT_LABEL } from './format';
-import type { EquipSlot } from '../types/game';
+import type { EquipSlot, Gem } from '../types/game';
+import { gemAegis, gemLineText, gemTypeOfItem } from '../engine/gems';
 
 const BASE = import.meta.env.BASE_URL;
 const C = {
@@ -101,6 +102,34 @@ async function skillIcon(id: string, icons: IconManifest) {
   const f = gd().skills.iconFor[id];
   return f && icons.skills.has(f) ? loadImg(`${BASE}assets/skills/${f}.png`) : null;
 }
+/** ícones originais das gemas de uma peça (carregados antes de desenhar) */
+function gemImgs(p: BuildState['eq'][EquipSlot]): Promise<(HTMLImageElement | null)[]> {
+  const t = p ? gemTypeOfItem(p.aegis) : null;
+  return Promise.all((p?.gemas ?? []).map((g) => (t ? loadImg(`${BASE}assets/gems/${gemAegis(t, g.r)}.png`) : Promise.resolve(null))));
+}
+/** gema: moldura redonda na cor da raridade (como na interface) */
+function drawGem(ctx: Ctx, img: HTMLImageElement | null, x: number, y: number, s: number, rarity: string) {
+  ctx.save();
+  ctx.beginPath();
+  ctx.arc(x + s / 2, y + s / 2, s / 2, 0, Math.PI * 2);
+  ctx.fillStyle = '#15120e';
+  ctx.fill();
+  ctx.lineWidth = Math.max(1, s / 12);
+  ctx.strokeStyle = C.r[rarity] ?? C.lineHi;
+  ctx.stroke();
+  if (img) {
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(img, x + s * 0.1, y + s * 0.1, s * 0.8, s * 0.8);
+  }
+  ctx.restore();
+}
+/** selos das gemas no canto do ícone da peça */
+function drawGemBadges(ctx: Ctx, imgs: (HTMLImageElement | null)[], gems: Gem[] | undefined, x: number, y: number, size: number) {
+  const g = gems ?? [];
+  const d = Math.round(size * 0.36);
+  g.forEach((gem, k) => drawGem(ctx, imgs[k] ?? null, x + size - d * (g.length - k) + 4, y - 4, d, gem.r));
+}
+
 function drawIcon(ctx: Ctx, img: HTMLImageElement | null, x: number, y: number, s: number, rarity: string, label: string) {
   ctx.fillStyle = '#15120e';
   ctx.fillRect(x, y, s, s);
@@ -171,10 +200,13 @@ export async function renderBuildImage(o: BuildImageOpts): Promise<HTMLCanvasEle
     Promise.all([...skills.core, ...skills.support, ...skills.passive].map((id) => skillIcon(id, icons))),
     full ? Promise.all(SLOTS.map((s) => Promise.all((b.eq[s]?.cards ?? []).map((c) => iconFor(c, icons))))) : Promise.resolve([] as (HTMLImageElement | null)[][]),
   ]);
+  const gemIcons = await Promise.all(SLOTS.map((s) => gemImgs(b.eq[s])));
+  const maxGems = Math.max(0, ...SLOTS.map((s) => b.eq[s]?.gemas?.length ?? 0));
   await (document.fonts?.ready ?? Promise.resolve());
 
   const W = 1600;
-  const rowH = full ? 92 : 62;
+  // completa: uma linha por gema (imagem, raridade, linhas e valores)
+  const rowH = full ? 92 + maxGems * 24 : 62;
   const eqH = 44 + SLOTS.length * rowH;
   const stats = sheetRows(ev);
   const rightH = 54 + 3 * 34 + 20 + 3 * 92 + (full ? 44 + stats.length * 28 : 0);
@@ -229,6 +261,7 @@ export async function renderBuildImage(o: BuildImageOpts): Promise<HTMLCanvasEle
     const it = p ? gd().items.equip[p.aegis] : undefined;
     const sz = full ? 56 : 48;
     drawIcon(ctx, eqIcons[i], c2, yy, sz, it?.rarity ?? 'common', it?.name ?? '');
+    if (p?.gemas?.length) drawGemBadges(ctx, gemIcons[i], p.gemas, c2, yy, sz);
     text(ctx, SLOT_LABEL[s], c2 + sz + 14, yy + 16, { size: 14, color: C.faint });
     if (!p || !it) {
       text(ctx, 'vazio', c2 + sz + 14, yy + 40, { size: 19, color: C.faint });
@@ -249,6 +282,11 @@ export async function renderBuildImage(o: BuildImageOpts): Promise<HTMLCanvasEle
       text(ctx, cards.length ? cards.join(', ') : `${it.slots ? 'encaixes vazios' : 'sem encaixe'}`, xx + 4, yy + 68, { size: 15, color: C.muted, max: c2 + w2 - xx - 4 });
       if (marks.length) text(ctx, `Marcos: ${marks.join(' · ')}`, c2 + sz + 14, yy + 88, { size: 14, color: C.goldDim, max: w2 - sz - 14 });
       else text(ctx, `${RARITY[it.rarity]}`, c2 + sz + 14, yy + 88, { size: 14, color: C.faint });
+      (p.gemas ?? []).forEach((g, k) => {
+        const gy = yy + 96 + k * 24;
+        drawGem(ctx, gemIcons[i][k] ?? null, c2 + sz + 14, gy, 20, g.r);
+        text(ctx, `${RARITY[g.r]}: ${g.l.map(gemLineText).join(' · ') || 'sem linhas'}`, c2 + sz + 40, gy + 15, { size: 14, color: C.r[g.r] ?? C.muted, max: w2 - sz - 40 });
+      });
     }
   });
 
@@ -325,6 +363,7 @@ export async function renderPartyImage(o: { members: PartyImageMember[]; objecti
     Promise.all(o.members.map((m) => (o.icons.sprites ? loadSpriteSet(spriteSet(m.ev.hero, m.b.look ?? DEFAULT_LOOK)) : Promise.resolve(null)))),
     Promise.all(o.members.map((m) => Promise.all(SLOTS.map((s) => (m.b.eq[s] ? iconFor(m.b.eq[s]!.aegis, o.icons) : Promise.resolve(null)))))),
   ]);
+  const gemIcons = await Promise.all(o.members.map((m) => Promise.all(SLOTS.map((s) => gemImgs(m.b.eq[s])))));
   await (document.fonts?.ready ?? Promise.resolve());
   const lines = Math.max(...o.members.map((m) => m.lines.length));
   const cardH = 372 + lines * 28 + 10 + 2 * 58 + 80;
@@ -356,6 +395,7 @@ export async function renderPartyImage(o: { members: PartyImageMember[]; objecti
       const col = k % 5, row = Math.floor(k / 5);
       const it = m.b.eq[s] ? gd().items.equip[m.b.eq[s]!.aegis] : undefined;
       drawIcon(ctx, eqIcons[i][k], x + 18 + col * ((colW - 36) / 5), eqTop + row * 58, 48, it?.rarity ?? 'common', it?.name ?? '');
+      if (m.b.eq[s]?.gemas?.length) drawGemBadges(ctx, gemIcons[i][k], m.b.eq[s]!.gemas, x + 18 + col * ((colW - 36) / 5), eqTop + row * 58, 48);
     });
     const sk = [...equipped(m.ev.hero, 'core'), ...equipped(m.ev.hero, 'support')].map((id) => gd().skillById[id]?.name ?? id);
     text(ctx, sk.join(' · '), x + 18, eqTop + 140, { size: 15, color: C.text, max: colW - 36 });

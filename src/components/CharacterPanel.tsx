@@ -89,7 +89,7 @@ export function CharacterPanel({ b, ev, set, locks, setLocks, cmp }: Props) {
     const locked = locks.slots.includes(slot);
     const btn = (
       <button className={`slot ${v.ok ? '' : 'bad'} ${locked ? 'locked' : ''}`} onClick={() => setSlotOpen(slot)} aria-label={`${SLOT_LABEL[slot]}: ${it?.name ?? 'vazio'}`}>
-        <ItemIcon aegis={p?.aegis} refine={p?.refino} awaken={p?.estrelas} cards={p?.cards.length} />
+        <ItemIcon aegis={p?.aegis} refine={p?.refino} awaken={p?.estrelas} cards={p?.cards.length} gems={p?.gemas} />
         <span style={{ minWidth: 0 }}>
           <span className="s-lab">{SLOT_LABEL[slot]}</span>
           <span className={`s-name ${it ? `rtext r-${it.rarity}` : 'muted'}`}>{it ? it.name : twoHand ? 'duas mãos' : 'vazio'}</span>
@@ -101,7 +101,7 @@ export function CharacterPanel({ b, ev, set, locks, setLocks, cmp }: Props) {
     );
     return (
       <span key={slot} style={{ display: 'contents' }} data-side={side}>
-        {p ? <Tip content={() => <ItemTip aegis={p.aegis} hero={hero} refine={p.refino} awaken={p.estrelas} cards={p.cards} />}>{btn}</Tip> : btn}
+        {p ? <Tip content={() => <ItemTip aegis={p.aegis} hero={hero} refine={p.refino} awaken={p.estrelas} cards={p.cards} gems={p.gemas} />}>{btn}</Tip> : btn}
       </span>
     );
   };

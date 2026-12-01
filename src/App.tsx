@@ -2,12 +2,12 @@ import { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'r
 import { loadGameData, gd } from './engine/data';
 import { emptyBuild, evaluate, type BuildState } from './engine/build';
 import { OBJECTIVES, type GenLocks, type GenResult } from './engine/optimizer';
-import { decodeHash, encodeHash, exportJson, hashFromText, importJson, listSaved, saveBuild, deleteSaved, importPartyText, exportPartyJson, type PartySet, type SavedBuild, type UnpackReport } from './utils/share';
+import { decodeHash, encodeHash, exportJson, hasGems, hashFromText, importJson, listSaved, saveBuild, deleteSaved, importPartyText, exportPartyJson, type PartySet, type SavedBuild, type UnpackReport } from './utils/share';
 import { initHistory, record, redo, replacePresent, undo, isTextTarget, shortcut, useUndoable, type History } from './utils/history';
 import { snapshot, type CompareCtx } from './engine/compare';
 import { downloadCanvas, indicatorsFor, renderBuildImage } from './utils/exportImage';
 import { CompareModal } from './components/CompareModal';
-import { PartyModal, defaultSlots, noToggles, type PartyUi } from './components/PartyModal';
+import { PartyModal, defaultSlots, noToggles, slotsFromParty, type PartyUi } from './components/PartyModal';
 import { ForgePanel, DEFAULT_GEN, type GenSettings } from './components/ForgePanel';
 import { CharacterPanel } from './components/CharacterPanel';
 import { ResultPanel } from './components/ResultPanel';
@@ -18,6 +18,8 @@ const LAST = 'ragnaforge.last.v1';
 const PREFS = 'ragnaforge.prefs.v2';
 const REF = 'ragnaforge.ref.v1';
 const PARTY = 'ragnaforge.party.last.v1';
+/** vagas, principal e interruptores da party (a composição fica em PARTY) */
+const PARTY_UI = 'ragnaforge.party.ui.v1';
 type Snap = { b: BuildState; locks: Required<GenLocks> };
 /** true quando só a aparência mudou (não entra no histórico). */
 const onlyLook = (x: BuildState, y: BuildState) => JSON.stringify({ ...x, look: undefined }) === JSON.stringify({ ...y, look: undefined });
@@ -38,7 +40,7 @@ const writeStored = (key: string, v: string | null) => {
   }
 };
 type Locks = Required<GenLocks>;
-const NO_LOCKS: Locks = { slots: [], cards: [], skills: [], stats: [], archetype: false };
+const NO_LOCKS: Locks = { slots: [], cards: [], skills: [], stats: [], archetype: false, gems: [] };
 
 function readPrefs(): { gen: GenSettings; locks: Locks } {
   try {
@@ -49,6 +51,7 @@ function readPrefs(): { gen: GenSettings; locks: Locks } {
     if (!['legendary', 'mythic'].includes(gen.eqMax)) gen.eqMax = legacy.mythEq === false ? 'legendary' : 'mythic';
     if (!['none', 'epic', 'legendary', 'mythic'].includes(gen.cardMax))
       gen.cardMax = legacy.useCards === false ? 'none' : legacy.cardsEpic ? 'epic' : legacy.mythCard === false ? 'legendary' : 'mythic';
+    if (!['none', 'epic', 'legendary', 'mythic'].includes(gen.gemMax)) gen.gemMax = 'none';
     return { gen, locks: { ...NO_LOCKS, ...(p.locks ?? {}) } };
   } catch {
     return { gen: DEFAULT_GEN, locks: NO_LOCKS };
@@ -122,7 +125,17 @@ export default function App() {
         }
         setReferenceState(readStored(REF, (raw) => importJson(raw)?.build ?? null));
         const lastParty = readStored(PARTY, (raw) => raw);
-        if (lastParty) importPartyText(lastParty).then((p) => p && setPartyState(p, false));
+        const ui = readStored(PARTY_UI, (raw) => JSON.parse(raw) as { slots?: PartyUi['slots']; main?: number | null; off?: number[]; buffsOff?: string[] });
+        if (lastParty) importPartyText(lastParty).then((p) => {
+          if (!p) return;
+          // a quantidade de vagas acompanha a party salva (parties antigas de 3 continuam iguais)
+          const slots = ui?.slots && ui.slots.length >= p.members.length && ui.slots.length <= 4 ? ui.slots : slotsFromParty(p);
+          partyU.set(() => ({
+            party: p, slots, main: ui?.main ?? p.main ?? null,
+            toggles: { providersOff: new Set((ui?.off ?? []).filter((k) => k < p.members.length)), buffsOff: new Set(ui?.buffsOff ?? []) },
+          }), false);
+        });
+        else if (ui?.slots?.length && ui.slots.length <= 4) partyU.set((u) => ({ ...u, slots: ui.slots!, main: ui.main ?? null }), false);
         setReady(true);
       } catch (e) {
         setLoadError(e instanceof Error ? e.message : String(e));
@@ -222,7 +235,9 @@ export default function App() {
   // a última party fica salva no navegador (qualquer mudança, inclusive desfazer)
   useEffect(() => {
     if (ready) writeStored(PARTY, party ? exportPartyJson(party) : null);
-  }, [party, ready]);
+    if (ready) writeStored(PARTY_UI, JSON.stringify({ slots: partyU.state.slots, main: partyU.state.main ?? null, off: [...partyU.state.toggles.providersOff], buffsOff: [...partyU.state.toggles.buffsOff] }));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [party, partyU.state.slots, partyU.state.main, partyU.state.toggles, ready]);
   // vínculo simulador ↔ party: cada mudança na build vai para o herói da party
   useEffect(() => {
     if (partyEdit == null || !party || !party.members[partyEdit]) return;
@@ -244,8 +259,8 @@ export default function App() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [party]);
-  const cmp = useMemo<CompareCtx>(() => ({ objective: gen.objective, speedPriority: gen.speed, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken, eqMax: gen.eqMax, cardMax: gen.cardMax }),
-    [gen.objective, gen.speed, gen.maxRefine, gen.maxAwaken, gen.eqMax, gen.cardMax]);
+  const cmp = useMemo<CompareCtx>(() => ({ objective: gen.objective, speedPriority: gen.speed, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken, eqMax: gen.eqMax, cardMax: gen.cardMax, gemMax: gen.gemMax }),
+    [gen.objective, gen.speed, gen.maxRefine, gen.maxAwaken, gen.eqMax, gen.cardMax, gen.gemMax]);
 
   const set = useCallback((fn: (x: BuildState) => BuildState) => setB((x) => fn(x)), []);
   const setGenCb = useCallback((fn: (g: GenSettings) => GenSettings) => setGen((g) => fn(g)), []);
@@ -285,7 +300,7 @@ export default function App() {
     const url = location.origin + location.pathname + (lastHash.current || (await encodeHash(b)));
     try {
       await navigator.clipboard.writeText(url);
-      flash('Link copiado. Abre igual no RagnaForge e no simulador oficial');
+      flash(hasGems(b) ? 'Link copiado. No RagnaForge abre igual, com as gemas; o simulador oficial não tem gemas e abre a build sem elas' : 'Link copiado. Abre igual no RagnaForge e no simulador oficial');
     } catch {
       flash('Não consegui copiar; o link está na barra de endereço');
     }
@@ -348,7 +363,7 @@ export default function App() {
           <div className="notice warn">
             {report.perdidos.length > 0 && <div>Itens que não existem mais no jogo (fora da conta): {report.perdidos.join(', ')}.</div>}
             {report.vetados.length > 0 && <div>Peças que esta classe não pode usar: {report.vetados.map((v) => `${v.nome} (${v.motivo})`).join(', ')}.</div>}
-            {report.desencaixadas.length > 0 && <div>Cartas em peça errada: {report.desencaixadas.map((v) => `${v.nome} (${v.motivo})`).join(', ')}.</div>}
+            {report.desencaixadas.length > 0 && <div>Cartas ou gemas que não valem nesta peça: {report.desencaixadas.map((v) => `${v.nome} (${v.motivo})`).join(', ')}.</div>}
             {report.aparadas.length > 0 && <div>Habilidades reduzidas por pré-requisito/teto: {report.aparadas.length}.</div>}
             <button className="btn sm" style={{ marginTop: 6 }} onClick={() => setReport(null)}>ok</button>
           </div>

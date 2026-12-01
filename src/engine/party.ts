@@ -1,7 +1,8 @@
 // Party: avaliação conjunta e gerador de composição.
 //
 // O que é regra do jogo (motor portado do simulador oficial):
-//  - tamanho da party: 3 heróis (+1 com o nó "Legião" da Ascensão);
+//  - tamanho da party: de 1 a 4 heróis, sem repetir classe (regra do RagnaIdle; o 4º exige o nó
+//    "Legião" da Ascensão no jogo; o modo GRUPO do simulador oficial também vai até 4 heróis);
 //  - buffs de Support com scope "party" chegam em todos; scope "self" só no próprio herói (br/a2);
 //  - "requer_na_party": o buff só vale se outro herói tiver a skill pedida (gr);
 //  - cada herói aplica a PRÓPRIA potência de buff aos buffs que lança (m6l), uma vez;
@@ -9,9 +10,8 @@
 //  - DPS de cada herói como no simulador oficial em modo GRUPO: combate com os buffs do grupo,
 //    SEM party_size (validado contra o oficial: tests/party-official.test.ts).
 // O que é ESTIMATIVA do RagnaForge: a nota de cada objetivo de equipe e a sobrevivência
-// (vida efetiva do herói mais frágil + 10 s da cura da equipe). O simulador oficial não
-// mostra o DPS de cada herói com o grupo: conferido em 3 composições (5 de 9 heróis exatos;
-// Arch Bishop +0,17% e Warlock +1,3% de diferença ainda sem causa identificada).
+// (vida efetiva do herói mais frágil + 10 s da cura da equipe). O DPS de cada herói com o grupo
+// é conferido contra o modo GRUPO do simulador oficial (tests/party-official.test.ts).
 import { gd } from './data';
 import { toHero, type BuildState } from './build';
 import { buffPotency, combatSheet, computeSheet, defenseOnSheet, fightOnSheet, partyBuffs, supportBuffs } from './calculator';
@@ -20,7 +20,20 @@ import { healPerSecond } from './estimates';
 import { objectiveTargets, type GenOptions, type GenResult, type Objective } from './optimizer';
 
 
-export const PARTY_SIZE = 3;
+/** máximo de heróis na party (modo GRUPO do simulador oficial: até 4) */
+export const PARTY_MAX = 4;
+export const PARTY_MIN = 1;
+/** @deprecated use PARTY_MAX */
+export const PARTY_SIZE = PARTY_MAX;
+/** quantos heróis a party começa tendo (familiar para quem já usava) */
+export const PARTY_DEFAULT = 3;
+
+/** classes repetidas numa lista de builds/chaves (o RagnaIdle não deixa repetir classe) */
+export function repeatedClasses(chaves: string[]): string[] {
+  const seen = new Set<string>(), rep = new Set<string>();
+  for (const c of chaves) { if (seen.has(c)) rep.add(c); seen.add(c); }
+  return [...rep];
+}
 
 /** A party sempre busca o maior DPS da equipe. */
 export type TeamObjective = 'dps';
@@ -164,6 +177,8 @@ export interface MemberCfg {
 export interface PartyLimits {
   eqMax: 'legendary' | 'mythic';
   cardMax: 'none' | 'epic' | 'legendary' | 'mythic';
+  /** raridade máxima das gemas ('none' = sem gemas) */
+  gemMax?: 'none' | 'epic' | 'legendary' | 'mythic';
   maxRefine: number;
   maxAwaken: number;
 }
@@ -175,6 +190,8 @@ export interface PartyCfg {
   limits: PartyLimits;
   /** limite de classes candidatas por vaga automática (testes) */
   candidateLimit?: number;
+  /** DPS principal escolhido pelo jogador (índice em members); ausente = o de maior DPS */
+  main?: number;
 }
 export interface PartyMember {
   build: BuildState;
@@ -182,6 +199,8 @@ export interface PartyMember {
   kept?: boolean;
 }
 export interface PartyResult {
+  /** DPS principal usado na especialização dos suportes */
+  main: number;
   objective: TeamObjective;
   members: PartyMember[];
   eval: PartyEval;
@@ -207,7 +226,7 @@ function genOptions(cfg: PartyCfg, chave: string, role: FixedRole, m: MemberCfg,
   return {
     chave, gender: m.base?.gender ?? cfg.gender, lv, objective: ROLE_OBJECTIVE[role],
     cores: m.cores?.filter(Boolean), allowMythicEquip: cfg.limits.eqMax === 'mythic', allowMythicCards: cfg.limits.cardMax === 'mythic',
-    useCards: cfg.limits.cardMax !== 'none', cardsUpToEpic: cfg.limits.cardMax === 'epic', maxRefine: cfg.limits.maxRefine, maxAwaken: cfg.limits.maxAwaken,
+    useCards: cfg.limits.cardMax !== 'none', cardsUpToEpic: cfg.limits.cardMax === 'epic', gemMax: cfg.limits.gemMax ?? 'none', maxRefine: cfg.limits.maxRefine, maxAwaken: cfg.limits.maxAwaken,
     speedPriority: 1, depth: 1, fresh: !m.base, base: m.base,
     foods: m.base?.com, asc: m.base?.asc, ramo: m.base?.ramo, allies,
     beneficiary: SUPPORT_ROLES.has(role) ? beneficiary : undefined,
@@ -230,6 +249,10 @@ const key = (chave: string, role: FixedRole) => `${chave}#${role}`;
 export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<PartyResult | null> {
   const t0 = performance.now();
   const say = deps.progress ?? (() => {});
+  if (cfg.members.length < PARTY_MIN || cfg.members.length > PARTY_MAX) throw new Error(`A party tem de ${PARTY_MIN} a ${PARTY_MAX} heróis.`);
+  const fixedChaves = cfg.members.map((m) => m.keep?.chave ?? m.base?.chave ?? (m.chave !== 'auto' ? m.chave : null)).filter(Boolean) as string[];
+  const dup = repeatedClasses(fixedChaves);
+  if (dup.length) throw new Error(`Classe repetida na party: ${dup.map((c) => findClass(c, cfg.gender)?.nome ?? c).join(', ')}. O RagnaIdle não deixa repetir classe.`);
   const fase = phaseOf(cfg);
   const pool = classList(cfg.gender).filter((c) => c.fase === fase);
   const kept = cfg.members.map((m) => m.keep ?? null);
@@ -239,8 +262,9 @@ export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<Par
   const slots = cfg.members.map((m) => {
     if (m.keep) return [] as { chave: string; role: FixedRole }[];
     const classes = m.chave === 'auto' ? pool.filter((c) => !usedFixed.has(c.chave)) : pool.filter((c) => c.chave === m.chave).concat(m.chave !== 'auto' && !pool.some((c) => c.chave === m.chave) ? [findClass(m.chave, cfg.gender)!].filter(Boolean) : []);
-    const list = classes.flatMap((c) => (m.role === 'auto' ? rolesFor(c) : [m.role]).map((role) => ({ chave: c.chave, role })));
-    return cfg.candidateLimit && m.chave === 'auto' ? list.slice(0, cfg.candidateLimit) : list;
+    // limite de candidatas (testes): conta CLASSES diferentes, não pares classe/função
+    const cls = cfg.candidateLimit && m.chave === 'auto' ? classes.slice(0, cfg.candidateLimit) : classes;
+    return cls.flatMap((c) => (m.role === 'auto' ? rolesFor(c) : [m.role]).map((role) => ({ chave: c.chave, role })));
   });
 
   // 2) uma build por (classe, função), em paralelo (a fila do PartyDeps decide quantas por vez)
@@ -272,17 +296,29 @@ export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<Par
   const fixedBuilds = () => kept.filter((x): x is BuildState => !!x);
   let cands = slots.map((l) => l.slice());
   const total = free.reduce((p, i) => p * Math.max(1, cands[i].length), 1);
+  // pré-seleção: com muitas combinações, cada vaga livre fica com as K melhores candidatas (avaliadas
+  // junto com os heróis fixos). K diminui com o número de vagas para o total ficar perto de MAX_COMBOS:
+  // 1 vaga → todas; 2 → 38; 3 → 11; 4 → 6 (o 3 continua como antes: 14 quando o total passa de 400).
+  const MAX_COMBOS = 1500;
   if (total > 400) {
+    const K = free.length <= 1 ? Infinity : free.length === 3 ? 14 : Math.max(5, Math.floor(Math.pow(MAX_COMBOS, 1 / free.length)));
     for (const i of free) {
-      const scored = cands[i].map((c) => ({ c, s: evalParty([...fixedBuilds(), buildOf(i, c)], cfg.objective).score }));
+      const scored: { c: { chave: string; role: FixedRole }; s: number }[] = [];
+      let t0 = performance.now();
+      for (const c of cands[i]) {
+        scored.push({ c, s: evalParty([...fixedBuilds(), buildOf(i, c)], cfg.objective).score });
+        if (performance.now() - t0 > 30) { await new Promise((r) => setTimeout(r, 0)); t0 = performance.now(); }
+      }
       evaluations += scored.length;
-      cands[i] = scored.sort((a, b) => b.s - a.s).slice(0, 14).map((x) => x.c);
+      cands[i] = scored.sort((a, b) => b.s - a.s).slice(0, K).map((x) => x.c);
     }
   }
   const best: { pick: { chave: string; role: FixedRole }[]; score: number }[] = [];
   const pick: ({ chave: string; role: FixedRole } | null)[] = cfg.members.map(() => null);
   const seen = new Set<string>();
-  let since = 0;
+  // devolve o controle ao navegador a cada ~30 ms (por tempo, não por contagem: com 4 heróis e gemas
+  // cada avaliação pesa mais; medido no Edge, a contagem fixa gerava tarefas de até 157 ms)
+  let slice0 = performance.now();
   const walk = async (d: number): Promise<void> => {
     if (deps.cancelled?.()) return;
     if (d === free.length) {
@@ -295,9 +331,9 @@ export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<Par
       best.push({ pick: cfg.members.map((m, i) => (m.keep ? { chave: m.keep.chave, role: (m.role === 'auto' ? 'dps' : m.role) as FixedRole } : pick[i]!)), score: s });
       best.sort((a, b) => b.score - a.score);
       best.length = Math.min(best.length, 4);
-      if (++since >= 25) {
-        since = 0;
+      if (performance.now() - slice0 > 30) {
         await new Promise((r) => setTimeout(r, 0));
+        slice0 = performance.now();
       }
       return;
     }
@@ -311,7 +347,8 @@ export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<Par
     pick[i] = null;
   };
   await walk(0);
-  if (deps.cancelled?.() || !best.length) return null;
+  if (deps.cancelled?.()) return null;
+  if (!best.length) throw new Error('Não há classes candidatas suficientes para montar a party sem repetir classe. Escolha classes diferentes ou deixe mais vagas em automático.');
 
   // 4) otimização conjunta: refaz quem causa dano já contando os buffs que recebe da equipe
   const top = best[0];
@@ -336,7 +373,7 @@ export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<Par
   // 5) suportes contextuais e conjuntos: cada suporte é refeito para maximizar o dano que o DPS principal
   //    realmente recebe (pelo motor), já com o outro suporte presente; duas voltas para um complementar o outro.
   const roles = top.pick.map((p) => p.role);
-  const main = mainDpsIndex(roles, ev);
+  const main = cfg.main != null && cfg.main >= 0 && cfg.main < builds.length ? cfg.main : mainDpsIndex(roles, ev);
   const sups = free.filter((i) => i !== main && SUPPORT_ROLES.has(roles[i]));
   const rounds = sups.length > 1 ? 2 : 1;
   for (let round = 0; round < rounds; round++) {
@@ -358,6 +395,7 @@ export async function generateParty(cfg: PartyCfg, deps: PartyDeps): Promise<Par
   }
   say('Pronto', 100);
   return {
+    main,
     objective: cfg.objective,
     members: builds.map((b, i) => ({ build: b, role: top.pick[i].role, kept: !!cfg.members[i].keep })),
     eval: ev,
@@ -392,7 +430,7 @@ export function partyLimits(members: PartyMember[], ev: PartyEval): string[] {
     if (e.sustain < 0.95) out.push(`${nome}: falta SP, a rotação fica ativa ${Math.round(e.sustain * 100)}% do tempo.`);
   });
   if (!ev.teamHeal) out.push('Nenhum herói cura a equipe.');
-  out.push('O DPS de cada herói com o grupo segue o modo GRUPO do simulador oficial (conferido em 3 composições; há pequenas diferenças conhecidas em alguns heróis mágicos). A soma da equipe, a sobrevivência e a cura são estimativas.');
+  out.push('O DPS de cada herói com o grupo segue o modo GRUPO do simulador oficial (conferido contra ele, ver a documentação). A soma da equipe, a sobrevivência e a cura são estimativas.');
   return out;
 }
 

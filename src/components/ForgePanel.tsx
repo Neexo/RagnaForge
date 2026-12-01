@@ -5,7 +5,10 @@ import { OBJECTIVES, type GenLocks, type GenOptions, type GenResult, type Object
 import { emptyBuild, type BuildState, type Evaluation } from '../engine/build';
 import { fmt, PHASE_LABEL } from '../utils/format';
 import { ItemIcon, Modal, SkillIcon, UiIcon } from './common';
-import type { LoadoutKind } from '../types/game';
+import type { GemRarity, LoadoutKind } from '../types/game';
+import { gemRarities } from '../engine/gems';
+
+const GEM_LABEL: Record<GemRarity, string> = { rare: 'Raras', epic: 'Épicas', legendary: 'Lendárias', mythic: 'Míticas' };
 
 export interface GenSettings {
   objective: Objective;
@@ -14,6 +17,8 @@ export interface GenSettings {
   eqMax: 'legendary' | 'mythic';
   /** raridade máxima das cartas ('none' = sem cartas) */
   cardMax: 'none' | 'epic' | 'legendary' | 'mythic';
+  /** raridade máxima das gemas ('none' = sem gemas, o padrão) */
+  gemMax: 'none' | 'epic' | 'legendary' | 'mythic';
   maxRefine: number;
   maxAwaken: number;
   speed: 0 | 1 | 2;
@@ -21,7 +26,7 @@ export interface GenSettings {
   depth: 1 | 2;
 }
 export const DEFAULT_GEN: GenSettings = {
-  objective: 'dps', picks: { core: [], support: [], passive: [] }, eqMax: 'mythic', cardMax: 'mythic', maxRefine: 20, maxAwaken: 10, speed: 1, arq: '', depth: 2,
+  objective: 'dps', picks: { core: [], support: [], passive: [] }, eqMax: 'mythic', cardMax: 'mythic', gemMax: 'none', maxRefine: 20, maxAwaken: 10, speed: 1, arq: '', depth: 2,
 };
 
 export const OBJECTIVE_ICON: Record<Objective, string> = { dps: 'explosao', suporte: 'grupo', cura: 'pocao', tanque: 'escudo', hibrido: 'espadas-cruzadas' };
@@ -88,7 +93,7 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
     const opts: GenOptions = {
       chave: b.chave, gender: b.gender, lv: b.lv, objective: gen.objective,
       cores: gen.picks.core.filter(Boolean), supports: gen.picks.support.filter(Boolean), passives: gen.picks.passive.filter(Boolean),
-      allowMythicEquip: gen.eqMax === 'mythic', allowMythicCards: gen.cardMax === 'mythic', useCards: gen.cardMax !== 'none', cardsUpToEpic: gen.cardMax === 'epic', maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken,
+      allowMythicEquip: gen.eqMax === 'mythic', allowMythicCards: gen.cardMax === 'mythic', useCards: gen.cardMax !== 'none', cardsUpToEpic: gen.cardMax === 'epic', gemMax: gen.gemMax, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken,
       speedPriority: gen.speed, archetype: locks.archetype ? b.arq : gen.arq || null, alvo: gen.objective === 'dps' ? b.alvo : undefined,
       foods: b.com, asc: b.asc, ramo: b.ramo, depth: gen.depth,
       base: hasLocks(locks) ? b : undefined,
@@ -220,6 +225,14 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
         <div className="seg four" role="radiogroup" aria-label="raridade máxima das cartas">
           {([['none', 'Sem'], ['epic', 'Épicas'], ['legendary', 'Lendárias'], ['mythic', 'Míticas']] as const).map(([k, l]) => (
             <button key={k} role="radio" aria-checked={gen.cardMax === k} className={gen.cardMax === k ? 'on' : ''} onClick={() => setGen((g) => ({ ...g, cardMax: k }))}>{l}</button>
+          ))}
+        </div>
+      </div>
+      <div className="field">
+        Gemas (raridade máxima)
+        <div className="seg four" role="radiogroup" aria-label="raridade máxima das gemas">
+          {([['none', 'Sem'], ...gemRarities().map((r) => [r, GEM_LABEL[r]])] as ['none' | GemRarity, string][]).map(([k, l]) => (
+            <button key={k} role="radio" aria-checked={gen.gemMax === k} className={gen.gemMax === k ? 'on' : ''} onClick={() => setGen((g) => ({ ...g, gemMax: k as GenSettings['gemMax'] }))}>{l}</button>
           ))}
         </div>
       </div>
@@ -368,4 +381,4 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
   );
 }
 
-export const hasLocks = (l: Required<GenLocks>) => !!(l.slots.length || l.cards.length || l.skills.length || l.stats.length || l.archetype);
+export const hasLocks = (l: Required<GenLocks>) => !!(l.slots.length || l.cards.length || l.skills.length || l.stats.length || l.archetype || l.gems?.length);

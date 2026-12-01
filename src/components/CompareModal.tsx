@@ -9,6 +9,8 @@ import { equipped, STAT_KEYS } from '../engine/rules';
 import { decodeHash, hashFromText, importJson, listSaved } from '../utils/share';
 import { compact, fmt1, RARITY, SLOT_LABEL, STAT_LABEL } from '../utils/format';
 import { ItemIcon, Modal, SkillIcon } from './common';
+import { gemLineText } from '../engine/gems';
+import type { Gem } from '../types/game';
 import { valueOf } from './CompareParts';
 import type { EquipSlot, LoadoutKind } from '../types/game';
 
@@ -165,16 +167,17 @@ function SideHead({ s, side, onPick, onApply }: { s: Src; side: 'A' | 'B'; onPic
   );
 }
 
-function Piece({ p }: { p?: { aegis: string; refino: number; estrelas: number; cards: string[] } }) {
+function Piece({ p }: { p?: { aegis: string; refino: number; estrelas: number; cards: string[]; gemas?: Gem[] } }) {
   if (!p) return <span className="faint">vazio</span>;
   const it = gd().items.equip[p.aegis];
   return (
     <span className="row" style={{ flexWrap: 'nowrap', gap: 6 }}>
-      <ItemIcon aegis={p.aegis} sm />
+      <ItemIcon aegis={p.aegis} sm gems={p.gemas} />
       <span>
         <span className={`rtext r-${it?.rarity}`}>{it?.name ?? p.aegis}</span> <span className="faint">{p.refino ? `+${p.refino}` : ''}{p.estrelas ? ` ★${p.estrelas}` : ''}</span>
         {p.cards.length > 0 && <small className="faint" style={{ display: 'block' }}>{p.cards.map((c) => gd().items.cards[c]?.name ?? c).join(', ')}</small>}
         {!p.cards.length && it?.slots ? <small className="faint" style={{ display: 'block' }}>{RARITY[it.rarity]} · sem cartas</small> : null}
+        {(p.gemas ?? []).map((g, i) => <small key={i} className={`rtext r-${g.r}`} style={{ display: 'block' }}>◆ {g.l.map(gemLineText).join(' · ') || 'gema sem linhas'}</small>)}
       </span>
     </span>
   );

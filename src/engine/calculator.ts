@@ -9,6 +9,7 @@ import {
   equipped, heroPhase, heroRamo, itemCategory, kindOfSkill, learnedOfKind, skillDef, skillLv, traitsFx, HOMUN_SKILL,
 } from './rules';
 import type { AppliedBuff, Bonus, EquipSlot, Hero, Mob, SkillEffect, StatKey } from '../types/game';
+import { gemCapExtra, gemScale, pieceGemBonuses } from './gems';
 
 const sc = () => gd().game.scalars;
 const caps = () => gd().game.combatCaps;
@@ -164,6 +165,7 @@ function gearStat(e: Hero, key: string): number {
   let t = 0;
   const dup = dupTracker();
   const ramo = heroRamo(e);
+  const gs = gemScale(e);
   for (const slot of SLOTS()) {
     const i = e.equip[slot];
     if (!i) continue;
@@ -177,6 +179,7 @@ function gearStat(e: Hero, key: string): number {
     const d = traitsFx(i.awakenTraits, rar);
     t += num(d?.[key]);
     for (const y of i.cards ?? []) t += num(itemFx(y)?.[key]);
+    for (const y of pieceGemBonuses(i, gs)) t += num(y[key]);
   }
   return t / 100;
 }
@@ -288,6 +291,7 @@ function gearTotals(e: Hero): GearTotals {
     a.def += num(acc.def); a.mdef += num(acc.mdef); a.atkPct += num(acc.atkPct); a.matkPct += num(acc.matkPct);
     a.hpPct += num(acc.hpPct); a.spPct += num(acc.maxSpPct);
   }
+  const gs = gemScale(e);
   for (const slot of SLOTS()) {
     const p = e.equip[slot];
     if (!p) continue;
@@ -298,6 +302,7 @@ function gearTotals(e: Hero): GearTotals {
       scaleBonus(itemRefineFx(p.aegis, p.refine, ramo), m),
       traitsFx(p.awakenTraits, rar),
       ...(p.cards ?? []).map((d) => itemFx(d)),
+      ...pieceGemBonuses(p, gs),
     ];
     for (const d of list) {
       if (!d) continue;
@@ -884,7 +889,12 @@ export interface CombatSheet {
   party_size?: number;
   _aux: { skillAtk: (id: string) => number; pierce: number; fis: number; mag: number };
   /** valores BRUTOS antes dos tetos do jogo (só análise; o combate usa os efetivos) */
-  raw?: { cdr: number; cdrCap: number; dmgRed: number; dmgRedCap: number; pierce: { skill: string; magic: boolean; raw: number; cap: number }[]; crit: number; critCap: number };
+  raw?: {
+    cdr: number; cdrCap: number; dmgRed: number; dmgRedCap: number; pierce: { skill: string; magic: boolean; raw: number; cap: number }[]; crit: number; critCap: number;
+    /** quanto as gemas sobem cada teto (frações) e os tetos padrão do jogo */
+    gemCaps: { cdr: number; pierce: number; pierceMag: number; reflect: number; crit: number };
+    baseCaps: { cdr: number; dmgRed: number; pierce: number; crit: number; reflect: number };
+  };
 }
 
 /** D0: monta a ficha de combate do herói (com buffs opcionais). */
@@ -905,10 +915,13 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
   }
   const magic = opts?.forceMagic ?? r.dmg_type === 'MAGIC';
   const m = baseGear(e.baseLevel, magic);
-  // gemas não existem no simulador: tetos extras = 0 (u1)
-  const u = S.pierceCap;
-  const d = S.pierceGearCap;
-  const y = S.pierceGearCap;
+  // f1: as gemas sobem o teto de recarga, crítico, perfuração e reflexão (só a parte que vem delas)
+  const c = gemCapExtra(e, critFull(e));
+  if (c.cdr || c.crit) m.teto_gema = { ...(c.cdr ? { cdr: c.cdr } : {}), ...(c.crit ? { crit: c.crit } : {}) };
+  const u = S.pierceCap + (r.dmg_type === 'MAGIC' ? c.pierceMag : c.pierce);
+  const d = S.pierceGearCap + c.pierce * 100;
+  const y = S.pierceGearCap + c.pierceMag * 100;
+  const gs = gemScale(e);
   const f = computeSheet(e);
   m.max_hp = f.maxHp; m.max_sp = f.maxSp; m.hp_sem_buff = f.maxHp;
   const v: Spices = { race_dmg: {}, size_dmg: {}, boss_dmg: 0, vs_elem_dmg: {} };
@@ -944,6 +957,7 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
         const O0 = stripNonStacking(K0, itemFx(l0), dupCard(K0));
         if (O0) applyItemBonus(O0, m, v, h, g);
       }
+      for (const l0 of pieceGemBonuses(L, gs)) applyItemBonus(l0, m, v, h, g);
     }
     const procs = [itemProc(L.aegis), ...(L.cards ?? []).map((c) => itemProc(c))].filter(Boolean) as NonNullable<ReturnType<typeof itemProc>>[];
     for (const F of procs) {
@@ -1014,12 +1028,12 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
   }
   {
     const x = role === 'TANK' ? S.tankReflectBase + e.stats.vit * S.tankReflectVit : 0;
-    m.reflect = Math.min(S.reflectCap, (m.reflect ?? 0) + gearStat(e, 'reflect') + x);
+    m.reflect = Math.min(S.reflectCap + c.reflect, (m.reflect ?? 0) + gearStat(e, 'reflect') + x);
   }
   // valores BRUTOS antes dos tetos: só para análise/diagnóstico (o combate usa os efetivos abaixo)
   const rawCdr = m.cdr + (m.cdr_lost ?? 0), rawDmgRed = m.dmg_red + (m.dmg_red_lost ?? 0);
   m.dmg_red = Math.min(H.DMG_RED_MAX, m.dmg_red);
-  m.cdr = Math.min(H.CDR_MAX, m.cdr);
+  m.cdr = Math.min(H.CDR_MAX + c.cdr, m.cdr);
   // ---- Arquétipos ---------------------------------------------------------
   {
     const ar = gd().game.archetype;
@@ -1099,11 +1113,12 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
       F2 = E0;
     }
     const rawPierce = (w.def_pierce ?? 0) + (w.dmg_type === 'MAGIC' ? u0 + p : d0) + i;
-    rawPierces.push({ skill: x.coreId, magic: w.dmg_type === 'MAGIC', raw: rawPierce, cap: S.pierceCap });
+    const pCap = S.pierceCap + (w.dmg_type === 'MAGIC' ? c.pierceMag : c.pierce);
+    rawPierces.push({ skill: x.coreId, magic: w.dmg_type === 'MAGIC', raw: rawPierce, cap: pCap });
     return [{
       core: {
         ...w,
-        def_pierce: Math.min(S.pierceCap, rawPierce),
+        def_pierce: Math.min(pCap, rawPierce),
         ...(w.consumes_charges ? { max_charges: capW } : {}),
         ...(w.dobro_se_debuff && e0.some((H2) => H2.coreId === w.dobro_se_debuff) ? { dobro_ativo: true } : {}),
       },
@@ -1116,7 +1131,7 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
     id: e.id, core: r, skill_lv: n.coreLv, rotation, stats: X, gear: m, spices: v, role, summons: V, pet_vitals: p0,
     invuln_uptime: invulnUptime(e), revive_hps: reviveHps(e), cura_item_hps: itemHealHps(e),
     _aux: { skillAtk: E, pierce: d0 + i + (magic ? p : 0), fis: d0 + i, mag: u0 + i + p },
-    raw: { cdr: rawCdr, cdrCap: H.CDR_MAX, dmgRed: rawDmgRed, dmgRedCap: H.DMG_RED_MAX, pierce: rawPierces, crit: m.crit / (m.crit_full ? 1 : 2) / 100, critCap: S.critCap },
+    raw: { cdr: rawCdr, cdrCap: H.CDR_MAX + c.cdr, dmgRed: rawDmgRed, dmgRedCap: H.DMG_RED_MAX, pierce: rawPierces, crit: m.crit / (m.crit_full ? 1 : 2) / 100, critCap: S.critCap + c.crit, gemCaps: c, baseCaps: { cdr: H.CDR_MAX, dmgRed: H.DMG_RED_MAX, pierce: S.pierceCap, crit: S.critCap, reflect: S.reflectCap } },
   };
   {
     const x = supportBuffs(e);
@@ -1512,7 +1527,8 @@ export function skillPreview(e: Hero, id: string, mob: Mob, boss: boolean, buffs
   if (m) { c = m.gear ?? i.gear; u = m.core; } else {
     const A = (l.dmg_type === 'MAGIC') !== (i.core.dmg_type === 'MAGIC') ? combatSheet(e, buffs, { forceMagic: l.dmg_type === 'MAGIC' }) : i;
     c = { ...A.gear, skill_dmg_pct: A._aux.skillAtk(id) };
-    u = { ...l, def_pierce: Math.min(sc().pierceCap, (l.def_pierce ?? 0) + A._aux.pierce) };
+    const R = gemCapExtra(e, false);
+    u = { ...l, def_pierce: Math.min(sc().pierceCap + (l.dmg_type === 'MAGIC' ? R.pierceMag : R.pierce), (l.def_pierce ?? 0) + A._aux.pierce) };
   }
   const d = skillDamage({ ...i, gear: c }, u, _, p, simMods(), boss);
   const y = levelPenalty(e.baseLevel, mob.level);
@@ -1596,7 +1612,7 @@ export function combatIndicators(e: Hero, buffs?: AppliedBuff[]) {
     const tank = t.role === 'TANK' ? S.tankReflectBase + e.stats.vit * S.tankReflectVit : 0;
     let r = 0;
     if (buffs) for (const s of buffs) for (const l of s.effects) if (l.stat === 'reflect_pct') r += l.per_lv * buffLevel(s);
-    return Math.min(S.reflectCap, base + tank + r);
+    return Math.min(S.reflectCap + gemCapExtra(e, false).reflect, base + tank + r);
   })();
   const hp = 1 + (g.hp_dmg_pct ?? 0);
   const sm = 1 + (t.spices.summon_dmg ?? 0);

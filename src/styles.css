@@ -529,12 +529,12 @@ details.more > summary:hover { color: var(--gold-hi); }
 
 /* ---------- party ---------- */
 .party-cfg { display: grid; gap: 0.75rem; }
-.party-slots { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.party-slots { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 0.75rem; }
 .party-slot { display: grid; gap: 0.5rem; align-content: start; padding: 0.7rem; border: 1px solid var(--line-hi); border-radius: var(--radius); background: linear-gradient(180deg, #1d1914, #13110d); }
 .party-slot.locked { border-color: var(--gold-dim); }
 .party-res { display: grid; gap: 0.9rem; border-top: 1px solid var(--line); padding-top: 0.9rem; }
 .party-res .hl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; }
-.party-members { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.75rem; }
+.party-members { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 0.75rem; }
 .party-card { display: grid; gap: 0.4rem; justify-items: center; text-align: center; padding: 0.7rem; border: 1px solid var(--line-hi); border-radius: var(--radius); background: #15120e; }
 .party-card.on { border-color: var(--gold); }
 .party-card b.gold-t { font-family: var(--serif); font-size: 1.1rem; }
@@ -591,3 +591,40 @@ details.more > summary:hover { color: var(--gold-hi); }
 /* nomes de cartas longos no slot não passam da borda do painel */
 .slot > span, .slot .s-text { min-width: 0; }
 .slot .s-cards { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 100%; }
+
+/* ---- Gemas: moldura redonda (cartas e peças são quadradas), cor da raridade como nas peças ---- */
+.gem-ico {
+  position: relative; display: inline-grid; place-items: center; flex: none; width: 1.846rem; height: 1.846rem;
+  border: 2px solid var(--rc, var(--line-hi)); border-radius: 50%; background: radial-gradient(circle at 50% 40%, #2a251d, #0f0d0a);
+  box-shadow: inset 0 0 0 1px #000;
+}
+.gem-ico img { width: 80%; height: 80%; image-rendering: pixelated; }
+.gem-ico.sm { width: 2.462rem; height: 2.462rem; }
+.gem-ico.xs { width: 1.154rem; height: 1.154rem; border-width: 1px; }
+.gem-ico.empty { border: 1px dashed var(--line-hi); background: #0f0d0a; }
+.icon .b-gems { position: absolute; top: -5px; right: -5px; display: flex; gap: 1px; }
+.gem-strip { display: inline-flex; gap: 2px; vertical-align: middle; }
+.gem-sec { display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 8px; }
+.gem-casa { display: grid; gap: 6px; padding: 6px 8px; border: 1px solid var(--line); border-left: 3px solid var(--rc, var(--line-hi)); background: #13110d; border-radius: var(--radius); }
+.gem-casa.vazia { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; border-left-color: var(--line-hi); }
+.gem-casa.vazia .gem-why { flex-basis: 100%; font-size: 12px; }
+.gem-contrib { margin: 4px 0; display: grid; gap: 2px; font-size: 12px; }
+.gem-kind { opacity: .75; }
+.gem-kind.k-essencial { color: var(--success); }
+.gem-kind.k-flexivel { font-style: italic; }
+.gem-rows { display: grid; gap: 4px; }
+.gem-row { display: flex; align-items: center; gap: 6px; }
+.gem-row > select { flex: 1 1 auto; min-width: 0; }
+.gem-row > select.gem-v { flex: 0 0 6.5rem; }
+.gem-n { width: 1rem; text-align: right; }
+.gem-row .spacer { flex: 0 1 auto; }
+.gem-cap { font-size: 0.692rem; font-weight: 700; color: var(--gold-hi); border: 1px solid var(--gold-dim); padding: 0 3px; border-radius: 2px; white-space: nowrap; }
+.gem-lines { margin: 4px 0; padding-left: 1rem; }
+.up-warn { color: var(--warning); font-size: 0.9rem; }
+.gem-casa > .row > b { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.gem-casa > .row > select.input { flex: 0 0 auto; width: auto; }
+.party-count { color: var(--text-muted); }
+.party-x { min-width: 1.6rem; padding: 0 0.35rem; font-size: 1.05rem; line-height: 1; }
+.party-main { max-width: 26rem; }
+.gem-sec .lock { position: static; opacity: 0.6; flex: none; }
+.gem-sec .lock.on { opacity: 1; }
