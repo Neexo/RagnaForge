@@ -3,7 +3,7 @@
 Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
 
 **Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo e do ícone; não é servida pelo app) e `docs/` (este documento e as capturas do README).
-Última atualização: 30/11/2026, etapa "Sistema de gemas e party dinâmica" (§G, versão local ainda não publicada), com a revisão da otimização das gemas (§G.9). A etapa anterior está em §0.
+Última atualização: 30/11/2026, etapa "Sistema de gemas e party dinâmica" (§G, versão local ainda não publicada), com a revisão da otimização das gemas (§G.9) e as gemas completas com linhas flexíveis (§G.10). A etapa anterior está em §0.
 
 Legenda: **✅ completo** · **◐ parcial** (funciona, com lacunas descritas) · **✗ não implementado**.
 Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23 dizem o que foi e o que não foi.
@@ -64,7 +64,7 @@ Desenvolvido na branch local `feature/gems-and-dynamic-party`. Nada desta seçã
 - **Escolha das gemas:**
   - **Raridade e valor:** a raridade máxima permitida e o **valor máximo** da faixa, ou o menor que já chega ao teto da soma. É a **configuração ideal**: mais raridade nunca é pior (mais linhas e faixas maiores).
   - **Status das linhas:** otimização no **herói inteiro** (`src/engine/gemOpt.ts`, §G.9). Escolhe o conjunto de linhas pelo motor na build completa e distribui nas casas por fluxo máximo (posição, raridade, sem repetir na gema). O objetivo vem primeiro e uma nota secundária só desempata.
-  - **Linha que não melhora nada** (nem o objetivo nem a nota secundária): fica **livre**, com motivo, em vez de um status inútil.
+  - **Linha que não melhora nada** (nem o objetivo nem a nota secundária): recebe um status válido **flexível** que não piora a build; o gerador recomenda gemas **completas** (§G.10).
   - **Junto com o resto:** na troca de peça, as casas novas recebem os status úteis sem vaga. Depois das gemas: atributos → peças → gemas → habilidades/ordem das Core (só se melhorar) → polimento final.
 - **Cadeados:** gema inteira (`slot:casa`) e linha (`slot:casa:linha`). O gerador não troca gema nem linha travada, e "Sem" tira só as não travadas.
 - **Edição (editor de peça):**
@@ -231,7 +231,7 @@ Nenhuma regra artificial foi criada para preencher casas: uma linha só entra se
 - **Em todos os 528 casos:** a nota com gemas é maior que sem; nenhuma linha "sem efeito no combate" é escolhida; toda linha livre tem motivo.
 - **Tempo do otimizador por build:** mediana 0,6 s (Mítica) e 0,25 s (Épica), p95 ~1,1 s.
 - **Atributos que não ajudam as habilidades usadas:** só entram se não mudam o objetivo **e** melhoram a sobrevivência ou outra métrica secundária. O motivo aparece no tooltip.
-- **Gemas na Mítica:** linhas úteis são poucas, porque cada status rende uma linha no herói todo. Por isso muitas gemas ficam com 1 ou 2 linhas úteis e "linhas livres: qualquer status serve".
+- **Gemas na Mítica:** linhas úteis são poucas, porque cada status rende uma linha no herói todo. *(Superado pela §G.10: as linhas restantes agora recebem atributos flexíveis e as gemas saem completas.)*
 
 #### G.9.5 Party
 Mesmo otimizador, com a nota da party: o suporte é avaliado pelo DPS que o principal tira dos buffs, com os buffs dos aliados. As gemas da build solo **não são copiadas**: as não travadas saem e são refeitas no contexto. Teste: as gemas escolhidas na party rendem ≥ as gemas da build solo nas mesmas peças. Parties de 2, 3 e 4 heróis com gemas Míticas: gemas válidas e mais da metade das casas preenchidas (`tests/gems-party.test.ts`).
@@ -274,10 +274,113 @@ Uma primeira versão das alternativas (todos os status a cada linha) levou "Melh
 - **Não é ótimo global garantido:** busca local, conferida contra busca exaustiva só em cenários reduzidos.
 - **Nota secundária:** heurística do RagnaForge, só para desempate; os números que entram nela são do motor.
 - **Valores:** a configuração é **ideal** (máximo da faixa ou o necessário para o teto). As chances de sorteio continuam desconhecidas.
-- **Linhas sem efeito no objetivo nem na sobrevivência:** ficam livres. O jogo exige N linhas na gema; ali qualquer status serve, e o RagnaForge não inventa um.
-- **Distribuição em gemas Míticas:** quando há poucas linhas úteis, elas são espalhadas para cada casa ter gema. O efeito no motor é o mesmo de concentrá-las.
+- ~~Linhas sem efeito no objetivo nem na sobrevivência ficam livres~~ **substituído pela §G.10:** recebem um atributo flexível válido.
+- **Distribuição em gemas Míticas:** as linhas úteis são espalhadas para cada casa ter gema e o resto é completado com flexíveis (§G.10).
 - **Raridade:** a raridade das gemas é a máxima permitida na Forja; o otimizador não avalia gemas de raridade menor misturadas.
 - **Tempo:** +27% por geração com gemas, e a party com gemas leva mais (cada herói gerado passa pelo otimizador).
+
+### G.10 Gemas completas: linhas flexíveis (substitui o comportamento de "linha livre" da §G.9)
+
+Pedido após os testes manuais: o gerador recomendava gemas com linhas vazias, principalmente nas Míticas. A §G.9 documentava isso como intencional ("linha livre: qualquer status serve"). **Mudou:** o gerador de builds ideais agora recomenda **gemas completas** (Épica 2, Lendária 3, Mítica 4 linhas). Gemas incompletas continuam permitidas na edição manual (gema real que nasceu com uma linha a menos), e a interface mostra "Gema incompleta: X de N linhas".
+
+#### G.10.1 Causa
+- **Nenhum status era tratado como exclusivo pelo fluxo máximo.** A ligação status → casa tem capacidade 1 só para o status não se repetir **dentro** da gema (regra do jogo); o mesmo status pode ir para quantas gemas houver, inclusive as duas da mesma peça. Teste: INT e Dano contra grandes nas duas gemas da Arma.
+- **As linhas vazias vinham de duas decisões da §G.9:**
+  1. a fase de ganho não considera adicionar um status que já está no teto da soma (a linha não renderia nada);
+  2. a otimização parava quando nenhuma linha melhorava a nota.
+
+  Ou seja, "sem ganho" era tratado como "não preencher". O teste "Mítica não repete" refletia isso e foi substituído: repetição sem ganho não é repetição inválida.
+- **Regras de repetição do jogo, conferidas em `gemProblems`:**
+  - não repete dentro da gema;
+  - repete entre gemas e entre as duas gemas da mesma peça;
+  - exceção "Velocidade no PvP": uma linha por peça.
+
+  Os tetos (soma por status, famílias) agem no **efeito**, não na escolha.
+
+#### G.10.2 Correções
+- **Fase de linhas flexíveis** (`gemOpt.ts`): depois da otimização (que continua igual: herói inteiro, fluxo máximo, refino), cada linha restante recebe um status **válido da posição e da raridade** que **não piora** o objetivo nem a nota secundária. Preferência, para a linha flexível ser útil ou ao menos neutra:
+  1. com efeito no motor e ainda abaixo do teto (ex.: dano contra outra raça, que rende se o alvo mudar);
+  2. sem efeito no combate do motor (ex.: resistências, Acerto);
+  3. repetição acima do teto de um status que **não rende** nesta build;
+  4. por último, repetição de um status que rende.
+- **Valores:** os das flexíveis são calculados **depois** dos das essenciais, então não tiram o teto da soma delas.
+- **Problema encontrado durante a implementação:** sem a ordem 3 → 4, a fase repetia INT 6 em várias gemas. Cada linha de INT, isolada, parecia dispensável, porque as outras cobriam o teto, e a linha "INT 12" aparecia como flexível. Corrigido na escolha (ordem 3 → 4) e na classificação (remoção cumulativa, abaixo).
+- **Classificação das linhas** (`classifyGemLines`, `compare.ts`), por remoção **cumulativa** pelo motor:
+  - **essencial:** tirar a linha reduz o objetivo;
+  - **complementar:** só reduz a nota secundária (sobrevivência, SP, velocidade, cura, buffs);
+  - **flexível:** não muda nada.
+
+  O conjunto marcado como flexível pode sair **inteiro** sem mudar objetivo nem nota secundária; há teste para isso. A ordem de teste é: sem efeito → acima do teto → menor valor.
+- **Desempenho do gerador:** as etapas intermediárias (atributos, peças, habilidades depois das gemas) usam só as linhas essenciais. As flexíveis entram no **polimento final**, porque não mudam nenhuma nota e só deixariam cada avaliação mais cara. Se o polimento não for aceito, a build que ficou é completada com as linhas atuais travadas, o que nunca piora o resultado.
+- **Melhores gemas:** sugerem gemas completas, com o mesmo critério.
+- **Tooltip da gema:**
+  - cada linha marcada como *essencial*, *complementar* ou *flexível*;
+  - se houver flexível: "Atributo flexível — pode ser substituído por outro atributo válido sem comprometer o objetivo atual da build.";
+  - o aviso de teto da soma deixou de ser alerta: o excedente não rende, mas não é erro.
+- **Analisar build:**
+  - "Atributos das gemas" com a contagem de essenciais, complementares e flexíveis;
+  - linhas sem efeito no combate viraram informação ("Linhas flexíveis sem efeito no combate"), não oportunidade;
+  - "Gemas acima do teto da soma" só é **oportunidade** quando trocar uma linha desse status por outra rende de fato (≥ 0,1%); senão aparece como "Excedente no teto em linhas flexíveis";
+  - gemas impossíveis continuam como **problema**.
+- **Nota do gerador:** "Gemas: X de Y casa(s) com gema, Z de W linha(s), N flexível(is)…".
+- **Party:** o mesmo gerador. Os suportes otimizam para o DPS principal e completam as linhas restantes da mesma forma.
+- **Sem mudança em fórmulas, regras do jogo, dados, link/JSON, PNG, histórico ou persistência:** as gemas só ficam completas. Os testes de link, JSON, PNG, desfazer/refazer e recarregar passaram.
+
+#### G.10.3 Resultados (v4 = gemas completas × v3 da §G.9, mesmas 36 configurações, `bench-gems-v4.json`)
+
+| | v3 | v4 |
+|---|---|---|
+| Casas com gema | 576/612 | **612/612** |
+| Linhas preenchidas | 874 de 1.845 possíveis | **1.989/1.989** (1.115 flexíveis) |
+| Nota, DPS, DPS contra chefe, vida efetiva física/mágica, cura, potência e buffs de grupo | — | **idênticos nas 36 configurações** |
+| Avaliações do motor | 526.482 | 533.820 (+1,4%) |
+| Tempo | 301 s | 373 s nesta rodada; **pareado: v3 114,6 s × v4 106,5 s** |
+| "Desperdício" (soma acima do teto, em linhas Míticas) | 16,4 | 249,6 |
+
+- **Tempo:** a máquina estava com pouca memória durante as rodadas, e configurações com exatamente as mesmas avaliações em v3 e v4 variaram de +7% a +34% entre as duas. Por isso a medição **pareada** (as duas versões alternadas no mesmo processo, 6 configurações × 2 repetições) é a referência: completar as gemas não deixou o gerador mais lento.
+- **Desperdício:** sobe porque linhas flexíveis repetem status acima do teto quando nada melhor cabe. Isso não custa nada: nenhuma linha que renderia mais foi trocada, e a nota é idêntica.
+- **Primeira tentativa:** com as flexíveis em todas as etapas, o tempo foi 401 s, e 4 configurações tiveram +0,3% a +0,5% de DPS por acaso (linhas flexíveis que rendiam algo nas etapas intermediárias). Ao adiar as flexíveis para o fim, essas 4 voltaram a empatar com a v3. Ficou a versão mais leve.
+
+#### G.10.4 Varredura (66 classes × 4 objetivos × 3 raridades = 792 configurações, `tests/perf/gems-sweep.test.ts`)
+
+| Raridade | Casas com gema | Linhas | Flexíveis | Tempo do otimizador (mediana / p95) |
+|---|---|---|---|---|
+| Épica | 2.117/2.117 | 4.234/4.234 | 6,2% | 0,26 / 1,1 s |
+| Lendária | 2.117/2.117 | 6.351/6.351 | 27,1% | 0,48 / 1,6 s |
+| Mítica | 2.117/2.117 | 8.468/8.468 | 46,7% | 0,65 / 1,5 s |
+
+- **0 falhas.** Em todas as 792: gemas válidas no jogo, nota com gemas maior que sem, 100% das casas e das linhas.
+- **Nenhuma impossibilidade real encontrada.** Toda posição tem mais status válidos do que linhas, então o motivo "sem-status" (regra do jogo que impediria) nunca apareceu.
+- **Por que tantas flexíveis na Mítica:** cada status rende no máximo uma linha Mítica no herói inteiro, e os 6 atributos juntos, 2 linhas. Há mais linhas do que status úteis para a build.
+
+#### G.10.5 Outras validações
+- **Sem gemas:** o benchmark do gerador (18 configurações) é **idêntico** à referência de antes desta revisão, em nota e em número de avaliações (`bench-sem-gemas-revisao.json` × `bench-ramo-sem-gemas-final.json`).
+- **Gerador completo:**
+  - `gems-generator.test.ts`: 4 objetivos, Épica, cadeados, "Sem";
+  - `gems-party.test.ts`: suporte com DPS principal; parties de 2, 3 e 4 heróis com **todas as casas e linhas** preenchidas e gemas válidas;
+  - `party-dynamic.test.ts`: 1, 2 e 4 heróis.
+- **Cadeados:** gema e linha travadas ficam iguais e no mesmo índice; uma linha travada com o status no teto não impede o resto de ser escolhido.
+- **Unitários:** **270 aprovados em 28 arquivos** (+6 suítes sob demanda).
+- **Navegador:** **9 de 9 roteiros**. `gemas` tem 29 verificações:
+  - todas as casas e linhas preenchidas;
+  - classificação no tooltip, sem "Gema incompleta";
+  - "Atributos das gemas" no Analisar build, sem tratar linha flexível como problema;
+  - PNG, link, persistência e desfazer/refazer.
+- **Build de produção:** ok.
+- **Desempenho no navegador** (Edge, 1 medição):
+
+  | Operação | Resultado |
+  |---|---|
+  | Gerar com gemas Míticas | 7,5 s, nenhuma Long Task |
+  | Melhores gemas | 253 ms, 1 LT de 75 ms |
+  | Analisar build | 2,7 s, 7 LT, máx. 82 ms (antes 1,6 a 2,3 s: agora classifica cada linha e confere o excedente no teto) |
+  | Party de 4 | 82 s |
+  | Simulação da party | 1,0 s, máx. 97 ms |
+
+#### G.10.6 Limitações
+- **Flexível não é "inútil":** é a linha que não muda **nada** no motor desta build e deste alvo. Status de efeito situacional (raça, elemento, resistências) podem valer em outro alvo ou em situações que o motor não simula.
+- **A escolha entre flexíveis segue a ordem de preferência acima**, não um ganho medido, porque não há ganho a medir. Qualquer outro status válido no lugar dá o mesmo resultado atual.
+- Continuam valendo as limitações da §G.9.9, **exceto** a de "linhas sem efeito ficam livres", substituída por esta seção.
 
 ---
 
