@@ -1,0 +1,1888 @@
+[
+  {
+    "chave": "Archer|first",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.7478298779653514,
+    "ms": 490,
+    "evals": 1262
+  },
+  {
+    "chave": "Archer|first",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.41640104892723073,
+    "ms": 176,
+    "evals": 556
+  },
+  {
+    "chave": "Archer|first",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.1482263690901391,
+    "ms": 666,
+    "evals": 1659
+  },
+  {
+    "chave": "Archer|first",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.0787277948745917,
+    "ms": 238,
+    "evals": 742
+  },
+  {
+    "chave": "Archer|first",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.05252319311449316,
+    "ms": 410,
+    "evals": 1242
+  },
+  {
+    "chave": "Archer|first",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.04545964372940858,
+    "ms": 145,
+    "evals": 518
+  },
+  {
+    "chave": "Archer|first",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.15330299319823482,
+    "ms": 602,
+    "evals": 1660
+  },
+  {
+    "chave": "Archer|first",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.0940908872674715,
+    "ms": 280,
+    "evals": 936
+  },
+  {
+    "chave": "Archer|trans1",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.745150191745882,
+    "ms": 438,
+    "evals": 1262
+  },
+  {
+    "chave": "Archer|trans1",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.41438018168773993,
+    "ms": 172,
+    "evals": 556
+  },
+  {
+    "chave": "Archer|trans1",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13679909103749832,
+    "ms": 527,
+    "evals": 1598
+  },
+  {
+    "chave": "Archer|trans1",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.07869983377763479,
+    "ms": 216,
+    "evals": 742
+  },
+  {
+    "chave": "Archer|trans1",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.04716428516206861,
+    "ms": 337,
+    "evals": 1242
+  },
+  {
+    "chave": "Archer|trans1",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.04037186731114861,
+    "ms": 163,
+    "evals": 673
+  },
+  {
+    "chave": "Archer|trans1",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.1406105374154425,
+    "ms": 537,
+    "evals": 1660
+  },
+  {
+    "chave": "Archer|trans1",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08671681356007355,
+    "ms": 267,
+    "evals": 936
+  },
+  {
+    "chave": "Archer|A|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.7050307129521123,
+    "ms": 457,
+    "evals": 1262
+  },
+  {
+    "chave": "Archer|A|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3614635700549442,
+    "ms": 199,
+    "evals": 555
+  },
+  {
+    "chave": "Archer|A|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1332829585619999,
+    "ms": 548,
+    "evals": 1600
+  },
+  {
+    "chave": "Archer|A|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.07895457187377186,
+    "ms": 252,
+    "evals": 830
+  },
+  {
+    "chave": "Archer|A|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 15,
+    "capacity": 16,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.04289780225145012,
+    "ms": 368,
+    "evals": 1208
+  },
+  {
+    "chave": "Archer|A|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.038302923716950765,
+    "ms": 139,
+    "evals": 536
+  },
+  {
+    "chave": "Archer|A|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13331749407781324,
+    "ms": 593,
+    "evals": 1596
+  },
+  {
+    "chave": "Archer|A|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08259074604814565,
+    "ms": 232,
+    "evals": 740
+  },
+  {
+    "chave": "Archer|A|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.7169932544583553,
+    "ms": 471,
+    "evals": 1262
+  },
+  {
+    "chave": "Archer|A|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.36765177061684895,
+    "ms": 187,
+    "evals": 552
+  },
+  {
+    "chave": "Archer|A|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13099803444393032,
+    "ms": 575,
+    "evals": 1599
+  },
+  {
+    "chave": "Archer|A|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.07856881488339518,
+    "ms": 232,
+    "evals": 708
+  },
+  {
+    "chave": "Archer|A|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 15,
+    "capacity": 16,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.04265755957103945,
+    "ms": 401,
+    "evals": 1208
+  },
+  {
+    "chave": "Archer|A|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.03809886557965214,
+    "ms": 145,
+    "evals": 536
+  },
+  {
+    "chave": "Archer|A|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1316895025033702,
+    "ms": 576,
+    "evals": 1595
+  },
+  {
+    "chave": "Archer|A|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.0812711946326452,
+    "ms": 234,
+    "evals": 741
+  },
+  {
+    "chave": "Archer|A|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 17,
+    "lines": 18,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 54
+    },
+    "gain": 0.4887877669660625,
+    "ms": 908,
+    "evals": 1725
+  },
+  {
+    "chave": "Archer|A|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 36,
+    "capacity": 36,
+    "reasons": {},
+    "gain": 0.48002200502834924,
+    "ms": 870,
+    "evals": 1546
+  },
+  {
+    "chave": "Archer|A|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 15,
+    "lines": 16,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 56
+    },
+    "gain": 0.09309036853795405,
+    "ms": 799,
+    "evals": 1572
+  },
+  {
+    "chave": "Archer|A|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 32,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.09217051473407878,
+    "ms": 837,
+    "evals": 1660
+  },
+  {
+    "chave": "Archer|A|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 15,
+    "lines": 16,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 56
+    },
+    "gain": 0.03469954507583228,
+    "ms": 726,
+    "evals": 1563
+  },
+  {
+    "chave": "Archer|A|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 32,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.03469954507583228,
+    "ms": 795,
+    "evals": 1773
+  },
+  {
+    "chave": "Archer|A|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 16,
+    "lines": 17,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 55
+    },
+    "gain": 0.1207234004464901,
+    "ms": 813,
+    "evals": 1666
+  },
+  {
+    "chave": "Archer|A|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 34,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1194745771739214,
+    "ms": 833,
+    "evals": 1647
+  },
+  {
+    "chave": "Archer|B|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.7391919595882683,
+    "ms": 501,
+    "evals": 1263
+  },
+  {
+    "chave": "Archer|B|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.41501802062323634,
+    "ms": 225,
+    "evals": 556
+  },
+  {
+    "chave": "Archer|B|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13695114340265846,
+    "ms": 602,
+    "evals": 1598
+  },
+  {
+    "chave": "Archer|B|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.07904848841705814,
+    "ms": 249,
+    "evals": 742
+  },
+  {
+    "chave": "Archer|B|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.046021901235987706,
+    "ms": 425,
+    "evals": 1243
+  },
+  {
+    "chave": "Archer|B|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.039755415145555695,
+    "ms": 186,
+    "evals": 673
+  },
+  {
+    "chave": "Archer|B|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13388518960394435,
+    "ms": 626,
+    "evals": 1601
+  },
+  {
+    "chave": "Archer|B|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08615208095953086,
+    "ms": 284,
+    "evals": 776
+  },
+  {
+    "chave": "Archer|B|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.7359407128260855,
+    "ms": 497,
+    "evals": 1263
+  },
+  {
+    "chave": "Archer|B|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.41207664085454354,
+    "ms": 198,
+    "evals": 556
+  },
+  {
+    "chave": "Archer|B|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.18156011673260863,
+    "ms": 602,
+    "evals": 1518
+  },
+  {
+    "chave": "Archer|B|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.1236532355635287,
+    "ms": 305,
+    "evals": 751
+  },
+  {
+    "chave": "Archer|B|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 15,
+    "capacity": 16,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.04185384350925503,
+    "ms": 401,
+    "evals": 1208
+  },
+  {
+    "chave": "Archer|B|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.037295149517865944,
+    "ms": 160,
+    "evals": 536
+  },
+  {
+    "chave": "Archer|B|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13363065300436183,
+    "ms": 668,
+    "evals": 1601
+  },
+  {
+    "chave": "Archer|B|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08602110524892659,
+    "ms": 268,
+    "evals": 776
+  },
+  {
+    "chave": "Archer|B|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 17,
+    "lines": 19,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 61
+    },
+    "gain": 0.558552772366351,
+    "ms": 993,
+    "evals": 1748
+  },
+  {
+    "chave": "Archer|B|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 36,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.5491664497832964,
+    "ms": 989,
+    "evals": 1562
+  },
+  {
+    "chave": "Archer|B|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 19,
+    "filled": 15,
+    "lines": 16,
+    "capacity": 76,
+    "reasons": {
+      "sem-ganho": 60
+    },
+    "gain": 0.10020472106461398,
+    "ms": 836,
+    "evals": 1567
+  },
+  {
+    "chave": "Archer|B|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 19,
+    "filled": 19,
+    "lines": 32,
+    "capacity": 38,
+    "reasons": {
+      "sem-ganho": 6
+    },
+    "gain": 0.09885646245330904,
+    "ms": 869,
+    "evals": 1586
+  },
+  {
+    "chave": "Archer|B|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 16,
+    "lines": 17,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 63
+    },
+    "gain": 0.029156126861830778,
+    "ms": 840,
+    "evals": 1632
+  },
+  {
+    "chave": "Archer|B|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 32,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 8
+    },
+    "gain": 0.029156126861830778,
+    "ms": 856,
+    "evals": 1737
+  },
+  {
+    "chave": "Archer|B|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 16,
+    "lines": 17,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 63
+    },
+    "gain": 0.12842666615135911,
+    "ms": 859,
+    "evals": 1665
+  },
+  {
+    "chave": "Archer|B|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 34,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 6
+    },
+    "gain": 0.12669285954538978,
+    "ms": 867,
+    "evals": 1686
+  },
+  {
+    "chave": "Acolyte|first",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3570675161344923,
+    "ms": 125,
+    "evals": 412
+  },
+  {
+    "chave": "Acolyte|first",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.14905769692569493,
+    "ms": 70,
+    "evals": 231
+  },
+  {
+    "chave": "Acolyte|first",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.1882115836623246,
+    "ms": 750,
+    "evals": 1979
+  },
+  {
+    "chave": "Acolyte|first",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.12125303523896847,
+    "ms": 273,
+    "evals": 790
+  },
+  {
+    "chave": "Acolyte|first",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.31213422176674754,
+    "ms": 591,
+    "evals": 1664
+  },
+  {
+    "chave": "Acolyte|first",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.26224556162144097,
+    "ms": 216,
+    "evals": 714
+  },
+  {
+    "chave": "Acolyte|first",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.1562838161997977,
+    "ms": 597,
+    "evals": 1660
+  },
+  {
+    "chave": "Acolyte|first",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.09912614486244209,
+    "ms": 216,
+    "evals": 733
+  },
+  {
+    "chave": "Acolyte|trans1",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.354408159758961,
+    "ms": 125,
+    "evals": 412
+  },
+  {
+    "chave": "Acolyte|trans1",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.14848198842532412,
+    "ms": 67,
+    "evals": 231
+  },
+  {
+    "chave": "Acolyte|trans1",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.18279844836591153,
+    "ms": 687,
+    "evals": 1664
+  },
+  {
+    "chave": "Acolyte|trans1",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.11457991138072643,
+    "ms": 338,
+    "evals": 884
+  },
+  {
+    "chave": "Acolyte|trans1",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.3047387799021113,
+    "ms": 616,
+    "evals": 1664
+  },
+  {
+    "chave": "Acolyte|trans1",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.25932426737781,
+    "ms": 220,
+    "evals": 714
+  },
+  {
+    "chave": "Acolyte|trans1",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.14340481826327967,
+    "ms": 607,
+    "evals": 1660
+  },
+  {
+    "chave": "Acolyte|trans1",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.0848786679586997,
+    "ms": 286,
+    "evals": 935
+  },
+  {
+    "chave": "Acolyte|A|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.35087368585599776,
+    "ms": 149,
+    "evals": 412
+  },
+  {
+    "chave": "Acolyte|A|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.1486805660061279,
+    "ms": 76,
+    "evals": 231
+  },
+  {
+    "chave": "Acolyte|A|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1791202119498312,
+    "ms": 647,
+    "evals": 1603
+  },
+  {
+    "chave": "Acolyte|A|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.12364436401907675,
+    "ms": 282,
+    "evals": 773
+  },
+  {
+    "chave": "Acolyte|A|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.27489473821300336,
+    "ms": 667,
+    "evals": 1630
+  },
+  {
+    "chave": "Acolyte|A|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.24764799381216207,
+    "ms": 252,
+    "evals": 714
+  },
+  {
+    "chave": "Acolyte|A|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.13225805218145226,
+    "ms": 665,
+    "evals": 1626
+  },
+  {
+    "chave": "Acolyte|A|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08063750969839845,
+    "ms": 271,
+    "evals": 723
+  },
+  {
+    "chave": "Acolyte|A|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.35004809438049733,
+    "ms": 146,
+    "evals": 412
+  },
+  {
+    "chave": "Acolyte|A|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.14817965117909537,
+    "ms": 87,
+    "evals": 231
+  },
+  {
+    "chave": "Acolyte|A|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.17931627505659797,
+    "ms": 734,
+    "evals": 1603
+  },
+  {
+    "chave": "Acolyte|A|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.1238238469144104,
+    "ms": 295,
+    "evals": 773
+  },
+  {
+    "chave": "Acolyte|A|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 5
+    },
+    "gain": 0.2754234432727607,
+    "ms": 587,
+    "evals": 1377
+  },
+  {
+    "chave": "Acolyte|A|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.2479321548243938,
+    "ms": 259,
+    "evals": 714
+  },
+  {
+    "chave": "Acolyte|A|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.13214383618270809,
+    "ms": 713,
+    "evals": 1626
+  },
+  {
+    "chave": "Acolyte|A|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08084729006247926,
+    "ms": 282,
+    "evals": 740
+  },
+  {
+    "chave": "Acolyte|A|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 16,
+    "lines": 18,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 62
+    },
+    "gain": 0.539538707788985,
+    "ms": 1045,
+    "evals": 1678
+  },
+  {
+    "chave": "Acolyte|A|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 35,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 5
+    },
+    "gain": 0.532143398953373,
+    "ms": 1023,
+    "evals": 1651
+  },
+  {
+    "chave": "Acolyte|A|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 15,
+    "lines": 17,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 63
+    },
+    "gain": 0.09822845974055916,
+    "ms": 974,
+    "evals": 1661
+  },
+  {
+    "chave": "Acolyte|A|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 32,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 8
+    },
+    "gain": 0.096289256725127,
+    "ms": 1117,
+    "evals": 1834
+  },
+  {
+    "chave": "Acolyte|A|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 15,
+    "lines": 17,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 63
+    },
+    "gain": 0.1203667010400622,
+    "ms": 918,
+    "evals": 1656
+  },
+  {
+    "chave": "Acolyte|A|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 32,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 8
+    },
+    "gain": 0.1203667010400622,
+    "ms": 1140,
+    "evals": 2038
+  },
+  {
+    "chave": "Acolyte|A|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 17,
+    "lines": 18,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 62
+    },
+    "gain": 0.11328199161319574,
+    "ms": 1188,
+    "evals": 1739
+  },
+  {
+    "chave": "Acolyte|A|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 36,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.11238873839906205,
+    "ms": 1313,
+    "evals": 2033
+  },
+  {
+    "chave": "Acolyte|B|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "gain": 0.6861828614788656,
+    "ms": 357,
+    "evals": 966
+  },
+  {
+    "chave": "Acolyte|B|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 6,
+    "capacity": 6,
+    "reasons": {},
+    "gain": 0.26010932021005573,
+    "ms": 157,
+    "evals": 451
+  },
+  {
+    "chave": "Acolyte|B|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.18657338452678118,
+    "ms": 1057,
+    "evals": 2504
+  },
+  {
+    "chave": "Acolyte|B|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.12721447313129808,
+    "ms": 315,
+    "evals": 817
+  },
+  {
+    "chave": "Acolyte|B|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.29177649330111954,
+    "ms": 1064,
+    "evals": 1697
+  },
+  {
+    "chave": "Acolyte|B|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.2621431774153198,
+    "ms": 418,
+    "evals": 714
+  },
+  {
+    "chave": "Acolyte|B|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13279797212218547,
+    "ms": 649,
+    "evals": 1597
+  },
+  {
+    "chave": "Acolyte|B|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08080912071503654,
+    "ms": 284,
+    "evals": 706
+  },
+  {
+    "chave": "Acolyte|B|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.6952320915827954,
+    "ms": 595,
+    "evals": 1257
+  },
+  {
+    "chave": "Acolyte|B|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.31295596345524856,
+    "ms": 212,
+    "evals": 553
+  },
+  {
+    "chave": "Acolyte|B|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1747351058651354,
+    "ms": 736,
+    "evals": 1578
+  },
+  {
+    "chave": "Acolyte|B|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.11576765365250985,
+    "ms": 303,
+    "evals": 768
+  },
+  {
+    "chave": "Acolyte|B|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.2979399454613372,
+    "ms": 1096,
+    "evals": 1697
+  },
+  {
+    "chave": "Acolyte|B|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.26597771239534396,
+    "ms": 388,
+    "evals": 715
+  },
+  {
+    "chave": "Acolyte|B|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13173040794191415,
+    "ms": 708,
+    "evals": 1577
+  },
+  {
+    "chave": "Acolyte|B|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08221940746377321,
+    "ms": 320,
+    "evals": 706
+  },
+  {
+    "chave": "Acolyte|B|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 17,
+    "lines": 20,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 52
+    },
+    "gain": 0.533727223156454,
+    "ms": 1179,
+    "evals": 1809
+  },
+  {
+    "chave": "Acolyte|B|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 35,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.5207298662527222,
+    "ms": 984,
+    "evals": 1526
+  },
+  {
+    "chave": "Acolyte|B|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 19,
+    "filled": 16,
+    "lines": 19,
+    "capacity": 76,
+    "reasons": {
+      "sem-ganho": 57
+    },
+    "gain": 0.11601560471263817,
+    "ms": 1075,
+    "evals": 1736
+  },
+  {
+    "chave": "Acolyte|B|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 19,
+    "filled": 19,
+    "lines": 33,
+    "capacity": 38,
+    "reasons": {
+      "sem-ganho": 5
+    },
+    "gain": 0.11438217026239883,
+    "ms": 1016,
+    "evals": 1693
+  },
+  {
+    "chave": "Acolyte|B|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 15,
+    "lines": 18,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 62
+    },
+    "gain": 0.16831996550896378,
+    "ms": 1372,
+    "evals": 1710
+  },
+  {
+    "chave": "Acolyte|B|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 35,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 5
+    },
+    "gain": 0.16831996550896378,
+    "ms": 1545,
+    "evals": 1964
+  },
+  {
+    "chave": "Acolyte|B|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 17,
+    "lines": 20,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 60
+    },
+    "gain": 0.11549677723543539,
+    "ms": 1102,
+    "evals": 1832
+  },
+  {
+    "chave": "Acolyte|B|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 35,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 5
+    },
+    "gain": 0.11279307720801768,
+    "ms": 979,
+    "evals": 1679
+  },
+  {
+    "chave": "Thief|first",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "gain": 0.7008544378151917,
+    "ms": 302,
+    "evals": 971
+  },
+  {
+    "chave": "Thief|first",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 6,
+    "capacity": 6,
+    "reasons": {},
+    "gain": 0.341726553615171,
+    "ms": 128,
+    "evals": 452
+  },
+  {
+    "chave": "Thief|first",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.16877984122386902,
+    "ms": 562,
+    "evals": 1603
+  },
+  {
+    "chave": "Thief|first",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.09236135399155465,
+    "ms": 270,
+    "evals": 728
+  },
+  {
+    "chave": "Thief|first",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.046210390603425466,
+    "ms": 581,
+    "evals": 1648
+  },
+  {
+    "chave": "Thief|first",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.042701351463825254,
+    "ms": 252,
+    "evals": 885
+  },
+  {
+    "chave": "Thief|first",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.16176723897669198,
+    "ms": 633,
+    "evals": 1661
+  },
+  {
+    "chave": "Thief|first",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.09767708642771566,
+    "ms": 327,
+    "evals": 942
+  }
+]

@@ -3,7 +3,7 @@
 // cadeados, distribuição entre peças e a qualidade contra busca exaustiva em cenários reduzidos.
 import { beforeAll, describe, expect, it } from 'vitest';
 import { loadData } from './helpers';
-import { generate, measure, objectiveTargets, score, secondaryScore, type GenOptions, type Objective } from '../src/engine/optimizer';
+import { carryGems, generate, measure, objectiveTargets, score, secondaryScore, type GenOptions, type Objective } from '../src/engine/optimizer';
 import { buildSockets, layoutLines, lexGt, materialize, optimizeHeroGems, type Pair } from '../src/engine/gemOpt';
 import { gemHasEffect, gemLineCount, gemProblems, gemScale, gemSockets, gemStatus, gemStatusFor, gemTypeOfItem } from '../src/engine/gems';
 import { gd } from '../src/engine/data';
@@ -209,4 +209,22 @@ describe('qualidade: busca exaustiva em cenário reduzido', () => {
       expect(res.score[0]).toBeGreaterThanOrEqual(best[0] - 1e-9);
     }, 300000);
   }
+});
+
+describe('peça trocada durante a otimização', () => {
+  const pick = (rar: string, t: string) => Object.entries(gd().items.equip).find(([a, it]) => it.rarity === rar && gemTypeOfItem(a) === t)![0];
+  it('casa a mais recebe os status úteis sem vaga (não uma cópia que não rende); posição diferente não leva gemas', () => {
+    const epic = pick('epic', 'acessorio'), mythic = pick('mythic', 'acessorio'), arma = pick('mythic', 'arma');
+    expect(gemSockets(epic)).toBe(1);
+    expect(gemSockets(mythic)).toBe(2);
+    const prev = { aegis: epic, refino: 0, estrelas: 0, cards: [], gemas: [{ r: 'mythic' as const, l: [{ s: 'matk_pct', v: 12 }] }] };
+    // sem status sobrando: a casa nova fica livre (antes: cópia da 1ª gema, que o teto da soma anulava)
+    expect(carryGems(prev, mythic).gemas).toEqual(prev.gemas);
+    const r = carryGems(prev, mythic, { r: 'mythic', spare: ['crit', 'hit', 'cdr', 'def'] }).gemas!;
+    expect(r[0]).toEqual(prev.gemas[0]);
+    // só status que nascem em Acessório (Acerto e DEF não nascem): crítico e recarga
+    expect(r[1].l.map((l) => l.s)).toEqual(['crit', 'cdr']);
+    expect(gemProblems(r[1], 'acessorio', [r[0]])).toEqual([]);
+    expect(carryGems(prev, arma).gemas ?? []).toEqual([]);
+  });
 });

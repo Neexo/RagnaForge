@@ -23,7 +23,9 @@ const OBJ: Objective[] = ['dps', 'suporte', 'cura', 'tanque'];
 describe.skipIf(!on)('gemas em todas as classes', () => {
   it('66 classes × 4 objetivos', async () => {
     loadData();
-    const classes = classList('m');
+    // RF_GEMS_SWEEP=a-b roda só as classes [a, b) (em blocos, para caber na memória e no tempo)
+    const [from, to] = (process.env.RF_GEMS_SWEEP ?? '').includes('-') ? process.env.RF_GEMS_SWEEP!.split('-').map(Number) : [0, Infinity];
+    const classes = classList('m').slice(from, to);
     const out: Record<string, unknown>[] = [];
     const fail: string[] = [];
     for (const c of classes) for (const objective of OBJ) {
@@ -55,7 +57,7 @@ describe.skipIf(!on)('gemas em todas as classes', () => {
         });
       }
     }
-    fs.writeFileSync(path.join(__dirname, 'gems-sweep.json'), JSON.stringify(out, null, 2));
+    fs.writeFileSync(path.join(__dirname, Number.isFinite(to) ? `gems-sweep-${from}-${to}.json` : 'gems-sweep.json'), JSON.stringify(out, null, 2));
     const s = (k: string) => out.reduce((a, r) => a + (r[k] as number), 0);
     console.log(`varredura: ${out.length} casos · casas ${s('sockets')} · com gema ${s('filled')} · linhas ${s('lines')}/${s('capacity')} · ${fail.length} falhas`);
     expect(fail).toEqual([]);

@@ -1028,7 +1028,7 @@ function keepLockedGems(p: BuildPiece, slot: EquipSlot, locked: Set<string>): Bu
  * otimização das gemas (`fill.spare`, do melhor para o pior), para a troca de peça enxergar o valor da casa.
  * Sem status sobrando, a casa fica livre (antes era uma cópia da 1ª gema, que não rendia nada pelo teto da soma).
  */
-function carryGems(prev: BuildPiece | undefined, aegis: string, fill?: { r: GemRarity; spare: string[] }): { gemas?: Gem[] } {
+export function carryGems(prev: BuildPiece | undefined, aegis: string, fill?: { r: GemRarity; spare: string[] }): { gemas?: Gem[] } {
   const t = gemTypeOfItem(aegis);
   if (!t) return {};
   const n = gemSockets(aegis);

@@ -1,0 +1,1782 @@
+[
+  {
+    "chave": "Gunslinger|A|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.7417054990683418,
+    "ms": 519,
+    "evals": 1261
+  },
+  {
+    "chave": "Gunslinger|A|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3804564959829797,
+    "ms": 185,
+    "evals": 557
+  },
+  {
+    "chave": "Gunslinger|A|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.14554823032327846,
+    "ms": 669,
+    "evals": 1660
+  },
+  {
+    "chave": "Gunslinger|A|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.0769645180967391,
+    "ms": 246,
+    "evals": 707
+  },
+  {
+    "chave": "Gunslinger|A|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.042156904258298766,
+    "ms": 436,
+    "evals": 1246
+  },
+  {
+    "chave": "Gunslinger|A|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.03868374387671025,
+    "ms": 172,
+    "evals": 536
+  },
+  {
+    "chave": "Gunslinger|A|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.14138634120738125,
+    "ms": 760,
+    "evals": 1654
+  },
+  {
+    "chave": "Gunslinger|A|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08604852215342795,
+    "ms": 253,
+    "evals": 753
+  },
+  {
+    "chave": "Gunslinger|A|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.7466112730907568,
+    "ms": 539,
+    "evals": 1263
+  },
+  {
+    "chave": "Gunslinger|A|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.4069105187563302,
+    "ms": 211,
+    "evals": 557
+  },
+  {
+    "chave": "Gunslinger|A|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.14050635929336686,
+    "ms": 555,
+    "evals": 1579
+  },
+  {
+    "chave": "Gunslinger|A|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08024312582929216,
+    "ms": 201,
+    "evals": 689
+  },
+  {
+    "chave": "Gunslinger|A|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.04192458488417028,
+    "ms": 405,
+    "evals": 1246
+  },
+  {
+    "chave": "Gunslinger|A|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.03848760904569204,
+    "ms": 152,
+    "evals": 536
+  },
+  {
+    "chave": "Gunslinger|A|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13524464175887196,
+    "ms": 537,
+    "evals": 1578
+  },
+  {
+    "chave": "Gunslinger|A|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08542386679308223,
+    "ms": 196,
+    "evals": 669
+  },
+  {
+    "chave": "Gunslinger|A|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 17,
+    "lines": 20,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 52
+    },
+    "gain": 0.5262476464527523,
+    "ms": 1101,
+    "evals": 1812
+  },
+  {
+    "chave": "Gunslinger|A|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 36,
+    "capacity": 36,
+    "reasons": {},
+    "gain": 0.5147454814038497,
+    "ms": 893,
+    "evals": 1580
+  },
+  {
+    "chave": "Gunslinger|A|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 15,
+    "lines": 17,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 55
+    },
+    "gain": 0.09203103695352866,
+    "ms": 874,
+    "evals": 1641
+  },
+  {
+    "chave": "Gunslinger|A|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 32,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.09054689028106999,
+    "ms": 939,
+    "evals": 1684
+  },
+  {
+    "chave": "Gunslinger|A|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 15,
+    "lines": 17,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 55
+    },
+    "gain": 0.03254789301603722,
+    "ms": 842,
+    "evals": 1630
+  },
+  {
+    "chave": "Gunslinger|A|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 32,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.03254789301603722,
+    "ms": 892,
+    "evals": 1791
+  },
+  {
+    "chave": "Gunslinger|A|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 16,
+    "lines": 18,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 54
+    },
+    "gain": 0.12361608240855304,
+    "ms": 943,
+    "evals": 1736
+  },
+  {
+    "chave": "Gunslinger|A|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 34,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.12195041728537959,
+    "ms": 848,
+    "evals": 1694
+  },
+  {
+    "chave": "Taekwon|first",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.6640152523564105,
+    "ms": 409,
+    "evals": 1237
+  },
+  {
+    "chave": "Taekwon|first",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3552978813956713,
+    "ms": 157,
+    "evals": 530
+  },
+  {
+    "chave": "Taekwon|first",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.15668308835435152,
+    "ms": 542,
+    "evals": 1576
+  },
+  {
+    "chave": "Taekwon|first",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08569007982236787,
+    "ms": 205,
+    "evals": 740
+  },
+  {
+    "chave": "Taekwon|first",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.04457128176329217,
+    "ms": 360,
+    "evals": 1244
+  },
+  {
+    "chave": "Taekwon|first",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.039744640102156836,
+    "ms": 173,
+    "evals": 673
+  },
+  {
+    "chave": "Taekwon|first",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.14685146713689612,
+    "ms": 379,
+    "evals": 1235
+  },
+  {
+    "chave": "Taekwon|first",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.08598356066909396,
+    "ms": 188,
+    "evals": 668
+  },
+  {
+    "chave": "Taekwon|trans1",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.661914004575614,
+    "ms": 414,
+    "evals": 1237
+  },
+  {
+    "chave": "Taekwon|trans1",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.35456901625563475,
+    "ms": 165,
+    "evals": 530
+  },
+  {
+    "chave": "Taekwon|trans1",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.15011548704534494,
+    "ms": 544,
+    "evals": 1576
+  },
+  {
+    "chave": "Taekwon|trans1",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08101159937347724,
+    "ms": 241,
+    "evals": 858
+  },
+  {
+    "chave": "Taekwon|trans1",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 15,
+    "capacity": 16,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.042089706395457505,
+    "ms": 362,
+    "evals": 1209
+  },
+  {
+    "chave": "Taekwon|trans1",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.038571797706985045,
+    "ms": 136,
+    "evals": 536
+  },
+  {
+    "chave": "Taekwon|trans1",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.1340141770389387,
+    "ms": 370,
+    "evals": 1235
+  },
+  {
+    "chave": "Taekwon|trans1",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.0785254399272759,
+    "ms": 181,
+    "evals": 668
+  },
+  {
+    "chave": "Taekwon|A|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.7343834756384986,
+    "ms": 434,
+    "evals": 1260
+  },
+  {
+    "chave": "Taekwon|A|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3693436506679859,
+    "ms": 172,
+    "evals": 526
+  },
+  {
+    "chave": "Taekwon|A|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.1304681999873969,
+    "ms": 683,
+    "evals": 1653
+  },
+  {
+    "chave": "Taekwon|A|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.07629915125313325,
+    "ms": 304,
+    "evals": 835
+  },
+  {
+    "chave": "Taekwon|A|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.0400043747659895,
+    "ms": 594,
+    "evals": 1590
+  },
+  {
+    "chave": "Taekwon|A|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.037150684778756826,
+    "ms": 242,
+    "evals": 734
+  },
+  {
+    "chave": "Taekwon|A|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.12892019879260452,
+    "ms": 646,
+    "evals": 1653
+  },
+  {
+    "chave": "Taekwon|A|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08225703455559774,
+    "ms": 241,
+    "evals": 712
+  },
+  {
+    "chave": "Taekwon|A|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.714886945110706,
+    "ms": 441,
+    "evals": 1263
+  },
+  {
+    "chave": "Taekwon|A|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3730897440519705,
+    "ms": 173,
+    "evals": 558
+  },
+  {
+    "chave": "Taekwon|A|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13164763730192952,
+    "ms": 658,
+    "evals": 1599
+  },
+  {
+    "chave": "Taekwon|A|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.07752654757977417,
+    "ms": 330,
+    "evals": 883
+  },
+  {
+    "chave": "Taekwon|A|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.03980574529678815,
+    "ms": 646,
+    "evals": 1590
+  },
+  {
+    "chave": "Taekwon|A|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.03695205530955459,
+    "ms": 248,
+    "evals": 734
+  },
+  {
+    "chave": "Taekwon|A|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.12972131137610177,
+    "ms": 623,
+    "evals": 1598
+  },
+  {
+    "chave": "Taekwon|A|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08361898376710464,
+    "ms": 257,
+    "evals": 740
+  },
+  {
+    "chave": "Taekwon|A|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 17,
+    "lines": 20,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 52
+    },
+    "gain": 0.4930550189713401,
+    "ms": 1066,
+    "evals": 1803
+  },
+  {
+    "chave": "Taekwon|A|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 36,
+    "capacity": 36,
+    "reasons": {},
+    "gain": 0.4793697732238016,
+    "ms": 956,
+    "evals": 1550
+  },
+  {
+    "chave": "Taekwon|A|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 15,
+    "lines": 18,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 54
+    },
+    "gain": 0.0877218701772069,
+    "ms": 1059,
+    "evals": 1662
+  },
+  {
+    "chave": "Taekwon|A|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 33,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.0861366063565061,
+    "ms": 1026,
+    "evals": 1660
+  },
+  {
+    "chave": "Taekwon|A|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 19,
+    "filled": 16,
+    "lines": 18,
+    "capacity": 76,
+    "reasons": {
+      "sem-ganho": 58
+    },
+    "gain": 0.033031889298582584,
+    "ms": 1030,
+    "evals": 1677
+  },
+  {
+    "chave": "Taekwon|A|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 19,
+    "filled": 19,
+    "lines": 30,
+    "capacity": 38,
+    "reasons": {
+      "sem-ganho": 8
+    },
+    "gain": 0.033031889298582584,
+    "ms": 1000,
+    "evals": 1650
+  },
+  {
+    "chave": "Taekwon|A|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 17,
+    "lines": 19,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 53
+    },
+    "gain": 0.11583488624166094,
+    "ms": 971,
+    "evals": 1796
+  },
+  {
+    "chave": "Taekwon|A|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 35,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.1143223879972517,
+    "ms": 918,
+    "evals": 1761
+  },
+  {
+    "chave": "Taekwon|B|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.35501603359345424,
+    "ms": 152,
+    "evals": 412
+  },
+  {
+    "chave": "Taekwon|B|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.14923998420439943,
+    "ms": 80,
+    "evals": 231
+  },
+  {
+    "chave": "Taekwon|B|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.19464261172171504,
+    "ms": 700,
+    "evals": 1916
+  },
+  {
+    "chave": "Taekwon|B|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.12217768016547836,
+    "ms": 241,
+    "evals": 774
+  },
+  {
+    "chave": "Taekwon|B|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.12966871946742664,
+    "ms": 301,
+    "evals": 767
+  },
+  {
+    "chave": "Taekwon|B|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.12594029983103994,
+    "ms": 118,
+    "evals": 356
+  },
+  {
+    "chave": "Taekwon|B|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.13743364003674508,
+    "ms": 647,
+    "evals": 1620
+  },
+  {
+    "chave": "Taekwon|B|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08186810309603487,
+    "ms": 248,
+    "evals": 723
+  },
+  {
+    "chave": "Taekwon|B|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3534535674071577,
+    "ms": 142,
+    "evals": 412
+  },
+  {
+    "chave": "Taekwon|B|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.1486252707799629,
+    "ms": 74,
+    "evals": 231
+  },
+  {
+    "chave": "Taekwon|B|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1869120618409923,
+    "ms": 693,
+    "evals": 1867
+  },
+  {
+    "chave": "Taekwon|B|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.12204055443038442,
+    "ms": 245,
+    "evals": 774
+  },
+  {
+    "chave": "Taekwon|B|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13124039261203002,
+    "ms": 606,
+    "evals": 1590
+  },
+  {
+    "chave": "Taekwon|B|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.12842156092977675,
+    "ms": 239,
+    "evals": 734
+  },
+  {
+    "chave": "Taekwon|B|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.14374357921045977,
+    "ms": 573,
+    "evals": 1598
+  },
+  {
+    "chave": "Taekwon|B|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.0862314830911437,
+    "ms": 220,
+    "evals": 703
+  },
+  {
+    "chave": "Taekwon|B|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 17,
+    "lines": 19,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 53
+    },
+    "gain": 0.5336392253802842,
+    "ms": 1068,
+    "evals": 1747
+  },
+  {
+    "chave": "Taekwon|B|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 36,
+    "capacity": 36,
+    "reasons": {},
+    "gain": 0.5253392742762983,
+    "ms": 1021,
+    "evals": 1630
+  },
+  {
+    "chave": "Taekwon|B|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 15,
+    "lines": 17,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 63
+    },
+    "gain": 0.11657028449904594,
+    "ms": 928,
+    "evals": 1603
+  },
+  {
+    "chave": "Taekwon|B|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 33,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 7
+    },
+    "gain": 0.11486881023177098,
+    "ms": 976,
+    "evals": 1673
+  },
+  {
+    "chave": "Taekwon|B|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 16,
+    "lines": 17,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 63
+    },
+    "gain": 0.09421183442327319,
+    "ms": 901,
+    "evals": 1633
+  },
+  {
+    "chave": "Taekwon|B|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 32,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 8
+    },
+    "gain": 0.09421183442327319,
+    "ms": 985,
+    "evals": 1905
+  },
+  {
+    "chave": "Taekwon|B|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 17,
+    "lines": 19,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 61
+    },
+    "gain": 0.12375738243075673,
+    "ms": 1037,
+    "evals": 1839
+  },
+  {
+    "chave": "Taekwon|B|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 36,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.11544823075618638,
+    "ms": 1040,
+    "evals": 1860
+  },
+  {
+    "chave": "Ninja|first",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "gain": 0.6235035783209177,
+    "ms": 314,
+    "evals": 970
+  },
+  {
+    "chave": "Ninja|first",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 6,
+    "capacity": 6,
+    "reasons": {},
+    "gain": 0.3113886225385549,
+    "ms": 129,
+    "evals": 452
+  },
+  {
+    "chave": "Ninja|first",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1638743217407308,
+    "ms": 550,
+    "evals": 1602
+  },
+  {
+    "chave": "Ninja|first",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08631269469708958,
+    "ms": 229,
+    "evals": 755
+  },
+  {
+    "chave": "Ninja|first",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 15,
+    "capacity": 16,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.04114366339771092,
+    "ms": 368,
+    "evals": 1211
+  },
+  {
+    "chave": "Ninja|first",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.03742708904164882,
+    "ms": 144,
+    "evals": 536
+  },
+  {
+    "chave": "Ninja|first",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.14071785527326064,
+    "ms": 536,
+    "evals": 1601
+  },
+  {
+    "chave": "Ninja|first",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08954804772295688,
+    "ms": 236,
+    "evals": 782
+  },
+  {
+    "chave": "Ninja|trans1",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "gain": 0.640325443565942,
+    "ms": 284,
+    "evals": 971
+  },
+  {
+    "chave": "Ninja|trans1",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 6,
+    "capacity": 6,
+    "reasons": {},
+    "gain": 0.3164077216451062,
+    "ms": 122,
+    "evals": 453
+  },
+  {
+    "chave": "Ninja|trans1",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.14870637286837596,
+    "ms": 525,
+    "evals": 1521
+  },
+  {
+    "chave": "Ninja|trans1",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08558689497997118,
+    "ms": 290,
+    "evals": 761
+  },
+  {
+    "chave": "Ninja|trans1",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 15,
+    "capacity": 16,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.04090379780635445,
+    "ms": 373,
+    "evals": 1211
+  },
+  {
+    "chave": "Ninja|trans1",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.03722340799340085,
+    "ms": 139,
+    "evals": 536
+  },
+  {
+    "chave": "Ninja|trans1",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1426920167504715,
+    "ms": 582,
+    "evals": 1602
+  },
+  {
+    "chave": "Ninja|trans1",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.0916216781743362,
+    "ms": 267,
+    "evals": 782
+  },
+  {
+    "chave": "Ninja|A|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.6185055259284091,
+    "ms": 474,
+    "evals": 1265
+  },
+  {
+    "chave": "Ninja|A|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3499710580241633,
+    "ms": 189,
+    "evals": 554
+  },
+  {
+    "chave": "Ninja|A|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.16155081399428806,
+    "ms": 590,
+    "evals": 1602
+  },
+  {
+    "chave": "Ninja|A|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08492092993353673,
+    "ms": 241,
+    "evals": 761
+  },
+  {
+    "chave": "Ninja|A|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 15,
+    "capacity": 16,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.04110846073615981,
+    "ms": 409,
+    "evals": 1212
+  },
+  {
+    "chave": "Ninja|A|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.03739729511521084,
+    "ms": 150,
+    "evals": 536
+  },
+  {
+    "chave": "Ninja|A|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1402022557271696,
+    "ms": 605,
+    "evals": 1601
+  },
+  {
+    "chave": "Ninja|A|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.0897060303485766,
+    "ms": 259,
+    "evals": 782
+  },
+  {
+    "chave": "Ninja|A|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.6168499406014405,
+    "ms": 463,
+    "evals": 1265
+  },
+  {
+    "chave": "Ninja|A|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3494296093640159,
+    "ms": 184,
+    "evals": 554
+  },
+  {
+    "chave": "Ninja|A|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.14657101445970788,
+    "ms": 688,
+    "evals": 1800
+  },
+  {
+    "chave": "Ninja|A|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08435206476355184,
+    "ms": 245,
+    "evals": 761
+  },
+  {
+    "chave": "Ninja|A|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 15,
+    "capacity": 16,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.04090379780635445,
+    "ms": 479,
+    "evals": 1213
+  },
+  {
+    "chave": "Ninja|A|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.03722340799340085,
+    "ms": 168,
+    "evals": 536
+  },
+  {
+    "chave": "Ninja|A|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13985957036969765,
+    "ms": 598,
+    "evals": 1601
+  },
+  {
+    "chave": "Ninja|A|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08955318288556668,
+    "ms": 268,
+    "evals": 782
+  },
+  {
+    "chave": "Ninja|A|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 17,
+    "lines": 18,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 54
+    },
+    "gain": 0.6030938732717352,
+    "ms": 1065,
+    "evals": 1721
+  },
+  {
+    "chave": "Ninja|A|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 36,
+    "capacity": 36,
+    "reasons": {},
+    "gain": 0.5935657194028927,
+    "ms": 830,
+    "evals": 1560
+  },
+  {
+    "chave": "Ninja|A|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 15,
+    "lines": 16,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 56
+    },
+    "gain": 0.12572060471210733,
+    "ms": 751,
+    "evals": 1569
+  },
+  {
+    "chave": "Ninja|A|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 32,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.12457966382180707,
+    "ms": 856,
+    "evals": 1697
+  },
+  {
+    "chave": "Ninja|A|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 15,
+    "lines": 16,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 56
+    },
+    "gain": 0.10418043096614227,
+    "ms": 695,
+    "evals": 1560
+  },
+  {
+    "chave": "Ninja|A|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 32,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.10418043096614227,
+    "ms": 781,
+    "evals": 1786
+  },
+  {
+    "chave": "Ninja|A|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 16,
+    "lines": 17,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 55
+    },
+    "gain": 0.1280160780204902,
+    "ms": 796,
+    "evals": 1661
+  },
+  {
+    "chave": "Ninja|A|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 34,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.12665555765900294,
+    "ms": 876,
+    "evals": 1742
+  }
+]

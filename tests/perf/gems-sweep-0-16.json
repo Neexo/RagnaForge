@@ -1,0 +1,1788 @@
+[
+  {
+    "chave": "Swordman|first",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.8400381772777337,
+    "ms": 606,
+    "evals": 1608
+  },
+  {
+    "chave": "Swordman|first",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.5130042912234245,
+    "ms": 266,
+    "evals": 775
+  },
+  {
+    "chave": "Swordman|first",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 19,
+    "capacity": 24,
+    "reasons": {
+      "sem-ganho": 5
+    },
+    "gain": 0.15917514680826805,
+    "ms": 666,
+    "evals": 1752
+  },
+  {
+    "chave": "Swordman|first",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "gain": 0.08991098219593496,
+    "ms": 329,
+    "evals": 898
+  },
+  {
+    "chave": "Swordman|first",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.04349769446546681,
+    "ms": 500,
+    "evals": 1505
+  },
+  {
+    "chave": "Swordman|first",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.04016520197630502,
+    "ms": 226,
+    "evals": 730
+  },
+  {
+    "chave": "Swordman|first",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.14435217790083144,
+    "ms": 476,
+    "evals": 1517
+  },
+  {
+    "chave": "Swordman|first",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08494362894485619,
+    "ms": 210,
+    "evals": 740
+  },
+  {
+    "chave": "Swordman|trans1",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.8487321460606907,
+    "ms": 511,
+    "evals": 1609
+  },
+  {
+    "chave": "Swordman|trans1",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.5228911313674942,
+    "ms": 215,
+    "evals": 775
+  },
+  {
+    "chave": "Swordman|trans1",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 19,
+    "capacity": 24,
+    "reasons": {
+      "sem-ganho": 5
+    },
+    "gain": 0.16073008423313073,
+    "ms": 567,
+    "evals": 1755
+  },
+  {
+    "chave": "Swordman|trans1",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "gain": 0.0914881278747659,
+    "ms": 255,
+    "evals": 847
+  },
+  {
+    "chave": "Swordman|trans1",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.04325920320572596,
+    "ms": 448,
+    "evals": 1505
+  },
+  {
+    "chave": "Swordman|trans1",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.03992671071656595,
+    "ms": 183,
+    "evals": 730
+  },
+  {
+    "chave": "Swordman|trans1",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.14375213281199528,
+    "ms": 450,
+    "evals": 1514
+  },
+  {
+    "chave": "Swordman|trans1",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08419170355921501,
+    "ms": 194,
+    "evals": 740
+  },
+  {
+    "chave": "Swordman|A|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.8447489476009018,
+    "ms": 538,
+    "evals": 1609
+  },
+  {
+    "chave": "Swordman|A|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.5228272939376843,
+    "ms": 225,
+    "evals": 775
+  },
+  {
+    "chave": "Swordman|A|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 18,
+    "capacity": 24,
+    "reasons": {
+      "sem-ganho": 6
+    },
+    "gain": 0.1540790652964521,
+    "ms": 596,
+    "evals": 1689
+  },
+  {
+    "chave": "Swordman|A|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "gain": 0.09176566151509213,
+    "ms": 267,
+    "evals": 847
+  },
+  {
+    "chave": "Swordman|A|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.04349172842592619,
+    "ms": 486,
+    "evals": 1507
+  },
+  {
+    "chave": "Swordman|A|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.040250517468366276,
+    "ms": 209,
+    "evals": 730
+  },
+  {
+    "chave": "Swordman|A|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.1431718295048814,
+    "ms": 488,
+    "evals": 1515
+  },
+  {
+    "chave": "Swordman|A|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08431003462368913,
+    "ms": 226,
+    "evals": 820
+  },
+  {
+    "chave": "Swordman|A|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 20,
+    "capacity": 24,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.8498501854118956,
+    "ms": 703,
+    "evals": 1827
+  },
+  {
+    "chave": "Swordman|A|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "gain": 0.5365827786730968,
+    "ms": 300,
+    "evals": 922
+  },
+  {
+    "chave": "Swordman|A|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.141011154549731,
+    "ms": 534,
+    "evals": 1518
+  },
+  {
+    "chave": "Swordman|A|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08058440590887628,
+    "ms": 309,
+    "evals": 824
+  },
+  {
+    "chave": "Swordman|A|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.04329839038271999,
+    "ms": 489,
+    "evals": 1507
+  },
+  {
+    "chave": "Swordman|A|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.04005717942516096,
+    "ms": 208,
+    "evals": 730
+  },
+  {
+    "chave": "Swordman|A|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.14222437770076723,
+    "ms": 497,
+    "evals": 1518
+  },
+  {
+    "chave": "Swordman|A|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08691084930837789,
+    "ms": 226,
+    "evals": 743
+  },
+  {
+    "chave": "Swordman|A|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 17,
+    "lines": 21,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 51
+    },
+    "gain": 0.5749909757120832,
+    "ms": 1518,
+    "evals": 1918
+  },
+  {
+    "chave": "Swordman|A|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 36,
+    "capacity": 36,
+    "reasons": {},
+    "gain": 0.5659272208756896,
+    "ms": 1218,
+    "evals": 1580
+  },
+  {
+    "chave": "Swordman|A|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 16,
+    "lines": 20,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 60
+    },
+    "gain": 0.10273488347211135,
+    "ms": 1750,
+    "evals": 1850
+  },
+  {
+    "chave": "Swordman|A|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 35,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 5
+    },
+    "gain": 0.10051398060334726,
+    "ms": 1509,
+    "evals": 1717
+  },
+  {
+    "chave": "Swordman|A|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 16,
+    "lines": 17,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 63
+    },
+    "gain": 0.032516588096102694,
+    "ms": 855,
+    "evals": 1636
+  },
+  {
+    "chave": "Swordman|A|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 32,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 8
+    },
+    "gain": 0.032516588096102694,
+    "ms": 901,
+    "evals": 1817
+  },
+  {
+    "chave": "Swordman|A|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 18,
+    "lines": 22,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 58
+    },
+    "gain": 0.13150714127612773,
+    "ms": 1730,
+    "evals": 2038
+  },
+  {
+    "chave": "Swordman|A|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 37,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.12269087274980706,
+    "ms": 1508,
+    "evals": 1802
+  },
+  {
+    "chave": "Swordman|B|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.8119583763015257,
+    "ms": 575,
+    "evals": 1608
+  },
+  {
+    "chave": "Swordman|B|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.4925200463790489,
+    "ms": 262,
+    "evals": 830
+  },
+  {
+    "chave": "Swordman|B|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.1574944956153601,
+    "ms": 626,
+    "evals": 1656
+  },
+  {
+    "chave": "Swordman|B|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08381408826475223,
+    "ms": 248,
+    "evals": 741
+  },
+  {
+    "chave": "Swordman|B|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.04349741358224879,
+    "ms": 545,
+    "evals": 1507
+  },
+  {
+    "chave": "Swordman|B|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.040256202624688875,
+    "ms": 265,
+    "evals": 730
+  },
+  {
+    "chave": "Swordman|B|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 17,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.14388762947579536,
+    "ms": 593,
+    "evals": 1517
+  },
+  {
+    "chave": "Swordman|B|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08499572854513815,
+    "ms": 280,
+    "evals": 820
+  },
+  {
+    "chave": "Swordman|B|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 20,
+    "capacity": 24,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.8318125800026124,
+    "ms": 749,
+    "evals": 1827
+  },
+  {
+    "chave": "Swordman|B|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 6,
+    "filled": 6,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "gain": 0.5366341548354434,
+    "ms": 315,
+    "evals": 922
+  },
+  {
+    "chave": "Swordman|B|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.17678784170531614,
+    "ms": 584,
+    "evals": 1601
+  },
+  {
+    "chave": "Swordman|B|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.12649265809377042,
+    "ms": 268,
+    "evals": 734
+  },
+  {
+    "chave": "Swordman|B|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13963274397222847,
+    "ms": 579,
+    "evals": 1643
+  },
+  {
+    "chave": "Swordman|B|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.1328389834689574,
+    "ms": 212,
+    "evals": 749
+  },
+  {
+    "chave": "Swordman|B|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 18,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 2
+    },
+    "gain": 0.13447728086566002,
+    "ms": 552,
+    "evals": 1600
+  },
+  {
+    "chave": "Swordman|B|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08739665961229193,
+    "ms": 228,
+    "evals": 743
+  },
+  {
+    "chave": "Swordman|B|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 16,
+    "lines": 18,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 62
+    },
+    "gain": 0.49052305381755446,
+    "ms": 1288,
+    "evals": 2196
+  },
+  {
+    "chave": "Swordman|B|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 33,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 7
+    },
+    "gain": 0.47685659425449245,
+    "ms": 877,
+    "evals": 1495
+  },
+  {
+    "chave": "Swordman|B|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 16,
+    "lines": 18,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 62
+    },
+    "gain": 0.11212141839501832,
+    "ms": 916,
+    "evals": 1674
+  },
+  {
+    "chave": "Swordman|B|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 33,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 7
+    },
+    "gain": 0.11051988563196424,
+    "ms": 878,
+    "evals": 1622
+  },
+  {
+    "chave": "Swordman|B|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 15,
+    "lines": 16,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 64
+    },
+    "gain": 0.11858018013952432,
+    "ms": 797,
+    "evals": 1558
+  },
+  {
+    "chave": "Swordman|B|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 32,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 8
+    },
+    "gain": 0.11858018013952432,
+    "ms": 872,
+    "evals": 1778
+  },
+  {
+    "chave": "Swordman|B|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 18,
+    "lines": 19,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 61
+    },
+    "gain": 0.10641928650684562,
+    "ms": 995,
+    "evals": 1813
+  },
+  {
+    "chave": "Swordman|B|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 35,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 5
+    },
+    "gain": 0.10437066055120425,
+    "ms": 877,
+    "evals": 1680
+  },
+  {
+    "chave": "Mage|first",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.35425535849467593,
+    "ms": 137,
+    "evals": 412
+  },
+  {
+    "chave": "Mage|first",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.14893429478329878,
+    "ms": 69,
+    "evals": 231
+  },
+  {
+    "chave": "Mage|first",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.15481207046772383,
+    "ms": 630,
+    "evals": 1662
+  },
+  {
+    "chave": "Mage|first",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08715366102027744,
+    "ms": 231,
+    "evals": 724
+  },
+  {
+    "chave": "Mage|first",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.05340711323688474,
+    "ms": 616,
+    "evals": 1648
+  },
+  {
+    "chave": "Mage|first",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.05087287127476792,
+    "ms": 234,
+    "evals": 738
+  },
+  {
+    "chave": "Mage|first",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.1727891548252014,
+    "ms": 672,
+    "evals": 1661
+  },
+  {
+    "chave": "Mage|first",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.11816596175595784,
+    "ms": 261,
+    "evals": 733
+  },
+  {
+    "chave": "Mage|trans1",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3532865477471496,
+    "ms": 136,
+    "evals": 412
+  },
+  {
+    "chave": "Mage|trans1",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.14829334850241693,
+    "ms": 68,
+    "evals": 231
+  },
+  {
+    "chave": "Mage|trans1",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.14818534583038812,
+    "ms": 639,
+    "evals": 1662
+  },
+  {
+    "chave": "Mage|trans1",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08125554900894372,
+    "ms": 237,
+    "evals": 723
+  },
+  {
+    "chave": "Mage|trans1",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.05148277277234836,
+    "ms": 598,
+    "evals": 1616
+  },
+  {
+    "chave": "Mage|trans1",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.049680314900114375,
+    "ms": 236,
+    "evals": 738
+  },
+  {
+    "chave": "Mage|trans1",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.15673371515613255,
+    "ms": 649,
+    "evals": 1661
+  },
+  {
+    "chave": "Mage|trans1",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.10214183286002054,
+    "ms": 243,
+    "evals": 733
+  },
+  {
+    "chave": "Mage|A|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.34659714268916275,
+    "ms": 137,
+    "evals": 412
+  },
+  {
+    "chave": "Mage|A|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.14787948585262,
+    "ms": 72,
+    "evals": 231
+  },
+  {
+    "chave": "Mage|A|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.14260099305669183,
+    "ms": 684,
+    "evals": 1662
+  },
+  {
+    "chave": "Mage|A|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.07651804572574505,
+    "ms": 278,
+    "evals": 692
+  },
+  {
+    "chave": "Mage|A|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.05224377622582299,
+    "ms": 612,
+    "evals": 1615
+  },
+  {
+    "chave": "Mage|A|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.0492581538336232,
+    "ms": 241,
+    "evals": 734
+  },
+  {
+    "chave": "Mage|A|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.1424113257082542,
+    "ms": 701,
+    "evals": 1663
+  },
+  {
+    "chave": "Mage|A|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08666615959177726,
+    "ms": 351,
+    "evals": 935
+  },
+  {
+    "chave": "Mage|A|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3456191581538022,
+    "ms": 140,
+    "evals": 412
+  },
+  {
+    "chave": "Mage|A|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.14724793644405665,
+    "ms": 72,
+    "evals": 231
+  },
+  {
+    "chave": "Mage|A|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.1373909144591483,
+    "ms": 678,
+    "evals": 1655
+  },
+  {
+    "chave": "Mage|A|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.07258663850296632,
+    "ms": 253,
+    "evals": 711
+  },
+  {
+    "chave": "Mage|A|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.050366729909116614,
+    "ms": 621,
+    "evals": 1617
+  },
+  {
+    "chave": "Mage|A|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.047124616375262995,
+    "ms": 237,
+    "evals": 734
+  },
+  {
+    "chave": "Mage|A|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.13292836972209443,
+    "ms": 659,
+    "evals": 1629
+  },
+  {
+    "chave": "Mage|A|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08027687551302165,
+    "ms": 285,
+    "evals": 808
+  },
+  {
+    "chave": "Mage|A|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 16,
+    "filled": 16,
+    "lines": 19,
+    "capacity": 64,
+    "reasons": {
+      "sem-ganho": 45
+    },
+    "gain": 0.7002855175247262,
+    "ms": 1007,
+    "evals": 1790
+  },
+  {
+    "chave": "Mage|A|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 16,
+    "filled": 16,
+    "lines": 32,
+    "capacity": 32,
+    "reasons": {},
+    "gain": 0.6563132349941156,
+    "ms": 833,
+    "evals": 1426
+  },
+  {
+    "chave": "Mage|A|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 18,
+    "filled": 15,
+    "lines": 18,
+    "capacity": 72,
+    "reasons": {
+      "sem-ganho": 54
+    },
+    "gain": 0.12383048410232966,
+    "ms": 1083,
+    "evals": 1743
+  },
+  {
+    "chave": "Mage|A|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 32,
+    "capacity": 36,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.11122914955499574,
+    "ms": 1029,
+    "evals": 1655
+  },
+  {
+    "chave": "Mage|A|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 19,
+    "filled": 15,
+    "lines": 17,
+    "capacity": 76,
+    "reasons": {
+      "sem-ganho": 59
+    },
+    "gain": 0.0335688014979354,
+    "ms": 827,
+    "evals": 1615
+  },
+  {
+    "chave": "Mage|A|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 19,
+    "filled": 19,
+    "lines": 30,
+    "capacity": 38,
+    "reasons": {
+      "sem-ganho": 8
+    },
+    "gain": 0.0335688014979354,
+    "ms": 853,
+    "evals": 1713
+  },
+  {
+    "chave": "Mage|A|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 16,
+    "filled": 15,
+    "lines": 19,
+    "capacity": 64,
+    "reasons": {
+      "sem-ganho": 45
+    },
+    "gain": 0.13869662379578074,
+    "ms": 1074,
+    "evals": 1826
+  },
+  {
+    "chave": "Mage|A|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 16,
+    "filled": 16,
+    "lines": 32,
+    "capacity": 32,
+    "reasons": {},
+    "gain": 0.13148644690073397,
+    "ms": 953,
+    "evals": 1616
+  },
+  {
+    "chave": "Mage|B|second",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.34662663445719133,
+    "ms": 172,
+    "evals": 412
+  },
+  {
+    "chave": "Mage|B|second",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.1478806065363436,
+    "ms": 80,
+    "evals": 231
+  },
+  {
+    "chave": "Mage|B|second",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "gain": 0.13955342545878668,
+    "ms": 693,
+    "evals": 1663
+  },
+  {
+    "chave": "Mage|B|second",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.07547425746765057,
+    "ms": 249,
+    "evals": 691
+  },
+  {
+    "chave": "Mage|B|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.05239465857387504,
+    "ms": 665,
+    "evals": 1615
+  },
+  {
+    "chave": "Mage|B|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.04914986653786979,
+    "ms": 247,
+    "evals": 734
+  },
+  {
+    "chave": "Mage|B|second",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.12796554910621083,
+    "ms": 638,
+    "evals": 1628
+  },
+  {
+    "chave": "Mage|B|second",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08056592259490536,
+    "ms": 285,
+    "evals": 773
+  },
+  {
+    "chave": "Mage|B|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.3478785982409498,
+    "ms": 135,
+    "evals": 412
+  },
+  {
+    "chave": "Mage|B|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 2,
+    "filled": 2,
+    "lines": 4,
+    "capacity": 4,
+    "reasons": {},
+    "gain": 0.14724264653126085,
+    "ms": 77,
+    "evals": 231
+  },
+  {
+    "chave": "Mage|B|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "gain": 0.12623494469335572,
+    "ms": 495,
+    "evals": 1362
+  },
+  {
+    "chave": "Mage|B|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "gain": 0.06981373105919086,
+    "ms": 199,
+    "evals": 614
+  },
+  {
+    "chave": "Mage|B|trans2",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.04007716415772755,
+    "ms": 641,
+    "evals": 1618
+  },
+  {
+    "chave": "Mage|B|trans2",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.03687791914327754,
+    "ms": 249,
+    "evals": 734
+  },
+  {
+    "chave": "Mage|B|trans2",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 19,
+    "capacity": 20,
+    "reasons": {
+      "sem-ganho": 1
+    },
+    "gain": 0.13094314415864616,
+    "ms": 681,
+    "evals": 1628
+  },
+  {
+    "chave": "Mage|B|trans2",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "gain": 0.08222415023660545,
+    "ms": 241,
+    "evals": 697
+  },
+  {
+    "chave": "Mage|B|third",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 17,
+    "lines": 19,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 61
+    },
+    "gain": 0.624307919558202,
+    "ms": 1047,
+    "evals": 1746
+  },
+  {
+    "chave": "Mage|B|third",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 37,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 3
+    },
+    "gain": 0.6156854815924468,
+    "ms": 1052,
+    "evals": 1618
+  },
+  {
+    "chave": "Mage|B|third",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 15,
+    "lines": 18,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 62
+    },
+    "gain": 0.12368162921250025,
+    "ms": 1042,
+    "evals": 1739
+  },
+  {
+    "chave": "Mage|B|third",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 32,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 8
+    },
+    "gain": 0.11841528300948667,
+    "ms": 951,
+    "evals": 1621
+  },
+  {
+    "chave": "Mage|B|third",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 16,
+    "lines": 17,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 63
+    },
+    "gain": 0.12417379491721903,
+    "ms": 857,
+    "evals": 1631
+  },
+  {
+    "chave": "Mage|B|third",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 33,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 7
+    },
+    "gain": 0.12417379491721903,
+    "ms": 1033,
+    "evals": 1908
+  },
+  {
+    "chave": "Mage|B|third",
+    "objective": "tanque",
+    "R": "mythic",
+    "sockets": 20,
+    "filled": 17,
+    "lines": 20,
+    "capacity": 80,
+    "reasons": {
+      "sem-ganho": 60
+    },
+    "gain": 0.12482560353972971,
+    "ms": 1142,
+    "evals": 1897
+  },
+  {
+    "chave": "Mage|B|third",
+    "objective": "tanque",
+    "R": "epic",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 36,
+    "capacity": 40,
+    "reasons": {
+      "sem-ganho": 4
+    },
+    "gain": 0.12035340626972868,
+    "ms": 1055,
+    "evals": 1770
+  }
+]
