@@ -393,7 +393,7 @@ Pedido após os testes manuais: o gerador recomendava gemas com linhas vazias, p
 - **Dados:** a identificação não muda: id `6b02af464c7b` (hash do conteúdo), extraídos em 2026-11-30.
 - **Git:** a branch `feature/gems-and-dynamic-party` foi integrada à `main` por merge, com o histórico preservado, sem force push. Tag `v1.1.0-beta.1` e GitHub Release marcada como pré-lançamento.
 - **Publicação:** o mesmo fluxo da v1.0: `tests.yml` (TypeScript, unitários e navegador) e `pages.yml` (publica no GitHub Pages depois que os testes passam).
-- **Tamanhos do build:** JS principal 453 KB (150 KB com gzip), worker do gerador 88 KB e CSS 36 KB (8 KB com gzip).
+- **Tamanhos do build:** JS principal 458 KB (152 KB com gzip), worker do gerador 90 KB e CSS 36 KB (8 KB com gzip).
 - **Validação antes do envio:** TypeScript, 270 testes unitários, 9 roteiros de navegador e build de produção, todos aprovados.
 
 ---
@@ -549,8 +549,8 @@ Nenhuma dependência nova nesta etapa. A versão do app e a data do build são i
 
 | Arquivo | Tamanho | Com gzip |
 |---|---|---|
-| JS principal | 453 KB | 150 KB |
-| Worker do gerador | 88 KB | — |
+| JS principal | 458 KB | 152 KB |
+| Worker do gerador | 90 KB | — |
 | CSS | 36 KB | 8 KB |
 
 ---
