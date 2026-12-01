@@ -428,14 +428,17 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
   if (gemMaxRarity(o)) {
     await progress('Escolhendo as gemas', 92);
     let gb = optimizeGems(b, ctx);
-    // refinamento conjunto: com as gemas no lugar, atributos, peças, cartas e marcos podem mudar (teto de
-    // recarga, sinergias, um status que a gema já dá libera a carta para outro). A troca de peça enxerga
-    // as casas novas (carryGems com os status sem vaga) e as gemas são refeitas em seguida.
+    // refinamento conjunto: com as gemas no lugar, atributos, peças e cartas podem mudar (teto de recarga,
+    // sinergias, um status que a gema já dá libera a carta para outro). A troca de peça enxerga as casas
+    // novas (carryGems com os status sem vaga) e as gemas são refeitas em seguida. Medido (ablação, 18
+    // configurações): a rodada de peças melhora 9; a variante com cartas e marcos em conjunto não melhorou
+    // nenhuma a mais e custava ~22% do tempo, então ficou a rodada simples.
     await progress('Refinando a build com as gemas', 93);
     gb = await swapStats(gb, ctx, 5, 20);
-    gb = await optimizeGear(gb, ctx, 1, () => Promise.resolve(), { jointLast: true });
+    gb = await optimizeGear(gb, ctx, 1, () => Promise.resolve());
     gb = optimizeGems(gb, ctx, 'atual');
-    // habilidades e ordem das Core com as gemas (só fica se melhorar; gemas refeitas para a rotação nova)
+    // habilidades e ordem das Core com as gemas (só fica se melhorar; gemas refeitas para a rotação nova).
+    // Medido: melhora 2 de 18 configurações (~2% de DPS no Espadachim), +~1,5 s por geração.
     const sk = chooseSkills(gb, ctx, tree).build;
     if (lexBetter(ctx.evalBoth(sk), ctx.evalBoth(gb))) {
       const sg = optimizeGems(await swapStats(sk, ctx, 5, 20), ctx, 'atual');
