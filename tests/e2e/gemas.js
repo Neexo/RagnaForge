@@ -33,7 +33,9 @@ async page => {
   ok(brokenGem === 0, 'imagens originais das gemas carregadas nos slots');
   // todas as casas consideradas: a nota do gerador diz quantas casas têm gema (vazia só com motivo)
   const cov = (await page.locator('body').innerText()).match(/Gemas: (\d+) de (\d+) casa\(s\) com gema/);
-  ok(!!cov && +cov[1] >= +cov[2] - 1, `casas com gema na nota do gerador (${cov ? cov[1] + '/' + cov[2] : 'sem nota'})`);
+  ok(!!cov && +cov[1] === +cov[2], `todas as casas com gema na nota do gerador (${cov ? cov[1] + '/' + cov[2] : 'sem nota'})`);
+  const lin = (await page.locator('body').innerText()).match(/casa\(s\) com gema, (\d+) de (\d+) linha/);
+  ok(!!lin && +lin[1] === +lin[2], `todas as linhas das gemas preenchidas (${lin ? lin[1] + '/' + lin[2] : 'sem nota'})`);
   ok(badges >= 12, `selos de gema em quase todas as casas (${badges})`);
 
   // 3) editor da arma: casas, linhas, valores, cadeado
@@ -42,6 +44,8 @@ async page => {
   await page.locator('.modal .gem-casa .gem-ico').first().hover(); await page.waitForTimeout(400);
   const tipTxt = await page.locator('.tip').innerText().catch(() => '');
   ok(/Esta gema:/.test(tipTxt) && /sem ela/.test(tipTxt), 'tooltip da gema com a contribuição individual (com × sem a gema)');
+  ok(/essencial|complementar|flexível/.test(tipTxt), 'tooltip classifica as linhas (essencial / complementar / flexível)');
+  ok(!/Gema incompleta/.test(tipTxt), 'gema gerada completa (sem "Gema incompleta")');
   await page.mouse.move(5, 5);
   ok(casas >= 1, `casas de gema no editor (${casas})`);
   const valSel = page.locator('.modal .gem-row select.gem-v').first();
@@ -90,6 +94,8 @@ async page => {
   const diagTxt = await page.locator('.modal').innerText();
   ok(/gema|Gema/.test(diagTxt), 'Analisar build fala das gemas');
   ok(/Contribuição das gemas/.test(diagTxt) && /Todas juntas/.test(diagTxt), 'Analisar build: contribuição conjunta e individual das gemas');
+  ok(/Atributos das gemas/.test(diagTxt) && /flexível/.test(diagTxt), 'Analisar build: atributos essenciais, complementares e flexíveis');
+  ok(!/Linhas de gema sem efeito no combate/.test(diagTxt), 'Analisar build: linha flexível não aparece como problema');
   await close();
 
   // 8) PNG completa com gemas
