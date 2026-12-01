@@ -3,16 +3,22 @@
 Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
 
 **Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo e do ícone; não é servida pelo app) e `docs/` (este documento e as capturas do README).
-Última atualização: 30/11/2026, etapa "Sistema de gemas e party dinâmica" (§G, versão local ainda não publicada), com a revisão da otimização das gemas (§G.9) e as gemas completas com linhas flexíveis (§G.10). A etapa anterior está em §0.
+Última atualização: 01/12/2026, versão **v1.1.0-beta.1** ("Gemas e Party Dinâmica", §G), com a revisão da otimização das gemas (§G.9) e as gemas completas com linhas flexíveis (§G.10). A versão anterior (v1.0.0-beta.1) está em §0. Resultados de etapas anteriores ficam identificados como históricos.
+
+**Estado atual (v1.1.0-beta.1):**
+- **Otimizador de gemas:** v4, ou seja, gemas completas com linhas flexíveis (§G.10), sobre a otimização no herói inteiro (§G.9).
+- **Testes:** 270 testes unitários em 28 arquivos (+6 suítes sob demanda) e 9 roteiros de navegador.
+- **Dados:** id `6b02af464c7b`, bundle `gamedata-31piAdbb.js`, extraídos em 2026-11-30, sem mudança de conteúdo nesta versão.
+- **Publicação:** §G.11.
 
 Legenda: **✅ completo** · **◐ parcial** (funciona, com lacunas descritas) · **✗ não implementado**.
 Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23 dizem o que foi e o que não foi.
 
 ---
 
-## G. Gemas e party dinâmica (versão local, aguardando aprovação para publicar)
+## G. Gemas e party dinâmica (v1.1.0-beta.1)
 
-Desenvolvido na branch local `feature/gems-and-dynamic-party`. Nada desta seção foi publicado no GitHub nem no GitHub Pages.
+Desenvolvido na branch `feature/gems-and-dynamic-party` e integrado à `main` na publicação da v1.1.0-beta.1 (§G.11). As subseções G.6 a G.9 registram etapas intermediárias; os números atuais estão em §G.10.
 
 ### G.1 Origem dos dados e das imagens
 - **Código lido (estático, nunca executado):**
@@ -144,7 +150,7 @@ Desenvolvido na branch local `feature/gems-and-dynamic-party`. Nada desta seçã
 - **Layout:** nas 6 resoluções desktop não há rolagem da página, painel transbordando nem imagem quebrada (igual ao publicado). A linha de gemas na Forja aumenta em 58 px a rolagem **interna** do painel da Forja a 1366×768 (207 → 265 px) e 1600×900 (10 → 68 px).
 
 ### G.7 Testes desta etapa
-- **Unitários:** **269 aprovados em 28 arquivos** depois da revisão das gemas (§G.9.8), +6 suítes sob demanda: benchmarks, varredura das gemas e geração de candidatas. Antes da revisão: 244 em 26.
+- **Unitários:** **270 aprovados em 28 arquivos** na versão publicada (§G.10.5), +6 suítes sob demanda: benchmarks, varredura das gemas e geração de candidatas. Histórico: 244 em 26 antes da revisão das gemas; 269 depois da §G.9.
   - **Novos:**
     - `gems.test.ts` (dados, 36 ícones, regras, teto da soma e famílias, equivalência com cartas em todas as posições, tetos);
     - `gems-generator.test.ts` (4 objetivos, Épica, cadeados, "Sem");
@@ -198,7 +204,7 @@ Nenhuma regra artificial foi criada para preencher casas: uma linha só entra se
 - **Busca exaustiva em cenário reduzido** (só a Arma, gemas Épicas, 19.874 combinações): o otimizador encontrou exatamente o melhor resultado nos 2 casos testados (Mago DPS e Espadachim Tanque).
 
 #### G.9.3 Resultados comparativos (`tests/perf/bench-gems.test.ts`, mesmas 36 configurações)
-9 classes/objetivos × {Épica, Lendária, Mítica} com profundidade 1, + Mítica com profundidade 2. Versões: **v1** = gerador anterior; **v2** = só a correção do preenchimento no algoritmo antigo; **v3** = otimizador do herói inteiro. Arquivos `bench-gems-v1/v2/v3.json`; comparação com `node tests/perf/compare-gems.mjs v1 v2 v3`.
+9 classes/objetivos × {Épica, Lendária, Mítica} com profundidade 1, + Mítica com profundidade 2. Versões: **v1** = gerador anterior; **v2** = só a correção do preenchimento no algoritmo antigo; **v3** = otimizador do herói inteiro. Arquivos `bench-gems-v1/v2/v3.json` (e `bench-gems-v3a.json`: a v3 com cartas e marcos em conjunto, descartada na ablação); comparação com `node tests/perf/compare-gems.mjs v1 v2 v3`.
 
 | Versão | Casas com gema (de 612) | Vazias | Linhas | Desperdício* | Tempo | Avaliações | Nota contra v1 |
 |---|---|---|---|---|---|---|---|
@@ -266,7 +272,7 @@ Uma primeira versão das alternativas (todos os status a cada linha) levou "Melh
   - nenhuma linha sem efeito; partir das gemas atuais nunca piora;
   - busca exaustiva; peça trocada (casa nova com status sem vaga; posição diferente não leva gemas).
 - `tests/gems-party.test.ts` (4) e a varredura `tests/perf/gems-sweep.test.ts` (sob demanda, em blocos: `RF_GEMS_SWEEP=0-16`, …).
-- **Unitários:** **269 aprovados em 28 arquivos** (+6 suítes sob demanda).
+- **Unitários (na época da §G.9):** 269 aprovados em 28 arquivos (+6 suítes sob demanda). Atual: §G.10.5.
 - **Navegador:** 9 de 9 roteiros. `gemas` passou de 20 para 24 verificações: cobertura das casas na nota do gerador, tooltip com contribuição, contribuição no Analisar build, PNG, link, persistência e desfazer.
 - **Build de produção:** ok.
 
@@ -382,6 +388,14 @@ Pedido após os testes manuais: o gerador recomendava gemas com linhas vazias, p
 - **A escolha entre flexíveis segue a ordem de preferência acima**, não um ganho medido, porque não há ganho a medir. Qualquer outro status válido no lugar dá o mesmo resultado atual.
 - Continuam valendo as limitações da §G.9.9, **exceto** a de "linhas sem efeito ficam livres", substituída por esta seção.
 
+### G.11 Publicação (v1.1.0-beta.1)
+- **Versão:** `1.1.0-beta.1` no `package.json`, no `package-lock.json` e no `public/data/version.json`. A janela "Sobre o RagnaForge" mostra a versão e a data do build injetadas pelo Vite.
+- **Dados:** a identificação não muda: id `6b02af464c7b` (hash do conteúdo), extraídos em 2026-11-30.
+- **Git:** a branch `feature/gems-and-dynamic-party` foi integrada à `main` por merge, com o histórico preservado, sem force push. Tag `v1.1.0-beta.1` e GitHub Release marcada como pré-lançamento.
+- **Publicação:** o mesmo fluxo da v1.0: `tests.yml` (TypeScript, unitários e navegador) e `pages.yml` (publica no GitHub Pages depois que os testes passam).
+- **Tamanhos do build:** JS principal 453 KB (150 KB com gzip), worker do gerador 88 KB e CSS 36 KB (8 KB com gzip).
+- **Validação antes do envio:** TypeScript, 270 testes unitários, 9 roteiros de navegador e build de produção, todos aprovados.
+
 ---
 
 ## 0. Revisão final de precisão, validação e desempenho (etapa anterior)
@@ -494,7 +508,7 @@ Pedido após os testes manuais: o gerador recomendava gemas com linhas vazias, p
 - **Benchmark (`npm run test:bench`):** ver §0.1.
 - **CI (GitHub Actions):** executado. A primeira publicação passou nos 4 jobs: TypeScript e unitários (2 min 18 s), navegador (7 min 54 s), build e publicação.
 
-### 0.7 Publicação (v1.0.0-beta.1)
+### 0.7 Publicação (v1.0.0-beta.1, histórico)
 - **Repositório:** https://github.com/Neexo/RagnaForge (público, licença MIT para o código original; os recursos do RagnaIdle não são cobertos pela licença).
 - **Site:** https://neexo.github.io/RagnaForge/, publicado pelo workflow `pages.yml` a cada envio para a `main`, depois que `tests.yml` passa.
 - **Caminho base:** o build usa `base: '/RagnaForge/'` (`vite.config.ts`); dados, sprites, ícones, worker, fontes e favicons usam `import.meta.env.BASE_URL` ou são reescritos pelo Vite. O servidor de desenvolvimento e os testes continuam na raiz.
@@ -531,12 +545,13 @@ RagnaForge é uma aplicação **100% local** (React 18 + TypeScript + Vite, sem 
 
 Nenhuma dependência nova nesta etapa. A versão do app e a data do build são injetadas pelo Vite (`__APP_VERSION__`, `__BUILD_DATE__`, ver `vite.config.ts` e `src/env.d.ts`).
 
-**Tamanhos do build:**
+**Tamanhos do build** (v1.1.0-beta.1; na v1.0: 407 KB / 135 KB com gzip e worker de 75 KB):
 
 | Arquivo | Tamanho | Com gzip |
 |---|---|---|
-| JS principal | 407 KB | 135 KB |
-| Worker do gerador | 75 KB | — |
+| JS principal | 453 KB | 150 KB |
+| Worker do gerador | 88 KB | — |
+| CSS | 36 KB | 8 KB |
 
 ---
 
@@ -851,6 +866,8 @@ Não há interface mobile, por decisão do projeto.
 
 ## 21. Desempenho
 
+*(Medições da v1.0, históricas. Gemas e party dinâmica: §G.6, §G.9.7 e §G.10.5.)*
+
 | Operação | Tempo medido |
 |---|---|
 | Gerar build, busca normal (Node, benchmark) | ≈ 3 a 10,6 s; média +26% contra antes |
@@ -866,7 +883,7 @@ O gerador roda em Web Worker; a party usa vários workers. As outras ferramentas
 
 ---
 
-## 22. Testes executados nesta etapa
+## 22. Testes executados na etapa v1.0 (histórico; atuais em §G.10.5)
 
 ### 22.1 Automatizados (`npm test` / `npm run test:unit`): **205 testes em 21 arquivos, todos passando** (+2 suítes sob demanda: benchmark e geração de candidatas). Números atualizados na §0.6
 
@@ -940,8 +957,12 @@ As 66 classes, cada uma com uma combinação diferente de:
 4. **Análise:** não detecta bônus de conjunto (não há estrutura de conjunto nos dados).
 5. **Autoconjurações:** `AS_VENOM` sem nome confiável.
 6. **Thread principal:** comparações, alternativas, análise e simulação rodam nela. As medições no Edge mostram tarefas de no máximo ~90 ms (§0.5).
-7. **CI:** as ações `checkout` e `setup-node` v4 geram um aviso de depreciação do Node 20 no GitHub Actions (não afeta o resultado).
-8. **Tema e plataforma:** só tema escuro; só desktop, por decisão.
+7. **Gemas:**
+   - as probabilidades de sorteio de linhas e valores não são publicadas (o servidor sorteia), e o simulador oficial não tem gemas para conferir;
+   - atributos sem efeito identificado no motor de combate: redução por raça, tamanho e chefe, resistências, acerto, regeneração, cura causada e recebida, Velocidade no PvP e `dotDmg` ("Dano de veneno e sangramento"), que nenhuma parte do motor oficial lê;
+   - as gemas são otimizadas por busca local, sem garantia de ótimo global (§G.9.9 e §G.10.6).
+8. **CI:** as ações `checkout` e `setup-node` v4 geram um aviso de depreciação do Node 20 no GitHub Actions (não afeta o resultado).
+9. **Tema e plataforma:** só tema escuro; só desktop, por decisão.
 
 ---
 
@@ -957,7 +978,7 @@ As 66 classes, cada uma com uma combinação diferente de:
 | Analisar build | ✅ com desperdício por teto (sem bônus de conjunto, que não existe nos dados) |
 | Party: suportes contextuais e conjuntos, análise, histórico | ✅ |
 | Party dinâmica de 1 a 4 heróis (sem repetir classe, principal escolhível) | ✅ (§G.5) · 4 heróis conferidos no oficial |
-| Gemas: dados, ícones (36/36), motor, gerador, edição, comparação, análise, PNG, links | ✅ (§G) · sem conferência no oficial (ele não tem gemas) |
+| Gemas: dados, ícones (36/36), motor, gerador com gemas completas e atributos classificados, edição, comparação, análise, PNG, links | ✅ (§G, §G.10) · sem conferência no oficial (ele não tem gemas) |
 | Gemas na Prioridade de aprimoramento | ✗ (sorteios com chance não publicada) |
 | Versão dos dados / Sobre | ✅ |
 | Logo e favicons otimizados | ✅ |
@@ -967,8 +988,8 @@ As 66 classes, cada uma com uma combinação diferente de:
 | Gerador validado em todas as classes | ✅ |
 | Novas builds individuais conferidas no oficial | ✅ 72/72 idênticas (24 builds × 3 alvos, §0.2) |
 | Testes de navegador em CI | ✅ (GitHub Actions, antes de cada publicação) |
-| Publicação no GitHub Pages | ✅ https://neexo.github.io/RagnaForge/ |
-| Quarto herói, mobile, backend, preços, inventário | ✗ fora do escopo |
+| Publicação no GitHub Pages | ✅ https://neexo.github.io/RagnaForge/ · v1.1.0-beta.1 (§G.11) |
+| Mobile, backend, preços, inventário | ✗ fora do escopo |
 
 ---
 

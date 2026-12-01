@@ -60,6 +60,17 @@ Em **Exportar → Imagem PNG**: versão resumida (personagem, equipamentos, atri
 indicadores) ou completa (mais cartas, marcos, ficha e DPS por habilidade), 1600 px de largura, desenhada num canvas
 depois de carregar logo, ícones e sprites. Tem prévia antes de salvar; nada sai do navegador.
 
+### Gemas
+
+Peças Épicas têm 1 casa de gema; Lendárias e Míticas, 2. Gemas Épicas têm 2 linhas, Lendárias 3 e Míticas 4; o status não
+repete dentro da mesma gema, mas pode repetir em outras gemas. Na Forja, **Gemas (raridade máxima)** liga as gemas no gerador
+(padrão: Sem). O gerador recomenda gemas **completas** escolhidas para a build inteira, nos valores ideais. No jogo os valores
+são sorteados e a chance não é publicada. No editor de peça dá para mudar raridade, linhas e valores dentro das regras, travar
+uma gema ou uma linha, ver **Melhores gemas** e **alternativas** de cada linha. O tooltip da gema mostra a contribuição dela (build
+com × sem a gema) e marca cada linha como **essencial** (tirar reduz o objetivo), **complementar** (melhora sobrevivência, SP,
+cura ou buffs) ou **flexível** (pode ser trocada por outro atributo válido sem mudar o resultado atual). O simulador oficial não
+tem gemas: o link copiado avisa isso.
+
 ### Party
 
 **Party** monta de 1 a 4 heróis, sem repetir classe (regra do RagnaIdle; no jogo o 4º exige o nó "Legião" da Ascensão). Começa com 3 vagas; "+ Adicionar personagem" e o "×" de cada vaga mudam a quantidade (o contador mostra, por exemplo, 3/4), e o "★ principal" escolhe o DPS principal (sem escolher, é o de maior DPS). O objetivo da party é sempre o DPS da equipe (sem escolha). Cada vaga pode ser automática ou ter classe, função
@@ -198,8 +209,8 @@ public/assets/        ícones, sprites e fundo usados pelo app
 public/brand/         logo e ícones do RagnaForge usados pelo app
 assets/originais/     arte original da logo e do ícone (não é servida pelo app)
 scripts/              extrator, versão dos dados, nomes de autoconjuração, captura no oficial, testes de navegador, benchmark
-src/engine/           data, rules, calculator (motor), build, optimizer (gerador), compare, upgrades, diagnose, party, partySim, pool (workers), estimates, sprites, worker
-src/components/       ForgePanel, CharacterPanel, SlotEditor, Character (sprites), ResultPanel, CompareModal, PartyModal, UpgradeModal, DiagnoseModal, common
+src/engine/           data, rules, calculator (motor), build, optimizer (gerador), gems e gemOpt (gemas), compare, upgrades, diagnose, party, partySim, pool (workers), estimates, sprites, worker
+src/components/       ForgePanel, CharacterPanel, SlotEditor, Gems, Character (sprites), ResultPanel, CompareModal, PartyModal, UpgradeModal, DiagnoseModal, common
 src/utils/            link/JSON/LocalStorage (share.ts), textos (format.ts), histórico (history.ts) e imagem PNG (exportImage.ts)
 tests/                testes (vitest); fixtures/ com as referências do oficial e os itens raspados (ragnaidle-itens/); e2e/ roteiros de navegador; perf/ benchmark
 docs/                 documentação e capturas de tela

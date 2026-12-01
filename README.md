@@ -4,6 +4,8 @@
 
 <p align="center"><b>Simulador e gerador de builds e parties para RagnaIdle</b></p>
 
+<p align="center">Versão <b>v1.1.0-beta.1</b> · beta</p>
+
 <p align="center">
   <a href="https://neexo.github.io/RagnaForge/"><b>Abrir o RagnaForge</b></a>
   &nbsp;·&nbsp;
@@ -18,12 +20,24 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 
 É uma ferramenta **não oficial, gratuita e open source**, feita por um jogador para a comunidade do RagnaIdle. Funciona inteiramente no navegador, sem cadastro e sem servidor: suas builds ficam só no seu computador.
 
-![Build gerada para Warlock](docs/screenshots/build.png)
+> **Beta:** o RagnaForge está em versão beta. Os números do motor são conferidos contra o simulador oficial, mas podem existir erros e mudanças. Se algo não bater com o jogo, avise pelas [Issues](https://github.com/Neexo/RagnaForge/issues).
+
+![Build gerada para Warlock, com gemas Míticas](docs/screenshots/build.png)
+
+## Novidades da v1.1.0-beta.1
+
+- **Sistema de gemas:** gemas Épicas, Lendárias e Míticas com as imagens originais, as regras do jogo e o efeito no motor de cálculo.
+- **Gemas completas no gerador:** todas as casas e todas as linhas preenchidas, com os atributos escolhidos para a build inteira.
+- **Classificação dos atributos:** cada linha aparece como essencial, complementar ou flexível.
+- **Party dinâmica de 1 a 4 personagens**, com os integrantes otimizados para o DPS principal.
+- Melhorias no gerador, na comparação e no Analisar build, e correções de bugs.
 
 ## Funcionalidades
 
 - **Gerador automático de builds** por classe, nível e objetivo (DPS, Suporte, Cura ou Tanque). Respeita a raridade máxima de equipamentos, cartas e gemas, o refino e despertar máximos, e as peças, gemas, habilidades e atributos que você travar.
-- **Gemas:** casas de gema por peça (Épica 1, Lendária e Mítica 2), linhas e valores dentro das regras do jogo, ícones originais, teto da soma por status no herói e os tetos de recarga, crítico, perfuração e reflexão que só a parte das gemas ultrapassa. O gerador recomenda gemas **completas** e a configuração **ideal** para a build inteira (valores no máximo da faixa ou no menor que já chega ao teto da soma; linhas sem ganho recebem um atributo flexível válido); no jogo as linhas são sorteadas e a chance não é publicada.
+- **Gemas:** casas de gema por peça (Épica 1, Lendária e Mítica 2), linhas e valores dentro das regras do jogo, ícones originais, teto da soma por status no herói e os tetos de recarga, crítico, perfuração e reflexão que só a parte das gemas ultrapassa. O gerador recomenda gemas **completas** e a configuração **ideal** para a build inteira: os atributos são escolhidos pelo motor considerando classe, habilidades, equipamentos, cartas, tetos e sinergias. Os valores ficam no máximo da faixa ou no menor que já chega ao teto da soma. No jogo, as linhas são sorteadas e a chance não é publicada.
+  - Cada linha é marcada como **essencial** (tirar reduz o objetivo), **complementar** (melhora sobrevivência, SP, cura ou buffs) ou **flexível** (pode ser trocada por outro atributo válido sem mudar o resultado atual).
+  - "Melhores gemas" e "alternativas" comparam gemas e linhas na build inteira, e o tooltip mostra a contribuição de cada gema.
 - **Simulador completo:** os 10 equipamentos com cartas, refino, despertar e marcos ★3/★6/★9, atributos, arquétipo, Core, Support e Passivas, e o personagem desenhado com os sprites do jogo.
 - **Comparações:** troca de peça, carta ou habilidade simulada na build inteira, melhores alternativas por slot, ordem das Core e duas builds lado a lado.
 - **Prioridade de aprimoramento:** qual refino ou despertar rende mais para o objetivo, com simulação acumulada.
@@ -47,6 +61,13 @@ Algumas coisas são **estimativas do RagnaForge**, marcadas como "est." na tela:
 
 Detalhes em [docs/GUIA.md](docs/GUIA.md) e [docs/RAGNAFORGE_OVERVIEW.md](docs/RAGNAFORGE_OVERVIEW.md).
 
+## Limitações conhecidas
+
+- **Gemas:** as probabilidades de sorteio de linhas e valores não são publicadas pelo jogo, e o simulador oficial não tem gemas. O efeito delas segue o código do próprio jogo.
+- **Atributos sem efeito no motor de combate:** alguns atributos de gema não mudam os números do motor e aparecem como flexíveis. Exemplos: redução de dano por raça, resistências, acerto, regeneração, cura causada e recebida, Velocidade no PvP e "Dano de veneno e sangramento" (`dotDmg`, que nenhuma parte do motor oficial lê).
+- **Gerador:** faz uma busca local e não garante o melhor resultado possível.
+- **Estimativas:** as notas dos objetivos, a cura por segundo e a sobrevivência da party são estimativas do RagnaForge.
+
 ## Tecnologias
 
 React 18, TypeScript e Vite, com Web Workers no gerador e Canvas para sprites e imagens exportadas. Os testes usam Vitest e Playwright, e a publicação é feita no GitHub Pages pelo GitHub Actions. Os dados do jogo são extraídos do simulador oficial por análise estática (acorn), sem executar o código do site.
@@ -67,7 +88,7 @@ npm run dev            # http://localhost:5173
 ```bash
 npm run build          # verificação do TypeScript + build de produção em dist/
 npm run preview        # serve o build em http://localhost:4173/RagnaForge/
-npm test               # testes unitários (motor, gerador, 66 classes, referências do oficial)
+npm test               # testes unitários (motor, gerador, gemas, party, referências do oficial)
 npm run test:e2e       # testes no navegador (sobe o app se precisar e usa um navegador de teste)
 npm run test:all       # unitários + navegador
 npm run test:bench     # benchmark do gerador
