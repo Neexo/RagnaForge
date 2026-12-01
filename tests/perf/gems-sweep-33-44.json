@@ -8,9 +8,24 @@
     "lines": 12,
     "capacity": 12,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.7103266364678404,
-    "ms": 348,
+    "ms": 337,
     "evals": 972
+  },
+  {
+    "chave": "Thief|trans1",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 9,
+    "capacity": 9,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.5339345771763995,
+    "ms": 251,
+    "evals": 779
   },
   {
     "chave": "Thief|trans1",
@@ -21,8 +36,9 @@
     "lines": 6,
     "capacity": 6,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.3533689092408636,
-    "ms": 136,
+    "ms": 132,
     "evals": 452
   },
   {
@@ -31,14 +47,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.16377065051350037,
-    "ms": 639,
-    "evals": 1604
+    "ms": 664,
+    "evals": 1613
+  },
+  {
+    "chave": "Thief|trans1",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.13241652282531824,
+    "ms": 481,
+    "evals": 1278
   },
   {
     "chave": "Thief|trans1",
@@ -49,8 +78,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.08903294079450053,
-    "ms": 239,
+    "ms": 242,
     "evals": 731
   },
   {
@@ -59,14 +89,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 19,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 1
-    },
+    "reasons": {},
+    "flexible": 1,
     "gain": 0.04156774951831732,
-    "ms": 595,
-    "evals": 1648
+    "ms": 664,
+    "evals": 1650
+  },
+  {
+    "chave": "Thief|trans1",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.03990599442912934,
+    "ms": 865,
+    "evals": 2337
   },
   {
     "chave": "Thief|trans1",
@@ -77,8 +120,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.03776755231236262,
-    "ms": 261,
+    "ms": 273,
     "evals": 887
   },
   {
@@ -87,14 +131,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 19,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 1
-    },
+    "reasons": {},
+    "flexible": 1,
     "gain": 0.14946302796909272,
-    "ms": 605,
-    "evals": 1661
+    "ms": 650,
+    "evals": 1664
+  },
+  {
+    "chave": "Thief|trans1",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.12435095064549984,
+    "ms": 944,
+    "evals": 2612
   },
   {
     "chave": "Thief|trans1",
@@ -105,8 +162,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.09062981110660218,
-    "ms": 295,
+    "ms": 314,
     "evals": 942
   },
   {
@@ -118,9 +176,24 @@
     "lines": 16,
     "capacity": 16,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.6113844531011132,
-    "ms": 439,
+    "ms": 467,
     "evals": 1265
+  },
+  {
+    "chave": "Thief|A|second",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.5045078561728715,
+    "ms": 280,
+    "evals": 788
   },
   {
     "chave": "Thief|A|second",
@@ -131,8 +204,9 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.3480499175142633,
-    "ms": 178,
+    "ms": 192,
     "evals": 576
   },
   {
@@ -141,14 +215,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 17,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
+    "reasons": {},
+    "flexible": 3,
     "gain": 0.14304256814912986,
-    "ms": 587,
-    "evals": 1522
+    "ms": 744,
+    "evals": 1543
+  },
+  {
+    "chave": "Thief|A|second",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.11660723983661381,
+    "ms": 434,
+    "evals": 1209
   },
   {
     "chave": "Thief|A|second",
@@ -159,8 +246,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.08414654101848296,
-    "ms": 239,
+    "ms": 233,
     "evals": 712
   },
   {
@@ -169,14 +257,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.040056223375448674,
-    "ms": 542,
-    "evals": 1591
+    "ms": 551,
+    "evals": 1605
+  },
+  {
+    "chave": "Thief|A|second",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.03840466712003643,
+    "ms": 594,
+    "evals": 1693
   },
   {
     "chave": "Thief|A|second",
@@ -187,8 +288,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.037149985411349284,
-    "ms": 219,
+    "ms": 220,
     "evals": 730
   },
   {
@@ -197,14 +299,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.13804655843050462,
-    "ms": 595,
-    "evals": 1601
+    "ms": 589,
+    "evals": 1615
+  },
+  {
+    "chave": "Thief|A|second",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.11833652916174309,
+    "ms": 450,
+    "evals": 1230
   },
   {
     "chave": "Thief|A|second",
@@ -215,8 +330,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.089330687092529,
-    "ms": 248,
+    "ms": 282,
     "evals": 782
   },
   {
@@ -228,9 +344,24 @@
     "lines": 16,
     "capacity": 16,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.6084452100015589,
-    "ms": 444,
+    "ms": 450,
     "evals": 1264
+  },
+  {
+    "chave": "Thief|A|trans2",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.4900453916541956,
+    "ms": 288,
+    "evals": 788
   },
   {
     "chave": "Thief|A|trans2",
@@ -241,8 +372,9 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.3383185914434783,
-    "ms": 175,
+    "ms": 184,
     "evals": 554
   },
   {
@@ -251,14 +383,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 17,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
+    "reasons": {},
+    "flexible": 3,
     "gain": 0.14211891747132377,
-    "ms": 549,
-    "evals": 1521
+    "ms": 591,
+    "evals": 1542
+  },
+  {
+    "chave": "Thief|A|trans2",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.116504449831484,
+    "ms": 436,
+    "evals": 1187
   },
   {
     "chave": "Thief|A|trans2",
@@ -269,8 +414,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.0843204558356554,
-    "ms": 269,
+    "ms": 234,
     "evals": 699
   },
   {
@@ -279,14 +425,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.039864862067340745,
-    "ms": 574,
-    "evals": 1593
+    "ms": 583,
+    "evals": 1607
+  },
+  {
+    "chave": "Thief|A|trans2",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.03821330581192761,
+    "ms": 409,
+    "evals": 1215
   },
   {
     "chave": "Thief|A|trans2",
@@ -297,8 +456,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.036958624103241355,
-    "ms": 222,
+    "ms": 220,
     "evals": 734
   },
   {
@@ -307,14 +467,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.13829075491263687,
-    "ms": 600,
-    "evals": 1601
+    "ms": 647,
+    "evals": 1615
+  },
+  {
+    "chave": "Thief|A|trans2",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.11770386327233773,
+    "ms": 447,
+    "evals": 1230
   },
   {
     "chave": "Thief|A|trans2",
@@ -325,8 +498,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.08922166852441471,
-    "ms": 265,
+    "ms": 267,
     "evals": 782
   },
   {
@@ -334,15 +508,28 @@
     "objective": "dps",
     "R": "mythic",
     "sockets": 18,
-    "filled": 17,
-    "lines": 18,
+    "filled": 18,
+    "lines": 72,
     "capacity": 72,
-    "reasons": {
-      "sem-ganho": 54
-    },
+    "reasons": {},
+    "flexible": 54,
     "gain": 0.5109768345949526,
-    "ms": 851,
-    "evals": 1716
+    "ms": 1156,
+    "evals": 2040
+  },
+  {
+    "chave": "Thief|A|third",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 54,
+    "capacity": 54,
+    "reasons": {},
+    "flexible": 23,
+    "gain": 0.5088746974028062,
+    "ms": 1463,
+    "evals": 2347
   },
   {
     "chave": "Thief|A|third",
@@ -353,8 +540,9 @@
     "lines": 36,
     "capacity": 36,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.5029749752756167,
-    "ms": 816,
+    "ms": 978,
     "evals": 1588
   },
   {
@@ -362,15 +550,28 @@
     "objective": "suporte",
     "R": "mythic",
     "sockets": 18,
-    "filled": 15,
-    "lines": 16,
+    "filled": 18,
+    "lines": 72,
     "capacity": 72,
-    "reasons": {
-      "sem-ganho": 56
-    },
+    "reasons": {},
+    "flexible": 56,
     "gain": 0.09614722890241723,
-    "ms": 754,
-    "evals": 1562
+    "ms": 1197,
+    "evals": 1954
+  },
+  {
+    "chave": "Thief|A|third",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 54,
+    "capacity": 54,
+    "reasons": {},
+    "flexible": 27,
+    "gain": 0.09587007178493145,
+    "ms": 1248,
+    "evals": 2180
   },
   {
     "chave": "Thief|A|third",
@@ -378,29 +579,41 @@
     "R": "epic",
     "sockets": 18,
     "filled": 18,
-    "lines": 32,
+    "lines": 36,
     "capacity": 36,
-    "reasons": {
-      "sem-ganho": 4
-    },
+    "reasons": {},
+    "flexible": 4,
     "gain": 0.09517802750047544,
-    "ms": 807,
-    "evals": 1698
+    "ms": 952,
+    "evals": 1726
   },
   {
     "chave": "Thief|A|third",
     "objective": "cura",
     "R": "mythic",
     "sockets": 19,
-    "filled": 15,
-    "lines": 17,
+    "filled": 19,
+    "lines": 76,
     "capacity": 76,
-    "reasons": {
-      "sem-ganho": 59
-    },
+    "reasons": {},
+    "flexible": 59,
     "gain": 0.03393587714240631,
-    "ms": 775,
-    "evals": 1615
+    "ms": 1156,
+    "evals": 2028
+  },
+  {
+    "chave": "Thief|A|third",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 19,
+    "filled": 19,
+    "lines": 57,
+    "capacity": 57,
+    "reasons": {},
+    "flexible": 30,
+    "gain": 0.03393587714240631,
+    "ms": 1149,
+    "evals": 2156
   },
   {
     "chave": "Thief|A|third",
@@ -408,29 +621,41 @@
     "R": "epic",
     "sockets": 19,
     "filled": 19,
-    "lines": 30,
+    "lines": 38,
     "capacity": 38,
-    "reasons": {
-      "sem-ganho": 8
-    },
+    "reasons": {},
+    "flexible": 8,
     "gain": 0.03393587714240631,
-    "ms": 775,
-    "evals": 1694
+    "ms": 885,
+    "evals": 1750
   },
   {
     "chave": "Thief|A|third",
     "objective": "tanque",
     "R": "mythic",
     "sockets": 18,
-    "filled": 17,
-    "lines": 18,
+    "filled": 18,
+    "lines": 72,
     "capacity": 72,
-    "reasons": {
-      "sem-ganho": 54
-    },
+    "reasons": {},
+    "flexible": 54,
     "gain": 0.13057954686796336,
-    "ms": 844,
-    "evals": 1731
+    "ms": 1227,
+    "evals": 2109
+  },
+  {
+    "chave": "Thief|A|third",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 18,
+    "filled": 18,
+    "lines": 54,
+    "capacity": 54,
+    "reasons": {},
+    "flexible": 24,
+    "gain": 0.13034613302265186,
+    "ms": 1363,
+    "evals": 2383
   },
   {
     "chave": "Thief|A|third",
@@ -441,8 +666,9 @@
     "lines": 36,
     "capacity": 36,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.12976684012212658,
-    "ms": 858,
+    "ms": 1087,
     "evals": 1799
   },
   {
@@ -454,9 +680,24 @@
     "lines": 12,
     "capacity": 12,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.6342795448577085,
-    "ms": 357,
+    "ms": 335,
     "evals": 972
+  },
+  {
+    "chave": "Thief|B|second",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 3,
+    "filled": 3,
+    "lines": 9,
+    "capacity": 9,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.48996642817600033,
+    "ms": 232,
+    "evals": 655
   },
   {
     "chave": "Thief|B|second",
@@ -467,8 +708,9 @@
     "lines": 6,
     "capacity": 6,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.32616010743938517,
-    "ms": 136,
+    "ms": 145,
     "evals": 452
   },
   {
@@ -477,14 +719,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.14657314055202075,
-    "ms": 636,
-    "evals": 1603
+    "ms": 669,
+    "evals": 1612
+  },
+  {
+    "chave": "Thief|B|second",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.12144441057646116,
+    "ms": 520,
+    "evals": 1319
   },
   {
     "chave": "Thief|B|second",
@@ -495,8 +750,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.08415190209102885,
-    "ms": 254,
+    "ms": 241,
     "evals": 712
   },
   {
@@ -505,14 +761,27 @@
     "R": "mythic",
     "sockets": 4,
     "filled": 4,
-    "lines": 15,
+    "lines": 16,
     "capacity": 16,
-    "reasons": {
-      "sem-ganho": 1
-    },
+    "reasons": {},
+    "flexible": 1,
     "gain": 0.042347588093086586,
-    "ms": 378,
-    "evals": 1209
+    "ms": 402,
+    "evals": 1216
+  },
+  {
+    "chave": "Thief|B|second",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.0402560251679418,
+    "ms": 243,
+    "evals": 750
   },
   {
     "chave": "Thief|B|second",
@@ -523,8 +792,9 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.037968756244051605,
-    "ms": 176,
+    "ms": 180,
     "evals": 625
   },
   {
@@ -533,14 +803,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.13829524195269194,
-    "ms": 627,
-    "evals": 1601
+    "ms": 652,
+    "evals": 1615
+  },
+  {
+    "chave": "Thief|B|second",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.11832689628402981,
+    "ms": 441,
+    "evals": 1230
   },
   {
     "chave": "Thief|B|second",
@@ -551,8 +834,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.08912674545628896,
-    "ms": 258,
+    "ms": 260,
     "evals": 782
   },
   {
@@ -564,9 +848,24 @@
     "lines": 16,
     "capacity": 16,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.6040649356390908,
-    "ms": 476,
+    "ms": 504,
     "evals": 1264
+  },
+  {
+    "chave": "Thief|B|trans2",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.5044727853148316,
+    "ms": 285,
+    "evals": 776
   },
   {
     "chave": "Thief|B|trans2",
@@ -577,6 +876,7 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.3426129428809581,
     "ms": 196,
     "evals": 554
@@ -587,14 +887,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 17,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
+    "reasons": {},
+    "flexible": 3,
     "gain": 0.14103143505807658,
-    "ms": 570,
-    "evals": 1521
+    "ms": 734,
+    "evals": 1542
+  },
+  {
+    "chave": "Thief|B|trans2",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.11672119645589518,
+    "ms": 567,
+    "evals": 1232
   },
   {
     "chave": "Thief|B|trans2",
@@ -605,8 +918,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.08203668419434962,
-    "ms": 266,
+    "ms": 368,
     "evals": 775
   },
   {
@@ -615,14 +929,27 @@
     "R": "mythic",
     "sockets": 4,
     "filled": 4,
-    "lines": 15,
+    "lines": 16,
     "capacity": 16,
-    "reasons": {
-      "sem-ganho": 1
-    },
+    "reasons": {},
+    "flexible": 1,
     "gain": 0.042169781871104206,
-    "ms": 379,
-    "evals": 1209
+    "ms": 463,
+    "evals": 1216
+  },
+  {
+    "chave": "Thief|B|trans2",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.04007821894595942,
+    "ms": 228,
+    "evals": 750
   },
   {
     "chave": "Thief|B|trans2",
@@ -633,8 +960,9 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.03782172583006638,
-    "ms": 171,
+    "ms": 177,
     "evals": 625
   },
   {
@@ -643,14 +971,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.13806522841349889,
-    "ms": 658,
-    "evals": 1601
+    "ms": 767,
+    "evals": 1615
+  },
+  {
+    "chave": "Thief|B|trans2",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.11808407548279654,
+    "ms": 539,
+    "evals": 1230
   },
   {
     "chave": "Thief|B|trans2",
@@ -661,8 +1002,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.08918398644374292,
-    "ms": 275,
+    "ms": 290,
     "evals": 782
   },
   {
@@ -670,15 +1012,28 @@
     "objective": "dps",
     "R": "mythic",
     "sockets": 20,
-    "filled": 16,
-    "lines": 17,
+    "filled": 20,
+    "lines": 80,
     "capacity": 80,
-    "reasons": {
-      "sem-ganho": 63
-    },
+    "reasons": {},
+    "flexible": 63,
     "gain": 0.5078606817354832,
-    "ms": 887,
-    "evals": 1655
+    "ms": 1256,
+    "evals": 2033
+  },
+  {
+    "chave": "Thief|B|third",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 60,
+    "capacity": 60,
+    "reasons": {},
+    "flexible": 31,
+    "gain": 0.5059111854485998,
+    "ms": 1373,
+    "evals": 2291
   },
   {
     "chave": "Thief|B|third",
@@ -686,29 +1041,41 @@
     "R": "epic",
     "sockets": 20,
     "filled": 20,
-    "lines": 34,
+    "lines": 40,
     "capacity": 40,
-    "reasons": {
-      "sem-ganho": 6
-    },
+    "reasons": {},
+    "flexible": 6,
     "gain": 0.5004734341484713,
-    "ms": 854,
-    "evals": 1529
+    "ms": 996,
+    "evals": 1562
   },
   {
     "chave": "Thief|B|third",
     "objective": "suporte",
     "R": "mythic",
     "sockets": 20,
-    "filled": 15,
-    "lines": 16,
+    "filled": 20,
+    "lines": 80,
     "capacity": 80,
-    "reasons": {
-      "sem-ganho": 64
-    },
+    "reasons": {},
+    "flexible": 64,
     "gain": 0.11669348807863322,
-    "ms": 795,
-    "evals": 1573
+    "ms": 1219,
+    "evals": 2021
+  },
+  {
+    "chave": "Thief|B|third",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 60,
+    "capacity": 60,
+    "reasons": {},
+    "flexible": 33,
+    "gain": 0.11641277886359269,
+    "ms": 1280,
+    "evals": 2231
   },
   {
     "chave": "Thief|B|third",
@@ -716,29 +1083,41 @@
     "R": "epic",
     "sockets": 20,
     "filled": 20,
-    "lines": 32,
+    "lines": 40,
     "capacity": 40,
-    "reasons": {
-      "sem-ganho": 8
-    },
+    "reasons": {},
+    "flexible": 8,
     "gain": 0.11578186194426543,
-    "ms": 876,
-    "evals": 1705
+    "ms": 1001,
+    "evals": 1761
   },
   {
     "chave": "Thief|B|third",
     "objective": "cura",
     "R": "mythic",
     "sockets": 20,
-    "filled": 16,
-    "lines": 17,
+    "filled": 20,
+    "lines": 80,
     "capacity": 80,
-    "reasons": {
-      "sem-ganho": 63
-    },
+    "reasons": {},
+    "flexible": 63,
     "gain": 0.032713160053261525,
-    "ms": 919,
-    "evals": 1638
+    "ms": 1417,
+    "evals": 2079
+  },
+  {
+    "chave": "Thief|B|third",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 60,
+    "capacity": 60,
+    "reasons": {},
+    "flexible": 32,
+    "gain": 0.032713160053261525,
+    "ms": 1255,
+    "evals": 2246
   },
   {
     "chave": "Thief|B|third",
@@ -746,29 +1125,41 @@
     "R": "epic",
     "sockets": 20,
     "filled": 20,
-    "lines": 32,
+    "lines": 40,
     "capacity": 40,
-    "reasons": {
-      "sem-ganho": 8
-    },
+    "reasons": {},
+    "flexible": 8,
     "gain": 0.032713160053261525,
-    "ms": 939,
-    "evals": 1785
+    "ms": 1004,
+    "evals": 1841
   },
   {
     "chave": "Thief|B|third",
     "objective": "tanque",
     "R": "mythic",
     "sockets": 20,
-    "filled": 16,
-    "lines": 17,
+    "filled": 20,
+    "lines": 80,
     "capacity": 80,
-    "reasons": {
-      "sem-ganho": 63
-    },
+    "reasons": {},
+    "flexible": 63,
     "gain": 0.1156379305371189,
-    "ms": 858,
-    "evals": 1669
+    "ms": 1217,
+    "evals": 2110
+  },
+  {
+    "chave": "Thief|B|third",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 20,
+    "filled": 20,
+    "lines": 60,
+    "capacity": 60,
+    "reasons": {},
+    "flexible": 32,
+    "gain": 0.11540900132290588,
+    "ms": 1411,
+    "evals": 2310
   },
   {
     "chave": "Thief|B|third",
@@ -776,14 +1167,13 @@
     "R": "epic",
     "sockets": 20,
     "filled": 20,
-    "lines": 34,
+    "lines": 40,
     "capacity": 40,
-    "reasons": {
-      "sem-ganho": 6
-    },
+    "reasons": {},
+    "flexible": 6,
     "gain": 0.11487743790541316,
-    "ms": 896,
-    "evals": 1711
+    "ms": 1010,
+    "evals": 1753
   },
   {
     "chave": "Merchant|first",
@@ -794,9 +1184,24 @@
     "lines": 16,
     "capacity": 16,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.7071215186940272,
-    "ms": 367,
+    "ms": 428,
     "evals": 1264
+  },
+  {
+    "chave": "Merchant|first",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.5620303983801271,
+    "ms": 286,
+    "evals": 904
   },
   {
     "chave": "Merchant|first",
@@ -807,8 +1212,9 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.3955717738919695,
-    "ms": 147,
+    "ms": 167,
     "evals": 563
   },
   {
@@ -817,14 +1223,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.16395254002903048,
-    "ms": 545,
-    "evals": 1605
+    "ms": 686,
+    "evals": 1616
+  },
+  {
+    "chave": "Merchant|first",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.13238596995344487,
+    "ms": 563,
+    "evals": 1318
   },
   {
     "chave": "Merchant|first",
@@ -835,8 +1254,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.09219466154879719,
-    "ms": 238,
+    "ms": 295,
     "evals": 790
   },
   {
@@ -848,9 +1268,24 @@
     "lines": 16,
     "capacity": 16,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.04602792342989481,
-    "ms": 390,
+    "ms": 464,
     "evals": 1371
+  },
+  {
+    "chave": "Merchant|first",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.04602792342989481,
+    "ms": 292,
+    "evals": 908
   },
   {
     "chave": "Merchant|first",
@@ -861,8 +1296,9 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.04467947814797224,
-    "ms": 132,
+    "ms": 147,
     "evals": 523
   },
   {
@@ -871,14 +1307,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.17396597601153907,
-    "ms": 514,
-    "evals": 1602
+    "ms": 576,
+    "evals": 1613
+  },
+  {
+    "chave": "Merchant|first",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.14863235290896526,
+    "ms": 416,
+    "evals": 1265
   },
   {
     "chave": "Merchant|first",
@@ -889,8 +1338,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.11275759190841406,
-    "ms": 206,
+    "ms": 221,
     "evals": 734
   },
   {
@@ -902,9 +1352,24 @@
     "lines": 16,
     "capacity": 16,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.7050184568336988,
-    "ms": 391,
+    "ms": 404,
     "evals": 1264
+  },
+  {
+    "chave": "Merchant|trans1",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.5604922430223311,
+    "ms": 273,
+    "evals": 904
   },
   {
     "chave": "Merchant|trans1",
@@ -915,8 +1380,9 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.39487385339450043,
-    "ms": 155,
+    "ms": 161,
     "evals": 563
   },
   {
@@ -925,14 +1391,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.15550988780706732,
-    "ms": 579,
-    "evals": 1602
+    "ms": 675,
+    "evals": 1613
+  },
+  {
+    "chave": "Merchant|trans1",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.12399349108310709,
+    "ms": 769,
+    "evals": 1316
   },
   {
     "chave": "Merchant|trans1",
@@ -943,8 +1422,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.08448294159460357,
-    "ms": 252,
+    "ms": 412,
     "evals": 790
   },
   {
@@ -956,9 +1436,24 @@
     "lines": 16,
     "capacity": 16,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.04046643137142336,
-    "ms": 418,
+    "ms": 393,
     "evals": 1371
+  },
+  {
+    "chave": "Merchant|trans1",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.04046643137142336,
+    "ms": 239,
+    "evals": 910
   },
   {
     "chave": "Merchant|trans1",
@@ -969,8 +1464,9 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.03784953659857315,
-    "ms": 177,
+    "ms": 169,
     "evals": 673
   },
   {
@@ -979,14 +1475,27 @@
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
+    "reasons": {},
+    "flexible": 2,
     "gain": 0.15831150824798712,
-    "ms": 537,
-    "evals": 1602
+    "ms": 533,
+    "evals": 1613
+  },
+  {
+    "chave": "Merchant|trans1",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.13305879897800743,
+    "ms": 433,
+    "evals": 1323
   },
   {
     "chave": "Merchant|trans1",
@@ -997,8 +1506,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.09689410803096976,
-    "ms": 281,
+    "ms": 306,
     "evals": 935
   },
   {
@@ -1010,9 +1520,24 @@
     "lines": 16,
     "capacity": 16,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.7028068686287199,
-    "ms": 448,
+    "ms": 426,
     "evals": 1264
+  },
+  {
+    "chave": "Merchant|A|second",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.5544128199071849,
+    "ms": 288,
+    "evals": 904
   },
   {
     "chave": "Merchant|A|second",
@@ -1023,523 +1548,125 @@
     "lines": 8,
     "capacity": 8,
     "reasons": {},
+    "flexible": 0,
     "gain": 0.39430793269426445,
-    "ms": 169,
+    "ms": 167,
     "evals": 563
   },
   {
     "chave": "Merchant|A|second",
     "objective": "suporte",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 17,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.1859595429950165,
-    "ms": 560,
-    "evals": 1514
-  },
-  {
-    "chave": "Merchant|A|second",
-    "objective": "suporte",
-    "R": "epic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.1260580883755562,
-    "ms": 248,
-    "evals": 774
-  },
-  {
-    "chave": "Merchant|A|second",
-    "objective": "cura",
-    "R": "mythic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 16,
-    "capacity": 16,
-    "reasons": {},
-    "gain": 0.03523392758784105,
-    "ms": 442,
-    "evals": 1375
-  },
-  {
-    "chave": "Merchant|A|second",
-    "objective": "cura",
-    "R": "epic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 8,
-    "capacity": 8,
-    "reasons": {},
-    "gain": 0.03523392758784105,
-    "ms": 142,
-    "evals": 526
-  },
-  {
-    "chave": "Merchant|A|second",
-    "objective": "tanque",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 17,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.14082366409954616,
-    "ms": 580,
-    "evals": 1522
-  },
-  {
-    "chave": "Merchant|A|second",
-    "objective": "tanque",
-    "R": "epic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.09002588072210571,
-    "ms": 246,
-    "evals": 777
-  },
-  {
-    "chave": "Merchant|A|trans2",
-    "objective": "dps",
-    "R": "mythic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 16,
-    "capacity": 16,
-    "reasons": {},
-    "gain": 0.6987076637830469,
-    "ms": 459,
-    "evals": 1264
-  },
-  {
-    "chave": "Merchant|A|trans2",
-    "objective": "dps",
-    "R": "epic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 8,
-    "capacity": 8,
-    "reasons": {},
-    "gain": 0.392904861560357,
-    "ms": 178,
-    "evals": 563
-  },
-  {
-    "chave": "Merchant|A|trans2",
-    "objective": "suporte",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 17,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.1813806619763838,
-    "ms": 595,
-    "evals": 1521
-  },
-  {
-    "chave": "Merchant|A|trans2",
-    "objective": "suporte",
-    "R": "epic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.12268094505553151,
-    "ms": 264,
-    "evals": 775
-  },
-  {
-    "chave": "Merchant|A|trans2",
-    "objective": "cura",
-    "R": "mythic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 16,
-    "capacity": 16,
-    "reasons": {},
-    "gain": 0.03500454967420552,
-    "ms": 476,
-    "evals": 1377
-  },
-  {
-    "chave": "Merchant|A|trans2",
-    "objective": "cura",
-    "R": "epic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 8,
-    "capacity": 8,
-    "reasons": {},
-    "gain": 0.03500454967420552,
-    "ms": 144,
-    "evals": 526
-  },
-  {
-    "chave": "Merchant|A|trans2",
-    "objective": "tanque",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 17,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.14032475876091688,
-    "ms": 541,
-    "evals": 1522
-  },
-  {
-    "chave": "Merchant|A|trans2",
-    "objective": "tanque",
-    "R": "epic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.08997819916341676,
-    "ms": 286,
-    "evals": 777
-  },
-  {
-    "chave": "Merchant|A|third",
-    "objective": "dps",
-    "R": "mythic",
-    "sockets": 18,
-    "filled": 17,
-    "lines": 18,
-    "capacity": 72,
-    "reasons": {
-      "sem-ganho": 54
-    },
-    "gain": 0.4901470571718036,
-    "ms": 966,
-    "evals": 1725
-  },
-  {
-    "chave": "Merchant|A|third",
-    "objective": "dps",
-    "R": "epic",
-    "sockets": 18,
-    "filled": 18,
-    "lines": 36,
-    "capacity": 36,
-    "reasons": {},
-    "gain": 0.48269523294388605,
-    "ms": 891,
-    "evals": 1535
-  },
-  {
-    "chave": "Merchant|A|third",
-    "objective": "suporte",
-    "R": "mythic",
-    "sockets": 18,
-    "filled": 15,
-    "lines": 16,
-    "capacity": 72,
-    "reasons": {
-      "sem-ganho": 56
-    },
-    "gain": 0.11503360831707887,
-    "ms": 851,
-    "evals": 1572
-  },
-  {
-    "chave": "Merchant|A|third",
-    "objective": "suporte",
-    "R": "epic",
-    "sockets": 18,
-    "filled": 18,
-    "lines": 32,
-    "capacity": 36,
-    "reasons": {
-      "sem-ganho": 4
-    },
-    "gain": 0.11406667948174842,
-    "ms": 937,
-    "evals": 1653
-  },
-  {
-    "chave": "Merchant|A|third",
-    "objective": "cura",
-    "R": "mythic",
-    "sockets": 18,
-    "filled": 15,
-    "lines": 16,
-    "capacity": 72,
-    "reasons": {
-      "sem-ganho": 56
-    },
-    "gain": 0.03502027256191553,
-    "ms": 805,
-    "evals": 1565
-  },
-  {
-    "chave": "Merchant|A|third",
-    "objective": "cura",
-    "R": "epic",
-    "sockets": 18,
-    "filled": 18,
-    "lines": 32,
-    "capacity": 36,
-    "reasons": {
-      "sem-ganho": 4
-    },
-    "gain": 0.03502027256191553,
-    "ms": 862,
-    "evals": 1768
-  },
-  {
-    "chave": "Merchant|A|third",
-    "objective": "tanque",
-    "R": "mythic",
-    "sockets": 18,
-    "filled": 16,
-    "lines": 17,
-    "capacity": 72,
-    "reasons": {
-      "sem-ganho": 55
-    },
-    "gain": 0.11975982044033273,
-    "ms": 860,
-    "evals": 1666
-  },
-  {
-    "chave": "Merchant|A|third",
-    "objective": "tanque",
-    "R": "epic",
-    "sockets": 18,
-    "filled": 18,
-    "lines": 34,
-    "capacity": 36,
-    "reasons": {
-      "sem-ganho": 2
-    },
-    "gain": 0.11900079010696274,
-    "ms": 876,
-    "evals": 1719
-  },
-  {
-    "chave": "Merchant|B|second",
-    "objective": "dps",
-    "R": "mythic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 16,
-    "capacity": 16,
-    "reasons": {},
-    "gain": 0.7032654168984571,
-    "ms": 437,
-    "evals": 1264
-  },
-  {
-    "chave": "Merchant|B|second",
-    "objective": "dps",
-    "R": "epic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 8,
-    "capacity": 8,
-    "reasons": {},
-    "gain": 0.3958416042999069,
-    "ms": 164,
-    "evals": 563
-  },
-  {
-    "chave": "Merchant|B|second",
-    "objective": "suporte",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 17,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.14158072414848188,
-    "ms": 612,
-    "evals": 1520
-  },
-  {
-    "chave": "Merchant|B|second",
-    "objective": "suporte",
-    "R": "epic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.07920937449291454,
-    "ms": 260,
-    "evals": 774
-  },
-  {
-    "chave": "Merchant|B|second",
-    "objective": "cura",
-    "R": "mythic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 16,
-    "capacity": 16,
-    "reasons": {},
-    "gain": 0.03523392758784105,
-    "ms": 435,
-    "evals": 1375
-  },
-  {
-    "chave": "Merchant|B|second",
-    "objective": "cura",
-    "R": "epic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 8,
-    "capacity": 8,
-    "reasons": {},
-    "gain": 0.03523392758784105,
-    "ms": 145,
-    "evals": 526
-  },
-  {
-    "chave": "Merchant|B|second",
-    "objective": "tanque",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 17,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.14111449289031697,
-    "ms": 541,
-    "evals": 1517
-  },
-  {
-    "chave": "Merchant|B|second",
-    "objective": "tanque",
-    "R": "epic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.08721837681719258,
-    "ms": 227,
-    "evals": 714
-  },
-  {
-    "chave": "Merchant|B|trans2",
-    "objective": "dps",
-    "R": "mythic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 16,
-    "capacity": 16,
-    "reasons": {},
-    "gain": 0.6845490034979633,
-    "ms": 438,
-    "evals": 1263
-  },
-  {
-    "chave": "Merchant|B|trans2",
-    "objective": "dps",
-    "R": "epic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 8,
-    "capacity": 8,
-    "reasons": {},
-    "gain": 0.3772499065412589,
-    "ms": 176,
-    "evals": 563
-  },
-  {
-    "chave": "Merchant|B|trans2",
-    "objective": "suporte",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 17,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.1827431622456661,
-    "ms": 586,
-    "evals": 1516
-  },
-  {
-    "chave": "Merchant|B|trans2",
-    "objective": "suporte",
-    "R": "epic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.12294305972211284,
-    "ms": 237,
-    "evals": 713
-  },
-  {
-    "chave": "Merchant|B|trans2",
-    "objective": "cura",
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
     "lines": 20,
     "capacity": 20,
     "reasons": {},
-    "gain": 0.27341654515765335,
-    "ms": 1001,
-    "evals": 1696
+    "flexible": 3,
+    "gain": 0.1859595429950165,
+    "ms": 565,
+    "evals": 1535
   },
   {
-    "chave": "Merchant|B|trans2",
-    "objective": "cura",
+    "chave": "Merchant|A|second",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.1556454597806436,
+    "ms": 410,
+    "evals": 1222
+  },
+  {
+    "chave": "Merchant|A|second",
+    "objective": "suporte",
     "R": "epic",
     "sockets": 5,
     "filled": 5,
     "lines": 10,
     "capacity": 10,
     "reasons": {},
-    "gain": 0.24553912743613893,
-    "ms": 360,
-    "evals": 713
+    "flexible": 0,
+    "gain": 0.1260580883755562,
+    "ms": 239,
+    "evals": 774
   },
   {
-    "chave": "Merchant|B|trans2",
+    "chave": "Merchant|A|second",
+    "objective": "cura",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.03523392758784105,
+    "ms": 460,
+    "evals": 1375
+  },
+  {
+    "chave": "Merchant|A|second",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.03523392758784105,
+    "ms": 480,
+    "evals": 1554
+  },
+  {
+    "chave": "Merchant|A|second",
+    "objective": "cura",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.03523392758784105,
+    "ms": 138,
+    "evals": 526
+  },
+  {
+    "chave": "Merchant|A|second",
     "objective": "tanque",
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 17,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.14399686068603756,
-    "ms": 552,
-    "evals": 1522
+    "reasons": {},
+    "flexible": 3,
+    "gain": 0.14082366409954616,
+    "ms": 571,
+    "evals": 1543
   },
   {
-    "chave": "Merchant|B|trans2",
+    "chave": "Merchant|A|second",
+    "objective": "tanque",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.11951178105577753,
+    "ms": 426,
+    "evals": 1231
+  },
+  {
+    "chave": "Merchant|A|second",
     "objective": "tanque",
     "R": "epic",
     "sockets": 5,
@@ -1547,229 +1674,167 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
-    "gain": 0.08844750699838322,
-    "ms": 252,
+    "flexible": 0,
+    "gain": 0.09002588072210571,
+    "ms": 253,
+    "evals": 777
+  },
+  {
+    "chave": "Merchant|A|trans2",
+    "objective": "dps",
+    "R": "mythic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 16,
+    "capacity": 16,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.6987076637830469,
+    "ms": 431,
+    "evals": 1264
+  },
+  {
+    "chave": "Merchant|A|trans2",
+    "objective": "dps",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.5477030303027703,
+    "ms": 283,
+    "evals": 904
+  },
+  {
+    "chave": "Merchant|A|trans2",
+    "objective": "dps",
+    "R": "epic",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 8,
+    "capacity": 8,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.392904861560357,
+    "ms": 168,
+    "evals": 563
+  },
+  {
+    "chave": "Merchant|A|trans2",
+    "objective": "suporte",
+    "R": "mythic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 20,
+    "capacity": 20,
+    "reasons": {},
+    "flexible": 3,
+    "gain": 0.1813806619763838,
+    "ms": 614,
+    "evals": 1542
+  },
+  {
+    "chave": "Merchant|A|trans2",
+    "objective": "suporte",
+    "R": "legendary",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 15,
+    "capacity": 15,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.155957162156799,
+    "ms": 433,
+    "evals": 1206
+  },
+  {
+    "chave": "Merchant|A|trans2",
+    "objective": "suporte",
+    "R": "epic",
+    "sockets": 5,
+    "filled": 5,
+    "lines": 10,
+    "capacity": 10,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.12268094505553151,
+    "ms": 259,
     "evals": 775
   },
   {
-    "chave": "Merchant|B|third",
-    "objective": "dps",
-    "R": "mythic",
-    "sockets": 18,
-    "filled": 16,
-    "lines": 19,
-    "capacity": 72,
-    "reasons": {
-      "sem-ganho": 53
-    },
-    "gain": 0.6097294751502851,
-    "ms": 1010,
-    "evals": 1746
-  },
-  {
-    "chave": "Merchant|B|third",
-    "objective": "dps",
-    "R": "epic",
-    "sockets": 18,
-    "filled": 18,
-    "lines": 35,
-    "capacity": 36,
-    "reasons": {
-      "sem-ganho": 1
-    },
-    "gain": 0.6016662162297699,
-    "ms": 926,
-    "evals": 1589
-  },
-  {
-    "chave": "Merchant|B|third",
-    "objective": "suporte",
-    "R": "mythic",
-    "sockets": 20,
-    "filled": 17,
-    "lines": 22,
-    "capacity": 80,
-    "reasons": {
-      "sem-ganho": 58
-    },
-    "gain": 0.1279257844263384,
-    "ms": 1909,
-    "evals": 1927
-  },
-  {
-    "chave": "Merchant|B|third",
-    "objective": "suporte",
-    "R": "epic",
-    "sockets": 20,
-    "filled": 20,
-    "lines": 35,
-    "capacity": 40,
-    "reasons": {
-      "sem-ganho": 5
-    },
-    "gain": 0.12670332007034446,
-    "ms": 1619,
-    "evals": 1699
-  },
-  {
-    "chave": "Merchant|B|third",
+    "chave": "Merchant|A|trans2",
     "objective": "cura",
-    "R": "mythic",
-    "sockets": 20,
-    "filled": 18,
-    "lines": 21,
-    "capacity": 80,
-    "reasons": {
-      "sem-ganho": 59
-    },
-    "gain": 0.17261432567493884,
-    "ms": 1683,
-    "evals": 1904
-  },
-  {
-    "chave": "Merchant|B|third",
-    "objective": "cura",
-    "R": "epic",
-    "sockets": 20,
-    "filled": 20,
-    "lines": 38,
-    "capacity": 40,
-    "reasons": {
-      "sem-ganho": 2
-    },
-    "gain": 0.17261432567493884,
-    "ms": 1730,
-    "evals": 2091
-  },
-  {
-    "chave": "Merchant|B|third",
-    "objective": "tanque",
-    "R": "mythic",
-    "sockets": 20,
-    "filled": 19,
-    "lines": 24,
-    "capacity": 80,
-    "reasons": {
-      "sem-ganho": 56
-    },
-    "gain": 0.12799443193539162,
-    "ms": 2110,
-    "evals": 2142
-  },
-  {
-    "chave": "Merchant|B|third",
-    "objective": "tanque",
-    "R": "epic",
-    "sockets": 20,
-    "filled": 20,
-    "lines": 39,
-    "capacity": 40,
-    "reasons": {
-      "sem-ganho": 1
-    },
-    "gain": 0.12411929848304837,
-    "ms": 1577,
-    "evals": 1786
-  },
-  {
-    "chave": "Gunslinger|first",
-    "objective": "dps",
     "R": "mythic",
     "sockets": 4,
     "filled": 4,
     "lines": 16,
     "capacity": 16,
     "reasons": {},
-    "gain": 0.7211545810279656,
-    "ms": 400,
-    "evals": 1236
+    "flexible": 0,
+    "gain": 0.03500454967420552,
+    "ms": 442,
+    "evals": 1377
   },
   {
-    "chave": "Gunslinger|first",
-    "objective": "dps",
+    "chave": "Merchant|A|trans2",
+    "objective": "cura",
+    "R": "legendary",
+    "sockets": 4,
+    "filled": 4,
+    "lines": 12,
+    "capacity": 12,
+    "reasons": {},
+    "flexible": 0,
+    "gain": 0.03500454967420552,
+    "ms": 282,
+    "evals": 960
+  },
+  {
+    "chave": "Merchant|A|trans2",
+    "objective": "cura",
     "R": "epic",
     "sockets": 4,
     "filled": 4,
     "lines": 8,
     "capacity": 8,
     "reasons": {},
-    "gain": 0.36734214253636566,
-    "ms": 149,
-    "evals": 515
+    "flexible": 0,
+    "gain": 0.03500454967420552,
+    "ms": 140,
+    "evals": 526
   },
   {
-    "chave": "Gunslinger|first",
-    "objective": "suporte",
+    "chave": "Merchant|A|trans2",
+    "objective": "tanque",
     "R": "mythic",
     "sockets": 5,
     "filled": 5,
-    "lines": 18,
+    "lines": 20,
     "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
-    "gain": 0.14593447541744453,
-    "ms": 621,
-    "evals": 1948
+    "reasons": {},
+    "flexible": 3,
+    "gain": 0.14032475876091688,
+    "ms": 573,
+    "evals": 1543
   },
   {
-    "chave": "Gunslinger|first",
-    "objective": "suporte",
-    "R": "epic",
+    "chave": "Merchant|A|trans2",
+    "objective": "tanque",
+    "R": "legendary",
     "sockets": 5,
     "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.07640992441338401,
-    "ms": 193,
-    "evals": 669
-  },
-  {
-    "chave": "Gunslinger|first",
-    "objective": "cura",
-    "R": "mythic",
-    "sockets": 4,
-    "filled": 4,
     "lines": 15,
-    "capacity": 16,
-    "reasons": {
-      "sem-ganho": 1
-    },
-    "gain": 0.042642323547463334,
-    "ms": 356,
-    "evals": 1190
-  },
-  {
-    "chave": "Gunslinger|first",
-    "objective": "cura",
-    "R": "epic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 8,
-    "capacity": 8,
+    "capacity": 15,
     "reasons": {},
-    "gain": 0.03892574919140124,
-    "ms": 141,
-    "evals": 536
+    "flexible": 0,
+    "gain": 0.11903475494149696,
+    "ms": 414,
+    "evals": 1231
   },
   {
-    "chave": "Gunslinger|first",
-    "objective": "tanque",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 18,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 2
-    },
-    "gain": 0.14366873573589878,
-    "ms": 503,
-    "evals": 1570
-  },
-  {
-    "chave": "Gunslinger|first",
+    "chave": "Merchant|A|trans2",
     "objective": "tanque",
     "R": "epic",
     "sockets": 5,
@@ -1777,118 +1842,9 @@
     "lines": 10,
     "capacity": 10,
     "reasons": {},
-    "gain": 0.08742050271941437,
-    "ms": 215,
-    "evals": 752
-  },
-  {
-    "chave": "Gunslinger|trans1",
-    "objective": "dps",
-    "R": "mythic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 16,
-    "capacity": 16,
-    "reasons": {},
-    "gain": 0.7193190447673228,
-    "ms": 384,
-    "evals": 1236
-  },
-  {
-    "chave": "Gunslinger|trans1",
-    "objective": "dps",
-    "R": "epic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 8,
-    "capacity": 8,
-    "reasons": {},
-    "gain": 0.3657750205393011,
-    "ms": 141,
-    "evals": 515
-  },
-  {
-    "chave": "Gunslinger|trans1",
-    "objective": "suporte",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 17,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.1373622802094534,
-    "ms": 526,
-    "evals": 1490
-  },
-  {
-    "chave": "Gunslinger|trans1",
-    "objective": "suporte",
-    "R": "epic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.07640594680735191,
-    "ms": 189,
-    "evals": 669
-  },
-  {
-    "chave": "Gunslinger|trans1",
-    "objective": "cura",
-    "R": "mythic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 15,
-    "capacity": 16,
-    "reasons": {
-      "sem-ganho": 1
-    },
-    "gain": 0.04241000417333485,
-    "ms": 377,
-    "evals": 1190
-  },
-  {
-    "chave": "Gunslinger|trans1",
-    "objective": "cura",
-    "R": "epic",
-    "sockets": 4,
-    "filled": 4,
-    "lines": 8,
-    "capacity": 8,
-    "reasons": {},
-    "gain": 0.038729614360383025,
-    "ms": 139,
-    "evals": 536
-  },
-  {
-    "chave": "Gunslinger|trans1",
-    "objective": "tanque",
-    "R": "mythic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 17,
-    "capacity": 20,
-    "reasons": {
-      "sem-ganho": 3
-    },
-    "gain": 0.13781401499550228,
-    "ms": 481,
-    "evals": 1492
-  },
-  {
-    "chave": "Gunslinger|trans1",
-    "objective": "tanque",
-    "R": "epic",
-    "sockets": 5,
-    "filled": 5,
-    "lines": 10,
-    "capacity": 10,
-    "reasons": {},
-    "gain": 0.0867055856020329,
-    "ms": 192,
-    "evals": 668
+    "flexible": 0,
+    "gain": 0.08997819916341676,
+    "ms": 242,
+    "evals": 777
   }
 ]

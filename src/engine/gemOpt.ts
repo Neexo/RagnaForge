@@ -83,6 +83,9 @@ export interface GemOptInput {
   fromCurrent?: boolean;
   /** parte SÓ das gemas atuais (polimento: mais barato) */
   onlyCurrent?: boolean;
+  /** completa as gemas com linhas flexíveis (padrão: sim). As etapas intermediárias do gerador usam false:
+   *  as flexíveis não mudam nenhuma nota, só deixam cada avaliação mais cara; o polimento final completa. */
+  fill?: boolean;
   /** limite de avaliações do refino (B) por partida */
   refineBudget?: number;
 }
@@ -340,7 +343,7 @@ export function optimizeHeroGems(inp: GemOptInput): GemOptResult {
   };
   const impossible = new Set<number>();
   sockets.forEach((k, idx) => {
-    if (k.whole) return;
+    if (k.whole || inp.fill === false) return;
     while (k.fixed.size + lay[idx].length + flex[idx].length < k.cap) {
       const inGem = new Set([...[...k.fixed.values()].map((l) => l.s), ...lay[idx], ...flex[idx]]);
       const inPiece = new Set(sockets.flatMap((o, j) => (o.slot === k.slot ? [...[...o.fixed.values()].map((l) => l.s), ...lay[j], ...flex[j]] : [])));

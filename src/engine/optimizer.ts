@@ -511,8 +511,8 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
   let gemReport: GemOptReport | undefined;
   if (gemMaxRarity(o)) {
     const gb = optimizeGems(b, ctx, 'polir');
-    if (!lexBetter(ctx.evalBoth(b), ctx.evalBoth(gb))) b = gb;
-    else optimizeGems(b, ctx, 'polir'); // relatório da build que ficou
+    // gemas completas: o polimento completa com linhas flexíveis; se não for melhor, completa a build que ficou
+    b = !lexBetter(ctx.evalBoth(b), ctx.evalBoth(gb)) ? gb : optimizeGems(b, ctx, 'completar');
     gemReport = ctx.gem?.report;
     if (gemReport) {
       const empty = gemReport.sockets - gemReport.filled;
@@ -1057,7 +1057,9 @@ export function carryGems(prev: BuildPiece | undefined, aegis: string, fill?: { 
  * valores = o máximo da faixa, ou o menor que ainda chega ao teto da soma (configuração IDEAL: no jogo os
  * valores são sorteados). Guarda o relatório (casas, linhas livres e motivo, status sem vaga) no ctx.
  */
-function optimizeGems(b: BuildState, ctx: Ctx, mode: 'novo' | 'atual' | 'polir' = 'novo'): BuildState {
+/** novo/atual: etapas intermediárias (sem linhas flexíveis); polir: final, completa as gemas;
+ *  completar: só completa (todas as linhas atuais ficam como estão) */
+function optimizeGems(b: BuildState, ctx: Ctx, mode: 'novo' | 'atual' | 'polir' | 'completar' = 'novo'): BuildState {
   const R = gemMaxRarity(ctx.o);
   if (!R) return b;
   const x = clone(b);
@@ -1068,7 +1070,9 @@ function optimizeGems(b: BuildState, ctx: Ctx, mode: 'novo' | 'atual' | 'polir' 
     if (!n) delete p.gemas;
     else if (p.gemas.length > n) p.gemas = p.gemas.slice(0, n);
   }
-  const r = optimizeHeroGems({ build: x, rarity: R, evalBoth: ctx.evalBoth, locked: ctx.lockedGems, fromCurrent: mode === 'atual', onlyCurrent: mode === 'polir' });
+  const locked = new Set(ctx.lockedGems);
+  if (mode === 'completar') for (const slot of SLOTS) (x.eq[slot]?.gemas ?? []).forEach((g, i) => g.l.forEach((_, j) => locked.add(gk(slot, i, j))));
+  const r = optimizeHeroGems({ build: x, rarity: R, evalBoth: ctx.evalBoth, locked, fromCurrent: mode === 'atual', onlyCurrent: mode === 'polir', fill: mode === 'polir' || mode === 'completar' });
   ctx.gem = { r: R, spare: r.report.spare, report: r.report };
   return r.build;
 }
