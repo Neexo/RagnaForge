@@ -3,7 +3,7 @@
 Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
 
 **Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo e do ícone; não é servida pelo app) e `docs/` (este documento e as capturas do README).
-Última atualização: 30/11/2026, etapa "Sistema de gemas e party dinâmica" (§G, versão local ainda não publicada). A etapa anterior está em §0.
+Última atualização: 30/11/2026, etapa "Sistema de gemas e party dinâmica" (§G, versão local ainda não publicada), com a revisão da otimização das gemas (§G.9). A etapa anterior está em §0.
 
 Legenda: **✅ completo** · **◐ parcial** (funciona, com lacunas descritas) · **✗ não implementado**.
 Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23 dizem o que foi e o que não foi.
@@ -62,10 +62,10 @@ Desenvolvido na branch local `feature/gems-and-dynamic-party`. Nada desta seçã
 ### G.4 Gerador, comparações e análise
 - **Forja:** "Gemas (raridade máxima)" logo abaixo de Cartas, com Sem / Épicas / Lendárias / Míticas, cumulativo e "Sem" por padrão. Com "Sem", o gerador se comporta como antes: mesma nota nas 18 configurações do benchmark.
 - **Escolha das gemas:**
-  - **Raridade e valor:** a raridade máxima permitida e o **valor máximo** da faixa. É a **configuração ideal**: mais raridade nunca é pior (mais linhas e faixas maiores) e o teto da soma só corta o excesso.
-  - **Status de cada linha:** guloso, linha a linha, cada opção avaliada pelo motor na **build inteira** (tetos, teto da soma, famílias, sinergias). Depois uma troca linha a linha.
-  - **Linha que não rende nada:** fica **livre** (ex.: todos os status úteis já no teto da soma), em vez de um status inútil.
-  - **Junto com o resto:** as gemas vão junto quando o gerador troca a peça da mesma posição, e depois das gemas há uma rodada de atributos e peças.
+  - **Raridade e valor:** a raridade máxima permitida e o **valor máximo** da faixa, ou o menor que já chega ao teto da soma. É a **configuração ideal**: mais raridade nunca é pior (mais linhas e faixas maiores).
+  - **Status das linhas:** otimização no **herói inteiro** (`src/engine/gemOpt.ts`, §G.9). Escolhe o conjunto de linhas pelo motor na build completa e distribui nas casas por fluxo máximo (posição, raridade, sem repetir na gema). O objetivo vem primeiro e uma nota secundária só desempata.
+  - **Linha que não melhora nada** (nem o objetivo nem a nota secundária): fica **livre**, com motivo, em vez de um status inútil.
+  - **Junto com o resto:** na troca de peça, as casas novas recebem os status úteis sem vaga. Depois das gemas: atributos → peças → gemas → habilidades/ordem das Core (só se melhorar) → polimento final.
 - **Cadeados:** gema inteira (`slot:casa`) e linha (`slot:casa:linha`). O gerador não troca gema nem linha travada, e "Sem" tira só as não travadas.
 - **Edição (editor de peça):**
   - casas com o ícone original, raridade, linhas e valores **só dentro das regras** (status já usado sai da lista, valores de passo em passo);
@@ -144,7 +144,7 @@ Desenvolvido na branch local `feature/gems-and-dynamic-party`. Nada desta seçã
 - **Layout:** nas 6 resoluções desktop não há rolagem da página, painel transbordando nem imagem quebrada (igual ao publicado). A linha de gemas na Forja aumenta em 58 px a rolagem **interna** do painel da Forja a 1366×768 (207 → 265 px) e 1600×900 (10 → 68 px).
 
 ### G.7 Testes desta etapa
-- **Unitários:** **244 aprovados em 26 arquivos** (+4 suítes sob demanda: benchmarks e geração de candidatas).
+- **Unitários:** **269 aprovados em 28 arquivos** depois da revisão das gemas (§G.9.8), +6 suítes sob demanda: benchmarks, varredura das gemas e geração de candidatas. Antes da revisão: 244 em 26.
   - **Novos:**
     - `gems.test.ts` (dados, 36 ícones, regras, teto da soma e famílias, equivalência com cartas em todas as posições, tetos);
     - `gems-generator.test.ts` (4 objetivos, Épica, cadeados, "Sem");
@@ -162,8 +162,122 @@ Desenvolvido na branch local `feature/gems-and-dynamic-party`. Nada desta seçã
 - Probabilidades de sorteio desconhecidas (servidor): sem chance de obtenção nem integração com a Prioridade de aprimoramento.
 - Gemas não conferidas no simulador oficial, porque ele não tem gemas. A conferência é pelo código do jogo (G.3).
 - Casas e rolagens: configuração padrão do cliente; o servidor pode mudar.
-- "Melhores gemas": uma tarefa de ~120 ms ao clicar.
+- "Melhores gemas": ~170 a 200 ms ao clicar, sem tarefa longa acima de 60 ms (§G.9.7).
+- Limitações da otimização das gemas: §G.9.9.
 - Uma gema que nasce com uma linha a menos e as linhas fixas do Destravar não são simuladas como sorteio; a gema pode ser montada à mão com menos linhas.
+
+### G.9 Revisão da otimização das gemas (encaixes vazios e qualidade)
+
+Relato dos testes manuais: peças sem gema, peças com 2 casas e 1 gema, e nenhuma forma de saber se as gemas escolhidas eram boas. Tudo abaixo foi medido; nada foi publicado.
+
+#### G.9.1 Causa dos encaixes não preenchidos
+Reproduzido no gerador antigo (Mago DPS, gemas Míticas): 16 casas, **7 gemas**, 15 de 64 linhas; Capa, Calçado e um Acessório vazios. Causas confirmadas no código:
+
+1. **O preenchimento parava no primeiro status sem ganho estrito.** Como o mesmo status rende no máximo **uma linha Mítica somando todas as gemas** (e os 6 atributos juntos, 2 linhas; HP, HP% e VIT juntos, 1), os status úteis acabavam cedo e as peças processadas depois ficavam vazias.
+2. **Ordem fixa das peças** (Arma → … → Acessório 2): a Arma gastava linhas com status que cabem em outras peças e perdia os que só nascem nela. Exemplo medido (Acólito Suporte): a Arma ficou com "Dano contra chefes", que também nasce no Topo, e perdeu "Perfuração de MDEF", que só nasce na Arma.
+3. **Busca limitada** aos 12 status com maior ganho medido sozinho na primeira casa livre.
+4. **Gemas que não existem no jogo**: Míticas de 1 linha. O código do jogo diz "Esta gema nasceu com uma linha a menos. Destravar sorteia uma linha nova": a gema tem as linhas da raridade (Épica 2, Lendária 3, Mítica 4), ou uma a menos até destravar.
+5. **Troca de peça sem enxergar casas novas**: a casa extra recebia uma cópia da 1ª gema, que o teto da soma anulava. Peça com mais casas não ganhava nada na avaliação.
+6. **Mesma parada nas "Melhores gemas" e no Analisar build** (`completeGem`).
+
+Nenhuma regra artificial foi criada para preencher casas: uma linha só entra se melhora a build, e a casa fica vazia, com motivo, quando nada melhora.
+
+#### G.9.2 Estratégia anterior × nova
+- **Antes:** guloso peça a peça, em ordem fixa, linha a linha, com o pool dos 12 melhores; depois, troca de cada linha pela melhor alternativa.
+- **Agora (`src/engine/gemOpt.ts`): otimização no herói inteiro.**
+  - **Por que no herói inteiro:** no motor a linha de gema não é multiplicada por refino/despertar e os bônus são somados (`applyItemBonus`); o teto da soma, as famílias e o aumento de teto também usam a soma do herói. Então o que importa é **quais linhas** o herói tem, desde que caibam.
+  - **Exceção real:** a maestria elemental soma o maior "Dano contra elemento" de **cada gema**. A distribuição põe elementos em gemas diferentes e o motor confere a troca.
+  - **Guloso global:** adiciona, uma por vez, a linha que mais melhora a build completa. O objetivo vem primeiro; a **nota secundária** (vida efetiva física e mágica, SP, velocidade, DPS contra chefe, cura, potência) só desempata linhas que não mudam o objetivo. Um status no teto só sai da disputa: a busca continua com os outros.
+  - **Viabilidade por fluxo máximo:** status → casas elegíveis (posição, raridade, sem repetir dentro da gema) → linhas da gema. Status exclusivos de uma posição nunca perdem a vaga. A distribuição também espalha linhas para cada casa ter gema.
+  - **Refino:** troca 1 linha por outra, ou retira uma linha que atrapalha (ex.: família de atributos cheia), aceitando só melhora, até parar.
+  - **Partidas:** do zero e a partir das gemas atuais (2ª passada e polimento final); fica a melhor.
+  - **Valores:** o máximo da faixa, ou o **menor valor que já chega ao teto da soma** (o excedente não rende; a linha fica mais fácil de conseguir). Status que quebram teto ficam no máximo, porque o aumento de teto usa a soma bruta.
+  - **Integração com a build (§6):** depois das gemas vêm atributos → rodada de peças → gemas de novo → habilidades e ordem das Core (só se melhorar) → polimento final com os níveis reais. Na troca de peça, a casa nova recebe os status úteis que **ficaram sem vaga**, então peças com mais casas passam a ser valorizadas. Cadeados de peça, carta, gema e linha são respeitados, e a linha travada fica no mesmo índice.
+  - **Ablação** (18 configurações, Épica e Lendária): a rodada de peças melhora 9 configurações e a de habilidades 2 (~2% de DPS no Espadachim). A variante "peças com cartas e marcos em conjunto" não melhorou nenhuma a mais e custava ~22% do tempo, por isso **foi descartada**.
+- **Não é ótimo global garantido.** É busca local com viabilidade exata.
+- **Busca exaustiva em cenário reduzido** (só a Arma, gemas Épicas, 19.874 combinações): o otimizador encontrou exatamente o melhor resultado nos 2 casos testados (Mago DPS e Espadachim Tanque).
+
+#### G.9.3 Resultados comparativos (`tests/perf/bench-gems.test.ts`, mesmas 36 configurações)
+9 classes/objetivos × {Épica, Lendária, Mítica} com profundidade 1, + Mítica com profundidade 2. Versões: **v1** = gerador anterior; **v2** = só a correção do preenchimento no algoritmo antigo; **v3** = otimizador do herói inteiro. Arquivos `bench-gems-v1/v2/v3.json`; comparação com `node tests/perf/compare-gems.mjs v1 v2 v3`.
+
+| Versão | Casas com gema (de 612) | Vazias | Linhas | Desperdício* | Tempo | Avaliações | Nota contra v1 |
+|---|---|---|---|---|---|---|---|
+| v1 | 336 | 276 | 698 | 51,9 | 237,6 s | 393.423 | — |
+| v2 | 369 | 243 | 820 | 9,8 | 240,5 s | 424.985 | 32 iguais, **4 piores** (Acólito Suporte) |
+| v3 | **576** | **36** | 874 | 16,4 | 301,1 s (+27%) | 526.482 | **18 melhores, 18 iguais, 0 piores** |
+
+\* Em "linhas Míticas cheias": a soma acima do que rende. Na v3, o desperdício que resta vem da última linha que só chega ao teto **com o mínimo da faixa**, já que o jogo não sorteia menos que o mínimo. Exemplo: Dano contra grandes Lendária 9 + 5 = 14 para teto 12; a 2ª linha ainda acrescenta 3. Não custa nada na nota.
+
+| Raridade | v1: gemas / linhas | v3: gemas / linhas |
+|---|---|---|
+| Épica | 125/153 / 221 | **153/153** / 281 |
+| Lendária | 97/153 / 206 | **153/153** / 263 |
+| Mítica | 57/153 / 135 | **135/153** / 165 |
+
+- **Regressão da v2 investigada:** é a causa 2 (ordem das peças). A v3 elimina, e o Acólito Suporte volta à nota da v1 ou melhor.
+- **Ganhos da v3 sobre a v1:** até +3,4% de eficiência no objetivo. DPS +0,3% a +3,3% nas classes de dano; no tanque, o DPS sobe +22,6% (Épica) com a mesma vida efetiva.
+- **Vida efetiva das builds de DPS:** sobe 9% a 21% nas configurações em que o DPS empata (linhas que antes ficavam vazias). No Espadachim DPS cai até 25%, porque o DPS subiu 2% a 3% (o objetivo vem primeiro).
+- **Tempo:** +27% no total. Por raridade: Épica 50 → 66 s, Lendária 50 → 76 s, Mítica 51 → 69 s, Mítica com profundidade 2 86 → 91 s. Sem gemas, o caminho rápido continua igual: o sistema de gemas não roda.
+
+#### G.9.4 Qualidade e cobertura nas 66 classes (`tests/perf/gems-sweep.test.ts`)
+66 classes × 4 objetivos × {Mítica, Épica} = **528 casos, 0 falhas**, sobre a build gerada sem gemas.
+
+| | Casas com gema | Linhas | Motivo das linhas livres |
+|---|---|---|---|
+| Mítica | 1.933/2.117 (**91,3%**) | 4.517/8.468 | todas "nenhum status com espaço muda o objetivo nem a nota secundária" |
+| Épica | 2.117/2.117 (**100%**) | 3.972/4.234 | idem |
+
+- **Por objetivo (Mítica):** DPS 93,9%, tanque 93,5%, suporte 89,4%, cura 88,8% das casas com gema.
+- **Em todos os 528 casos:** a nota com gemas é maior que sem; nenhuma linha "sem efeito no combate" é escolhida; toda linha livre tem motivo.
+- **Tempo do otimizador por build:** mediana 0,6 s (Mítica) e 0,25 s (Épica), p95 ~1,1 s.
+- **Atributos que não ajudam as habilidades usadas:** só entram se não mudam o objetivo **e** melhoram a sobrevivência ou outra métrica secundária. O motivo aparece no tooltip.
+- **Gemas na Mítica:** linhas úteis são poucas, porque cada status rende uma linha no herói todo. Por isso muitas gemas ficam com 1 ou 2 linhas úteis e "linhas livres: qualquer status serve".
+
+#### G.9.5 Party
+Mesmo otimizador, com a nota da party: o suporte é avaliado pelo DPS que o principal tira dos buffs, com os buffs dos aliados. As gemas da build solo **não são copiadas**: as não travadas saem e são refeitas no contexto. Teste: as gemas escolhidas na party rendem ≥ as gemas da build solo nas mesmas peças. Parties de 2, 3 e 4 heróis com gemas Míticas: gemas válidas e mais da metade das casas preenchidas (`tests/gems-party.test.ts`).
+
+#### G.9.6 Transparência (sem painel novo)
+- **Tooltip da gema no editor:** contribuição **individual** (build com × sem a gema, resto igual) no objetivo, DPS, cura, potência e vida efetiva física/mágica; linhas que rendem menos por causa do teto da soma; motivo das linhas livres.
+- **Casa vazia no editor:** uma frase com o motivo, calculada depois do desenho.
+- **Analisar build:** "Contribuição das gemas", com a conjunta (todas × nenhuma) e as maiores individuais, explicando por que a soma das individuais difere da conjunta; "Casas de gema vazias com motivo"; "casa livre" e "gema pouco eficiente" com o novo critério.
+- **Nota do gerador:** "Gemas: X de Y casa(s) com gema, Z de W linha(s)" e o motivo das linhas livres.
+- **Melhores gemas e alternativas:** já existiam; agora usam todos os status com algum efeito medido, o desempate e o valor ideal.
+
+#### G.9.7 Desempenho no navegador (Edge, instância de teste, `tests/e2e/desempenho-gemas.js`, 2 medições)
+
+| Operação | Antes | Agora |
+|---|---|---|
+| Gerar com gemas Míticas (worker) | 6,5 s | 7,0 a 7,5 s, nenhuma Long Task |
+| Melhores gemas (casa 1) | 252 ms, 1 LT (123 ms) | 170 a 200 ms, 0 a 2 LT (máx. 60 ms) |
+| Analisar build com gemas | 2,1 s, 6 LT (72 ms) | 1,6 a 2,3 s, 3 a 5 LT (máx. 70 a 90 ms) |
+| Party de 4 com gemas | 47 s | 68 a 90 s (o otimizador roda em cada herói gerado) |
+| Simulação da party, 4 interruptores | 0,9 s, 5 LT (80 ms) | 1,0 s, 5 LT (85 ms); uma medição teve um pico isolado de 275 ms |
+
+Uma primeira versão das alternativas (todos os status a cada linha) levou "Melhores gemas" a 397 ms com uma tarefa de 230 ms. Foi corrigida completando a gema só com status que mudam algo.
+
+#### G.9.8 Testes desta revisão
+- `tests/gems-optimizer.test.ts` (21):
+  - casas Épicas, Lendárias e Míticas preenchidas ou com motivo, nos 3 objetivos × 3 raridades;
+  - peça Épica com 1 gema e Lendária/Mítica com 2;
+  - exclusivos de posição (fluxo); elementos em gemas diferentes;
+  - status repetido só quando rende (Épica até o teto; Mítica não repete);
+  - 1º status no teto e os outros continuam;
+  - gema e linha travadas no mesmo índice;
+  - nenhuma linha sem efeito; partir das gemas atuais nunca piora;
+  - busca exaustiva; peça trocada (casa nova com status sem vaga; posição diferente não leva gemas).
+- `tests/gems-party.test.ts` (4) e a varredura `tests/perf/gems-sweep.test.ts` (sob demanda, em blocos: `RF_GEMS_SWEEP=0-16`, …).
+- **Unitários:** **269 aprovados em 28 arquivos** (+6 suítes sob demanda).
+- **Navegador:** 9 de 9 roteiros. `gemas` passou de 20 para 24 verificações: cobertura das casas na nota do gerador, tooltip com contribuição, contribuição no Analisar build, PNG, link, persistência e desfazer.
+- **Build de produção:** ok.
+
+#### G.9.9 Limitações restantes
+- **Não é ótimo global garantido:** busca local, conferida contra busca exaustiva só em cenários reduzidos.
+- **Nota secundária:** heurística do RagnaForge, só para desempate; os números que entram nela são do motor.
+- **Valores:** a configuração é **ideal** (máximo da faixa ou o necessário para o teto). As chances de sorteio continuam desconhecidas.
+- **Linhas sem efeito no objetivo nem na sobrevivência:** ficam livres. O jogo exige N linhas na gema; ali qualquer status serve, e o RagnaForge não inventa um.
+- **Distribuição em gemas Míticas:** quando há poucas linhas úteis, elas são espalhadas para cada casa ter gema. O efeito no motor é o mesmo de concentrá-las.
+- **Raridade:** a raridade das gemas é a máxima permitida na Forja; o otimizador não avalia gemas de raridade menor misturadas.
+- **Tempo:** +27% por geração com gemas, e a party com gemas leva mais (cada herói gerado passa pelo otimizador).
 
 ---
 
