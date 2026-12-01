@@ -281,6 +281,7 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
         const best = gemAlternatives(b, slot, gemas.length, c, 1).list[0];
         if (best && best.rel >= 1.01) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: casa de gema livre`, what: `${itemName(p.aegis)} tem ${nGem - gemas.length} casa(s) vazia(s). Gema ideal sugerida: ${gemName(gt, best.gem.r)} (${best.gem.l.map(gemLineText).join(', ')}).`, why: 'Casa vazia é bônus que fica de fora. A sugestão usa o máximo de cada faixa (ou o menor valor que já chega ao teto da soma): no jogo os valores são sorteados (chance não publicada).', impact: pctTxt(best.rel), fix: { label: 'Engastar a gema ideal', build: best.build }, gain: best.rel });
         else if (!best || best.rel < 1.0001) {
+          await yieldNow();
           const why = gemFreeReason(b, slot, gemas.length, c);
           if (why) emptyWhy.push(`${SLOT_PT[slot]}: ${FREE_REASON_TEXT[why]}`);
         }
@@ -318,6 +319,7 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
     const joint = relative(scoreOf(none), base.score);
     const each: { label: string; rel: number }[] = [];
     for (const [slot, p] of Object.entries(b.eq) as [EquipSlot, NonNullable<BuildState['eq'][EquipSlot]>][]) {
+      await yieldNow();
       for (let i = 0; i < (p?.gemas?.length ?? 0); i++) { const r = gemContribution(b, slot, i, c); if (r) each.push({ label: `${SLOT_PT[slot]} gema ${i + 1}`, rel: r.rel }); }
     }
     each.sort((u, v) => v.rel - u.rel);

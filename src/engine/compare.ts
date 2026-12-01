@@ -466,7 +466,9 @@ export function gemAlternatives(b: BuildState, slot: EquipSlot, i: number, c: Co
   const evalP = gemPairFn(c);
   const cur = evalP(b)[0];
   const ranked = rankGemStatus(b, slot, i, r, evalP);
-  const pool = ranked.map((x) => x.s);
+  // completa só com status que mudam algo sozinhos (objetivo ou nota secundária) e os que quebram teto
+  // (podem render juntos): o resto foi medido e não muda nada nesta casa
+  const pool = ranked.filter((x) => x.gain[0] > 1e-12 || x.gain[1] > 1e-12 || gemCapBreak(x.s)).map((x) => x.s);
   const seen = new Set<string>();
   const list: GemAlternative[] = [];
   const base = setGem(b, slot, i, null);
