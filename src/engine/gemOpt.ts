@@ -15,6 +15,14 @@
 //     nada: ele só sai da disputa e os outros continuam.
 //  B) refino: troca uma linha por outra (e remove linhas que atrapalham, ex.: família de atributos cheia),
 //     aceitando só melhora, até parar ou acabar o orçamento.
+//  C) linhas flexíveis: o gerador recomenda gemas COMPLETAS (Épica 2, Lendária 3, Mítica 4 linhas). Cada linha
+//     que nada mais melhora recebe um status válido da posição que não piora a build (objetivo nem nota
+//     secundária), por preferência: com efeito no motor e ainda abaixo do teto (ex.: dano contra outra raça,
+//     útil se o alvo mudar) → sem efeito no combate do motor → repetição acima do teto. É "flexível": pode
+//     ser trocado por outro válido sem mudar o resultado atual. Valores das flexíveis vêm depois das
+//     essenciais (não roubam o teto da soma delas).
+//  Repetição: o mesmo status pode estar em gemas diferentes, inclusive nas duas gemas da mesma peça; só não
+//  repete DENTRO da gema (regra do jogo) e "Velocidade no PvP" é uma por peça. O teto da soma age no efeito.
 //  Cada conjunto candidato é distribuído nas casas por fluxo máximo (status → casa elegível → linhas),
 //  então um status exclusivo de uma posição (perfuração na Arma, por exemplo) nunca perde a vaga para um
 //  status que cabe em qualquer lugar. Partidas: do zero e das gemas atuais; fica a melhor.
@@ -47,7 +55,9 @@ export interface Socket {
   whole: boolean;
 }
 
-export type FreeReason = 'travada' | 'teto' | 'familia' | 'sem-ganho';
+/** motivo de linha livre: 'sem-status' = regra do jogo impede (todos os status da posição já estão na gema);
+ *  os demais só aparecem em gemas montadas à mão (o gerador preenche com linhas flexíveis) */
+export type FreeReason = 'travada' | 'teto' | 'familia' | 'sem-ganho' | 'sem-status';
 export interface GemOptReport {
   sockets: number;
   /** casas com gema */
@@ -58,6 +68,8 @@ export interface GemOptReport {
   free: { slot: EquipSlot; i: number; lines: number; reason: FreeReason }[];
   /** status úteis que ficaram de fora por falta de casa (melhor primeiro); usados ao testar peças com mais casas */
   spare: string[];
+  /** linhas flexíveis (sem ganho mensurável; trocáveis por outro status válido sem mudar o resultado) */
+  flexible: number;
   evaluations: number;
 }
 
@@ -155,21 +167,23 @@ export function layoutLines(sockets: Socket[], chosen: Map<string, number>): str
   return at.map((x) => [...x]);
 }
 
-/** Valores ideais das linhas (máximo da faixa; a última de cada status para no teto da soma) → gemas. */
-export function materialize(base: BuildState, sockets: Socket[], lay: string[][]): BuildState {
+/**
+ * Valores ideais das linhas (máximo da faixa; a última de cada status para no teto da soma) → gemas.
+ * `flex`: linhas flexíveis, valoradas DEPOIS de todas as essenciais (não tiram o teto da soma delas).
+ */
+export function materialize(base: BuildState, sockets: Socket[], lay: string[][], flex?: string[][]): BuildState {
   const x: BuildState = JSON.parse(JSON.stringify(base));
   const sums = new Map<string, number>();
   for (const k of sockets) for (const l of k.fixed.values()) sums.set(l.s, (sums.get(l.s) ?? 0) + l.v);
+  const val = (s: string, r: GemRarity) => { const v = gemIdealValue(s, r, sums.get(s) ?? 0); sums.set(s, (sums.get(s) ?? 0) + v); return { s, v }; };
+  const ess = sockets.map((k, idx) => (k.whole ? [] : lay[idx].map((s) => val(s, k.r))));
+  const flx = sockets.map((k, idx) => (k.whole ? [] : (flex?.[idx] ?? []).map((s) => val(s, k.r))));
   const bySlot = new Map<EquipSlot, Gem[]>();
   sockets.forEach((k, idx) => {
     let g: Gem;
     if (k.whole) g = { r: k.r, l: [...k.fixed.values()] };
     else {
-      const free = [...lay[idx]].map((s) => {
-        const v = gemIdealValue(s, k.r, sums.get(s) ?? 0);
-        sums.set(s, (sums.get(s) ?? 0) + v);
-        return { s, v };
-      });
+      const free = [...ess[idx], ...flx[idx]];
       // linhas travadas ficam no mesmo índice (o cadeado continua apontando para elas)
       const l: GemLine[] = [];
       const n = Math.max(k.fixed.size ? Math.max(...k.fixed.keys()) + 1 : 0, k.fixed.size + free.length);
@@ -231,6 +245,18 @@ export function optimizeHeroGems(inp: GemOptInput): GemOptResult {
     let chosen = start;
     let lay: string[][] = layoutLines(sockets, chosen) ?? (chosen = new Map(), layoutLines(sockets, chosen)!);
     let cur = evalLay(lay);
+    // partida das gemas atuais: tira as linhas que não fazem falta (ex.: flexíveis de uma passada anterior),
+    // para não tratá-las como essenciais; a fase das flexíveis completa as gemas de novo no fim
+    for (const a of [...chosen.keys()]) {
+      while ((chosen.get(a) ?? 0) > 0) {
+        const less = plus(chosen, a, -1);
+        const l = layoutLines(sockets, less);
+        if (!l) break;
+        const r = evalLay(l);
+        if (lexGt(cur.v, r.v)) break;
+        chosen = less; lay = l; cur = r;
+      }
+    }
     // A) guloso
     const greedy = () => {
       while (count(chosen) < totalFree) {
@@ -296,17 +322,58 @@ export function optimizeHeroGems(inp: GemOptInput): GemOptResult {
   }
   if (!best) best = run(new Map());
 
-  // relatório: motivo das linhas livres e status úteis sem vaga
   const { chosen, lay } = best;
+  // C) linhas flexíveis: completa todas as gemas (não whole) sem piorar objetivo nem nota secundária
+  const flex: string[][] = sockets.map(() => []);
+  let cur = best.cur;
+  const evalFlex = (f: string[][]) => {
+    const b = materialize(inp.build, sockets, lay, f);
+    const key = JSON.stringify(Object.values(b.eq).map((q) => q?.gemas ?? null));
+    let v = memo.get(key);
+    if (!v) { evals++; v = inp.evalBoth(b); memo.set(key, v); }
+    return { b, v };
+  };
+  const flexSum = (s: string) => {
+    let t = rawSum(sockets, chosen, s, R);
+    flex.forEach((f, idx) => f.forEach((x) => { if (x === s) t += gemIdealValue(s, sockets[idx].r, t); }));
+    return t;
+  };
+  const impossible = new Set<number>();
+  sockets.forEach((k, idx) => {
+    if (k.whole) return;
+    while (k.fixed.size + lay[idx].length + flex[idx].length < k.cap) {
+      const inGem = new Set([...[...k.fixed.values()].map((l) => l.s), ...lay[idx], ...flex[idx]]);
+      const inPiece = new Set(sockets.flatMap((o, j) => (o.slot === k.slot ? [...[...o.fixed.values()].map((l) => l.s), ...lay[j], ...flex[j]] : [])));
+      const cands = gemStatusFor(k.t, k.r).map((x) => x.s).filter((s) => !inGem.has(s) && !(gemStatus(s)?.unico && inPiece.has(s)));
+      // 0: com efeito e abaixo do teto · 1: sem efeito no combate · 2: repetição acima do teto de um status que
+      // NÃO rende nesta build · 3: repetição de um status que rende (último recurso: fica redundante com a essencial)
+      const rank = (s: string) => (!gemHasEffect(s) ? 1 : flexSum(s) < capSum(s) - 1e-9 ? 0 : chosen.has(s) ? 3 : 2);
+      cands.sort((a, b) => rank(a) - rank(b));
+      let ok = false;
+      for (const s of cands) {
+        const f2 = flex.map((x, j) => (j === idx ? [...x, s] : x));
+        const r = evalFlex(f2);
+        if (lexGt(cur.v, r.v)) continue; // pioraria: tenta o próximo
+        flex[idx].push(s);
+        cur = r;
+        ok = true;
+        break;
+      }
+      if (!ok) { impossible.add(idx); break; }
+    }
+  });
+
+  // relatório: linhas que não puderam ser preenchidas (regra do jogo) e status úteis sem vaga
   const fam = gd().gems.familias;
   const famFull = (s: string) => fam.some((f) => f.membros.includes(s) && f.membros.reduce((a, m) => a + Math.min(rawSum(sockets, chosen, m, R), capSum(m)) / top(m), 0) >= f.linhas - 1e-9);
   const free: GemOptReport['free'] = [];
   sockets.forEach((k, idx) => {
-    const n = k.cap - k.fixed.size - lay[idx].length;
+    const n = k.cap - k.fixed.size - lay[idx].length - flex[idx].length;
     if (k.whole || n <= 0) return;
-    const cands = gemStatusFor(k.t, k.r).map((x) => x.s).filter((s) => gemHasEffect(s) && elig(s, k) && !lay[idx].includes(s));
-    const room = cands.filter((s) => hasRoom(chosen, s));
-    const reason: FreeReason = !room.length ? 'teto' : room.every(famFull) ? 'familia' : 'sem-ganho';
+    // só sobra linha quando nenhum status válido cabe sem piorar a build (todos os da posição já na gema,
+    // ou todos os restantes tiram rendimento por família): a regra/efeito que impede fica registrada
+    const cands = gemStatusFor(k.t, k.r).map((x) => x.s).filter((s) => elig(s, k) && !lay[idx].includes(s) && !flex[idx].includes(s));
+    const reason: FreeReason = !cands.length ? 'sem-status' : cands.filter(gemHasEffect).every(famFull) ? 'familia' : impossible.has(idx) ? 'sem-ganho' : 'teto';
     free.push({ slot: k.slot, i: k.i, lines: n, reason });
   });
   // status úteis que não couberam: testados numa gema extra numa peça da posição (só para ranquear)
@@ -323,13 +390,13 @@ export function optimizeHeroGems(inp: GemOptInput): GemOptResult {
     if (lexGt(v, best.cur.v)) spare.push({ s, v });
   }
   spare.sort((a, b) => (lexGt(a.v, b.v) ? -1 : lexGt(b.v, a.v) ? 1 : 0));
-  const out = best.cur.b;
+  const out = cur.b;
   let filled = 0, lines = 0;
   for (const p of Object.values(out.eq)) for (const g of p?.gemas ?? []) { filled++; lines += g.l.length; }
   return {
     build: out,
-    score: best.cur.v,
-    report: { sockets: sockets.length, filled, lines, capacity: sockets.reduce((a, k) => a + k.cap, 0), free, spare: spare.map((x) => x.s), evaluations: evals },
+    score: cur.v,
+    report: { sockets: sockets.length, filled, lines, capacity: sockets.reduce((a, k) => a + k.cap, 0), free, spare: spare.map((x) => x.s), flexible: flex.reduce((a, f) => a + f.length, 0), evaluations: evals },
   };
 }
 
@@ -339,4 +406,5 @@ export const FREE_REASON_TEXT: Record<FreeReason, string> = {
   teto: 'todos os status com efeito que nascem nessa posição já estão no teto da soma no herói (o mesmo status rende no máximo uma linha Mítica somando todas as gemas)',
   familia: 'os status dessa posição que ainda têm espaço são da família já cheia (6 atributos: 2 linhas; HP, HP% e VIT: 1 linha) e tirariam rendimento das linhas atuais',
   'sem-ganho': 'nenhum status que ainda tem espaço muda o objetivo nem a sobrevivência, SP, velocidade, cura ou buffs desta build; no jogo, qualquer status serve',
+  'sem-status': 'todos os status que nascem nessa posição e raridade já estão nesta gema (o jogo não repete status dentro da gema)',
 };

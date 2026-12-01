@@ -8,7 +8,7 @@ import {
   gemAegis, gemCapBreak, gemHasEffect, gemLineCount, gemLineText, gemName, gemOverCap, gemProblems, gemRarities, gemRarityInfo,
   gemSockets, gemStatus, gemStatusFor, gemTypeOfItem, gemValues,
 } from '../engine/gems';
-import { gemAlternatives, gemCompareRarity, gemContribution, gemFreeReason, gemLineAlternatives, relative, setGem, snapshot, topChanges, type CompareCtx, type Snap } from '../engine/compare';
+import { classifyGemLines, gemAlternatives, gemCompareRarity, gemContribution, gemFreeReason, type GemLineKind, gemLineAlternatives, relative, setGem, snapshot, topChanges, type CompareCtx, type Snap } from '../engine/compare';
 import { FREE_REASON_TEXT } from '../engine/gemOpt';
 import { DeltaTable, GainsLosses, RelBadge } from './CompareParts';
 import { LockBtn, Tip } from './common';
@@ -20,6 +20,12 @@ type Locks = Required<GenLocks>;
 export const gemLockKey = (slot: EquipSlot, i: number, j?: number) => (j === undefined ? `${slot}:${i}` : `${slot}:${i}:${j}`);
 const pct = (x: number) => `${Math.round(x * 1000) / 10}`.replace('.', ',') + '%';
 const FREE_LINE = 'nenhum status melhora esta build agora; no jogo, qualquer status serve';
+export const FLEX_TEXT = 'Atributo flexível — pode ser substituído por outro atributo válido sem comprometer o objetivo atual da build.';
+const KIND_LABEL: Record<GemLineKind, { txt: string; title: string }> = {
+  essencial: { txt: 'essencial', title: 'Tirar esta linha reduz o objetivo da build.' },
+  complementar: { txt: 'complementar', title: 'Não muda o objetivo; tirar reduz sobrevivência, SP, velocidade, cura ou buffs.' },
+  flexivel: { txt: 'flexível', title: FLEX_TEXT },
+};
 const sgn = (x: number) => `${x >= 0 ? '+' : ''}${pct(x)}`;
 const TETO_LABEL = { cdr: 'recarga', pierce: 'penetração', reflect: 'reflexão', crit: 'crítico' } as const;
 /** teto normal de cada atributo, em % (dados do jogo) */
@@ -47,7 +53,7 @@ function CapBadge({ s }: { s: string }) {
 }
 
 /** Linhas de uma gema com faixa, efeito e selos. */
-export function GemLines({ g, t, reason }: { g: Gem; t?: GemType; reason?: string }) {
+export function GemLines({ g, t, reason, kinds }: { g: Gem; t?: GemType; reason?: string; kinds?: (GemLineKind | undefined)[] }) {
   return (
     <ul className="gem-lines">
       {g.l.map((x, j) => {
@@ -59,10 +65,11 @@ export function GemLines({ g, t, reason }: { g: Gem; t?: GemType; reason?: strin
             {f && <small className="faint"> (faixa {f[0]}–{f[1]}{st?.un})</small>}
             <CapBadge s={x.s} />
             {!gemHasEffect(x.s) && <small className="faint"> · {x.s === 'pvp_spd' ? 'só no PvP' : 'sem efeito no combate do motor'}</small>}
+            {kinds?.[j] && <small className={`gem-kind k-${kinds[j]}`} title={KIND_LABEL[kinds[j]!].title}> · {KIND_LABEL[kinds[j]!].txt}</small>}
           </li>
         );
       })}
-      {t && g.l.length < gemLineCount(g.r) && <li className="faint">{gemLineCount(g.r) - g.l.length} linha(s) livre(s): {reason ?? FREE_LINE}</li>}
+      {t && g.l.length < gemLineCount(g.r) && <li className="faint">Gema incompleta: {g.l.length} de {gemLineCount(g.r)} linhas (no jogo, só a que nasceu com uma linha a menos até o Destravar). {gemLineCount(g.r) - g.l.length} linha(s) livre(s): {reason ?? FREE_LINE}</li>}
     </ul>
   );
 }
@@ -73,14 +80,17 @@ export function GemTip({ g, t, hero, at }: { g: Gem; t: GemType; hero?: Hero; at
   const over = hero ? gemOverCap(hero).filter((o) => g.l.some((l) => l.s === o.s)) : [];
   const c = at ? gemContribution(at.b, at.slot, at.i, at.cmp) : null;
   const why = at && g.l.length < gemLineCount(g.r) ? gemFreeReason(at.b, at.slot, at.i, at.cmp) : null;
+  const cls = at ? classifyGemLines(at.b, at.cmp, { slot: at.slot, i: at.i }) : null;
+  const kinds = cls ? g.l.map((_, j) => cls.get(`${at!.slot}:${at!.i}:${j}`)) : undefined;
   return (
     <>
       <div className="t-title row" style={{ gap: 6 }}><GemIcon t={t} r={g.r} sm /><span className={`rtext r-${g.r}`}>{gemName(t, g.r)}</span></div>
       <div className="t-sub">Gema {info?.nome} · {gd().gems.tipos.find((x) => x.id === t)?.nome} · {info?.linhas} linhas · até {info?.rolagens} rolagens de Transmutar no jogo</div>
-      <GemLines g={g} t={t} reason={why ? FREE_REASON_TEXT[why] : undefined} />
+      <GemLines g={g} t={t} reason={why ? FREE_REASON_TEXT[why] : undefined} kinds={kinds} />
+      {kinds?.includes('flexivel') && <div className="faint">{FLEX_TEXT}</div>}
       {c && <GemContrib c={c} objective={at!.cmp.objective} />}
       {over.map((o) => (
-        <div key={o.s} className="up-warn">Teto no herói: {gemStatus(o.s)?.nome} soma {o.soma} nas gemas e rende {Math.round(o.rende * 10) / 10} (cada linha rende proporcionalmente menos).</div>
+        <div key={o.s} className="faint">Teto no herói: {gemStatus(o.s)?.nome} soma {o.soma} nas gemas e rende {Math.round(o.rende * 10) / 10} (o excedente não rende).</div>
       ))}
       <div className="faint">A chance de sortear cada status e valor não é publicada pelo jogo (o sorteio acontece no servidor).</div>
     </>
@@ -100,7 +110,7 @@ function GemContrib({ c, objective }: { c: NonNullable<ReturnType<typeof gemCont
       <div><b>Esta gema:</b> objetivo {sgn(c.rel - 1)} · {parts.join(' · ')}</div>
       <div className="faint">Build com a gema × sem ela, todo o resto igual (contribuição só desta gema, não de todas juntas).</div>
       {waste.map((l) => <div key={l.s} className="faint">{gemStatus(l.s)?.nome}: rende {Math.round(l.rende * 10) / 10} de {l.v} (teto da soma no herói).</div>)}
-      {noFx.length > 0 && <div className="faint">Sem efeito no combate: {noFx.map((l) => gemStatus(l.s)?.nome).join(', ')}.</div>}
+      {noFx.length > 0 && <div className="faint">Sem efeito no combate do motor: {noFx.map((l) => gemStatus(l.s)?.nome).join(', ')}.</div>}
     </div>
   );
 }

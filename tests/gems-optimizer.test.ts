@@ -5,6 +5,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { loadData } from './helpers';
 import { carryGems, generate, measure, objectiveTargets, score, secondaryScore, type GenOptions, type Objective } from '../src/engine/optimizer';
 import { buildSockets, layoutLines, lexGt, materialize, optimizeHeroGems, type Pair } from '../src/engine/gemOpt';
+import { classifyGemLines } from '../src/engine/compare';
 import { gemHasEffect, gemLineCount, gemProblems, gemScale, gemSockets, gemStatus, gemStatusFor, gemTypeOfItem } from '../src/engine/gems';
 import { gd } from '../src/engine/data';
 import { toHero, type BuildState } from '../src/engine/build';
@@ -44,20 +45,17 @@ beforeAll(async () => {
 describe('preenchimento das casas', () => {
   for (const key of ['Mage|A|third|dps', 'Acolyte|A|third|cura', 'Swordman|B|third|tanque']) {
     for (const R of ['epic', 'legendary', 'mythic'] as GemRarity[]) {
-      it(`${key} · ${R}: toda casa recebe gema; casa/linha livre só com motivo`, () => {
+      it(`${key} · ${R}: todas as casas com gema e todas as linhas preenchidas (gemas completas)`, () => {
         const { o, b } = builds[key];
         const res = optimizeHeroGems({ build: b, rarity: R, evalBoth: evaluator(o, b) });
         expectLegal(res.build, R);
-        // cada peça recebe tantas gemas quanto casas (Épica 1; Lendária e Mítica 2), salvo motivo registrado
+        // cada peça recebe tantas gemas quanto casas (Épica 1; Lendária e Mítica 2), cada gema com todas as linhas
         for (const [slot, p] of Object.entries(res.build.eq) as [EquipSlot, NonNullable<BuildState['eq'][EquipSlot]>][]) {
-          const n = gemSockets(p.aegis);
-          const got = p.gemas?.length ?? 0;
-          const why = res.report.free.filter((f) => f.slot === slot);
-          if (got < n) expect(why.length, `${slot}: ${got}/${n} sem motivo`).toBeGreaterThan(0);
+          expect(p.gemas?.length ?? 0, slot).toBe(gemSockets(p.aegis));
+          for (const g of p.gemas ?? []) expect(g.l.length, slot).toBe(gemLineCount(R));
         }
-        // linhas livres têm motivo
-        const freeLines = res.report.capacity - res.report.lines;
-        expect(res.report.free.reduce((a, f) => a + f.lines, 0)).toBe(freeLines);
+        expect(res.report.free).toEqual([]);
+        expect(res.report.lines).toBe(res.report.capacity);
         // nunca pior que sem gemas
         const none = JSON.parse(JSON.stringify(b)) as BuildState;
         for (const p of Object.values(none.eq)) if (p) delete p.gemas;
@@ -102,13 +100,37 @@ describe('regras e distribuição', () => {
     expect(lay.filter((ls) => ls.some((s) => s.startsWith('ele_'))).length).toBe(2);
   });
 
-  it('Mítica: o mesmo status não se repete à toa (o teto da soma é uma linha Mítica)', () => {
+  it('repetição: o mesmo status em gemas diferentes, inclusive nas duas gemas da mesma peça (só não repete dentro da gema)', () => {
+    const { b } = builds['Mage|A|third|dps'];
+    const arma = buildSockets(b, 'mythic').filter((k) => k.slot === 'rightHand');
+    expect(arma.length).toBe(2);
+    // INT nas duas gemas da Arma: o fluxo aceita (nenhum status é exclusivo no herói)
+    const lay = layoutLines(arma, new Map([['int', 2], ['tam_large', 2]]))!;
+    expect(lay).not.toBeNull();
+    expect(lay.every((ls) => ls.includes('int') && ls.includes('tam_large'))).toBe(true);
+    // e as regras do jogo aceitam as duas gemas com o mesmo status
+    const g1 = { r: 'mythic' as const, l: [{ s: 'int', v: 12 }, { s: 'tam_large', v: 12 }] };
+    expect(gemProblems(g1, 'arma', [g1])).toEqual([]);
+    // dentro da mesma gema, não
+    expect(gemProblems({ r: 'mythic', l: [{ s: 'int', v: 12 }, { s: 'int', v: 6 }] }, 'arma').length).toBeGreaterThan(0);
+    // exceção do jogo: Velocidade no PvP, uma linha por peça
+    expect(gemProblems({ r: 'mythic', l: [{ s: 'pvp_spd', v: 1 }] }, 'calcado', [{ r: 'mythic', l: [{ s: 'pvp_spd', v: 1 }] }]).length).toBeGreaterThan(0);
+  });
+
+  it('linhas flexíveis: completam a gema sem mudar objetivo nem nota secundária (trocáveis)', () => {
     const { o, b } = builds['Mage|A|third|dps'];
-    const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: evaluator(o, b) });
-    const cnt = new Map<string, number>();
-    for (const { g } of allGems(res.build)) for (const l of g.l) cnt.set(l.s, (cnt.get(l.s) ?? 0) + 1);
-    // só quem quebra o teto (crítico de quem não tem crítico cheio) pode passar de uma linha
-    for (const [s, c] of cnt) if (c > 1) expect(['crit', 'cdr', 'def_pierce', 'mdef_pierce', 'refletir'], s).toContain(s);
+    const ev = evaluator(o, b);
+    const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: ev });
+    expect(res.report.flexible).toBeGreaterThan(0);
+    const kinds = classifyGemLines(res.build, { objective: o.objective, speedPriority: o.speedPriority, gemMax: 'mythic' });
+    const flex = [...kinds].filter(([, k]) => k === 'flexivel');
+    expect(flex.length).toBeGreaterThan(0);
+    // tirar todas as flexíveis de uma vez não muda nada (objetivo e nota secundária)
+    const x = JSON.parse(JSON.stringify(res.build)) as BuildState;
+    for (const [key] of [...flex].reverse()) { const [slot, i, j] = key.split(':'); x.eq[slot as EquipSlot]!.gemas![+i].l.splice(+j, 1); }
+    const a = ev(res.build), z = ev(x);
+    expect(Math.abs(a[0] - z[0])).toBeLessThan(1e-9);
+    expect(Math.abs(a[1] - z[1])).toBeLessThan(1e-9);
   });
 
   it('Épica: o mesmo status em gemas diferentes até chegar ao teto da soma, sem passar à toa', () => {
@@ -117,12 +139,16 @@ describe('regras e distribuição', () => {
     const sum = new Map<string, number>(), cnt = new Map<string, number>();
     for (const { g } of allGems(res.build)) for (const l of g.l) { sum.set(l.s, (sum.get(l.s) ?? 0) + l.v); cnt.set(l.s, (cnt.get(l.s) ?? 0) + 1); }
     expect([...cnt.values()].some((c) => c > 1)).toBe(true);
-    for (const [s, v] of sum) {
+    // linhas que rendem (essenciais/complementares): o excesso sobre o teto é menor que o mínimo da faixa
+    const kinds = classifyGemLines(res.build, { objective: o.objective, speedPriority: o.speedPriority, gemMax: 'epic' });
+    const useful = new Map<string, number>();
+    for (const [slot, p] of Object.entries(res.build.eq)) (p?.gemas ?? []).forEach((g, i) => g.l.forEach((l, j) => {
+      if (kinds.get(`${slot}:${i}:${j}`) !== 'flexivel') useful.set(l.s, (useful.get(l.s) ?? 0) + l.v);
+    }));
+    for (const [s, v] of useful) {
       const st = gemStatus(s)!;
-      const cap = st.faixa.mythic![1];
       if (['crit', 'cdr', 'def_pierce', 'mdef_pierce', 'refletir'].includes(s)) continue;
-      // excesso menor que o mínimo da faixa (a última linha para no teto)
-      expect(v - cap, s).toBeLessThan(st.faixa.epic![0] + 1e-9);
+      expect(v - st.faixa.mythic![1], s).toBeLessThan(st.faixa.epic![0] + 1e-9);
     }
   });
 
@@ -133,11 +159,14 @@ describe('regras e distribuição', () => {
     const res = optimizeHeroGems({ build: x, rarity: 'mythic', evalBoth: evaluator(o, x), locked: new Set(['rightHand:0:0']) });
     const g0 = res.build.eq.rightHand!.gemas![0];
     expect(g0.l[0]).toEqual({ s: 'int', v: 12 });
-    expect(g0.l.length).toBeGreaterThan(1);
-    // INT não é repetido (já no teto), e a família de atributos não é estourada
-    expect(allGems(res.build).flatMap(({ g }) => g.l).filter((l) => l.s === 'int').length).toBe(1);
-    const sc = gemScale(toHero(res.build)) ?? {};
-    expect(sc.int ?? 1).toBe(1);
+    expect(g0.l.length).toBe(gemLineCount('mythic'));
+    // INT continua rendendo o teto inteiro (12); se aparecer de novo, é linha flexível (excedente)
+    const h = toHero(res.build);
+    const intSum = allGems(res.build).flatMap(({ g }) => g.l).filter((l) => l.s === 'int').reduce((a, l) => a + l.v, 0);
+    expect(intSum * ((gemScale(h) ?? {}).int ?? 1)).toBeGreaterThanOrEqual(12 - 1e-9);
+    // outros status foram escolhidos e rendem
+    const kinds = classifyGemLines(res.build, { objective: o.objective, speedPriority: o.speedPriority, gemMax: 'mythic' });
+    expect([...kinds.values()].filter((k) => k === 'essencial').length).toBeGreaterThan(3);
   });
 
   it('gema travada fica igual e no mesmo índice; linha travada fica no mesmo índice', () => {
@@ -154,10 +183,15 @@ describe('regras e distribuição', () => {
     expectLegal(res.build, 'mythic');
   });
 
-  it('linha sem efeito no combate nunca é escolhida', () => {
+  it('linha sem efeito no combate só entra como flexível (nunca no lugar de uma que rende)', () => {
     for (const { o, b } of Object.values(builds)) {
       const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: evaluator(o, b) });
-      for (const { g } of allGems(res.build)) for (const l of g.l) expect(gemHasEffect(l.s), l.s).toBe(true);
+      const kinds = classifyGemLines(res.build, { objective: o.objective, speedPriority: o.speedPriority, gemMax: 'mythic' });
+      for (const [slot, p] of Object.entries(res.build.eq)) (p?.gemas ?? []).forEach((g, i) => g.l.forEach((l, j) => {
+        if (!gemHasEffect(l.s)) expect(kinds.get(`${slot}:${i}:${j}`)).toBe('flexivel');
+      }));
+      // nenhum status válido com efeito e ainda abaixo do teto ficou de fora melhorando a build: o relatório não tem linhas livres
+      expect(res.report.free).toEqual([]);
     }
   });
 

@@ -422,7 +422,8 @@ function idealLine(b: BuildState, slot: EquipSlot, i: number, g: Gem, s: string,
 /**
  * Gema ideal para a casa i, completada linha a linha pelo status que mais rende na build inteira (objetivo
  * primeiro; a nota secundária só desempata). Um status no teto só sai da disputa: os outros continuam.
- * `keep` mantém linhas já escolhidas. Linha livre só quando nada muda o objetivo nem a nota secundária.
+ * `keep` mantém linhas já escolhidas. As linhas que nada mais melhora recebem um status FLEXÍVEL (válido,
+ * sem piorar nada; mesma preferência do gerador): a gema sugerida é completa, como as do jogo.
  */
 function completeGem(b: BuildState, slot: EquipSlot, i: number, r: GemRarity, evalP: (x: BuildState) => Pair, pool: string[], keep: GemLine[] = []): Gem {
   const t = gemTypeOfItem(b.eq[slot]!.aegis)!;
@@ -440,6 +441,24 @@ function completeGem(b: BuildState, slot: EquipSlot, i: number, r: GemRarity, ev
     }
     if (!best) break;
     g.l.push(best);
+  }
+  // linhas flexíveis: com efeito e abaixo do teto → sem efeito no combate → repetição acima do teto
+  const cap = (st: string) => (gd().gems.somaLinhas ?? Infinity) * (gemStatus(st)?.faixa.mythic?.[1] ?? Infinity);
+  while (g.l.length < gemLineCount(r)) {
+    const now = evalP(setGem(b, slot, i, g));
+    const eqNow = setGem(b, slot, i, g).eq;
+    const rank = (st: string) => (gemHasEffect(st) ? (gemStatusSum(eqNow, st) < cap(st) - 1e-9 ? 0 : 2) : 1);
+    const cands = gemStatusFor(t, r).map((x) => x.s).filter((st) => !g.l.some((l) => l.s === st)).sort((a, c) => rank(a) - rank(c));
+    let added = false;
+    for (const st of cands) {
+      const trial: Gem = { r, l: [...g.l, idealLine(b, slot, i, g, st, r)] };
+      if (gemProblems(trial, t, others).length) continue;
+      if (lexGt(now, evalP(setGem(b, slot, i, trial)))) continue;
+      g.l = trial.l;
+      added = true;
+      break;
+    }
+    if (!added) break;
   }
   return g;
 }
@@ -482,6 +501,58 @@ export function gemAlternatives(b: BuildState, slot: EquipSlot, i: number, c: Co
   }
   list.sort((u, v) => v.rel - u.rel);
   return { rarity: r, current: cur, list: list.slice(0, n) };
+}
+
+/** essencial: tirar a linha piora o objetivo; complementar: só a nota secundária (sobrevivência, SP…);
+ *  flexível: nada muda — pode ser trocada por outro status válido sem comprometer a build */
+export type GemLineKind = 'essencial' | 'complementar' | 'flexivel';
+const classCache = new WeakMap<BuildState, Map<string, Map<string, GemLineKind>>>();
+/**
+ * Classifica cada linha de cada gema da build pelo motor, por remoção CUMULATIVA: as linhas marcadas como
+ * flexíveis podem sair TODAS juntas sem mudar objetivo nem nota secundária (uma linha repetida acima do teto
+ * não esconde a que de fato rende). Ordem de teste: sem efeito no combate → status acima do teto da soma →
+ * menor valor relativo → última posição. Chave "slot:casa:linha". Resultado guardado por build (tooltip).
+ */
+export function classifyGemLines(b: BuildState, c: CompareCtx, only?: { slot: EquipSlot; i: number }): Map<string, GemLineKind> {
+  const ck = `${c.objective}|${c.speedPriority}`;
+  let byCtx = classCache.get(b);
+  if (!byCtx) classCache.set(b, (byCtx = new Map()));
+  let all = byCtx.get(ck);
+  if (!all) {
+    all = new Map();
+    const evalP = gemPairFn(c);
+    const lines: { key: string; slot: EquipSlot; i: number; j: number; s: string; v: number }[] = [];
+    for (const [slot, pc] of Object.entries(b.eq) as [EquipSlot, NonNullable<BuildState['eq'][EquipSlot]>][]) {
+      (pc?.gemas ?? []).forEach((g, i) => g.l.forEach((l, j) => lines.push({ key: `${slot}:${i}:${j}`, slot, i, j, s: l.s, v: l.v })));
+    }
+    const cap = (st: string) => (gd().gems.somaLinhas ?? Infinity) * (gemStatus(st)?.faixa.mythic?.[1] ?? Infinity);
+    const over = (st: string) => gemStatusSum(b.eq, st) > cap(st) + 1e-9;
+    const rel = (x: { s: string; v: number }) => x.v / (gemStatus(x.s)?.faixa.mythic?.[1] ?? 1);
+    const order = [...lines].sort((x, y) => (gemHasEffect(x.s) ? 1 : 0) - (gemHasEffect(y.s) ? 1 : 0) || (over(y.s) ? 1 : 0) - (over(x.s) ? 1 : 0) || rel(x) - rel(y) || y.j - x.j);
+    const removed = new Set<string>();
+    const without = (extra: string) => {
+      const eq = { ...b.eq };
+      for (const [slot, pc] of Object.entries(b.eq) as [EquipSlot, NonNullable<BuildState['eq'][EquipSlot]>][]) {
+        if (!pc?.gemas?.length) continue;
+        const gs = pc.gemas.map((g, i) => ({ r: g.r, l: g.l.filter((_, j) => { const k = `${slot}:${i}:${j}`; return k !== extra && !removed.has(k); }) })).filter((g) => g.l.length);
+        const { gemas: _g, ...rest } = pc;
+        void _g;
+        eq[slot] = gs.length ? { ...rest, gemas: gs } : rest;
+      }
+      return { ...b, eq };
+    };
+    let cur = evalP(b);
+    for (const x of order) {
+      if (!gemHasEffect(x.s)) { all.set(x.key, 'flexivel'); removed.add(x.key); continue; }
+      const v = evalP(without(x.key));
+      if (cur[0] > v[0] + 1e-9) all.set(x.key, 'essencial');
+      else if (cur[1] > v[1] + 1e-9) all.set(x.key, 'complementar');
+      else { all.set(x.key, 'flexivel'); removed.add(x.key); cur = v; }
+    }
+    byCtx.set(ck, all);
+  }
+  if (!only) return all;
+  return new Map([...all].filter(([k]) => k.startsWith(`${only.slot}:${only.i}:`)));
 }
 
 export interface GemContribution {

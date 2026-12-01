@@ -10,7 +10,7 @@ import { gd } from './data';
 import { baseHero, classOf, statBudget, toHero, type BuildState } from './build';
 import { combatSheet, partyBuffs } from './calculator';
 import {
-  alternatives, cardAlternatives, gemAlternatives, gemContribution, gemFreeReason, relative, skillAlternatives, snapshot, type CompareCtx, type Snap,
+  alternatives, cardAlternatives, gemAlternatives, classifyGemLines, gemContribution, gemFreeReason, gemLineAlternatives, relative, skillAlternatives, snapshot, type CompareCtx, type Snap,
 } from './compare';
 import { gemHasEffect, gemLineText, gemName, gemOverCap, gemProblems, gemSockets, gemStatus, gemTypeOfItem } from './gems';
 import { coreOrders, type GenLocks } from './optimizer';
@@ -298,10 +298,35 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
   }
   // ---- gemas no herói: teto da soma, linhas sem efeito e aumento de teto não aproveitado
   const gemOver = gemOverCap(hero);
-  if (gemOver.length) out.push({ level: 'oportunidade', title: 'Gemas acima do teto da soma', what: gemOver.map((o) => `${gemStatus(o.s)?.nome}: soma ${o.soma}, rende ${Math.round(o.rende * 10) / 10}`).join('; ') + '.', why: 'Regra do jogo: o mesmo status, somado em todas as gemas do herói, rende no máximo o topo de uma linha Mítica (os 6 atributos juntos, 2 linhas; HP, HP% e VIT juntos, 1). O excedente não rende; outra linha rende mais no lugar.', impact: `${gemOver.length} status no teto` });
+  // acima do teto: só é oportunidade quando trocar uma linha desse status por outra RENDE (senão é linha flexível)
+  if (gemOver.length && useGems) {
+    const better: string[] = [], flex: string[] = [];
+    for (const o of gemOver) {
+      await yieldNow();
+      let found: { rel: number; txt: string; build: BuildState } | null = null;
+      for (const [slot, p] of Object.entries(b.eq) as [EquipSlot, NonNullable<BuildState['eq'][EquipSlot]>][]) {
+        (p?.gemas ?? []).forEach((g, i) => g.l.forEach((l, j) => {
+          if (l.s !== o.s || found || lockedGem(slot, i)) return;
+          const alt = gemLineAlternatives(b, slot, i, j, c, 1)[0];
+          if (alt && alt.rel >= 1.001) found = { rel: alt.rel, txt: `${SLOT_PT[slot]} gema ${i + 1}: ${gemLineText(l)} → ${gemLineText(alt.line)}`, build: alt.build };
+        }));
+      }
+      const t = `${gemStatus(o.s)?.nome}: soma ${o.soma}, rende ${Math.round(o.rende * 10) / 10}`;
+      if (found) better.push(`${t} (${(found as { txt: string }).txt}, ${pctShort((found as { rel: number }).rel)})`); else flex.push(t);
+    }
+    if (better.length) out.push({ level: 'oportunidade', title: 'Gemas acima do teto da soma', what: better.join('; ') + '.', why: 'Regra do jogo: o mesmo status, somado em todas as gemas do herói, rende no máximo o topo de uma linha Mítica (os 6 atributos juntos, 2 linhas; HP, HP% e VIT juntos, 1). Aqui outra linha rende mais no lugar do excedente.', impact: `${better.length} status` });
+    if (flex.length) out.push({ level: 'positivo', title: 'Excedente no teto em linhas flexíveis', what: flex.join('; ') + '.', why: 'O excedente não rende, mas nenhuma outra linha válida rende mais nesse lugar: são atributos flexíveis (podem ser trocados por qualquer outro válido sem mudar o resultado).' });
+  } else if (gemOver.length) out.push({ level: 'oportunidade', title: 'Gemas acima do teto da soma', what: gemOver.map((o) => `${gemStatus(o.s)?.nome}: soma ${o.soma}, rende ${Math.round(o.rende * 10) / 10}`).join('; ') + '.', why: 'Regra do jogo: o mesmo status, somado em todas as gemas do herói, rende no máximo o topo de uma linha Mítica (os 6 atributos juntos, 2 linhas; HP, HP% e VIT juntos, 1). O excedente não rende.', impact: `${gemOver.length} status no teto` });
   const noFx = new Map<string, number>();
   for (const p of Object.values(b.eq)) for (const g of p?.gemas ?? []) for (const l of g.l) if (!gemHasEffect(l.s)) noFx.set(l.s, (noFx.get(l.s) ?? 0) + 1);
-  if (noFx.size) out.push({ level: 'oportunidade', title: 'Linhas de gema sem efeito no combate', what: [...noFx].map(([sx, k]) => `${gemStatus(sx)?.nome} (${k}×)`).join(', ') + '.', why: 'Essas linhas não mudam DPS, HP, defesa, cura nem potência no motor do jogo (são de PvP ou efeitos que o motor de combate não usa). Podem valer em situações que o simulador não cobre.' });
+  if (noFx.size) out.push({ level: 'positivo', title: 'Linhas flexíveis sem efeito no combate', what: [...noFx].map(([sx, k]) => `${gemStatus(sx)?.nome} (${k}×)`).join(', ') + '.', why: 'Não mudam DPS, HP, defesa, cura nem potência no motor do jogo (PvP ou efeitos que o motor de combate não usa); podem valer em situações que o simulador não cobre. Se outra linha render mais no lugar, aparece em "gema pouco eficiente".' });
+  // atributos das gemas: essenciais, complementares e flexíveis (build com × sem cada linha)
+  if (gemCount) {
+    await yieldNow();
+    const kinds = classifyGemLines(b, c);
+    const n = (k: string) => [...kinds.values()].filter((x) => x === k).length;
+    if (kinds.size) out.push({ level: 'positivo', title: 'Atributos das gemas', what: `${n('essencial')} essencial(is), ${n('complementar')} complementar(es) e ${n('flexivel')} flexível(is), de ${kinds.size} linha(s).`, why: 'Essencial: tirar a linha reduz o objetivo. Complementar: não muda o objetivo, mas reduz sobrevivência, SP, velocidade, cura ou buffs. Flexível: pode ser substituído por outro atributo válido sem comprometer o objetivo atual da build (detalhe por linha no tooltip da gema).' });
+  }
   {
     const raw = ev.fight.sheet.raw!;
     const gc = raw.gemCaps, bc = raw.baseCaps;

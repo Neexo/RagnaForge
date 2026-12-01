@@ -6,8 +6,7 @@ import { loadData } from './helpers';
 import { decodeHash } from '../src/utils/share';
 import { generate, measure, objectiveTargets, score, type GenOptions } from '../src/engine/optimizer';
 import { generateParty, type MemberCfg, type PartyLimits } from '../src/engine/party';
-import { gemProblems, gemSockets, gemTypeOfItem } from '../src/engine/gems';
-import { gemFreeReason } from '../src/engine/compare';
+import { gemLineCount, gemProblems, gemSockets, gemTypeOfItem } from '../src/engine/gems';
 import { toHero, type BuildState } from '../src/engine/build';
 import type { EquipSlot } from '../src/types/game';
 
@@ -24,8 +23,10 @@ function checkGems(b: BuildState, objective: GenOptions['objective'] | null) {
     const gs = p.gemas ?? [];
     sockets += n; gems += gs.length;
     gs.forEach((g, i) => expect(gemProblems(g, gemTypeOfItem(p.aegis)!, gs.filter((_, k) => k !== i)), `${b.chave} ${slot}`).toEqual([]));
-    // casa vazia só quando nenhuma linha melhora a build (motivo calculado pelo motor)
-    if (objective && gs.length < n) expect(gemFreeReason(b, slot, gs.length, { objective, speedPriority: 1, gemMax: 'mythic' }), `${b.chave} ${slot} vazia sem motivo`).not.toBeNull();
+    // gerador: todas as casas com gema e todas as linhas preenchidas (gemas completas)
+    expect(gs.length, `${b.chave} ${slot} casas`).toBe(n);
+    for (const g of gs) expect(g.l.length, `${b.chave} ${slot} linhas`).toBe(gemLineCount(g.r));
+    void objective;
   }
   return { sockets, gems };
 }
@@ -50,11 +51,11 @@ describe('gemas na party', () => {
     const sSwap = score(measure(swapped, o, tg), o);
     expect(sParty).toBeGreaterThanOrEqual(sSwap - 1e-9);
     const c = checkGems(party.build, null);
-    expect(c.gems / c.sockets).toBeGreaterThan(0.5);
+    expect(c.gems).toBe(c.sockets);
   }, 600000);
 
   for (const n of [2, 3, 4]) {
-    it(`party de ${n} heróis com gemas Míticas: gemas válidas e casas preenchidas (ou com motivo)`, async () => {
+    it(`party de ${n} heróis com gemas Míticas: gemas válidas, todas as casas e linhas preenchidas`, async () => {
       const keep = await load('Mage|A|third');
       const members: MemberCfg[] = [{ chave: keep.chave, role: 'dps', keep }, ...(['Acolyte|A|third', 'Swordman|B|third', 'Archer|A|third'] as const).slice(0, n - 1).map((chave, i) => ({ chave, role: (i === 0 ? 'suporte' : i === 1 ? 'tanque' : 'dps') as MemberCfg['role'] }))];
       const r = await generateParty({ objective: 'dps', gender: 'm', members, limits, candidateLimit: 1 }, { generate: fast });
@@ -62,7 +63,7 @@ describe('gemas na party', () => {
       let sockets = 0, gems = 0;
       for (const m of r!.members.slice(1)) { const c = checkGems(m.build, null); sockets += c.sockets; gems += c.gems; }
       expect(gems).toBeGreaterThan(0);
-      expect(gems / Math.max(1, sockets)).toBeGreaterThan(0.5);
+      expect(gems).toBe(sockets);
     }, 1200000);
   }
 });

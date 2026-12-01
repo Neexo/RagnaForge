@@ -517,7 +517,8 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
     if (gemReport) {
       const empty = gemReport.sockets - gemReport.filled;
       const why = [...new Set(gemReport.free.map((f) => FREE_REASON_TEXT[f.reason]))].join('; ');
-      notes.push(`Gemas: ${gemReport.filled} de ${gemReport.sockets} casa(s) com gema, ${gemReport.lines} de ${gemReport.capacity} linha(s).` +
+      notes.push(`Gemas: ${gemReport.filled} de ${gemReport.sockets} casa(s) com gema, ${gemReport.lines} de ${gemReport.capacity} linha(s)` +
+        (gemReport.flexible ? `, ${gemReport.flexible} flexível(is) (sem ganho mensurável: podem ser trocadas por outro atributo válido sem comprometer o objetivo)` : '') + '.' +
         (gemReport.free.length ? ` ${empty ? `${empty} casa(s) vazia(s); ` : ''}linhas livres: ${why}.` : ''));
     }
   }

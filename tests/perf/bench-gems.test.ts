@@ -46,9 +46,10 @@ describe.skipIf(!label)('benchmark das gemas', () => {
     for (const run of RUNS) for (const [chave, objective, lv] of CONFIGS) {
       const o = { chave, gender: 'm', lv, objective, allowMythicEquip: true, allowMythicCards: true, maxRefine: 20, maxAwaken: 10, speedPriority: 1, depth: run.depth, fresh: true, gemMax: run.gemMax } as GenOptions;
       const r = await generate(o);
-      const rep = (r as unknown as { gemReport?: { free: { reason: string; lines: number }[] } }).gemReport;
+      const rep = (r as unknown as { gemReport?: { free: { reason: string; lines: number }[]; flexible?: number } }).gemReport;
       const row = {
         chave, objective, lv: lv ?? null, gemMax: run.gemMax, depth: run.depth, ...gemCoverage(r.build),
+        flexibleLines: rep?.flexible ?? null,
         freeReasons: rep ? rep.free.reduce((a, f) => ({ ...a, [f.reason]: (a[f.reason] ?? 0) + f.lines }), {} as Record<string, number>) : null,
         score: r.score, dps: r.metrics.dps, dpsBoss: r.metrics.dpsBoss, ehp: r.metrics.ehp, ehpMag: r.metrics.ehpMag,
         heal: r.metrics.heal, potency: r.metrics.potency, partyBuffs: r.metrics.partyBuffs, evaluations: r.evaluations, seconds: r.seconds,
