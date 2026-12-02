@@ -11,7 +11,7 @@ import { PartyModal, defaultSlots, noToggles, slotsFromParty, type PartyUi } fro
 import { ForgePanel, DEFAULT_GEN, type GenSettings } from './components/ForgePanel';
 import { CharacterPanel } from './components/CharacterPanel';
 import { ResultPanel } from './components/ResultPanel';
-import { IconCtx, Modal, UiIcon, type IconManifest } from './components/common';
+import { IconCtx, Modal, ThemeToggle, UiIcon, type IconManifest } from './components/common';
 import type { Evaluation } from './engine/build';
 
 const LAST = 'ragnaforge.last.v1';
@@ -59,6 +59,7 @@ function readPrefs(): { gen: GenSettings; locks: Locks } {
     return { gen: DEFAULT_GEN, locks: NO_LOCKS };
   }
 }
+
 
 export default function App() {
   const [ready, setReady] = useState(false);
@@ -349,6 +350,7 @@ export default function App() {
           >
             <UiIcon name="vassoura" /> {confirmClear ? 'Confirmar limpeza' : 'Limpar'}
           </button>
+          <ThemeToggle />
         </div>
       </header>
       {toast && <div className="notice ok toast">{toast}</div>}
@@ -391,7 +393,6 @@ export default function App() {
         </div>
       </main>
       <footer className="footer">
-        <span className="runes" aria-hidden="true">ᚱᚨᚷᚾᚨᚠᛟᚱᚷᛖ · ᛗᛁᛞᚷᚨᚱᛞ · ᚠᛟᚱᚷᛖ ᚦᛁᚾ ᛒᚢᛁᛚᛞ</span>
         Desenvolvido por <b className="gold-t">@Matchuska</b> · Ferramenta <b>não oficial</b>, feita por jogadores para a comunidade. Dados, fórmulas, ícones e sprites do{' '}
         <a href="https://www.ragnaidle.com.br/" target="_blank" rel="noreferrer">RagnaIdle</a> (extraídos em {meta._meta?.extraidoEm?.slice(0, 10) ?? '-'}).{' '}
         <button className="linkish" onClick={() => setModal('about')}>Sobre o RagnaForge</button>

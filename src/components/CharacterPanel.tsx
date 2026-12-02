@@ -16,7 +16,7 @@ import { DiagnoseModal } from './DiagnoseModal';
 import { CoreOrderModal } from './CoreOrderModal';
 import type { CompareCtx } from '../engine/compare';
 import { IconCtx, ItemIcon, ItemTip, LockBtn, Modal, SkillIcon, SkillTip, Tip, UiIcon } from './common';
-import { compact, fmt, fmt1, mult, PHASE_LABEL, SLOT_LABEL, STAT_HELP, STAT_LABEL } from '../utils/format';
+import { compact, fmt, fmt1, mult, PHASE_LABEL, SLOT_LABEL, STAT_HELP, STAT_LABEL, RARITY } from '../utils/format';
 import type { EquipSlot, LoadoutKind, StatKey } from '../types/game';
 
 const LEFT: EquipSlot[] = ['headTop', 'headMid', 'headLow', 'garment', 'acc1'];
@@ -91,7 +91,7 @@ export function CharacterPanel({ b, ev, set, locks, setLocks, cmp }: Props) {
       <button className={`slot ${v.ok ? '' : 'bad'} ${locked ? 'locked' : ''}`} onClick={() => setSlotOpen(slot)} aria-label={`${SLOT_LABEL[slot]}: ${it?.name ?? 'vazio'}`}>
         <ItemIcon aegis={p?.aegis} refine={p?.refino} awaken={p?.estrelas} cards={p?.cards.length} gems={p?.gemas} />
         <span style={{ minWidth: 0 }}>
-          <span className="s-lab">{SLOT_LABEL[slot]}</span>
+          <span className="s-lab">{SLOT_LABEL[slot]}{it ? ` · ${RARITY[it.rarity] ?? it.rarity}` : ''}</span>
           <span className={`s-name ${it ? `rtext r-${it.rarity}` : 'muted'}`}>{it ? it.name : twoHand ? 'duas mãos' : 'vazio'}</span>
           {p && p.cards.length > 0 && <span className="s-cards">{p.cards.map((c) => gd().items.cards[c]?.name.replace(/^Carta (d[aoe]s? )?/, '') ?? c).join(', ')}</span>}
           {!v.ok && <span className="s-cards bad-t">{v.reason}</span>}

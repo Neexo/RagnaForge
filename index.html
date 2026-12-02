@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="pt-BR" style="background:#0d0b09">
+<html lang="pt-BR" data-theme="light">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -8,6 +8,17 @@
     <link rel="icon" type="image/png" sizes="48x48" href="/brand/icon-48.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/brand/icon-180.png" />
     <title>RagnaForge — builds para RagnaIdle</title>
+    <!-- tema antes da primeira pintura (sem flash): claro no primeiro acesso, depois a preferência salva -->
+    <script>
+      (function () {
+        var t = "light";
+        try { var v = localStorage.getItem("ragnaforge.theme"); if (v === "dark" || v === "light") t = v; } catch (e) {}
+        var d = document.documentElement;
+        d.setAttribute("data-theme", t);
+        d.style.background = t === "dark" ? "#171b2d" : "#f5f7fc";
+        d.style.colorScheme = t;
+      })();
+    </script>
     <meta name="description" content="Simulador e gerador automático de builds para RagnaIdle (ferramenta não oficial)." />
   </head>
   <body>

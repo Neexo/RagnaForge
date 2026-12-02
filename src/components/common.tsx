@@ -1,4 +1,5 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { applyTheme, currentTheme, type Theme } from '../utils/theme';
 import { gd } from '../engine/data';
 import { bonusLines, RARITY, skillLines, KIND_LABEL, ELEMENT, ARCHETYPE_LABEL } from '../utils/format';
 import { autocastInfo, autocastPct, canEquip, traitScale } from '../engine/rules';
@@ -198,13 +199,35 @@ export function SkillTip({ id, lv, extra }: { id: string; lv: number; extra?: Re
   );
 }
 
+/** Sol/lua: alterna o tema na hora (só o atributo do <html>; a build e os modais continuam como estão). */
+export function ThemeToggle() {
+  const icons = useContext(IconCtx);
+  const [t, setT] = useState<Theme>(currentTheme);
+  // vários botões (cabeçalho e janelas) ficam em sintonia
+  useEffect(() => { const f = () => setT(currentTheme()); window.addEventListener('rf-theme', f); return () => window.removeEventListener('rf-theme', f); }, []);
+  const next: Theme = t === 'dark' ? 'light' : 'dark';
+  return (
+    <button className="btn icon-btn theme-btn" onClick={() => { applyTheme(next); setT(next); }}
+      title={next === 'dark' ? 'Tema escuro' : 'Tema claro'} aria-label={next === 'dark' ? 'Usar o tema escuro' : 'Usar o tema claro'} aria-pressed={t === 'dark'}>
+      {icons.ui.has(t === 'dark' ? 'sol' : 'lua') ? <UiIcon name={t === 'dark' ? 'sol' : 'lua'} /> : t === 'dark' ? (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" /></svg>
+      ) : (
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" aria-hidden="true"><path d="M20.5 14.2A8.5 8.5 0 1 1 9.8 3.5a6.8 6.8 0 0 0 10.7 10.7z" /></svg>
+      )}
+    </button>
+  );
+}
+
 export function Modal({ title, onClose, children, wide }: { title: string; onClose: () => void; children: ReactNode; wide?: boolean }) {
   return (
     <div className="modal-back" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div className={`modal frame ${wide ? 'wide' : ''}`} role="dialog" aria-label={title}>
         <header>
           <h2>{title}</h2>
-          <button className="btn sm" onClick={onClose} aria-label="Fechar">✕</button>
+          <span className="row" style={{ gap: 4, flexWrap: 'nowrap' }}>
+            <ThemeToggle />
+            <button className="btn sm" onClick={onClose} aria-label="Fechar">✕</button>
+          </span>
         </header>
         <div className="stack">{children}</div>
       </div>
