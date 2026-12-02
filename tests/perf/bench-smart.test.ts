@@ -98,6 +98,7 @@ describe.skipIf(!want.length)('benchmark do gerador inteligente (cenário C)', (
       const goal: GoalCfg = { goal: 'dpsPrincipal', main: 0 };
       await old('rk-hp · anterior', { objective: 'dps', gender: 'm', members: [{ chave: rk.chave, role: 'dps', keep: rk }, ...free(3).map(() => ({ chave: 'auto' as const, role: 'auto' as const }))], limits: LIM, main: 0 }, goal);
       for (const depth of D) await smart(`rk-hp · ${depth}`, { goal, gender: 'm', members: [{ chave: rk.chave, role: 'auto', keep: rk }, ...free(3)], limits: LIM, depth });
+      await smart('rk-hp · completo · substituição anterior', { goal, gender: 'm', members: [{ chave: rk.chave, role: 'auto', keep: rk }, ...free(3)], limits: LIM, depth: 'completo', substituteAll: true });
       await smart('rk-hp · rapido · refino sequencial', { goal, gender: 'm', members: [{ chave: rk.chave, role: 'auto', keep: rk }, ...free(3)], limits: LIM, depth: 'rapido', sequentialRefine: true });
       // cache: mesma configuração de novo (candidatas reaproveitadas)
       await smart('rk-hp · rapido · com cache', { goal, gender: 'm', members: [{ chave: rk.chave, role: 'auto', keep: rk }, ...free(3)], limits: LIM, depth: 'rapido' }, { keepCache: true });
@@ -113,6 +114,7 @@ describe.skipIf(!want.length)('benchmark do gerador inteligente (cenário C)', (
       const goal: GoalCfg = { goal: 'dpsParty' };
       await old('party-zero · anterior', { objective: 'dps', gender: 'm', members: free(4).map(() => ({ chave: 'auto' as const, role: 'auto' as const })), limits: LIM }, goal);
       for (const depth of D) await smart(`party-zero · ${depth}`, { goal, gender: 'm', members: free(4), limits: LIM, depth });
+      await smart('party-zero · completo · substituição anterior', { goal, gender: 'm', members: free(4), limits: LIM, depth: 'completo', substituteAll: true });
       await smart('party-zero · rapido · com cache', { goal, gender: 'm', members: free(4), limits: LIM, depth: 'rapido' }, { keepCache: true });
       await smart('party-zero · rapido · cache + alvo trocado', { goal: { goal: 'dpsParty', alvo: 'mvp-1832' }, gender: 'm', members: free(4), limits: LIM, depth: 'rapido' }, { keepCache: true });
       await smart('party-zero · rapido · cache + classe travada', { goal, gender: 'm', members: [{ chave: 'Mage|A|third', role: 'auto' }, ...free(3)], limits: LIM, depth: 'rapido' }, { keepCache: true });
@@ -130,7 +132,10 @@ describe.skipIf(!want.length)('benchmark do gerador inteligente (cenário C)', (
       await smart('mantidos · rapido', { goal, gender: 'm', members: [{ chave: rk.chave, role: 'dps', keep: rk }, { chave: ab.chave, role: 'suporte', keep: ab }, ...free(2)], limits: LIM, depth: 'rapido' });
       await smart('travados · rapido', { goal, gender: 'm', members: [{ chave: 'Mage|A|third', role: 'dps' }, { chave: 'Archer|B|third', role: 'suporte' }, ...free(2)], limits: LIM, depth: 'rapido' });
     }
-    if (on('torre')) for (const depth of D) await smart(`torre · ${depth}`, { goal: { goal: 'torre' }, gender: 'm', members: free(4), limits: LIM, depth });
+    if (on('torre')) {
+      for (const depth of D) await smart(`torre · ${depth}`, { goal: { goal: 'torre' }, gender: 'm', members: free(4), limits: LIM, depth });
+      await smart('torre · completo · substituição anterior', { goal: { goal: 'torre' }, gender: 'm', members: free(4), limits: LIM, depth: 'completo', substituteAll: true });
+    }
     if (on('wb')) {
       await smart('wb-morocc-principal · rapido', { goal: { goal: 'worldBoss', bossId: 'morocc', focus: 'principal' }, gender: 'm', members: free(4), limits: LIM, depth: 'rapido' });
       await smart('wb-freyja-party · rapido', { goal: { goal: 'worldBoss', bossId: 'freyja', focus: 'party' }, gender: 'm', members: free(4), limits: LIM, depth: 'rapido' });

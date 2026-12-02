@@ -343,8 +343,9 @@ describe('busca (gerador simulado)', () => {
     let stop = false;
     const gen = fakeGen(lib(), []);
     const cfg: SmartCfg = { goal: { goal: 'dpsParty' }, gender: 'm', members: [0, 1].map(() => ({ chave: 'auto', role: 'auto' })), limits: LIM, depth: 'completo' };
-    const r = await generateSmartParty(cfg, { generate: async (o) => { if (++n > 40) stop = true; return gen(o); }, cancelled: () => stop });
-    if (r) expect(r.interrupted).toBe(true);
+    const r = await generateSmartParty(cfg, { generate: async (o) => { if (++n > 30) stop = true; return gen(o); }, cancelled: () => stop });
+    expect(r).toBeTruthy(); // havia composições completas: devolve a melhor encontrada
+    expect(r!.interrupted).toBe(true);
   });
 
   it('progresso real: etapas na ordem, avaliações crescentes', async () => {

@@ -58,6 +58,8 @@ export interface SmartCfg {
   exhaustiveCheck?: boolean;
   /** benchmark: refaz os suportes um a um (modo anterior) em vez de em paralelo */
   sequentialRefine?: boolean;
+  /** benchmark: substituição de classes do modo anterior (K substitutas por vaga, sem parada antecipada) */
+  substituteAll?: boolean;
 }
 export interface SmartMember {
   build: BuildState;
@@ -84,6 +86,8 @@ export interface SmartStats {
   evaluations: number;
   compositions: number;
   seconds: number;
+  /** Completo: substitutas otimizadas e substitutas puladas (margem ou parada antecipada) */
+  substitutions?: { tried: number; skipped: number };
   /** segundos gastos em cada etapa (candidatas, feixe, otimização conjunta, substituição, alternativas) */
   phases?: Record<string, number>;
   /** benchmark (exhaustiveCheck): melhor nota da enumeração completa × melhor do feixe, com as mesmas candidatas */
@@ -123,6 +127,9 @@ export const STAGES = {
 } as const;
 
 /** parâmetros de cada profundidade (medidos no benchmark, ver a documentação) */
+/** margem (escala log da nota, ~5%) abaixo da classe atual crua a partir da qual uma substituta não é otimizada */
+const SUB_MARGIN = 0.05;
+
 export const DEPTHS: Record<Depth, { beam: number; refineTop: number; rounds: number; genDepth: 1 | 2; minPartyBuffs: number; substitute: number }> = {
   rapido: { beam: 6, refineTop: 2, rounds: 1, genDepth: 1, minPartyBuffs: 2, substitute: 0 },
   completo: { beam: 14, refineTop: 4, rounds: 2, genDepth: 1, minPartyBuffs: 1, substitute: 3 },
@@ -186,7 +193,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
   const P = DEPTHS[cfg.depth];
   const goal: GoalCfg = { ...cfg.goal };
   const notes: string[] = [];
-  let evaluations = 0, compositions = 0, generations = 0, cacheHits = 0;
+  let evaluations = 0, compositions = 0, generations = 0, cacheHits = 0, subTried = 0, subSkipped = 0;
   let best: { picks: Cand[]; ev: GoalEval; refined: boolean } | null = null;
   const cancelled = () => !!deps.cancelled?.();
   const labelOf = (picks: (Cand | null)[]) => picks.filter(Boolean).map((p) => className(p!.build)).join(' + ');
@@ -479,10 +486,11 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
   if (P.substitute > 0 && best) {
     phase('substituicao');
     say(STAGES.refine, 'testando substituições de classe');
-    const cur = (best as { picks: Cand[] }).picks;
     for (let i = 0; i < n; i++) {
       if (cancelled()) break;
       if (cfg.members[i].keep || cfg.members[i].base || cfg.members[i].chave !== 'auto') continue;
+      // referência = a melhor composição ATUAL (uma troca aceita numa vaga vale para as vagas seguintes)
+      const cur = (best as { picks: Cand[] }).picks;
       const taken = new Set(cur.filter((_, j) => j !== i).map((p) => p.chave));
       const alts = cands.filter((c) => c.slot == null && c.role === cur[i].role && c.chave !== cur[i].chave && !taken.has(c.chave));
       const scored: { c: Cand; s: number }[] = [];
@@ -492,11 +500,28 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
         await yieldUi();
       }
       scored.sort((a, b) => b.s - a.s);
-      const tries = await Promise.all(scored.slice(0, P.substitute).map(async ({ c }) => {
+      if (cfg.substituteAll) {
+        // modo anterior (benchmark): as K melhores substitutas refeitas, sem parada antecipada
+        const tries = await Promise.all(scored.slice(0, P.substitute).map(({ c }) => { const picks = cur.slice(); picks[i] = c; return refineComp(picks, 1, P.genDepth); }));
+        for (const t of tries) { refined.push(t); subTried++; }
+        continue;
+      }
+      // comparação justa antes de gastar uma otimização: a substituta crua contra a classe atual também crua
+      // (build candidata genérica da mesma função). Muito abaixo dela, a otimização dificilmente compensa.
+      const curGeneric = cands.find((c) => c.slot == null && c.chave === cur[i].chave && c.role === cur[i].role);
+      const ref = curGeneric ? (() => { const picks = cur.slice(); picks[i] = curGeneric; return evalPicks(picks).score; })() : -Infinity;
+      for (const { c, s: sc } of scored.slice(0, P.substitute)) {
+        if (cancelled()) break;
+        if (sc < ref - SUB_MARGIN) { subSkipped++; continue; }
         const picks = (best as { picks: Cand[] }).picks.slice(); picks[i] = c;
-        return refineComp(picks, 1, P.genDepth);
-      }));
-      for (const t of tries) if (t) refined.push(t);
+        const before = (best as { ev: GoalEval }).ev.score;
+        const t = await refineComp(picks, 1, P.genDepth);
+        refined.push(t);
+        subTried++;
+        // parada antecipada: as substitutas vêm em ordem de promessa; se esta não superou a melhor, as próximas
+        // (menos promissoras) também dificilmente superam
+        if (t.ev.score <= before + 1e-9) { subSkipped += Math.max(0, Math.min(P.substitute, scored.length) - scored.findIndex((x) => x.c === c) - 1); break; }
+      }
     }
     if (!cancelled() && best) {
       say(STAGES.refine, 'última volta de otimização conjunta');
@@ -542,7 +567,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
       stats: {
         totalClasses: classList(cfg.gender).length,
         eligible: eligible.length, candidates: cands.length, generations, cacheHits, evaluations, compositions,
-        seconds: (performance.now() - t0) / 1000, ...(exhaustive ? { exhaustive } : {}), phases: (phase('fim'), { ...phases }),
+        seconds: (performance.now() - t0) / 1000, ...(exhaustive ? { exhaustive } : {}), phases: (phase('fim'), { ...phases }), substitutions: { tried: subTried, skipped: subSkipped },
       },
       interrupted, notes, cfg,
     };
