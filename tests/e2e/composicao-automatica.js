@@ -23,6 +23,7 @@ async page => {
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto('http://localhost:5173/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://localhost:5173/');
   await page.waitForSelector('.btn-forge');
+  ok(await page.locator('text=Prioridade de movimento').count() === 0, 'Forja sem "Prioridade de movimento" (substituída pela regra global de AGI)');
   // build individual de partida (Rune Knight, busca rápida)
   await page.selectOption('select >> nth=0', 'Swordman|A|third');
   await page.locator('label:has-text("Busca rápida") input').check().catch(() => {});
@@ -46,8 +47,7 @@ async page => {
   ok(gb.length === 4 && gb.every((x) => x.w > 0 && x.s.includes('assets/bosses/') && !x.s.startsWith('http')), `4 Chefes de Guilda com retrato local carregado (${gb.map((x) => x.w).join(', ')} px)`);
   ok(await page.locator('.smart-opts .field:has-text("Foco")').count() === 1, 'chefe: aparece o foco DPS Principal × DPS da Party');
   await page.locator('.smart-goals button:has-text("Torre")').click();
-  ok(await page.locator('.smart-opts:has-text("AGI mínima")').count() === 1 && await page.locator('.smart-boss').count() === 0, 'Torre: aparece a AGI mínima e somem os chefes');
-  ok((await page.locator('.smart-opts input[type=number]').first().inputValue()) === '130', 'AGI mínima padrão da Torre: 130');
+  ok(await page.locator('.smart-opts:has-text("AGI mínima")').count() === 0 && await page.locator('.smart-boss').count() === 0, 'Torre: sem controle próprio de AGI (regra global) e sem chefes');
 
   // DPS Principal baseado no personagem atual, 2 integrantes (rápido)
   await page.locator('.smart-goals button:has-text("DPS Principal")').click();
@@ -72,6 +72,8 @@ async page => {
   ok(/Rune Knight/.test(c0) && /principal/.test(c0) && /mantido/.test(c0), 'Rune Knight atual mantido como DPS principal');
   ok(/Suporte/.test(await cards.nth(1).innerText()), 'o outro integrante é suporte');
   ok(/DPS sem buffs/.test(c0) && /DPS com buffs/.test(c0), 'DPS individual sem e com buffs');
+  const agiTxt = await cards.nth(1).locator('b[title*="equipamentos até +15"]').innerText();
+  ok(agiTxt.endsWith('/130') && +agiTxt.split('/')[0] >= 130, `integrante gerado com AGI válida ≥ 130 (${agiTxt})`);
   const primary = await page.locator('.smart-hl .hl.focus b').innerText();
   // desligar os buffs do suporte: a métrica cai e volta
   await cards.nth(1).locator('.smart-toggle input').uncheck(); await page.waitForTimeout(300);

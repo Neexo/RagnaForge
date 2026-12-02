@@ -20,6 +20,38 @@ Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23
 
 Branch local `feature/smart-party-compositions`, sobre a v1.1.0-beta.1. **Nada desta seção foi publicado** (sem push, sem merge na `main`, sem GitHub Pages). O site e o repositório públicos continuam na v1.1.0-beta.1.
 
+### E.0 Regra global de AGI mínima (regra do RagnaForge, não do jogo)
+
+**Regra:** toda build gerada automaticamente (gerador individual nos 4 objetivos, gerador de party do modo Manual e Gerador Inteligente em todos os objetivos) tem
+
+`AGI válida = AGI base + AGI dos equipamentos (natural + trilha de refino limitada a +15) ≥ 130`
+
+É uma regra de **geração** do RagnaForge, informada pelo jogador (movimentação até os monstros). **Não é uma exigência confirmada do jogo** e não muda nenhum cálculo de combate: a AGI total da ficha continua sendo a do motor.
+
+| Conta para a AGI válida | Não conta |
+|---|---|
+| AGI base (base da classe + pontos distribuídos) | cartas |
+| AGI natural do equipamento (`fx`, versão Ninjutsu quando o ramo é NIN) | gemas |
+| trilha de refino do equipamento **no refino real, limitada a +15** (a trilha é acumulada: um +10 conta o valor do +10, nunca o do +15) | marcos de despertar e o multiplicador de despertar (decisão conservadora: o despertar é outra progressão e não deve contornar o limite de refino) |
+| | autobônus condicional de item (ativa só em combate) |
+| | passivas, buffs próprios e de aliados, comidas |
+| | o que a trilha de refino dá acima de +15 |
+
+Exemplo medido (`Siege_Boots_Virtude`, Mítica, trilha de AGI 3/6/9/12 em +5/+10/+15/+20): no +20 conta **9** para a regra e a ficha usa os **12**.
+
+**Onde está:** `src/engine/agiRule.ts` (`AGI_MIN`, `pieceEligibleAgi`, `equipEligibleAgi`, `agiOfHero`/`agiOfBuild`, `agiImpossibleReason`), usado por todos os geradores através do `generate` de `optimizer.ts` (um só lugar):
+- **atributos de partida** reservam só a AGI que os equipamentos atuais não dão (não 130 cheios);
+- **toda candidata avaliada** (troca de peça, de atributos, de carta, de gema, rotação…) passa por `ensureAgi`: se ficou abaixo, compra os pontos que faltam — primeiro dos livres, depois do atributo cuja retirada menos piora a nota (medido pelo motor). Assim as comparações de equipamento e de atributos já acontecem com a regra cumprida, e uma peça com AGI só ganha se render mais que pôr os pontos direto em AGI;
+- AGI acima de 130 é permitida quando ajuda o objetivo;
+- **conferência final obrigatória**: a build que não cumpre sai marcada **incompleta**, com o motivo — impossibilidade comprovada (AGI travada abaixo, ou nem com todos os pontos do nível em AGI) ou "a busca não encontrou dentro das travas e do orçamento". Nada é destravado nem inventado.
+- Builds **mantidas/travadas** na party nunca são alteradas: o gerador de party informa, e o Gerador Inteligente marca a composição como **inválida** (perde de qualquer composição válida).
+- **Builds manuais, importadas e salvas** não são alteradas; o **Analisar build** mostra AGI base, equipamentos até +15, AGI válida, AGI total, velocidade e o que falta (item informativo, sem correção automática).
+- **Gemas:** a AGI de gema não conta para a regra, então o otimizador não ganha nada pondo AGI em gema para cumprir; ela continua escolhida quando rende para o objetivo.
+
+**Prioridade de movimento (removida):** o controle "Prioridade de movimento (AGI)" da Forja, o peso de velocidade na nota dos objetivos (`speedW`), o controle de AGI mínima exclusivo da Torre e o `minAgi` saíram. `GenOptions.speedPriority` continua aceito e é ignorado (preferências, builds e configurações antigas abrem normalmente). Continuam: o atributo AGI, a velocidade de movimento da ficha e todos os efeitos reais de AGI no motor.
+
+**Classes endgame (validação):** a árvore do jogo (`lines` em `classes.json`, lida do bundle) é 1ª → transcendental 1 → 2ª → transcendental 2 → 3ª, com nível base máximo 175 só na 3ª. Os nomes de classes de 4ª do Ragnarok que aparecem no bundle (Dragon Knight, Inquisitor, Windhawk, Hyper Novice…) são **trajes, itens e o banco de itens herdado** (ex.: "Costume Dragon Knight Eyepatch", o machado "Windhawk", "4th_Q_Necklace" de nível 200), não classes jogáveis. Regra da conta no jogo (`Mol`): até 2 heróis por linha com ramos A/B e 1 para Gunslinger e Ninja — por isso **Kagerou e Oboro nunca coexistem** (equivalência confirmada); Minstrel e Wanderer só coexistiriam com dois Arqueiros do ramo B. O RagnaForge trata cada par como a mesma classe (mesma árvore). "Não repetir classe na party" **não aparece no `setParty` do jogo** (só o limite de heróis com Legião); continua aplicada como regra pedida.
+
 ### E.1 O que é
 Um modo **Automática** dentro da janela de party (ao lado do **Manual**, que continua igual). O jogador escolhe o objetivo e o RagnaForge escolhe classes, funções e builds otimizando a **composição inteira**: cada integrante é refeito pelo gerador de builds já com os outros presentes e com quem ele deve beneficiar, e uma troca só fica se a nota do objetivo **da party** subir. Não há segundo motor de combate nem fórmula nova: todos os danos saem do motor validado (`combatSheet` + `partyBuffs`, o mesmo caminho do modo GRUPO do oficial, sem `party_size`).
 
@@ -30,7 +62,7 @@ Um modo **Automática** dentro da janela de party (ao lado do **Manual**, que co
 | Dados endgame | `scripts/endgame-content.mjs` → `public/data/endgame.json` | Chefes Mundiais e de Guilda, arena (duração, marcos, janela de ruína, Ruína) e regras da Torre, lidos do cliente pela forma do código; entra no `npm run extract` e na versão dos dados (`version.json`, id novo `28a1cd836696`) |
 | Retratos | `scripts/lib/png.mjs` (PNG mínimo com `zlib`, sem dependência) → `public/assets/bosses/` | 1º quadro da ação parada de cada chefe, com todas as camadas compostas como o jogo desenha |
 | Alvos de Guild Boss | `src/engine/data.ts` | os 4 chefes de guilda viram alvos `gb-<id>` (tipo `guilda`), montados como o jogo monta o monstro da arena (catálogo + status da arena). Os Chefes Mundiais já existiam (`wb-*`) |
-| Extensões do gerador de builds | `src/engine/optimizer.ts` (`GenOptions`) | `targetOverride` (alvo explícito: o chefe), `beneficiaries` + `benefMode` (vários beneficiários, soma ou média geométrica), `minAgi` (AGI mínima). Opcionais; sem eles o gerador é idêntico (os 270 testes antigos passam sem mudança) |
+| Extensões do gerador de builds | `src/engine/optimizer.ts` (`GenOptions`) | `targetOverride` (alvo explícito: o chefe), `beneficiaries` + `benefMode` (vários beneficiários, soma ou média geométrica). Opcionais. A regra global de AGI (§E.0) vale para todo o gerador |
 | Objetivos e avaliação | `src/engine/endgame.ts` | classes elegíveis, objetivos, alvo de cada objetivo, `evalGoal` (uma nota por objetivo), `contributions` (marginal, conjunta, interação) |
 | Busca | `src/engine/smartParty.ts` | candidatas, feixe por distribuição de funções, otimização conjunta, substituição de classes, alternativas, comparação com a party atual |
 | Interface | `src/components/SmartPartyPanel.tsx` (carregado sob demanda, 46 KB) + `PartyModal.tsx` | modo Automática, objetivos, chefes, cadeados, progresso, resultados, contribuição, comparação, aplicar |
@@ -51,7 +83,7 @@ Fontes: bundles públicos `gamedata-31piAdbb.js`, `jogo-CFNlp7hV.js` e `Game-R12
 | **World Boss** (Chefe Mundial) | ✅ implementado | Satan Morocc (mob 1916) e Twisted God Freyja (21315): nível, ATK, MATK, DEF, MDEF e ASPD da arena; raça, tamanho e elemento do catálogo; kit de 3 habilidades (elemento, conjuração, recarga); lacaios de Morocc; luta de **60 s** (`endsAt = início + 6e4`); HP da arena 9×10¹⁵ (não acaba: conta o dano); marcos F…SSS (0 a 8×10¹⁰); janela de ruína (a partir do marco C, 7 s, recarga 12 s, multiplicador 1,5 na DEF do chefe); Ruína conjurada com 45 s e 25 s restantes (5 s de conjuração) | dados suficientes para o dano no chefe; janela e Ruína **não simuladas** (E.7) |
 | **Guild Boss** (Chefe de Guilda) | ✅ implementado | Pyuriel (Fogo), Daehyun (Terra), Kades (Sombrio), Gioia (Vento): mesmos campos, elemento da arena, apelido e lacaio; mesma arena de 60 s | o mesmo avaliador com outro conjunto de dados. **Diferenças reais:** HP global da guilda, tier e árvore da guilda vêm do servidor (não entram); mecânicas próprias (ex.: Gioia se cura em ciclos e invoca Elvira) não simuladas |
 | **Torre** | ✅ implementado (estimativa) | vencer = matar a **quota** de comuns **e** derrubar o chefe **no tempo** (padrão do cliente 30 s); Guardião a cada 10 andares; Thanatos a cada 50 (muito mais vida e dano, corta a cura); explicações de falha do próprio jogo: quota = dano em área, tempo = dano em alvo único, derrota = sobrevivência | os andares (quota, tempo, chefe, mapa) vêm do servidor por contrato: a nota usa o chefe e o comum da faixa de nível |
-| **AGI 130 na Torre** | ✅ aplicado como regra do jogador | **não está no código do cliente.** A velocidade é `(60 + AGI × 1,5) × (1 + mov%)` (ficha do motor); há um passo de formação limitado a 80 × 0,5 | regra informada pelo usuário em 02/12/2026; aplicada à AGI total da **ficha própria** de cada integrante (equipamento, cartas, gemas e passivas, sem buffs de aliados), configurável na tela |
+| **AGI 130** | ✅ virou a regra **global** do gerador (§E.0) | **não está no código do cliente.** A velocidade é `(60 + AGI × 1,5) × (1 + mov%)` (ficha do motor); há um passo de formação limitado a 80 × 0,5 | primeira versão (02/12): só Torre, sobre a AGI total da ficha; substituída pela regra global (AGI base + equipamentos até +15) |
 | **PvP (Coliseu)** | ✗ descartado | luta 3 × 3 por turnos no servidor; "só para heróis de 3ª classe"; coeficientes por classe (`coefClasse`), fatores de PvP, cargas e regras por habilidade vêm da configuração `pvp` do servidor | sem os coeficientes qualquer nota seria inventada |
 | **Abismo / Pesadelo** | ✗ descartado | ao abrir o mapa o servidor devolve dificuldade, multiplicador de cura, "sem poção" e o veredito ("vence") | progressão decidida no servidor |
 | **Ascensão** | ✗ descartado | XP e progresso no servidor | não há como medir progressão por tempo sem inventar taxas |
@@ -69,17 +101,19 @@ Números do motor: DPS de cada herói com os buffs que chegam nele (scope, `requ
 | DPS Principal | DPS do principal com a party | `L(DPS do principal) + 0,02·L(sobrevivência)` |
 | DPS da Party | soma do DPS de todos com a party (não a soma dos DPS individuais sem buffs) | `L(Σ DPS) + 0,02·L(sobrevivência)` |
 | World/Guild Boss | dano em 60 s = DPS sustentado × 60 (principal ou party, conforme o foco) | `L(DPS do foco) + 0,02·L(sobrevivência)` |
-| Torre | nota (heurística) | `0,4·L(Σ DPS no chefe da faixa) + 0,4·L(Σ DPS em área no comum da faixa, 7 alvos) + 0,2·L(sobrevivência) + 0,05·L(SP)`, menos `5·(1 + falta de AGI ÷ 10)` se alguém está abaixo da AGI mínima |
+| Torre | nota (heurística) | `0,4·L(Σ DPS no chefe da faixa) + 0,4·L(Σ DPS em área no comum da faixa, 7 alvos) + 0,2·L(sobrevivência) + 0,05·L(SP)` |
+
+Em **todos** os objetivos, uma composição com integrante abaixo da AGI válida mínima (só acontece com integrante mantido/travado) perde `1000 + falta` na nota e aparece como **inválida**.
 
 - **7 alvos** = `TARGET_CAPS.AOE`, o teto de alvos de área do motor do jogo (o tamanho real do grupo na Torre não é conhecido).
-- **Builds de cada integrante** (gerador de builds): DPS = nota DPS de sempre contra o alvo do objetivo (`targetOverride` nos chefes); Suporte = `L(dano dos beneficiários) + 0,25·vida efetiva + 0,15·L(SP) + …` (a nota de suporte com beneficiário que já existia), com **beneficiários** = o principal (DPS Principal / foco principal), os dois DPS (Torre, **média geométrica**: um suporte que só ajuda um DPS perde para um que ajuda os dois) ou os aliados de dano (DPS da Party, soma). DPS com buff de grupo no DPS da Party = "híbrido" (dano próprio + dano dado aos outros DPS). Torre: `minAgi` = 130 (cada ponto abaixo custa 5 na nota; a busca cumpre a AGI antes de otimizar o resto).
+- **Builds de cada integrante** (gerador de builds): DPS = nota DPS de sempre contra o alvo do objetivo (`targetOverride` nos chefes); Suporte = `L(dano dos beneficiários) + 0,25·vida efetiva + 0,15·L(SP) + …` (a nota de suporte com beneficiário que já existia), com **beneficiários** = o principal (DPS Principal / foco principal), os dois DPS (Torre, **média geométrica**: um suporte que só ajuda um DPS perde para um que ajuda os dois) ou os aliados de dano (DPS da Party, soma). DPS com buff de grupo no DPS da Party = "híbrido" (dano próprio + dano dado aos outros DPS).
 
 ### E.6 Busca e otimização conjunta
 1. **Classes elegíveis** (E.3) menos as mantidas e as travadas.
 2. **Funções necessárias:** só as que alguma vaga livre pode ocupar (ex.: DPS Principal com o principal mantido não gera candidatas de DPS para as outras classes).
-3. **Builds candidatas** por (classe, função) no Web Worker (até 4 em paralelo), com **cache** entre gerações da sessão (chave = classe, gênero, nível, função, limites, profundidade, alvo, AGI mínima, arquétipo, build de partida).
+3. **Builds candidatas** por (classe, função) no Web Worker (até 4 em paralelo), com **cache** entre gerações da sessão (chave = classe, gênero, nível, função, limites, profundidade, alvo, versão da regra de AGI, arquétipo, build de partida; só candidatas genéricas — builds refeitas para uma composição nunca vão para o cache).
 4. **Feixe por distribuição de funções:** para cada distribuição permitida (DPS Principal 1+3; Torre 2+2, com suporte de buff ou de cura; DPS da Party e foco party de 4 DPS a 1+3), as vagas são preenchidas DPS antes de suportes e cada composição parcial é avaliada **com os buffs da party** (`evalGoal`). O feixe guarda as K melhores por passo; classe nunca é descartada pelo DPS individual (um suporte entra pelo que soma).
-5. **Otimização conjunta** das melhores composições distintas, em paralelo: integrante a integrante (DPS primeiro, depois suportes), o gerador de builds refaz a build com os outros como aliados e com os beneficiários do objetivo; a nova build fica **só se a nota da composição subir**. A melhor composição já vista é guardada à parte (um refinamento nunca troca o melhor por um pior).
+5. **Otimização conjunta** das melhores composições distintas, em paralelo: primeiro os DPS, um a um; depois **todos os suportes ao mesmo tempo** (um por worker no navegador), cada um refeito com os outros como aliados e com os beneficiários do objetivo já ajustados; cada build nova é testada na composição corrente e fica **só se a nota da composição subir** (a próxima volta reajusta quando mais de um suporte mudou). O modo anterior (suportes um a um) ficou como opção de benchmark para comparar a qualidade. A melhor composição já vista é guardada à parte (um refinamento nunca troca o melhor por um pior).
 6. **Completo:** para cada vaga livre, as 3 melhores substitutas (pela nota da composição com a candidata) são otimizadas com a party e comparadas; depois, uma volta final com o gerador completo (profundidade 2).
 7. **Alternativas:** até 3, com conjunto de classes ou distribuição de funções diferente (mudança só de equipamento não conta como outra composição).
 
@@ -100,7 +134,7 @@ Números do motor: DPS de cada herói com os buffs que chegam nele (scope, `requ
 - **Dano em 60 s** = DPS sustentado × 60: a janela de ruína (+50%), a Ruína, o começo da rotação (SP cheio) e as mecânicas próprias de cada chefe não são simulados. O dano do simulador de builds está em **outra escala** que a pontuação da arena do jogo (ex.: 10¹³–10¹⁵ no simulador × marco SSS = 8×10¹⁰ na arena), então o RagnaForge **não converte** dano em marco/nota.
 - **Guild Boss:** tier, árvore da guilda e HP global vêm do servidor.
 - **Torre:** andares do servidor; nota com o chefe e o comum da faixa; o grupo de 7 é o teto de área do motor; o corte de cura de Thanatos não é aplicado (valor não está no cliente).
-- **AGI 130:** regra informada pelo jogador, não confirmada no código; aplicada à ficha própria (buffs de aliados como Aumentar Agilidade não contam).
+- **AGI 130:** regra do RagnaForge (informada pelo jogador), não confirmada no código do jogo; ver §E.0.
 - **Arquétipo por vaga:** só com a classe da vaga travada (com classe automática o gerador escolhe).
 - **Rápido** não considera como suporte as classes com um único buff de grupo (Shadow Chaser, Genetic, Kagerou/Oboro); o Completo considera.
 - **Busca local:** "melhor composição encontrada", sem garantia de ótimo global.

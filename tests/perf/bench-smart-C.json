@@ -1,0 +1,3621 @@
+[
+ {
+  "label": "rk-hp · anterior",
+  "kind": "A'",
+  "seconds": 225.7,
+  "peakMB": 220,
+  "stats": {
+   "evaluations": 421,
+   "generations": 25
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Soul Reaper",
+    "Rebellion",
+    "Sura"
+   ],
+   "roles": [
+    "dps",
+    "dps",
+    "dps",
+    "dps"
+   ],
+   "dpsSolo": [
+    8584104472797.819,
+    52120790447920.516,
+    71821788358408.45,
+    37440652560714.984
+   ],
+   "dpsTeam": [
+    26191024287004.465,
+    84561752409270.16,
+    97095753253866.05,
+    68767367950908.91
+   ],
+   "potency": [
+    4.61,
+    2.4,
+    1.84,
+    4.02
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    5234990,
+    255635,
+    675899,
+    2328508
+   ],
+   "agi": [
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 128,
+     "agi": 130,
+     "vit": 130,
+     "int": 1,
+     "dex": 17,
+     "luk": 93
+    },
+    {
+     "str": 11,
+     "agi": 130,
+     "vit": 7,
+     "int": 130,
+     "dex": 91,
+     "luk": 130
+    },
+    {
+     "str": 92,
+     "agi": 130,
+     "vit": 9,
+     "int": 3,
+     "dex": 130,
+     "luk": 130
+    },
+    {
+     "str": 130,
+     "agi": 130,
+     "vit": 13,
+     "int": 9,
+     "dex": 90,
+     "luk": 130
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_Bh_Spear_Cobica+20★10",
+     "armor": "Harden_Breastplate_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Pendant_Of_Harmony_Cobica+20★10",
+     "acc2": "Pendant_Of_Harmony_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Gatling_Cobica+20★10",
+     "armor": "Grace_Firerain_Suit_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Scarf_Of_Rebellion_Cobica+20★10",
+     "acc2": "Scarf_Of_Rebellion_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_Bh_Knuck_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield+20★10",
+     "armor": "Robe_Of_Affection_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Glove_Of_Shura_Cobica+20★10",
+     "acc2": "Glove_Of_Shura_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "RK_DRAGONBREATH,RK_HUNDREDSPEAR,RK_DRAGONWATER",
+    "SP_SPA,SP_SWHOO,SP_SHA",
+    "RL_FIREDANCE,GS_DESPERADO,RL_BANISHING_BUSTER",
+    "SU_TIGERCANNON,SU_ASURA,CH_CHAINCRUSH"
+   ],
+   "supports": [
+    "RK_RUNELUX,LK_BERSERK",
+    "SL_STAR,SP_SOULFALCON",
+    "RL_RICHS_COIN,RL_HEAT_BARREL",
+    "SU_FALLINGRAIN,SU_MONKMASTERY"
+   ],
+   "main": 0,
+   "mainDps": 26191024287004.465,
+   "teamDps": 276615897901049.6,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 228492.50947622955,
+   "primary": 26191024287004.465,
+   "primaryKind": "dps",
+   "score": 31.143223057684523,
+   "agiShort": 0,
+   "buffsGain": 0.16940044939719412,
+   "joint": 3794056421543.586,
+   "interaction": 0,
+   "contrib": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 3794056421543.586,
+     "allyGain": 32418682585980.242,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 16.9
+      },
+      {
+       "to": "Rebellion",
+       "pct": 21.7
+      },
+      {
+       "to": "Sura",
+       "pct": 19.7
+      }
+     ]
+    },
+    {
+     "cls": "Rebellion",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sura",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "rk-hp · rapido",
+  "kind": "C",
+  "depth": "rapido",
+  "seconds": 159.7,
+  "peakMB": 215,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 7,
+   "generations": 13,
+   "cacheHits": 0,
+   "evaluations": 82,
+   "compositions": 12,
+   "seconds": 159.6892238,
+   "phases": {
+    "classes": 0.0004322999999858439,
+    "candidatas": 37.98620730000001,
+    "feixe": 0.24339459999999963,
+    "otimizacao-conjunta": 121.35253100000001,
+    "alternativas": 0.10665100000001257
+   }
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Sorcerer",
+    "Minstrel",
+    "Soul Reaper"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    8584104472797.819,
+    148169378058.72766,
+    865491872711.7118,
+    8855949096401.979
+   ],
+   "dpsTeam": [
+    64256478557961.805,
+    481872454495.9573,
+    1551016976511.0105,
+    29168558566037.527
+   ],
+   "potency": [
+    4.61,
+    4.78,
+    9.82,
+    5.89
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    8696220,
+    10360017,
+    7167411,
+    6704151
+   ],
+   "agi": [
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 114,
+     "equip": 16,
+     "valid": 130,
+     "total": 148,
+     "speed": 281.4,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 128,
+     "agi": 130,
+     "vit": 130,
+     "int": 1,
+     "dex": 17,
+     "luk": 93
+    },
+    {
+     "str": 1,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 12,
+     "luk": 91
+    },
+    {
+     "str": 32,
+     "agi": 114,
+     "vit": 130,
+     "int": 15,
+     "dex": 130,
+     "luk": 102
+    },
+    {
+     "str": 8,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 10,
+     "luk": 91
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_Bh_Spear_Cobica+20★10",
+     "armor": "Harden_Breastplate_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Pendant_Of_Harmony_Cobica+20★10",
+     "acc2": "Pendant_Of_Harmony_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Book2_Cobica+20★10",
+     "leftHand": "Geffenia_Book_Water_Cobica+20★10",
+     "armor": "Crimson_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Vital_Tree_Shoes_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Cap_Of_Blindness_Virtude+20★10",
+     "acc1": "Pendant_Of_Maelstorm_Cobica+20★10",
+     "acc2": "Pendant_Of_Maelstorm_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Inst_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Black_Wing_Suits+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Crown_Cobica+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Winged_Ring_Of_Newoz_Cobica+20★10",
+     "acc2": "Winged_Ring_Of_Newoz_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "RK_DRAGONBREATH,RK_HUNDREDSPEAR,RK_DRAGONWATER",
+    "SC_PSYCHICWAVE,SC_VARETYR,SO_SUMMON_VENTUS",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "SP_SPA,SP_SWHOO,SP_SHA"
+   ],
+   "supports": [
+    "RK_RUNELUX,LK_BERSERK",
+    "SC_ENDOWFIRE,SC_ENDOWWATER",
+    "MI_TALENT,CG_MARIONETTE",
+    "SP_SOULFALCON,SP_SOULGOLEM"
+   ],
+   "main": 0,
+   "mainDps": 64256478557961.805,
+   "teamDps": 95457926555006.3,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 6375116.862299041,
+   "primary": 64256478557961.805,
+   "primaryKind": "dps",
+   "score": 32.1072619278111,
+   "agiShort": 0,
+   "buffsGain": 1.8689811470888382,
+   "joint": 41859510692500.92,
+   "interaction": -7491477622522.625,
+   "contrib": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Sorcerer",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sorcerer",
+     "marginal": 34677680649554.906,
+     "allyGain": 34677680649554.906,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 117.2
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 9611933500750.61,
+     "allyGain": 15935455143782.092,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 17.6
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 41.8
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 26.9
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 5061374164718.031,
+     "allyGain": 5523325780407.149,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 8.6
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 93.8
+      },
+      {
+       "to": "Minstrel",
+       "pct": 17.3
+      }
+     ]
+    }
+   ],
+   "reasons": [
+    "DPS 64,26 tri com a party (8,58 tri sem buff nenhum). DPS principal.",
+    "Buffs: +117,2% no DPS de Rune Knight.",
+    "Buffs: +17,6% no DPS de Rune Knight, +26,9% no DPS de Soul Reaper.",
+    "Buffs: +8,6% no DPS de Rune Knight, +93,8% no DPS de Sorcerer."
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Arch Bishop"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 61823419798480.12,
+    "score": 32.06359208635355,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Royal Guard"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 52072720867941.31,
+    "score": 31.886132796181414,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Sura"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 50992805425942.93,
+    "score": 31.86517612902375,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ },
+ {
+  "label": "rk-hp · completo",
+  "kind": "C",
+  "depth": "completo",
+  "seconds": 1128.8,
+  "peakMB": 263,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 10,
+   "generations": 64,
+   "cacheHits": 0,
+   "evaluations": 284,
+   "compositions": 68,
+   "seconds": 1128.7554079,
+   "phases": {
+    "classes": 0.0004228000000002794,
+    "candidatas": 46.36838640000002,
+    "feixe": 0.7155584999999847,
+    "otimizacao-conjunta": 463.47311299999996,
+    "substituicao": 618.0688593,
+    "alternativas": 0.12905649999994784
+   }
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Sorcerer",
+    "Minstrel",
+    "Soul Reaper"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    8584104472797.819,
+    148169378058.72766,
+    865491872711.7118,
+    557580934213.9156
+   ],
+   "dpsTeam": [
+    64256478557961.805,
+    481872454495.9573,
+    1551016976511.0105,
+    2921697513119.246
+   ],
+   "potency": [
+    4.61,
+    4.78,
+    9.82,
+    5.89
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    8696220,
+    10360017,
+    7167411,
+    10260054
+   ],
+   "agi": [
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 114,
+     "equip": 16,
+     "valid": 130,
+     "total": 148,
+     "speed": 281.4,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 128,
+     "agi": 130,
+     "vit": 130,
+     "int": 1,
+     "dex": 17,
+     "luk": 93
+    },
+    {
+     "str": 1,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 12,
+     "luk": 91
+    },
+    {
+     "str": 32,
+     "agi": 114,
+     "vit": 130,
+     "int": 15,
+     "dex": 130,
+     "luk": 102
+    },
+    {
+     "str": 8,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 10,
+     "luk": 91
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_Bh_Spear_Cobica+20★10",
+     "armor": "Harden_Breastplate_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Pendant_Of_Harmony_Cobica+20★10",
+     "acc2": "Pendant_Of_Harmony_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Book2_Cobica+20★10",
+     "leftHand": "Geffenia_Book_Water_Cobica+20★10",
+     "armor": "Crimson_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Vital_Tree_Shoes_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Cap_Of_Blindness_Virtude+20★10",
+     "acc1": "Pendant_Of_Maelstorm_Cobica+20★10",
+     "acc2": "Pendant_Of_Maelstorm_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Inst_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Black_Wing_Suits+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Crown_Cobica+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Winged_Ring_Of_Newoz_Cobica+20★10",
+     "acc2": "Winged_Ring_Of_Newoz_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Vital_Tree_Shoes_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Cap_Of_Blindness_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "RK_DRAGONBREATH,RK_HUNDREDSPEAR,RK_DRAGONWATER",
+    "SC_PSYCHICWAVE,SC_VARETYR,SO_SUMMON_VENTUS",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "SP_SPA,SP_SWHOO,SP_SHA"
+   ],
+   "supports": [
+    "RK_RUNELUX,LK_BERSERK",
+    "SC_ENDOWFIRE,SC_ENDOWWATER",
+    "MI_TALENT,CG_MARIONETTE",
+    "SP_SOULFALCON,SP_SOULGOLEM"
+   ],
+   "main": 0,
+   "mainDps": 64256478557961.805,
+   "teamDps": 69211065502088.016,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 6704717.219726729,
+   "primary": 64256478557961.805,
+   "primaryKind": "dps",
+   "score": 32.10827010619289,
+   "agiShort": 0,
+   "buffsGain": 1.8689811470888382,
+   "joint": 41859510692500.92,
+   "interaction": -7491477622522.625,
+   "contrib": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Sorcerer",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sorcerer",
+     "marginal": 34677680649554.906,
+     "allyGain": 34677680649554.906,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 117.2
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 9611933500750.61,
+     "allyGain": 10734264448815.027,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 17.6
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 41.8
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 50.5
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 5061374164718.031,
+     "allyGain": 5523325780407.149,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 8.6
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 93.8
+      },
+      {
+       "to": "Minstrel",
+       "pct": 17.3
+      }
+     ]
+    }
+   ],
+   "reasons": [
+    "DPS 64,26 tri com a party (8,58 tri sem buff nenhum). DPS principal.",
+    "Buffs: +117,2% no DPS de Rune Knight.",
+    "Buffs: +17,6% no DPS de Rune Knight, +50,5% no DPS de Soul Reaper.",
+    "Buffs: +8,6% no DPS de Rune Knight, +93,8% no DPS de Sorcerer."
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Arch Bishop"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 61823419798480.12,
+    "score": 32.06359208635355,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Royal Guard"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 60647011137316.93,
+    "score": 32.04694204394316,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Sura"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 60056953938301.336,
+    "score": 32.028784920621334,
+    "refined": true
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ },
+ {
+  "label": "rk-hp · rapido · refino sequencial",
+  "kind": "C",
+  "depth": "rapido",
+  "seconds": 183.8,
+  "peakMB": 214,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 7,
+   "generations": 13,
+   "cacheHits": 0,
+   "evaluations": 82,
+   "compositions": 12,
+   "seconds": 183.784929,
+   "phases": {
+    "classes": 0.0004194999998435378,
+    "candidatas": 43.03219669999997,
+    "feixe": 0.2462603000001982,
+    "otimizacao-conjunta": 140.37517889999995,
+    "alternativas": 0.13085889999987557
+   }
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Sorcerer",
+    "Minstrel",
+    "Soul Reaper"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    8584104472797.819,
+    148169378058.72766,
+    865491872711.7118,
+    8855949096401.979
+   ],
+   "dpsTeam": [
+    64256478557961.805,
+    481872454495.9573,
+    1551016976511.0105,
+    29168558566037.527
+   ],
+   "potency": [
+    4.61,
+    4.78,
+    9.82,
+    5.89
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    8696220,
+    10360017,
+    7167411,
+    6704151
+   ],
+   "agi": [
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 114,
+     "equip": 16,
+     "valid": 130,
+     "total": 148,
+     "speed": 281.4,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 128,
+     "agi": 130,
+     "vit": 130,
+     "int": 1,
+     "dex": 17,
+     "luk": 93
+    },
+    {
+     "str": 1,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 12,
+     "luk": 91
+    },
+    {
+     "str": 32,
+     "agi": 114,
+     "vit": 130,
+     "int": 15,
+     "dex": 130,
+     "luk": 102
+    },
+    {
+     "str": 8,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 10,
+     "luk": 91
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_Bh_Spear_Cobica+20★10",
+     "armor": "Harden_Breastplate_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Pendant_Of_Harmony_Cobica+20★10",
+     "acc2": "Pendant_Of_Harmony_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Book2_Cobica+20★10",
+     "leftHand": "Geffenia_Book_Water_Cobica+20★10",
+     "armor": "Crimson_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Vital_Tree_Shoes_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Cap_Of_Blindness_Virtude+20★10",
+     "acc1": "Pendant_Of_Maelstorm_Cobica+20★10",
+     "acc2": "Pendant_Of_Maelstorm_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Inst_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Black_Wing_Suits+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Crown_Cobica+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Winged_Ring_Of_Newoz_Cobica+20★10",
+     "acc2": "Winged_Ring_Of_Newoz_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "RK_DRAGONBREATH,RK_HUNDREDSPEAR,RK_DRAGONWATER",
+    "SC_PSYCHICWAVE,SC_VARETYR,SO_SUMMON_VENTUS",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "SP_SPA,SP_SWHOO,SP_SHA"
+   ],
+   "supports": [
+    "RK_RUNELUX,LK_BERSERK",
+    "SC_ENDOWFIRE,SC_ENDOWWATER",
+    "MI_TALENT,CG_MARIONETTE",
+    "SP_SOULFALCON,SP_SOULGOLEM"
+   ],
+   "main": 0,
+   "mainDps": 64256478557961.805,
+   "teamDps": 95457926555006.3,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 6375116.862299041,
+   "primary": 64256478557961.805,
+   "primaryKind": "dps",
+   "score": 32.1072619278111,
+   "agiShort": 0,
+   "buffsGain": 1.8689811470888382,
+   "joint": 41859510692500.92,
+   "interaction": -7491477622522.625,
+   "contrib": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Sorcerer",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sorcerer",
+     "marginal": 34677680649554.906,
+     "allyGain": 34677680649554.906,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 117.2
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 9611933500750.61,
+     "allyGain": 15935455143782.092,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 17.6
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 41.8
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 26.9
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 5061374164718.031,
+     "allyGain": 5523325780407.149,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 8.6
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 93.8
+      },
+      {
+       "to": "Minstrel",
+       "pct": 17.3
+      }
+     ]
+    }
+   ],
+   "reasons": [
+    "DPS 64,26 tri com a party (8,58 tri sem buff nenhum). DPS principal.",
+    "Buffs: +117,2% no DPS de Rune Knight.",
+    "Buffs: +17,6% no DPS de Rune Knight, +26,9% no DPS de Soul Reaper.",
+    "Buffs: +8,6% no DPS de Rune Knight, +93,8% no DPS de Sorcerer."
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Arch Bishop"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 61823419798480.12,
+    "score": 32.06359208635355,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Royal Guard"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 52072720867941.31,
+    "score": 31.886132796181414,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Sura"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 50992805425942.93,
+    "score": 31.86517612902375,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ },
+ {
+  "label": "rk-hp · rapido · com cache",
+  "kind": "C",
+  "depth": "rapido",
+  "seconds": 142.8,
+  "peakMB": 202,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 7,
+   "generations": 6,
+   "cacheHits": 7,
+   "evaluations": 82,
+   "compositions": 12,
+   "seconds": 142.7701302,
+   "phases": {
+    "classes": 0.00036129999998956916,
+    "candidatas": 0.00008029999979771674,
+    "feixe": 0.23392030000011438,
+    "otimizacao-conjunta": 142.4084989,
+    "alternativas": 0.1272575000000652
+   }
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Sorcerer",
+    "Minstrel",
+    "Soul Reaper"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    8584104472797.819,
+    148169378058.72766,
+    865491872711.7118,
+    8855949096401.979
+   ],
+   "dpsTeam": [
+    64256478557961.805,
+    481872454495.9573,
+    1551016976511.0105,
+    29168558566037.527
+   ],
+   "potency": [
+    4.61,
+    4.78,
+    9.82,
+    5.89
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    8696220,
+    10360017,
+    7167411,
+    6704151
+   ],
+   "agi": [
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 114,
+     "equip": 16,
+     "valid": 130,
+     "total": 148,
+     "speed": 281.4,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 128,
+     "agi": 130,
+     "vit": 130,
+     "int": 1,
+     "dex": 17,
+     "luk": 93
+    },
+    {
+     "str": 1,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 12,
+     "luk": 91
+    },
+    {
+     "str": 32,
+     "agi": 114,
+     "vit": 130,
+     "int": 15,
+     "dex": 130,
+     "luk": 102
+    },
+    {
+     "str": 8,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 10,
+     "luk": 91
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_Bh_Spear_Cobica+20★10",
+     "armor": "Harden_Breastplate_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Pendant_Of_Harmony_Cobica+20★10",
+     "acc2": "Pendant_Of_Harmony_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Book2_Cobica+20★10",
+     "leftHand": "Geffenia_Book_Water_Cobica+20★10",
+     "armor": "Crimson_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Vital_Tree_Shoes_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Cap_Of_Blindness_Virtude+20★10",
+     "acc1": "Pendant_Of_Maelstorm_Cobica+20★10",
+     "acc2": "Pendant_Of_Maelstorm_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Inst_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Black_Wing_Suits+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Crown_Cobica+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Winged_Ring_Of_Newoz_Cobica+20★10",
+     "acc2": "Winged_Ring_Of_Newoz_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "RK_DRAGONBREATH,RK_HUNDREDSPEAR,RK_DRAGONWATER",
+    "SC_PSYCHICWAVE,SC_VARETYR,SO_SUMMON_VENTUS",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "SP_SPA,SP_SWHOO,SP_SHA"
+   ],
+   "supports": [
+    "RK_RUNELUX,LK_BERSERK",
+    "SC_ENDOWFIRE,SC_ENDOWWATER",
+    "MI_TALENT,CG_MARIONETTE",
+    "SP_SOULFALCON,SP_SOULGOLEM"
+   ],
+   "main": 0,
+   "mainDps": 64256478557961.805,
+   "teamDps": 95457926555006.3,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 6375116.862299041,
+   "primary": 64256478557961.805,
+   "primaryKind": "dps",
+   "score": 32.1072619278111,
+   "agiShort": 0,
+   "buffsGain": 1.8689811470888382,
+   "joint": 41859510692500.92,
+   "interaction": -7491477622522.625,
+   "contrib": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Sorcerer",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sorcerer",
+     "marginal": 34677680649554.906,
+     "allyGain": 34677680649554.906,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 117.2
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 9611933500750.61,
+     "allyGain": 15935455143782.092,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 17.6
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 41.8
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 26.9
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 5061374164718.031,
+     "allyGain": 5523325780407.149,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 8.6
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 93.8
+      },
+      {
+       "to": "Minstrel",
+       "pct": 17.3
+      }
+     ]
+    }
+   ],
+   "reasons": [
+    "DPS 64,26 tri com a party (8,58 tri sem buff nenhum). DPS principal.",
+    "Buffs: +117,2% no DPS de Rune Knight.",
+    "Buffs: +17,6% no DPS de Rune Knight, +26,9% no DPS de Soul Reaper.",
+    "Buffs: +8,6% no DPS de Rune Knight, +93,8% no DPS de Sorcerer."
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Arch Bishop"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 61823419798480.12,
+    "score": 32.06359208635355,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Royal Guard"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 52072720867941.31,
+    "score": 31.886132796181414,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Sura"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 50992805425942.93,
+    "score": 31.86517612902375,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ },
+ {
+  "label": "rk-hp-gemas · anterior",
+  "kind": "A'",
+  "seconds": 606.2,
+  "peakMB": 230,
+  "stats": {
+   "evaluations": 421,
+   "generations": 25
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Soul Reaper",
+    "Rebellion",
+    "Sura"
+   ],
+   "roles": [
+    "dps",
+    "dps",
+    "dps",
+    "dps"
+   ],
+   "dpsSolo": [
+    15114504020300.453,
+    92611601113782.84,
+    90223026814410.55,
+    63599206271357.21
+   ],
+   "dpsTeam": [
+    47684977463799.22,
+    144226595522158.8,
+    165310986242121.06,
+    117569446265186.77
+   ],
+   "potency": [
+    4.88,
+    2.52,
+    1.96,
+    4.14
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    4709646,
+    250435,
+    667249,
+    2390637
+   ],
+   "agi": [
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 128,
+     "agi": 130,
+     "vit": 130,
+     "int": 1,
+     "dex": 17,
+     "luk": 93
+    },
+    {
+     "str": 11,
+     "agi": 130,
+     "vit": 7,
+     "int": 130,
+     "dex": 91,
+     "luk": 130
+    },
+    {
+     "str": 92,
+     "agi": 130,
+     "vit": 5,
+     "int": 3,
+     "dex": 130,
+     "luk": 130
+    },
+    {
+     "str": 130,
+     "agi": 130,
+     "vit": 13,
+     "int": 9,
+     "dex": 90,
+     "luk": 130
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_Bh_Spear_Cobica+20★10",
+     "armor": "Harden_Breastplate_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Pendant_Of_Harmony_Cobica+20★10",
+     "acc2": "Pendant_Of_Harmony_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Gatling_Cobica+20★10",
+     "armor": "Grace_Firerain_Suit_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Scarf_Of_Rebellion_Cobica+20★10",
+     "acc2": "Scarf_Of_Rebellion_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_Bh_Knuck_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield+20★10",
+     "armor": "Robe_Of_Affection_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Glove_Of_Shura_Cobica+20★10",
+     "acc2": "Glove_Of_Shura_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "RK_DRAGONBREATH,RK_HUNDREDSPEAR,RK_DRAGONWATER",
+    "SP_SPA,SP_SWHOO,SP_SHA",
+    "RL_FIREDANCE,GS_DESPERADO,RL_BANISHING_BUSTER",
+    "SU_TIGERCANNON,SU_ASURA,CH_CHAINCRUSH"
+   ],
+   "supports": [
+    "RK_RUNELUX,LK_BERSERK",
+    "SL_STAR,SP_SOULFALCON",
+    "RL_RICHS_COIN,RL_HEAT_BARREL",
+    "SU_FALLINGRAIN,SU_MONKMASTERY"
+   ],
+   "main": 0,
+   "mainDps": 47684977463799.22,
+   "teamDps": 474792005493265.9,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 226602.22239466276,
+   "primary": 47684977463799.22,
+   "primaryKind": "dps",
+   "score": 31.74225655505555,
+   "agiShort": 0,
+   "buffsGain": 0.17149818244814408,
+   "joint": 6980708197116.016,
+   "interaction": 0,
+   "contrib": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 6980708197116.016,
+     "allyGain": 91513905386709,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 17.1
+      },
+      {
+       "to": "Rebellion",
+       "pct": 64.8
+      },
+      {
+       "to": "Sura",
+       "pct": 19.9
+      }
+     ]
+    },
+    {
+     "cls": "Rebellion",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sura",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "rk-hp-gemas · rapido",
+  "kind": "C",
+  "depth": "rapido",
+  "seconds": 516.6,
+  "peakMB": 227,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 7,
+   "generations": 13,
+   "cacheHits": 0,
+   "evaluations": 82,
+   "compositions": 12,
+   "seconds": 516.5962706999998,
+   "phases": {
+    "classes": 0.0005706000002101063,
+    "candidatas": 95.83097429999988,
+    "feixe": 0.5068744999999181,
+    "otimizacao-conjunta": 420.03829050000013,
+    "alternativas": 0.2195452000000514
+   }
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Sorcerer",
+    "Minstrel",
+    "Soul Reaper"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    15114504020300.453,
+    321501059475.84064,
+    1588780489904.1335,
+    14671378065413.564
+   ],
+   "dpsTeam": [
+    118975370885500.9,
+    1046436202218.7179,
+    2793544247473.698,
+    47818464457904.586
+   ],
+   "potency": [
+    4.88,
+    4.9,
+    9.94,
+    6.01
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    7803832,
+    10913945,
+    7612142,
+    7389880
+   ],
+   "agi": [
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 114,
+     "equip": 16,
+     "valid": 130,
+     "total": 148,
+     "speed": 281.4,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 128,
+     "agi": 130,
+     "vit": 130,
+     "int": 1,
+     "dex": 17,
+     "luk": 93
+    },
+    {
+     "str": 1,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 12,
+     "luk": 91
+    },
+    {
+     "str": 21,
+     "agi": 114,
+     "vit": 130,
+     "int": 14,
+     "dex": 130,
+     "luk": 106
+    },
+    {
+     "str": 8,
+     "agi": 130,
+     "vit": 130,
+     "int": 130,
+     "dex": 10,
+     "luk": 91
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_Bh_Spear_Cobica+20★10",
+     "armor": "Harden_Breastplate_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Pendant_Of_Harmony_Cobica+20★10",
+     "acc2": "Pendant_Of_Harmony_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Book2_Cobica+20★10",
+     "leftHand": "Geffenia_Book_Water_Cobica+20★10",
+     "armor": "Crimson_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Vital_Tree_Shoes_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Cap_Of_Blindness_Virtude+20★10",
+     "acc1": "Pendant_Of_Maelstorm_Cobica+20★10",
+     "acc2": "Pendant_Of_Maelstorm_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Inst_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Black_Wing_Suits+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Crown_Cobica+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Winged_Ring_Of_Newoz_Cobica+20★10",
+     "acc2": "Winged_Ring_Of_Newoz_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "RK_DRAGONBREATH,RK_HUNDREDSPEAR,RK_DRAGONWATER",
+    "SC_PSYCHICWAVE,SC_VARETYR,SO_SUMMON_VENTUS",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "SP_SPA,SP_SWHOO,SP_SHA"
+   ],
+   "supports": [
+    "RK_RUNELUX,LK_BERSERK",
+    "SC_ENDOWFIRE,SC_ENDOWWATER",
+    "MI_TALENT,CG_MARIONETTE",
+    "SP_SOULFALCON,SP_SOULGOLEM"
+   ],
+   "main": 0,
+   "mainDps": 118975370885500.9,
+   "teamDps": 170633815793097.9,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 7067813.820813463,
+   "primary": 118975370885500.9,
+   "primaryKind": "dps",
+   "score": 32.725358855689315,
+   "agiShort": 0,
+   "buffsGain": 1.9229211831812267,
+   "joint": 78271101618817.7,
+   "interaction": -14252107571390.562,
+   "contrib": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Sorcerer",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sorcerer",
+     "marginal": 65070307942634.99,
+     "allyGain": 65070307942634.99,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 120.7
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 17895974041167,
+     "allyGain": 28456019612908.055,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 17.7
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 42.6
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 27.3
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 9556927206406.266,
+     "allyGain": 10465945130388.496,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 8.7
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 94.8
+      },
+      {
+       "to": "Minstrel",
+       "pct": 16.7
+      }
+     ]
+    }
+   ],
+   "reasons": [
+    "DPS 118,98 tri com a party (15,11 tri sem buff nenhum). DPS principal.",
+    "Buffs: +120,7% no DPS de Rune Knight.",
+    "Buffs: +17,7% no DPS de Rune Knight, +27,3% no DPS de Soul Reaper.",
+    "Buffs: +8,7% no DPS de Rune Knight, +94,8% no DPS de Sorcerer."
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Arch Bishop"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 114071129928050.2,
+    "score": 32.67762891864349,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Royal Guard"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 95924185142994.06,
+    "score": 32.498527657906884,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Sorcerer",
+     "Minstrel",
+     "Sura"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 93963961420845.83,
+    "score": 32.47788083615792,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ },
+ {
+  "label": "ranger-fisico · rapido",
+  "kind": "C",
+  "depth": "rapido",
+  "seconds": 159,
+  "peakMB": 235,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 8,
+   "generations": 16,
+   "cacheHits": 0,
+   "evaluations": 92,
+   "compositions": 14,
+   "seconds": 159.00150610000034,
+   "phases": {
+    "classes": 0.0003473000000230968,
+    "candidatas": 41.9964384999997,
+    "feixe": 0.22609390000021085,
+    "otimizacao-conjunta": 116.67839790000022,
+    "alternativas": 0.10022129999985918
+   }
+  },
+  "best": {
+   "classes": [
+    "Ranger",
+    "Minstrel",
+    "Arch Bishop",
+    "Soul Reaper"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    28557406532580.535,
+    865491872711.7118,
+    87500337768.38116,
+    943096166598.6257
+   ],
+   "dpsTeam": [
+    70331391537994.625,
+    2503064194261.8096,
+    787292629863.7445,
+    4115872758505.598
+   ],
+   "potency": [
+    1.84,
+    9.82,
+    10.76,
+    5.05
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    216300,
+    4285650,
+    7286148,
+    6924689
+   ],
+   "agi": [
+    {
+     "base": 112,
+     "equip": 18,
+     "valid": 130,
+     "total": 152,
+     "speed": 287.4,
+     "ok": true
+    },
+    {
+     "base": 114,
+     "equip": 16,
+     "valid": 130,
+     "total": 148,
+     "speed": 281.4,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 98,
+     "agi": 112,
+     "vit": 4,
+     "int": 48,
+     "dex": 130,
+     "luk": 130
+    },
+    {
+     "str": 32,
+     "agi": 114,
+     "vit": 130,
+     "int": 15,
+     "dex": 130,
+     "luk": 102
+    },
+    {
+     "str": 4,
+     "agi": 130,
+     "vit": 130,
+     "int": 123,
+     "dex": 8,
+     "luk": 101
+    },
+    {
+     "str": 8,
+     "agi": 130,
+     "vit": 130,
+     "int": 93,
+     "dex": 6,
+     "luk": 129
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_Bh_Bow_Cobica+20★10",
+     "armor": "White_Wing_Suits_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Dance_Shoes_Cobica+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Winged_Ring_Of_Newoz_Cobica+20★10",
+     "acc2": "Winged_Ring_Of_Newoz_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Inst_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Black_Wing_Suits+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Crown_Cobica+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Winged_Ring_Of_Newoz_Cobica+20★10",
+     "acc2": "Winged_Ring_Of_Newoz_Cobica+20★10"
+    },
+    {
+     "rightHand": "Velum_Bible_Cobica+20★10",
+     "leftHand": "Bible_Of_Promise2_Cobica+20★10",
+     "armor": "Robe_Of_Affection_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Vital_Tree_Shoes_Virtude+20★10",
+     "headTop": "Gemmed_Crown_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Cap_Of_Blindness_Virtude+20★10",
+     "acc1": "Light_Of_Cure_Cobica+20★10",
+     "acc2": "Light_Of_Cure_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Vital_Tree_Shoes_Virtude+20★10",
+     "headTop": "Gemmed_Crown_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Cap_Of_Blindness_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "RG_ARROWSTORM,SN_SHARPSHOOTING,AR_DBLSTRAFE",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "AB_MAGNUSEXORCISMUS,HP_BASILICA,PR_MAGNUS",
+    "SP_SPA,SP_SWHOO,SP_SHA"
+   ],
+   "supports": [
+    "AR_CONCENTRATE,RG_TRUESIGHT",
+    "MI_TALENT,CG_MARIONETTE",
+    "AB_CLEMENTIA,AB_ODINSMASTERY",
+    "SL_STAR,SP_SOULFALCON"
+   ],
+   "main": 0,
+   "mainDps": 70331391537994.625,
+   "teamDps": 77737621120625.78,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 190216.4228273298,
+   "primary": 70331391537994.625,
+   "primaryKind": "dps",
+   "score": 32.12735770729905,
+   "agiShort": 0,
+   "buffsGain": 1.4153008858165328,
+   "joint": 41212290083180.26,
+   "interaction": -11931308853676.617,
+   "contrib": [
+    {
+     "cls": "Ranger",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 18971781560113.79,
+     "allyGain": 20508932052300.664,
+     "perAlly": [
+      {
+       "to": "Ranger",
+       "pct": 36.9
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 42.1
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 46.4
+      }
+     ]
+    },
+    {
+     "cls": "Arch Bishop",
+     "marginal": 19899527722867.17,
+     "allyGain": 21881110864751.254,
+     "perAlly": [
+      {
+       "to": "Ranger",
+       "pct": 39.5
+      },
+      {
+       "to": "Minstrel",
+       "pct": 43.5
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 42.3
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 14272289653875.914,
+     "allyGain": 15429849963947.523,
+     "perAlly": [
+      {
+       "to": "Ranger",
+       "pct": 25.5
+      },
+      {
+       "to": "Minstrel",
+       "pct": 32
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 233.7
+      }
+     ]
+    }
+   ],
+   "reasons": [
+    "DPS 70,33 tri com a party (28,56 tri sem buff nenhum). DPS principal.",
+    "Buffs: +36,9% no DPS de Ranger, +46,4% no DPS de Soul Reaper.",
+    "Buffs: +39,5% no DPS de Ranger, +42,3% no DPS de Soul Reaper.",
+    "Buffs: +25,5% no DPS de Ranger, +32,0% no DPS de Minstrel."
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Ranger",
+     "Minstrel",
+     "Arch Bishop",
+     "Royal Guard"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 67712067039053.38,
+    "score": 32.119162661242534,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Ranger",
+     "Minstrel",
+     "Royal Guard",
+     "Soul Reaper"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 52210116757670.8,
+    "score": 31.857295890824783,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Ranger",
+     "Minstrel",
+     "Arch Bishop",
+     "Sura"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 52283491343715.63,
+    "score": 31.834940711765846,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ },
+ {
+  "label": "warlock-magico · rapido",
+  "kind": "C",
+  "depth": "rapido",
+  "seconds": 172.2,
+  "peakMB": 232,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 8,
+   "generations": 16,
+   "cacheHits": 0,
+   "evaluations": 86,
+   "compositions": 14,
+   "seconds": 172.2197609000001,
+   "phases": {
+    "classes": 0.00029869999969378113,
+    "candidatas": 41.18927480000025,
+    "feixe": 0.20277369999978692,
+    "otimizacao-conjunta": 130.72773890000022,
+    "alternativas": 0.09966859999997542
+   }
+  },
+  "best": {
+   "classes": [
+    "Warlock",
+    "Sorcerer",
+    "Minstrel",
+    "Arch Bishop"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    8792331924340.478,
+    1914706853874.7075,
+    865491872711.7118,
+    124416010897.81317
+   ],
+   "dpsTeam": [
+    106030756727484.55,
+    4279298560183.368,
+    1896878121820.1548,
+    491093380509.4776
+   ],
+   "potency": [
+    3.62,
+    4.78,
+    9.82,
+    10.76
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    111852,
+    4464219,
+    4195612,
+    7183021
+   ],
+   "agi": [
+    {
+     "base": 126,
+     "equip": 6,
+     "valid": 132,
+     "total": 137,
+     "speed": 265.2,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 114,
+     "equip": 16,
+     "valid": 130,
+     "total": 148,
+     "speed": 281.4,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 5,
+     "agi": 126,
+     "vit": 4,
+     "int": 130,
+     "dex": 97,
+     "luk": 130
+    },
+    {
+     "str": 1,
+     "agi": 130,
+     "vit": 130,
+     "int": 124,
+     "dex": 11,
+     "luk": 99
+    },
+    {
+     "str": 32,
+     "agi": 114,
+     "vit": 130,
+     "int": 15,
+     "dex": 130,
+     "luk": 102
+    },
+    {
+     "str": 4,
+     "agi": 130,
+     "vit": 130,
+     "int": 106,
+     "dex": 5,
+     "luk": 119
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_Bh_Staff_Cobica+20★10",
+     "armor": "Crimson_Robe_Cobica+20★10",
+     "garment": "Wing_Of_Eagle_Cobica+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "aegis_490399+20★10",
+     "acc2": "aegis_490399+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Book2_Cobica+20★10",
+     "leftHand": "Geffenia_Book_Water_Cobica+20★10",
+     "armor": "Crimson_Robe_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "Pendant_Of_Maelstorm_Cobica+20★10",
+     "acc2": "Pendant_Of_Maelstorm_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Inst_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Black_Wing_Suits+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Crown_Cobica+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Winged_Ring_Of_Newoz_Cobica+20★10",
+     "acc2": "Winged_Ring_Of_Newoz_Cobica+20★10"
+    },
+    {
+     "rightHand": "Velum_Bible_Cobica+20★10",
+     "leftHand": "Bible_Of_Promise2_Cobica+20★10",
+     "armor": "Robe_Of_Affection_Cobica+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Vital_Tree_Shoes_Virtude+20★10",
+     "headTop": "Gemmed_Crown_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Cap_Of_Blindness_Virtude+20★10",
+     "acc1": "Light_Of_Cure_Cobica+20★10",
+     "acc2": "Light_Of_Cure_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "MG_BOLT,WL_SOULEXPANSION,WL_COMET",
+    "SC_PSYCHICWAVE,SC_VARETYR,SO_SUMMON_VENTUS",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "AB_MAGNUSEXORCISMUS,HP_BASILICA,PR_MAGNUS"
+   ],
+   "supports": [
+    "WL_HELLINFERNO,WL_TETRAMASTERY",
+    "SC_STRIKING,SC_ENDOWFIRE",
+    "MI_TALENT,CG_MARIONETTE",
+    "AB_CLEMENTIA,AB_ODINSMASTERY"
+   ],
+   "main": 0,
+   "mainDps": 106030756727484.55,
+   "teamDps": 112698026789997.56,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 108725.30164311302,
+   "primary": 106030756727484.55,
+   "primaryKind": "dps",
+   "score": 32.52668192199603,
+   "agiShort": 0,
+   "buffsGain": 2.242206047491356,
+   "joint": 73327481496249.5,
+   "interaction": -22561216681870.33,
+   "contrib": [
+    {
+     "cls": "Warlock",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Sorcerer",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sorcerer",
+     "marginal": 49798718182246.375,
+     "allyGain": 49890596535008.29,
+     "perAlly": [
+      {
+       "to": "Warlock",
+       "pct": 88.6
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 23
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 18190788382218.375,
+     "allyGain": 19300770705948.71,
+     "perAlly": [
+      {
+       "to": "Warlock",
+       "pct": 20.7
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 28
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 54.8
+      }
+     ]
+    },
+    {
+     "cls": "Arch Bishop",
+     "marginal": 27899191613655.08,
+     "allyGain": 29457694817584.86,
+     "perAlly": [
+      {
+       "to": "Warlock",
+       "pct": 35.7
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 29.9
+      },
+      {
+       "to": "Minstrel",
+       "pct": 43.5
+      }
+     ]
+    }
+   ],
+   "reasons": [
+    "DPS 106,03 tri com a party (8,79 tri sem buff nenhum). DPS principal.",
+    "Buffs: +88,6% no DPS de Warlock, +23,0% no DPS de Arch Bishop.",
+    "Buffs: +20,7% no DPS de Warlock, +28,0% no DPS de Sorcerer.",
+    "Buffs: +35,7% no DPS de Warlock, +29,9% no DPS de Sorcerer."
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Warlock",
+     "Sorcerer",
+     "Minstrel",
+     "Soul Reaper"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 89125296575384.2,
+    "score": 32.36500004277982,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Warlock",
+     "Sorcerer",
+     "Arch Bishop",
+     "Soul Reaper"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 86648967951247.02,
+    "score": 32.33986181351254,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Warlock",
+     "Sorcerer",
+     "Minstrel",
+     "Sura"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 84143543932987.33,
+    "score": 32.2954769089198,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ },
+ {
+  "label": "party-zero · anterior",
+  "kind": "A'",
+  "seconds": 127.7,
+  "peakMB": 214,
+  "stats": {
+   "evaluations": 111,
+   "generations": 27
+  },
+  "best": {
+   "classes": [
+    "Soul Reaper",
+    "Rebellion",
+    "Sura",
+    "Star Emperor"
+   ],
+   "roles": [
+    "dps",
+    "dps",
+    "dps",
+    "dps"
+   ],
+   "dpsSolo": [
+    52120790447920.516,
+    71821788358408.45,
+    37440652560714.984,
+    29054960775233.516
+   ],
+   "dpsTeam": [
+    84561752409270.16,
+    97095753253866.05,
+    68767367950908.91,
+    68566450060019.555
+   ],
+   "potency": [
+    2.4,
+    1.84,
+    4.02,
+    3.86
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    255635,
+    675899,
+    2328508,
+    356546
+   ],
+   "agi": [
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 111,
+     "equip": 19,
+     "valid": 130,
+     "total": 173,
+     "speed": 318.9,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 11,
+     "agi": 130,
+     "vit": 7,
+     "int": 130,
+     "dex": 91,
+     "luk": 130
+    },
+    {
+     "str": 92,
+     "agi": 130,
+     "vit": 9,
+     "int": 3,
+     "dex": 130,
+     "luk": 130
+    },
+    {
+     "str": 130,
+     "agi": 130,
+     "vit": 13,
+     "int": 9,
+     "dex": 90,
+     "luk": 130
+    },
+    {
+     "str": 130,
+     "agi": 111,
+     "vit": 8,
+     "int": 3,
+     "dex": 114,
+     "luk": 130
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Gatling_Cobica+20★10",
+     "armor": "Grace_Firerain_Suit_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Scarf_Of_Rebellion_Cobica+20★10",
+     "acc2": "Scarf_Of_Rebellion_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_Bh_Knuck_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield+20★10",
+     "armor": "Robe_Of_Affection_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Glove_Of_Shura_Cobica+20★10",
+     "acc2": "Glove_Of_Shura_Cobica+20★10"
+    },
+    {
+     "rightHand": "OneSkyOneSun_Cobica+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Siege_Boots_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Hero_Token_SKE_Cobica+20★10",
+     "acc2": "Hero_Token_SKE_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "SP_SPA,SP_SWHOO,SP_SHA",
+    "RL_FIREDANCE,GS_DESPERADO,RL_BANISHING_BUSTER",
+    "SU_TIGERCANNON,SU_ASURA,CH_CHAINCRUSH",
+    "SJ_FLASHKICK,SJ_FALLINGSTAR,TK_COUNTER"
+   ],
+   "supports": [
+    "SL_STAR,SP_SOULFALCON",
+    "RL_RICHS_COIN,RL_HEAT_BARREL",
+    "SU_FALLINGRAIN,SU_MONKMASTERY",
+    "SG_FUSION,SJ_BOOKOFCREATINGSTAR"
+   ],
+   "main": -1,
+   "mainDps": 0,
+   "teamDps": 318991323674064.6,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 228492.50947622955,
+   "primary": 318991323674064.6,
+   "primaryKind": "dps",
+   "score": 33.64297019397947,
+   "agiShort": 0,
+   "buffsGain": 0.2206752255132467,
+   "joint": 57667658700081.81,
+   "interaction": 0,
+   "contrib": [
+    {
+     "cls": "Soul Reaper",
+     "marginal": 57667658700081.81,
+     "allyGain": 57667658700081.82,
+     "perAlly": [
+      {
+       "to": "Rebellion",
+       "pct": 21.7
+      },
+      {
+       "to": "Sura",
+       "pct": 19.7
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 73.5
+      }
+     ]
+    },
+    {
+     "cls": "Rebellion",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sura",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Star Emperor",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      }
+     ]
+    }
+   ]
+  }
+ },
+ {
+  "label": "party-zero · rapido",
+  "kind": "C",
+  "depth": "rapido",
+  "seconds": 271.1,
+  "peakMB": 263,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 23,
+   "generations": 31,
+   "cacheHits": 0,
+   "evaluations": 719,
+   "compositions": 32,
+   "seconds": 271.1147959000003,
+   "phases": {
+    "classes": 0.00038670000014826657,
+    "candidatas": 107.70543929999974,
+    "feixe": 2.434259700000286,
+    "otimizacao-conjunta": 160.87543619999988,
+    "alternativas": 0.0992648999998346
+   }
+  },
+  "best": {
+   "classes": [
+    "Soul Reaper",
+    "Rebellion",
+    "Star Emperor",
+    "Minstrel"
+   ],
+   "roles": [
+    "dps",
+    "dps",
+    "dps",
+    "suporte"
+   ],
+   "dpsSolo": [
+    52120790447920.516,
+    50870361484498.03,
+    26850626663861.92,
+    865491872711.7118
+   ],
+   "dpsTeam": [
+    102325189991633.11,
+    138852434993291.69,
+    94106094078967.84,
+    1625238382307.0354
+   ],
+   "potency": [
+    2.4,
+    1.84,
+    4.43,
+    9.82
+   ],
+   "heal": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "ehp": [
+    255635,
+    682862,
+    356546,
+    4285650
+   ],
+   "agi": [
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 130,
+     "equip": 0,
+     "valid": 130,
+     "total": 130,
+     "speed": 255,
+     "ok": true
+    },
+    {
+     "base": 111,
+     "equip": 19,
+     "valid": 130,
+     "total": 173,
+     "speed": 318.9,
+     "ok": true
+    },
+    {
+     "base": 114,
+     "equip": 16,
+     "valid": 130,
+     "total": 148,
+     "speed": 281.4,
+     "ok": true
+    }
+   ],
+   "stats": [
+    {
+     "str": 11,
+     "agi": 130,
+     "vit": 7,
+     "int": 130,
+     "dex": 91,
+     "luk": 130
+    },
+    {
+     "str": 92,
+     "agi": 130,
+     "vit": 5,
+     "int": 3,
+     "dex": 130,
+     "luk": 130
+    },
+    {
+     "str": 130,
+     "agi": 111,
+     "vit": 8,
+     "int": 3,
+     "dex": 114,
+     "luk": 130
+    },
+    {
+     "str": 32,
+     "agi": 114,
+     "vit": 130,
+     "int": 15,
+     "dex": 130,
+     "luk": 102
+    }
+   ],
+   "gear": [
+    {
+     "rightHand": "Ep172_1h_Wand_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Spinx_Helm_Virtude+20★10",
+     "acc1": "Hero_Token_SOA_Cobica+20★10",
+     "acc2": "Hero_Token_SOA_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Gatling_Cobica+20★10",
+     "armor": "Grace_Firerain_Suit_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Scarf_Of_Rebellion_Cobica+20★10",
+     "acc2": "Scarf_Of_Rebellion_Cobica+20★10"
+    },
+    {
+     "rightHand": "OneSkyOneSun_Cobica+20★10",
+     "armor": "Grace_Swhoo_Robe_Cobica+20★10",
+     "garment": "Piece_Of_Angent_Skin_Virtude+20★10",
+     "shoes": "Siege_Boots_Virtude+20★10",
+     "headTop": "Tiara_Virtude+20★10",
+     "headMid": "Valhalla_Idol__Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Hero_Token_SKE_Cobica+20★10",
+     "acc2": "Hero_Token_SKE_Cobica+20★10"
+    },
+    {
+     "rightHand": "Ep172_1h_Inst_Cobica+20★10",
+     "leftHand": "Ultra_Light_MShield_Cobica+20★10",
+     "armor": "Black_Wing_Suits+20★10",
+     "garment": "Shawl_Of_Affection_Virtude+20★10",
+     "shoes": "Supplement_Part_Agi_Virtude+20★10",
+     "headTop": "Crown_Cobica+20★10",
+     "headMid": "Kid_Deviling_Virtude+20★10",
+     "headLow": "Mask_Of_Ifrit_Virtude+20★10",
+     "acc1": "Winged_Ring_Of_Newoz_Cobica+20★10",
+     "acc2": "Winged_Ring_Of_Newoz_Cobica+20★10"
+    }
+   ],
+   "cores": [
+    "SP_SPA,SP_SWHOO,SP_SHA",
+    "RL_FIREDANCE,GS_DESPERADO,RL_BANISHING_BUSTER",
+    "SJ_FLASHKICK,SJ_FALLINGSTAR,TK_COUNTER",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE"
+   ],
+   "supports": [
+    "SL_STAR,SP_SOULFALCON",
+    "RL_RICHS_COIN,RL_HEAT_BARREL",
+    "SG_FUSION,SJ_BOOKOFCREATINGSTAR",
+    "MI_TALENT,CG_MARIONETTE"
+   ],
+   "main": -1,
+   "mainDps": 0,
+   "teamDps": 336908957446199.7,
+   "teamPack": 0,
+   "teamHeal": 0,
+   "survival": 228492.50947622955,
+   "primary": 336908957446199.7,
+   "primaryKind": "dps",
+   "score": 33.69761902798609,
+   "agiShort": 0,
+   "buffsGain": 0.8665118623931933,
+   "joint": 156407046778338.34,
+   "interaction": -28853036880172.094,
+   "contrib": [
+    {
+     "cls": "Soul Reaper",
+     "marginal": 98482428543413.44,
+     "allyGain": 98482428543413.42,
+     "perAlly": [
+      {
+       "to": "Rebellion",
+       "pct": 71.1
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 75.5
+      },
+      {
+       "to": "Minstrel",
+       "pct": 22.9
+      }
+     ]
+    },
+    {
+     "cls": "Rebellion",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Star Emperor",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 86777655115097,
+     "allyGain": 86777655115096.97,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 21
+      },
+      {
+       "to": "Rebellion",
+       "pct": 43.3
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 40.4
+      }
+     ]
+    }
+   ],
+   "reasons": [
+    "DPS 102,33 tri com a party (52,12 tri sem buff nenhum). Os buffs dele ainda somam 98,48 tri de DPS aos aliados.",
+    "DPS 138,85 tri com a party (50,87 tri sem buff nenhum).",
+    "DPS 94,11 tri com a party (26,85 tri sem buff nenhum).",
+    "Buffs: +43,3% no DPS de Rebellion, +40,4% no DPS de Star Emperor."
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Soul Reaper",
+     "Rebellion",
+     "Sura",
+     "Minstrel"
+    ],
+    "roles": [
+     "dps",
+     "dps",
+     "dps",
+     "suporte"
+    ],
+    "primary": 335445741162968.3,
+    "score": 33.69326650811454,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Soul Reaper",
+     "Rebellion",
+     "Guillotine Cross",
+     "Minstrel"
+    ],
+    "roles": [
+     "dps",
+     "dps",
+     "dps",
+     "suporte"
+    ],
+    "primary": 319791713246810.56,
+    "score": 33.64547617784364,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Soul Reaper",
+     "Rebellion",
+     "Shadow Chaser",
+     "Minstrel"
+    ],
+    "roles": [
+     "dps",
+     "dps",
+     "dps",
+     "suporte"
+    ],
+    "primary": 314143389168479.06,
+    "score": 33.62765582515504,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ }
+]

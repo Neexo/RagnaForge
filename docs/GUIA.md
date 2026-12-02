@@ -5,7 +5,7 @@ Como usar cada parte do aplicativo, como o gerador funciona, o que foi validado 
 ## Como usar
 
 1. **Forja da build** (esquerda): classe, gênero, nível, objetivo e, se quiser, habilidades desejadas por slot,
-   raridade máxima dos equipamentos (até lendários / até míticos) e das cartas (sem / épicas / lendárias / míticas), refino e despertar máximos e prioridade de movimento. Opções avançadas: arquétipo, busca rápida,
+   raridade máxima dos equipamentos (até lendários / até míticos) e das cartas (sem / épicas / lendárias / míticas), refino e despertar máximos (toda build gerada cumpre a regra de AGI válida ≥ 130, ver abaixo). Opções avançadas: arquétipo, busca rápida,
    comidas de guerra, Ascensão e companheiro (homúnculo, espírito, torreta).
 2. **Gerar Build**: preenche tudo — 10 slots, cartas, refino, despertar, marcos ★3/★6/★9, atributos, arquétipo, Core,
    Support, Passivas, níveis e pré-requisitos — e mostra um resumo derivado dos números reais do resultado.
@@ -116,8 +116,7 @@ separadas):
   transcendental → 3ª). O gerador individual, o simulador e o modo Manual continuam com as 66 classes.
 - **Objetivos:** **DPS Principal** (1 DPS + suportes escolhidos pelo dano que realmente somam a ele), **DPS da Party**
   (qualquer distribuição de 4 DPS a 1 DPS + 3 suportes, pela soma do DPS com os buffs), **Torre** (2 DPS + 2 suportes que
-  beneficiam os dois, dano no chefe, dano em área, sobrevivência e **AGI mínima de 130 em cada integrante**, pela
-  movimentação), **World Boss** e **Guild Boss** (chefe escolhido pelo retrato, foco DPS Principal ou DPS da Party, dano
+  beneficiam os dois, dano no chefe, dano em área e sobrevivência), **World Boss** e **Guild Boss** (chefe escolhido pelo retrato, foco DPS Principal ou DPS da Party, dano
   nos 60 s de luta). PvP, Abismo, Ascensão, Farm e Covil foram investigados e ficaram de fora porque dependem de dados
   que só o servidor tem (o motivo aparece em "Conteúdos fora da lista").
 - **Formas de gerar:** do zero ("Personagem atual: Não usar"), baseada no personagem atual ("Manter build" mantém
@@ -139,6 +138,13 @@ separadas):
   aplicar, a composição vira a party normal: simulação ao vivo, análise, edição de cada herói, JSON, link e PNG.
 - **Persistência:** modo e configuração ficam no navegador; o JSON da party leva o objetivo, o chefe, o foco, o tamanho
   e a profundidade ("automatica"). O link no formato do oficial não leva essa configuração (o app avisa).
+
+**Regra global de AGI (regra do RagnaForge, não do jogo):** toda build gerada automaticamente — gerador individual, party
+Manual e composição automática — tem **AGI válida ≥ 130**, onde AGI válida = AGI base + AGI dos equipamentos (natural e
+refino até +15). Cartas, gemas, despertar, passivas, buffs e comidas não contam, e um equipamento +20 conta só até o +15
+(a ficha usa o refino real). A AGI total da ficha não muda. Builds manuais e importadas não são alteradas: o Analisar
+build informa quanto falta. A antiga "Prioridade de movimento" saiu da Forja (a regra a substitui; configurações antigas
+abrem normalmente).
 
 Números: todos os DPS vêm do motor validado (o mesmo do modo GRUPO do oficial). São estimativas/heurísticas do
 RagnaForge: a nota da Torre, a sobrevivência, a cura por segundo e o "dano em 60 s" (= DPS sustentado × 60; a janela de
