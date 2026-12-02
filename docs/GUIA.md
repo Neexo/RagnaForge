@@ -56,9 +56,19 @@ inteira é uma única alteração; mudanças só de aparência não entram.
 
 ### Exportar imagem
 
-Em **Exportar → Imagem PNG**: versão resumida (personagem, equipamentos, atributos, arquétipo, habilidades e
-indicadores) ou completa (mais cartas, marcos, ficha e DPS por habilidade), 1600 px de largura, desenhada num canvas
-depois de carregar logo, ícones e sprites. Tem prévia antes de salvar; nada sai do navegador.
+Em **Exportar → Imagem PNG**: versão **resumida** (1536 px: classe, sprite, nível, objetivo, arquétipo, equipamentos
+com refino/despertar, cartas, quantidade e raridade das gemas, atributos, habilidades com ícone e nível, desempenho e a
+ficha principal) ou **completa** (1840 px: tudo isso mais configuração, marcos, cartas e gemas completas com todas as
+linhas e valores, ficha completa, DPS por habilidade e o bloco de AGI — base, equipamentos até +15, AGI válida, AGI total
+e velocidade). A altura acompanha o conteúdo e nada é cortado com reticências. A imagem tem identidade própria (escura
+e dourada) e sai igual nos dois temas da interface. Desenhada num canvas depois de carregar logo, sprites, ícones e
+fontes; tem prévia antes de salvar; nada sai do navegador. A party exporta no mesmo estilo (1 a 4 integrantes).
+
+### Temas
+
+O botão de **sol/lua** (no cabeçalho e na barra de cada janela) alterna entre o tema **claro** (padrão) e o **escuro**,
+ambos inspirados nas janelas do Ragnarok Online. A troca é instantânea, não recarrega a página nem mexe na build e fica
+salva no navegador para os próximos acessos.
 
 ### Gemas
 
@@ -244,6 +254,7 @@ npx playwright cli --raw run-code --filename=tests/e2e/gerar-builds.js          
 npx playwright cli --raw run-code --filename=tests/e2e/travas-e-persistencia.js  # cadeados, limites, recarregar, importar/exportar
 npx playwright cli --raw run-code --filename=tests/e2e/novas-funcoes.js          # indicadores, comparações, alternativas, desfazer, PNG
 npx playwright cli --raw run-code --filename=tests/e2e/party.js                  # party: gerar, travar, PNG, salvar, abrir no simulador
+npx playwright cli --raw run-code --filename=tests/e2e/temas-e-exportacao.js     # temas claro/escuro, persistência, PNG (resumida, completa, party 1–4)
 npx playwright cli --raw run-code --filename=tests/e2e/party-sim.js              # simulação ao vivo, interruptores, edição vinculada
 npx playwright cli --raw run-code --filename=tests/e2e/avancado.js               # aprimoramentos, habilidades, análise, Sobre, histórico da party
 ```

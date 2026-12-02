@@ -45,7 +45,8 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 - **AGI mínima nas builds geradas (regra do RagnaForge, não do jogo):** toda build gerada automaticamente tem AGI válida ≥ 130 (AGI base + AGI dos equipamentos com refino contado até +15; cartas, gemas, despertar, passivas e buffs não contam). A AGI total da ficha continua normal, builds manuais não são alteradas e o Analisar build mostra quanto falta. Substitui a antiga "Prioridade de movimento".
 - **Composição automática para o endgame (Gerador Inteligente):** escolha o objetivo (**DPS Principal**, **DPS da Party**, **Torre**, **World Boss** ou **Guild Boss**) e o RagnaForge escolhe classes, funções e builds otimizando a party inteira, com as 16 classes da última evolução. Gera do zero, a partir do personagem atual ou com integrantes, classes e funções travados; mostra a melhor composição encontrada e até 3 alternativas, a contribuição de cada integrante, a comparação com a party atual e aplica a composição no simulador de party. Os chefes aparecem com os retratos originais e os dados lidos do jogo.
 - **Party de 1 a 4 personagens, sem repetir classe:** adicionar e remover personagens, DPS principal escolhível, gerador com suportes especializados para o DPS principal (com gemas), simulação ao vivo dos buffs e análise da composição.
-- **Importar e exportar:** link compatível com o simulador oficial, JSON, imagem PNG e builds salvas no navegador. Também tem desfazer e refazer.
+- **Importar e exportar:** link compatível com o simulador oficial, JSON, imagem PNG (resumida, completa e de party, com a altura do conteúdo e nada cortado) e builds salvas no navegador. Também tem desfazer e refazer.
+- **Temas claro e escuro** inspirados nas janelas do Ragnarok Online, com a preferência salva no navegador.
 
 | Party gerada | Simulação ao vivo dos buffs | Analisar build |
 |---|---|---|

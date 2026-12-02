@@ -104,7 +104,7 @@ async page => {
   await page.waitForSelector('.png-preview', { timeout: 30000 });
   await page.getByRole('radio', { name: 'Completa' }).click(); await page.waitForTimeout(300); await page.waitForSelector('.png-preview', { timeout: 30000 });
   const dimC = await page.locator('.modal .num:has-text("px")').innerText();
-  ok(/1600 × \d+/.test(dimC) && +dimC.split('×')[1].replace(/\D/g, '') > 1500, `PNG completa com as linhas das gemas (${dimC})`);
+  ok(/1840 × \d+/.test(dimC) && +dimC.split('×')[1].replace(/\D/g, '') > 1500, `PNG completa com as linhas das gemas (${dimC})`);
   await close();
 
   // 9) sem gemas: build sem gemas continua sem selos

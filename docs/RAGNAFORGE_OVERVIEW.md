@@ -16,6 +16,52 @@ Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23
 
 ---
 
+## V. Identidade visual, temas e exportação PNG (em desenvolvimento local, não publicado)
+
+Mesma branch local (`feature/smart-party-compositions`), depois do Gerador Inteligente (§E). Nenhuma fórmula, estratégia de otimização ou dado do jogo mudou nesta etapa.
+
+### V.1 Identidade visual
+- **Referência:** as janelas do próprio Ragnarok Online (configuração, seleção de personagem, atributos, equipamentos, habilidades): faixa de título azul-clara, corpo claro, bordas finas, cantos levemente arredondados, sombra discreta, botões contornados e abas com a opção ativa preenchida de azul. Adaptado às funções do RagnaForge, sem copiar o cliente.
+- **Saiu:** o estilo "forja medieval" (pedra, bronze, molduras rebitadas, runas, paisagem de fundo, títulos em Cinzel). **Ficou:** a logo dourada, o favicon, o ícone, os créditos, os sprites e todos os ícones originais (itens, cartas, gemas, habilidades, chefes, interface). A Cinzel agora é usada só na marca (logo e imagens exportadas).
+- **Componentes:** janela (`.frame` + `.frame-title` como faixa de título; os modais usam a mesma faixa, fixa no topo), botões (normal, hover, pressionado, selecionado `on`, desativado, foco), botão principal azul de confirmação (`.btn-forge`), abas/segmentos (`.seg`, ativa em azul), chips, campos, selects, checkboxes, sliders, cadeados, avisos com faixa lateral de cor semântica, tabelas compactas com números alinhados (`tabular-nums`), tooltips como janela de informação.
+- **Personagem:** o palco lembra a seleção de personagem do jogo (placa com o nome da classe no topo e a plataforma de seleção sob os pés); a seleção de classe continua sendo a lista rápida de sempre (sem carrossel).
+- **Equipamentos:** slots no estilo da janela de equipamentos; a raridade aparece **também por escrito** no rótulo do slot ("ARMA · MÍTICA"), não só pela cor; cores de raridade com contraste próprio em cada tema (mais escuras no claro).
+- **Layout:** as mesmas três colunas, medidas, rolagens localizadas e regras de resolução de antes (§20); nada foi escondido nem reduzido para caber.
+
+### V.2 Temas
+- **Claro (padrão no primeiro acesso)** e **escuro** (azul-marinho, azul acinzentado e roxo escuro, sem preto absoluto nem marrom), com os mesmos componentes, medidas e hierarquia. Tudo vem de **tokens CSS** em `src/styles.css` (`:root[data-theme='light']` e `[data-theme='dark']`: fundo, superfícies, faixa de título, bordas, texto, cor de destaque, botões, foco, sombras, trilhas, palco, cores semânticas e de raridade). Nenhum componente tem cor fixa; não há componente duplicado por tema.
+- **Paleta base:** claro — fundo `#F5F7FC`, painéis `#FFFFFF`, títulos `#CBDAF1`, bordas `#B8C7DF`, destaque `#5076C9`, botão secundário `#E6ECF8`, texto `#263C64`/`#4F5F7E`; escuro — fundo `#171B2D`, painéis `#20253A`, títulos `#2C3655`, bordas `#414A6C`, destaque `#566BC0`, botão secundário `#2D344E`, texto `#D8E2FF`/`#A7B6DC`. Os tons secundários foram escurecidos/clareados onde preciso para contraste de leitura.
+- **Troca:** botão compacto de sol/lua (ícones originais `sol` e `lua` da interface do jogo) no cabeçalho **e na barra de cada janela** (o fundo escurecido de uma janela cobre o cabeçalho; assim dá para trocar com uma janela aberta, inclusive durante uma geração). A troca muda só o atributo `data-theme` do `<html>` (`src/utils/theme.ts`): instantânea, sem recarregar, sem reavaliar a build e sem disparar geração; os botões ficam em sintonia por um evento.
+- **Persistência e sem flash:** a preferência fica em `localStorage` (`ragnaforge.theme`); um script inline no `index.html` aplica o tema salvo **antes** do React montar (conferido no navegador: o `<html>` já tem o tema quando o `DOMContentLoaded` dispara e o `#root` ainda está vazio).
+
+### V.3 Exportação PNG (referência: `assets/originais/exemplo.png`)
+- **Estrutura** (`src/utils/exportImage.ts`): cabeçalho com logo, classe em Cinzel e selos (nível, objetivo); três colunas — personagem/arquétipo/desempenho · equipamentos · atributos/habilidades/ficha; rodapé com o aviso de ferramenta não oficial e valores estimados.
+- **Altura pelo conteúdo:** cada bloco mede as próprias linhas; a imagem tem a altura da coluna mais alta e o último bloco de cada coluna se estende até ela (sem buracos). Nomes, cartas e linhas de gema **quebram linha** em vez de ganhar reticências; a coluna do rótulo do slot é medida. Nada tem altura fixa.
+- **Resumida (1536 px de largura):** classe, sprite, nível, objetivo, arquétipo, os 10 equipamentos (refino/despertar no título quando são iguais em todas as peças, por peça quando não), cartas por nome curto, quantidade e raridade das gemas (selos com os ícones originais no canto do item), atributos, Core/Suporte/Passivas com ícone e nível, desempenho (6 indicadores do objetivo) e a ficha principal (12 linhas).
+- **Completa (1840 px):** tudo da resumida mais gênero e configuração (comidas, Ascensão, companheiro, ramo), arquétipo e outros válidos, raridade, marcos de despertar, cartas com ícone e nome completo, **todas as gemas com ícone, raridade e todas as linhas com valores**, ficha completa, DPS por habilidade e o bloco **AGI** (AGI base, equipamentos até +15, AGI válida da regra, AGI total da ficha e velocidade, separando a regra de geração dos atributos reais).
+- **Party (1–4 integrantes; 900/1200/1600 px):** cartões com sprite, classe, função, nível, indicadores, os 10 equipamentos com selos de gema, ícones das habilidades e os buffs dados à equipe; bloco da equipe; sinergias; objetivo inteiro (com o chefe, quando a composição é automática) — se não couber no selo, vai em texto, nunca cortado.
+- **Identidade própria e independente do tema:** a imagem é escura e dourada (como a referência) e usa cores e fontes próprias; o PNG gerado no tema claro é **idêntico, byte a byte**, ao gerado no escuro (conferido no navegador). Tudo carrega antes de desenhar (logo, sprites, ícones, fontes).
+
+**Antes × depois (mesma build: Rune Knight, Mítico +20 ★10, cartas Míticas, gemas Míticas em todas as casas):**
+
+| Imagem | Antes | Depois | Observação |
+|---|---|---|---|
+| Resumida | 1600×1018 px, 1,13 MB | **1536×1060 px, 0,80 MB** | −29% no arquivo; sem nomes cortados, sem buraco do escudo vazio, sem coluna esquerda meio vazia; gemas descritas por extenso ("2 gemas míticas") |
+| Completa | 1600×1696 px, 1,90 MB | **1840×1869 px, 1,40 MB** | −26% no arquivo; a antiga cortava com reticências as linhas das gemas Míticas e nomes de habilidade; a nova mostra tudo (por isso um pouco maior em pixels) e ganha o bloco de AGI, a configuração e o arquétipo |
+| Party de 4 | 1600×1194 px (calculado pela fórmula do código antigo) | **1600×1168 px** | altura pelo conteúdo; ícones das habilidades e selos de gema |
+
+Outras medidas da completa (mesma classe): sem gemas 1840×1366, gemas Épicas 1840×1616, Lendárias 1840×1662, Míticas 1840×1869; a resumida fica entre 1536×1060 e 1536×1066. Parties: 1 integrante 900 px, 2 integrantes 1200 px, 3 e 4 integrantes 1600 px de largura.
+
+### V.4 Testes desta etapa
+- **TypeScript:** `tsc --noEmit` sem erros.
+- **Unitários (Vitest, 2 workers):** 32 arquivos aprovados, 8 pulados (benchmarks, só sob demanda); **316 testes aprovados**, 14 min 23 s, incluindo referências oficiais, regra de AGI, gemas, cache de beneficiários e o Gerador Inteligente com o gerador real. O motor não mudou nesta etapa, então os benchmarks A/B/C (§E) não foram repetidos.
+- **Novo roteiro de navegador** `tests/e2e/temas-e-exportacao.js` (Edge, 21 verificações, todas aprovadas): tema claro no 1º acesso aplicado antes do React montar; troca instantânea sem mudar a build nem disparar geração; tema e build mantidos ao recarregar; troca com janela aberta; botões em sintonia; PNG idêntico nos dois temas; resumida × completa com gemas Míticas, Lendárias, Épicas e sem gemas; party de 1, 2 e 3 integrantes (a de 4 foi exportada no roteiro de capturas); sem rolagem da página nos dois temas; nenhuma imagem quebrada; sem erros no console.
+- **Troca de tema durante a geração** (roteiro de capturas, composição automática de 4 integrantes): o tema foi trocado duas vezes enquanto a busca rodava; a geração terminou normalmente ("Melhor composição encontrada"), aplicou ao simulador e exportou o PNG da party; sem erros no console.
+- **Suíte de navegador completa (Edge, 11 roteiros, 11 min 44 s):** 9 passaram na primeira rodada; os 2 que falharam (`novas-funcoes` e `gemas`) conferiam a largura fixa de 1600 px da exportação antiga. As asserções foram atualizadas para as larguras novas (1536 resumida, 1840 completa), mantendo a mesma intenção (completa mais alta que a resumida; completa com gemas > 1500 px de altura), e os dois passaram ao rodar de novo (22 e 29 verificações).
+- **Build de produção** (`npm run build`, base `/RagnaForge/`) servido localmente em `http://localhost:4173/RagnaForge/`: `temas-e-exportacao`, `composicao-automatica`, `publicacao` e `novas-funcoes` passaram (4 de 4). O `index.html` do build traz o tema claro e o script sem flash.
+- **Resoluções** (Edge, os dois temas, com uma janela aberta): 1366×768, 1600×900, 1920×1080, 2560×1080, 2560×1440 e 3840×2160 — sem rolagem da página em nenhuma; a janela de Party aparece inteira em todas; em 1366 e 1600 parte do conteúdo fica nas colunas com rolagem própria, como antes (§20); em 4K o layout mantém a largura máxima, centralizado; sem erros no console.
+- **Não feito:** a página pública não foi usada nem alterada; nenhum push, merge, tag ou atualização do GitHub Pages.
+
 ## E. Gerador Inteligente de Composições endgame (em desenvolvimento local, não publicado)
 
 Branch local `feature/smart-party-compositions`, sobre a v1.1.0-beta.1. **Nada desta seção foi publicado** (sem push, sem merge na `main`, sem GitHub Pages). O site e o repositório públicos continuam na v1.1.0-beta.1.
@@ -1184,7 +1230,7 @@ As 66 classes, cada uma com uma combinação diferente de:
    - atributos sem efeito identificado no motor de combate: redução por raça, tamanho e chefe, resistências, acerto, regeneração, cura causada e recebida, Velocidade no PvP e `dotDmg` ("Dano de veneno e sangramento"), que nenhuma parte do motor oficial lê;
    - as gemas são otimizadas por busca local, sem garantia de ótimo global (§G.9.9 e §G.10.6).
 8. **CI:** as ações `checkout` e `setup-node` v4 geram um aviso de depreciação do Node 20 no GitHub Actions (não afeta o resultado).
-9. **Tema e plataforma:** só tema escuro; só desktop, por decisão.
+9. **Tema e plataforma:** temas claro (padrão) e escuro (§V, local); só desktop, por decisão.
 10. **Composição automática (local):** ver §E.7.
 
 ---

@@ -104,7 +104,7 @@ async page => {
   await page.getByRole('radio', { name: 'Completa' }).click();
   await page.waitForTimeout(200); await page.waitForSelector('.png-preview', { timeout: 30000 });
   const dimC = await page.locator('.modal .num:has-text("px")').innerText();
-  ok(/1600/.test(dimR) && /1600/.test(dimC) && dimR !== dimC, `PNG resumida ${dimR}, completa ${dimC}`);
+  ok(/^1536 × \d+/.test(dimR) && /^1840 × \d+/.test(dimC) && +dimC.split('×')[1].replace(/\D/g, '') > +dimR.split('×')[1].replace(/\D/g, ''), `PNG resumida ${dimR}, completa ${dimC}`);
   const dl = page.waitForEvent('download', { timeout: 10000 });
   await page.locator('.modal button:has-text("Salvar PNG")').click();
   ok(/\.png$/.test((await dl).suggestedFilename()), 'Salvar PNG baixa o arquivo ' + (await dl).suggestedFilename());
