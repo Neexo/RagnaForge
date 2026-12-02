@@ -43,7 +43,7 @@ async page => {
   await page.locator('.smart-goals button:has-text("Guild Boss")').click(); await page.waitForSelector('.smart-boss img');
   await page.waitForFunction(() => [...document.querySelectorAll('.smart-boss img')].every((i) => i.complete), null, { timeout: 10000 });
   const gb = await page.locator('.smart-boss img').evaluateAll((l) => l.map((i) => ({ s: i.getAttribute('src'), w: i.naturalWidth })));
-  ok(gb.length === 4 && gb.every((x) => x.w > 0 && x.s.startsWith('/assets/bosses/')), `4 Chefes de Guilda com retrato local carregado (${gb.map((x) => x.w).join(', ')} px)`);
+  ok(gb.length === 4 && gb.every((x) => x.w > 0 && x.s.includes('assets/bosses/') && !x.s.startsWith('http')), `4 Chefes de Guilda com retrato local carregado (${gb.map((x) => x.w).join(', ')} px)`);
   ok(await page.locator('.smart-opts .field:has-text("Foco")').count() === 1, 'chefe: aparece o foco DPS Principal × DPS da Party');
   await page.locator('.smart-goals button:has-text("Torre")').click();
   ok(await page.locator('.smart-opts:has-text("AGI mínima")').count() === 1 && await page.locator('.smart-boss').count() === 0, 'Torre: aparece a AGI mínima e somem os chefes');

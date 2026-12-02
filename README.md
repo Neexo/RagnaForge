@@ -42,6 +42,7 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 - **Comparações:** troca de peça, carta ou habilidade simulada na build inteira, melhores alternativas por slot, ordem das Core e duas builds lado a lado.
 - **Prioridade de aprimoramento:** qual refino ou despertar rende mais para o objetivo, com simulação acumulada.
 - **Analisar build:** problemas, oportunidades de melhoria e atributos acima do teto do jogo (recarga, redução de dano, crítico e penetração, com o aumento das gemas), mostrando a contribuição de cada fonte, inclusive gemas.
+- **Composição automática para o endgame (Gerador Inteligente):** escolha o objetivo (**DPS Principal**, **DPS da Party**, **Torre**, **World Boss** ou **Guild Boss**) e o RagnaForge escolhe classes, funções e builds otimizando a party inteira, com as 16 classes da última evolução. Gera do zero, a partir do personagem atual ou com integrantes, classes e funções travados; mostra a melhor composição encontrada e até 3 alternativas, a contribuição de cada integrante, a comparação com a party atual e aplica a composição no simulador de party. Os chefes aparecem com os retratos originais e os dados lidos do jogo.
 - **Party de 1 a 4 personagens, sem repetir classe:** adicionar e remover personagens, DPS principal escolhível, gerador com suportes especializados para o DPS principal (com gemas), simulação ao vivo dos buffs e análise da composição.
 - **Importar e exportar:** link compatível com o simulador oficial, JSON, imagem PNG e builds salvas no navegador. Também tem desfazer e refazer.
 
@@ -67,6 +68,7 @@ Detalhes em [docs/GUIA.md](docs/GUIA.md) e [docs/RAGNAFORGE_OVERVIEW.md](docs/RA
 - **Atributos sem efeito no motor de combate:** alguns atributos de gema não mudam os números do motor e aparecem como flexíveis. Exemplos: redução de dano por raça, resistências, acerto, regeneração, cura causada e recebida, Velocidade no PvP e "Dano de veneno e sangramento" (`dotDmg`, que nenhuma parte do motor oficial lê).
 - **Gerador:** faz uma busca local e não garante o melhor resultado possível.
 - **Estimativas:** as notas dos objetivos, a cura por segundo e a sobrevivência da party são estimativas do RagnaForge.
+- **Composição automática:** a nota da Torre e o "dano em 60 s" dos chefes são estimativas (os andares da Torre, o tier e a árvore da guilda vêm do servidor; a janela de ruína não é simulada). A AGI mínima de 130 na Torre é uma regra informada pelos jogadores, não está no código do jogo. PvP, Abismo, Ascensão, Farm e Covil ficaram de fora por dependerem de dados do servidor.
 
 ## Tecnologias
 

@@ -104,6 +104,46 @@ a própria potência de buff, uma vez; buffs de heróis diferentes somam (o moto
 aliada só conta com party. Heróis podem ser travados para gerar de novo sem mudá-los, abertos no simulador
 (com confirmação), exportados (JSON, link no formato de "mesa" do oficial com várias builds, PNG) e salvos.
 
+### Composição automática (Gerador Inteligente de Composições endgame)
+
+Na janela da party, o seletor **Manual | Automática** escolhe o modo. O **Manual** é o de sempre. O **Automático**
+escolhe classes, funções e builds para um objetivo de endgame, otimizando a **composição inteira** (não quatro builds
+separadas):
+
+- **Classes:** só a última evolução de cada linha (16 classes por gênero: Rune Knight, Royal Guard, Warlock, Sorcerer,
+  Ranger, Minstrel/Wanderer, Arch Bishop, Sura, Guillotine Cross, Shadow Chaser, Mechanic, Genetic, Rebellion, Star
+  Emperor, Soul Reaper, Kagerou/Oboro). O jogo chama essa fase de "3ª classe"; é a 4ª evolução da cadeia (1ª → 2ª →
+  transcendental → 3ª). O gerador individual, o simulador e o modo Manual continuam com as 66 classes.
+- **Objetivos:** **DPS Principal** (1 DPS + suportes escolhidos pelo dano que realmente somam a ele), **DPS da Party**
+  (qualquer distribuição de 4 DPS a 1 DPS + 3 suportes, pela soma do DPS com os buffs), **Torre** (2 DPS + 2 suportes que
+  beneficiam os dois, dano no chefe, dano em área, sobrevivência e **AGI mínima de 130 em cada integrante**, pela
+  movimentação), **World Boss** e **Guild Boss** (chefe escolhido pelo retrato, foco DPS Principal ou DPS da Party, dano
+  nos 60 s de luta). PvP, Abismo, Ascensão, Farm e Covil foram investigados e ficaram de fora porque dependem de dados
+  que só o servidor tem (o motivo aparece em "Conteúdos fora da lista").
+- **Formas de gerar:** do zero ("Personagem atual: Não usar"), baseada no personagem atual ("Manter build" mantém
+  exatamente; "Só a classe" reotimiza junto com a party) ou com vagas travadas (classe, função, arquétipo ou o integrante
+  da party atual exatamente como está). De 1 a 4 integrantes (4 por padrão; o 4º exige "Legião" no jogo, sem bloquear a
+  simulação).
+- **Profundidade:** **Rápido** (feixe menor, suportes só de classes com 2+ buffs de grupo, 2 composições otimizadas em
+  conjunto, 1 volta) e **Completo** (feixe maior, todas as classes com buff de grupo, 4 composições, 2 voltas,
+  substituição de classes e uma volta final no gerador completo).
+- **Progresso real:** etapa atual, tempo, avaliações, composições completas e a melhor até agora; **Cancelar** encerra
+  os workers e, se já houver uma composição completa, mostra a melhor encontrada marcada como "busca interrompida".
+- **Resultado:** "Melhor composição encontrada" e até 3 alternativas com classes ou funções diferentes. Para cada
+  integrante: DPS sem buff nenhum ("sozinho seria" do oficial) e com a party, ganho, potência, vida efetiva, cura
+  (estimativa), buffs, debuffs pessoais, motivo da escolha e a build completa ("Ver build"). O interruptor **buffs**
+  desliga os buffs de um integrante para ver a diferença. "Contribuição de cada integrante" mostra a contribuição
+  marginal, o dano a mais em cada aliado (na Torre, em cada DPS), a conjunta e a interação (as marginais não se somam).
+- **Comparar com a party atual** (mesmo objetivo e alvo, com aviso quando nível, refino, despertar, raridade ou gemas
+  são diferentes) e **Aplicar ao simulador de party** (com confirmação; Ctrl+Z na janela da party desfaz). Depois de
+  aplicar, a composição vira a party normal: simulação ao vivo, análise, edição de cada herói, JSON, link e PNG.
+- **Persistência:** modo e configuração ficam no navegador; o JSON da party leva o objetivo, o chefe, o foco, o tamanho
+  e a profundidade ("automatica"). O link no formato do oficial não leva essa configuração (o app avisa).
+
+Números: todos os DPS vêm do motor validado (o mesmo do modo GRUPO do oficial). São estimativas/heurísticas do
+RagnaForge: a nota da Torre, a sobrevivência, a cura por segundo e o "dano em 60 s" (= DPS sustentado × 60; a janela de
+ruína, a Ruína e o começo da rotação não são simulados). Detalhes em [`RAGNAFORGE_OVERVIEW.md`](RAGNAFORGE_OVERVIEW.md) §E.
+
 ## O gerador automático
 
 Busca local sobre o motor validado (não é IA nem otimização global; o resultado é “a melhor combinação encontrada”). Detalhes, critérios e o benchmark estão em [`RAGNAFORGE_OVERVIEW.md`](RAGNAFORGE_OVERVIEW.md):
@@ -169,6 +209,7 @@ Os downloads só buscam o que ainda não existe. O que foi investigado:
 | Chapéus | 243 visuais; os chapéus lendários/míticos (“Cobica/Virtude”) **não têm sprite no jogo** |
 | Capas | **nenhuma** capa do pool tem sprite no jogo |
 | Arquétipos | o jogo **não tem ícones próprios** (a wiki usa texto); o RagnaForge usa ícones de interface do jogo (caveira = Letalidade, escudo = Guardião etc.) |
+| Chefes (World Boss e Guild Boss) | **6 de 6** retratos (`public/assets/bosses/`): 1º quadro da ação parada da folha original do jogo (`/sprites/mob/`), com todas as camadas compostas como o jogo desenha, PNG com transparência e tamanho original; o ícone da Torre é o do jogo (`/icons/tower.png`). `npm run extract -- --icons` (ou `node scripts/endgame-content.mjs --sprites`) baixa de novo |
 | Cenários | o jogo só tem chão de mapa visto de cima (`/ground`, `/minimaps`) e ilustrações de NPC (`/cutins`) — nenhum cenário de fundo; o fundo do RagnaForge é uma silhueta de montanhas e castelo desenhada em SVG |
 
 ## Atualizar os dados do jogo
@@ -209,8 +250,8 @@ public/assets/        ícones, sprites e fundo usados pelo app
 public/brand/         logo e ícones do RagnaForge usados pelo app
 assets/originais/     arte original da logo e do ícone (não é servida pelo app)
 scripts/              extrator, versão dos dados, nomes de autoconjuração, captura no oficial, testes de navegador, benchmark
-src/engine/           data, rules, calculator (motor), build, optimizer (gerador), gems e gemOpt (gemas), compare, upgrades, diagnose, party, partySim, pool (workers), estimates, sprites, worker
-src/components/       ForgePanel, CharacterPanel, SlotEditor, Gems, Character (sprites), ResultPanel, CompareModal, PartyModal, UpgradeModal, DiagnoseModal, common
+src/engine/           data, rules, calculator (motor), build, optimizer (gerador), gems e gemOpt (gemas), compare, upgrades, diagnose, party, partySim, endgame e smartParty (composição automática), pool (workers), estimates, sprites, worker
+src/components/       ForgePanel, CharacterPanel, SlotEditor, Gems, Character (sprites), ResultPanel, CompareModal, PartyModal, SmartPartyPanel, UpgradeModal, DiagnoseModal, common
 src/utils/            link/JSON/LocalStorage (share.ts), textos (format.ts), histórico (history.ts) e imagem PNG (exportImage.ts)
 tests/                testes (vitest); fixtures/ com as referências do oficial e os itens raspados (ragnaidle-itens/); e2e/ roteiros de navegador; perf/ benchmark
 docs/                 documentação e capturas de tela

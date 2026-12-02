@@ -3,16 +3,110 @@
 Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
 
 **Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo e do ícone; não é servida pelo app) e `docs/` (este documento e as capturas do README).
-Última atualização: 01/12/2026, versão **v1.1.0-beta.1** ("Gemas e Party Dinâmica", §G), com a revisão da otimização das gemas (§G.9) e as gemas completas com linhas flexíveis (§G.10). A versão anterior (v1.0.0-beta.1) está em §0. Resultados de etapas anteriores ficam identificados como históricos.
+Última atualização: 02/12/2026. Versão publicada: **v1.1.0-beta.1** ("Gemas e Party Dinâmica", §G), com a revisão da otimização das gemas (§G.9) e as gemas completas com linhas flexíveis (§G.10). **Em desenvolvimento local, não publicado:** o Gerador Inteligente de Composições endgame (§E), na branch `feature/smart-party-compositions`. A versão anterior (v1.0.0-beta.1) está em §0. Resultados de etapas anteriores ficam identificados como históricos.
 
-**Estado atual (v1.1.0-beta.1):**
+**Estado atual (v1.1.0-beta.1 publicada; §E local):**
 - **Otimizador de gemas:** v4, ou seja, gemas completas com linhas flexíveis (§G.10), sobre a otimização no herói inteiro (§G.9).
-- **Testes:** 270 testes unitários em 28 arquivos (+6 suítes sob demanda) e 9 roteiros de navegador.
-- **Dados:** id `6b02af464c7b`, bundle `gamedata-31piAdbb.js`, extraídos em 2026-11-30, sem mudança de conteúdo nesta versão.
+- **Testes:** v1.1.0-beta.1: 270 testes unitários em 28 arquivos (+6 suítes sob demanda) e 9 roteiros de navegador. Com §E (local): ver §E.9.
+- **Dados:** id `6b02af464c7b` na v1.1.0-beta.1, bundle `gamedata-31piAdbb.js`, extraídos em 2026-11-30. Com §E (local) os dados ganham `endgame.json` e o id passa a `28a1cd836696` (mesmo bundle; nenhum outro arquivo de dados mudou).
 - **Publicação:** §G.11.
 
 Legenda: **✅ completo** · **◐ parcial** (funciona, com lacunas descritas) · **✗ não implementado**.
 Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23 dizem o que foi e o que não foi.
+
+---
+
+## E. Gerador Inteligente de Composições endgame (em desenvolvimento local, não publicado)
+
+Branch local `feature/smart-party-compositions`, sobre a v1.1.0-beta.1. **Nada desta seção foi publicado** (sem push, sem merge na `main`, sem GitHub Pages). O site e o repositório públicos continuam na v1.1.0-beta.1.
+
+### E.1 O que é
+Um modo **Automática** dentro da janela de party (ao lado do **Manual**, que continua igual). O jogador escolhe o objetivo e o RagnaForge escolhe classes, funções e builds otimizando a **composição inteira**: cada integrante é refeito pelo gerador de builds já com os outros presentes e com quem ele deve beneficiar, e uma troca só fica se a nota do objetivo **da party** subir. Não há segundo motor de combate nem fórmula nova: todos os danos saem do motor validado (`combatSheet` + `partyBuffs`, o mesmo caminho do modo GRUPO do oficial, sem `party_size`).
+
+### E.2 Arquitetura
+
+| Peça | Arquivo | Papel |
+|---|---|---|
+| Dados endgame | `scripts/endgame-content.mjs` → `public/data/endgame.json` | Chefes Mundiais e de Guilda, arena (duração, marcos, janela de ruína, Ruína) e regras da Torre, lidos do cliente pela forma do código; entra no `npm run extract` e na versão dos dados (`version.json`, id novo `28a1cd836696`) |
+| Retratos | `scripts/lib/png.mjs` (PNG mínimo com `zlib`, sem dependência) → `public/assets/bosses/` | 1º quadro da ação parada de cada chefe, com todas as camadas compostas como o jogo desenha |
+| Alvos de Guild Boss | `src/engine/data.ts` | os 4 chefes de guilda viram alvos `gb-<id>` (tipo `guilda`), montados como o jogo monta o monstro da arena (catálogo + status da arena). Os Chefes Mundiais já existiam (`wb-*`) |
+| Extensões do gerador de builds | `src/engine/optimizer.ts` (`GenOptions`) | `targetOverride` (alvo explícito: o chefe), `beneficiaries` + `benefMode` (vários beneficiários, soma ou média geométrica), `minAgi` (AGI mínima). Opcionais; sem eles o gerador é idêntico (os 270 testes antigos passam sem mudança) |
+| Objetivos e avaliação | `src/engine/endgame.ts` | classes elegíveis, objetivos, alvo de cada objetivo, `evalGoal` (uma nota por objetivo), `contributions` (marginal, conjunta, interação) |
+| Busca | `src/engine/smartParty.ts` | candidatas, feixe por distribuição de funções, otimização conjunta, substituição de classes, alternativas, comparação com a party atual |
+| Interface | `src/components/SmartPartyPanel.tsx` (carregado sob demanda, 46 KB) + `PartyModal.tsx` | modo Automática, objetivos, chefes, cadeados, progresso, resultados, contribuição, comparação, aplicar |
+| Persistência | `src/utils/share.ts` | campo `automatica` no JSON da party (validado; desconhecido vira aviso) |
+
+### E.3 Classes endgame
+- **Regra:** só a fase `third` dos dados do jogo (a última evolução). No RagnaIdle a cadeia é 1ª classe → 2ª classe → transcendental → 3ª classe (ex.: Espadachim → Cavaleiro → Lorde → Rune Knight); **o jogo chama essa fase de "3ª classe"** (o PvP do jogo diz "só para heróis de 3ª classe"). Ela é a 4ª evolução da cadeia, que é o que o pedido chama de "4ª classe". Não existe no cliente nenhuma fase acima dela.
+- **Antes × depois do filtro:** 66 classes por gênero → **16 por gênero** (18 nomes, porque Minstrel/Wanderer e Kagerou/Oboro são a mesma vaga com nome por gênero).
+- **Elegíveis:** Rune Knight, Royal Guard, Warlock, Sorcerer, Ranger, Minstrel/Wanderer, Arch Bishop, Sura, Guillotine Cross, Shadow Chaser, Mechanic, Genetic, **Rebellion, Star Emperor, Soul Reaper, Kagerou/Oboro** (as quatro últimas são as classes expandidas; não seguem a árvore 2ª/transcendental tradicional e entram).
+- **Excluídas do gerador automático:** as 50 de 1ª, transcendental 1, 2ª e transcendental 2 (Swordman, High Swordman, Knight, Lord Knight… Ninja, High Ninja). Elas continuam no gerador individual, no simulador e no modo Manual.
+- **Funções por classe (lidas da árvore real, não rótulo fixo):** DPS para todas; Suporte para quem tem buff de grupo (`ENGINE` com `scope: party`); Cura (só Torre) para quem tem cura aliada. A função final é a que a nota escolhe. Buffs de grupo por classe: Arch Bishop 11, Minstrel 6, Soul Reaper 6, Sorcerer 4, Royal Guard 3, Mechanic 3, Sura 2, Shadow Chaser 1, Genetic 1, Kagerou 1; Rune Knight, Warlock, Ranger, Guillotine Cross, Rebellion e Star Emperor não têm (não podem ser suporte).
+
+### E.4 Conteúdos investigados
+Fontes: bundles públicos `gamedata-31piAdbb.js`, `jogo-CFNlp7hV.js` e `Game-R12Fux3Q.js` (os mesmos dos dados atuais), lidos como texto; nenhum código executado e nenhuma ação no servidor ou em contas.
+
+| Conteúdo | Situação | O que foi confirmado | Por que (não) entrou |
+|---|---|---|---|
+| **World Boss** (Chefe Mundial) | ✅ implementado | Satan Morocc (mob 1916) e Twisted God Freyja (21315): nível, ATK, MATK, DEF, MDEF e ASPD da arena; raça, tamanho e elemento do catálogo; kit de 3 habilidades (elemento, conjuração, recarga); lacaios de Morocc; luta de **60 s** (`endsAt = início + 6e4`); HP da arena 9×10¹⁵ (não acaba: conta o dano); marcos F…SSS (0 a 8×10¹⁰); janela de ruína (a partir do marco C, 7 s, recarga 12 s, multiplicador 1,5 na DEF do chefe); Ruína conjurada com 45 s e 25 s restantes (5 s de conjuração) | dados suficientes para o dano no chefe; janela e Ruína **não simuladas** (E.7) |
+| **Guild Boss** (Chefe de Guilda) | ✅ implementado | Pyuriel (Fogo), Daehyun (Terra), Kades (Sombrio), Gioia (Vento): mesmos campos, elemento da arena, apelido e lacaio; mesma arena de 60 s | o mesmo avaliador com outro conjunto de dados. **Diferenças reais:** HP global da guilda, tier e árvore da guilda vêm do servidor (não entram); mecânicas próprias (ex.: Gioia se cura em ciclos e invoca Elvira) não simuladas |
+| **Torre** | ✅ implementado (estimativa) | vencer = matar a **quota** de comuns **e** derrubar o chefe **no tempo** (padrão do cliente 30 s); Guardião a cada 10 andares; Thanatos a cada 50 (muito mais vida e dano, corta a cura); explicações de falha do próprio jogo: quota = dano em área, tempo = dano em alvo único, derrota = sobrevivência | os andares (quota, tempo, chefe, mapa) vêm do servidor por contrato: a nota usa o chefe e o comum da faixa de nível |
+| **AGI 130 na Torre** | ✅ aplicado como regra do jogador | **não está no código do cliente.** A velocidade é `(60 + AGI × 1,5) × (1 + mov%)` (ficha do motor); há um passo de formação limitado a 80 × 0,5 | regra informada pelo usuário em 02/12/2026; aplicada à AGI total da **ficha própria** de cada integrante (equipamento, cartas, gemas e passivas, sem buffs de aliados), configurável na tela |
+| **PvP (Coliseu)** | ✗ descartado | luta 3 × 3 por turnos no servidor; "só para heróis de 3ª classe"; coeficientes por classe (`coefClasse`), fatores de PvP, cargas e regras por habilidade vêm da configuração `pvp` do servidor | sem os coeficientes qualquer nota seria inventada |
+| **Abismo / Pesadelo** | ✗ descartado | ao abrir o mapa o servidor devolve dificuldade, multiplicador de cura, "sem poção" e o veredito ("vence") | progressão decidida no servidor |
+| **Ascensão** | ✗ descartado | XP e progresso no servidor | não há como medir progressão por tempo sem inventar taxas |
+| **Farm** | ✗ descartado | movimentação, respawn e drops dependem do mapa e do servidor; o "Farm" antigo foi removido na v1.0 por isso | seria só DPS com outro nome |
+| **Covil (expedições)** | ✗ descartado | fases de 2 a 3 heróis com decks; tiers com HP/ATK por volta no cliente; regras de fase e escala no servidor | fora do formato de party de 1 a 4 e com dados parciais |
+| **GvG (guerra de guildas)** | ✗ não investigado a fundo | torres e emperium em rodadas suíças; força dos registros travados na segunda-feira (servidor) | sem simulação local possível |
+
+**Debuffs:** no motor validado o único debuff no inimigo é pessoal (Eske, `inimigo_def_red_per_lv`, scope `self`): reduz a DEF do alvo **só para o próprio herói**. Não existe debuff de party no motor; a interface mostra esse debuff como "Debuff (pessoal)" e ele nunca é contado para os outros.
+
+### E.5 Funções de avaliação (`evalGoal`; L = logaritmo natural)
+Números do motor: DPS de cada herói com os buffs que chegam nele (scope, `requer_na_party`, potência de quem lança, aplicada uma vez; buffs iguais de heróis diferentes somam — regra conferida no oficial); DPS "sem buffs" = "sozinho seria" do oficial (sem Support nenhum, só comidas); vida efetiva; recarga. **Heurísticas do RagnaForge** (rotuladas "est."/"heur." na tela): pesos, logaritmos, sobrevivência = vida efetiva do mais frágil × (1 + cura da equipe em 10 s ÷ HP médio), cura/s.
+
+| Objetivo | Métrica principal | Nota usada na busca |
+|---|---|---|
+| DPS Principal | DPS do principal com a party | `L(DPS do principal) + 0,02·L(sobrevivência)` |
+| DPS da Party | soma do DPS de todos com a party (não a soma dos DPS individuais sem buffs) | `L(Σ DPS) + 0,02·L(sobrevivência)` |
+| World/Guild Boss | dano em 60 s = DPS sustentado × 60 (principal ou party, conforme o foco) | `L(DPS do foco) + 0,02·L(sobrevivência)` |
+| Torre | nota (heurística) | `0,4·L(Σ DPS no chefe da faixa) + 0,4·L(Σ DPS em área no comum da faixa, 7 alvos) + 0,2·L(sobrevivência) + 0,05·L(SP)`, menos `5·(1 + falta de AGI ÷ 10)` se alguém está abaixo da AGI mínima |
+
+- **7 alvos** = `TARGET_CAPS.AOE`, o teto de alvos de área do motor do jogo (o tamanho real do grupo na Torre não é conhecido).
+- **Builds de cada integrante** (gerador de builds): DPS = nota DPS de sempre contra o alvo do objetivo (`targetOverride` nos chefes); Suporte = `L(dano dos beneficiários) + 0,25·vida efetiva + 0,15·L(SP) + …` (a nota de suporte com beneficiário que já existia), com **beneficiários** = o principal (DPS Principal / foco principal), os dois DPS (Torre, **média geométrica**: um suporte que só ajuda um DPS perde para um que ajuda os dois) ou os aliados de dano (DPS da Party, soma). DPS com buff de grupo no DPS da Party = "híbrido" (dano próprio + dano dado aos outros DPS). Torre: `minAgi` = 130 (cada ponto abaixo custa 5 na nota; a busca cumpre a AGI antes de otimizar o resto).
+
+### E.6 Busca e otimização conjunta
+1. **Classes elegíveis** (E.3) menos as mantidas e as travadas.
+2. **Funções necessárias:** só as que alguma vaga livre pode ocupar (ex.: DPS Principal com o principal mantido não gera candidatas de DPS para as outras classes).
+3. **Builds candidatas** por (classe, função) no Web Worker (até 4 em paralelo), com **cache** entre gerações da sessão (chave = classe, gênero, nível, função, limites, profundidade, alvo, AGI mínima, arquétipo, build de partida).
+4. **Feixe por distribuição de funções:** para cada distribuição permitida (DPS Principal 1+3; Torre 2+2, com suporte de buff ou de cura; DPS da Party e foco party de 4 DPS a 1+3), as vagas são preenchidas DPS antes de suportes e cada composição parcial é avaliada **com os buffs da party** (`evalGoal`). O feixe guarda as K melhores por passo; classe nunca é descartada pelo DPS individual (um suporte entra pelo que soma).
+5. **Otimização conjunta** das melhores composições distintas, em paralelo: integrante a integrante (DPS primeiro, depois suportes), o gerador de builds refaz a build com os outros como aliados e com os beneficiários do objetivo; a nova build fica **só se a nota da composição subir**. A melhor composição já vista é guardada à parte (um refinamento nunca troca o melhor por um pior).
+6. **Completo:** para cada vaga livre, as 3 melhores substitutas (pela nota da composição com a candidata) são otimizadas com a party e comparadas; depois, uma volta final com o gerador completo (profundidade 2).
+7. **Alternativas:** até 3, com conjunto de classes ou distribuição de funções diferente (mudança só de equipamento não conta como outra composição).
+
+| Parâmetro | Rápido | Completo |
+|---|---|---|
+| Largura do feixe | 6 | 14 |
+| Suportes candidatos | classes com 2+ buffs de grupo (7) | classes com 1+ (10) |
+| Composições em otimização conjunta | 2 | 4 |
+| Voltas | 1 | 2 |
+| Substituição de classes | não | 3 substitutas por vaga |
+| Volta final | — | gerador completo (profundidade 2) |
+
+- **Progresso real** (etapas: Identificando classes elegíveis → Preparando builds candidatas → Analisando sinergias → Avaliando composições → Otimizando integrantes → Refinando resultados → Comparando alternativas), com tempo, avaliações, composições completas e a melhor até agora. Sem porcentagem.
+- **Cancelar** encerra os workers (pool terminado) e devolve a melhor composição completa já encontrada, marcada "busca interrompida".
+- **Thread principal:** a busca em feixe devolve o controle ao navegador a cada ~30 ms.
+
+### E.7 Limitações
+- **Dano em 60 s** = DPS sustentado × 60: a janela de ruína (+50%), a Ruína, o começo da rotação (SP cheio) e as mecânicas próprias de cada chefe não são simulados. O dano do simulador de builds está em **outra escala** que a pontuação da arena do jogo (ex.: 10¹³–10¹⁵ no simulador × marco SSS = 8×10¹⁰ na arena), então o RagnaForge **não converte** dano em marco/nota.
+- **Guild Boss:** tier, árvore da guilda e HP global vêm do servidor.
+- **Torre:** andares do servidor; nota com o chefe e o comum da faixa; o grupo de 7 é o teto de área do motor; o corte de cura de Thanatos não é aplicado (valor não está no cliente).
+- **AGI 130:** regra informada pelo jogador, não confirmada no código; aplicada à ficha própria (buffs de aliados como Aumentar Agilidade não contam).
+- **Arquétipo por vaga:** só com a classe da vaga travada (com classe automática o gerador escolhe).
+- **Rápido** não considera como suporte as classes com um único buff de grupo (Shadow Chaser, Genetic, Kagerou/Oboro); o Completo considera.
+- **Busca local:** "melhor composição encontrada", sem garantia de ótimo global.
+- **Cadeados da Forja** (peças, cartas, atributos travados na build individual) não são passados para o integrante "Só a classe"; o "Manter build" preserva a build inteira.
+
+<!--BENCH-->
 
 ---
 
@@ -566,6 +660,7 @@ Nenhuma dependência nova nesta etapa. A versão do app e a data do build são i
 | `classes.json` | 66 classes (16 de 3ª) |
 | `targets.json` | 35 alvos |
 | `foods.json`, `companions.json`, `ascension.json`, `game.json`, `sprites.json` | comidas, companheiros, Ascensão, regras do jogo, sprites |
+| `endgame.json` (local, §E) | 2 Chefes Mundiais e 4 de Guilda (status da arena, catálogo, kit, lacaios, sprite e retrato), arena de 60 s (marcos, janela de ruína, Ruína) e regras da Torre |
 
 **Novo nesta etapa:**
 
@@ -749,6 +844,8 @@ Sem mudança de comportamento. O selo agora diz "Eficiência para o objetivo (B 
 ---
 
 ## 13. Gerador de party (✅, de 1 a 4 heróis — ver §G.5)
+
+> Este é o modo **Manual** da janela de party, sem mudança. O modo **Automática** (Gerador Inteligente endgame) está em §E.
 
 **Regra do RagnaIdle:** uma party tem de 1 a 4 personagens (o 4º exige o nó "Legião" da Ascensão no jogo) e **não pode repetir classe**. O RagnaForge aplica a regra na escolha manual (classe já usada fica bloqueada), na geração e na importação (§G.5).
 
@@ -963,6 +1060,7 @@ As 66 classes, cada uma com uma combinação diferente de:
    - as gemas são otimizadas por busca local, sem garantia de ótimo global (§G.9.9 e §G.10.6).
 8. **CI:** as ações `checkout` e `setup-node` v4 geram um aviso de depreciação do Node 20 no GitHub Actions (não afeta o resultado).
 9. **Tema e plataforma:** só tema escuro; só desktop, por decisão.
+10. **Composição automática (local):** ver §E.7.
 
 ---
 
@@ -989,6 +1087,8 @@ As 66 classes, cada uma com uma combinação diferente de:
 | Novas builds individuais conferidas no oficial | ✅ 72/72 idênticas (24 builds × 3 alvos, §0.2) |
 | Testes de navegador em CI | ✅ (GitHub Actions, antes de cada publicação) |
 | Publicação no GitHub Pages | ✅ https://neexo.github.io/RagnaForge/ · v1.1.0-beta.1 (§G.11) |
+| Composição automática endgame: DPS Principal, DPS da Party, Torre, World Boss, Guild Boss | ✅ local, não publicada (§E) · Torre e dano em 60 s são estimativas |
+| PvP, Abismo, Ascensão, Farm, Covil na composição automática | ✗ dados só no servidor (§E.4) |
 | Mobile, backend, preços, inventário | ✗ fora do escopo |
 
 ---
