@@ -450,9 +450,15 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
       for (const i of free.filter((k) => picks[k].role === 'dps' || cfg.sequentialRefine)) {
         if (cancelled()) return { picks, ev };
         say(STAGES.members, `${className(picks[i].build)} (${roleTxt(i)}) com ${picks.filter((_, j) => j !== i).map((p) => className(p.build)).join(', ')}`);
-        let nb: BuildState;
-        try { nb = await gen({ ...roleOpts(picks, i), depth: genDepth }, false); } catch (e) { if (cancelled()) return { picks, ev }; throw e; }
-        tryAccept(i, nb);
+        const o = { ...roleOpts(picks, i), depth: genDepth };
+        // DPS com buffs de grupo (DPS da Party): além do híbrido (dano próprio + dano dado aos outros DPS), também a
+        // versão "DPS com os aliados" (o caminho do gerador de party anterior); fica a que der mais nota à party.
+        // Medido: só o híbrido perdia 3,4% para o gerador anterior no cenário de refino +10 (build do Soul Reaper).
+        const variants: GenOptions[] = [o];
+        if (o.objective === 'hibrido' && picks[i].role === 'dps') variants.push({ ...o, objective: 'dps', beneficiaries: undefined, benefMode: undefined, allies: picks.filter((_, j) => j !== i).map((p) => p.build) });
+        let built: BuildState[];
+        try { built = await Promise.all(variants.map((v) => gen(v, false))); } catch (e) { if (cancelled()) return { picks, ev }; throw e; }
+        for (const nb of built) tryAccept(i, nb);
       }
       // suportes: refeitos AO MESMO TEMPO (um por worker no navegador), todos no contexto dos DPS já ajustados;
       // depois cada nova build é testada na composição corrente e só fica se a nota da party subir

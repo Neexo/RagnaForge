@@ -58,7 +58,10 @@ function describeComp(builds: BuildState[], roles: string[], goal: GoalCfg) {
 const results: Record<string, unknown>[] = fs.existsSync(OUT) ? JSON.parse(fs.readFileSync(OUT, 'utf8')) : [];
 const save = (r: Record<string, unknown>) => { const i = results.findIndex((x) => x.label === r.label); if (i >= 0) results[i] = r; else results.push(r); fs.writeFileSync(OUT, JSON.stringify(results, null, 1)); };
 
+/** RF_BENCH_SKIPDONE=1: retomada depois de interrupção (pula os cenários já gravados) */
+const done = (label: string) => !!process.env.RF_BENCH_SKIPDONE && results.some((x) => x.label === label);
 async function smart(label: string, cfg: SmartCfg, opts: { keepCache?: boolean } = {}) {
+  if (done(label)) return null;
   if (!opts.keepCache) clearCandidateCache();
   const g = queued((o) => generate(o));
   const { r, peakMB, seconds } = await withMem(() => generateSmartParty(cfg, { generate: g }));
@@ -75,6 +78,7 @@ async function smart(label: string, cfg: SmartCfg, opts: { keepCache?: boolean }
   return res;
 }
 async function old(label: string, cfg: PartyCfg, goal: GoalCfg) {
+  if (done(label)) return;
   const g = queued((o) => generate(o));
   const { r, peakMB, seconds } = await withMem(() => generateParty(cfg, { generate: g }));
   const res = r!;
