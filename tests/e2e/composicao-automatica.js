@@ -143,7 +143,8 @@ async page => {
   await page.locator('.party-mode button:has-text("Manual")').click();
   await page.locator('.modal button:has-text("Exportar")').click();
   await page.locator('.cmp-panel:has-text("Exportar party") button:has-text("Copiar link")').click().catch(() => {});
-  ok(/não leva o objetivo/.test(await page.locator('.cmp-panel:has-text("Exportar party")').innerText()), 'link avisa que não leva a configuração automática');
+  const linkOk = await page.waitForSelector('.cmp-panel:has-text("não leva o objetivo")', { timeout: 8000 }).then(() => true).catch(() => false);
+  ok(linkOk, 'link avisa que não leva a configuração automática');
   const json = await page.evaluate(() => localStorage.getItem('ragnaforge.party.last.v1'));
   ok(/"automatica"/.test(json ?? '') && /"objetivo": "dpsPrincipal"/.test(json ?? ''), 'JSON da party leva a configuração automática');
   await page.locator('.cmp-panel:has-text("Exportar party") button:has-text("Imagem PNG")').click();

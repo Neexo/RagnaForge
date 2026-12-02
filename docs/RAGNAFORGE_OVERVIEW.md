@@ -7,7 +7,7 @@ Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e d
 
 **Estado atual (v1.1.0-beta.1 publicada; §E local):**
 - **Otimizador de gemas:** v4, ou seja, gemas completas com linhas flexíveis (§G.10), sobre a otimização no herói inteiro (§G.9).
-- **Testes:** v1.1.0-beta.1: 270 testes unitários em 28 arquivos (+6 suítes sob demanda) e 9 roteiros de navegador. Com §E (local): ver §E.9.
+- **Testes:** v1.1.0-beta.1: 270 testes unitários em 28 arquivos (+6 suítes sob demanda) e 9 roteiros de navegador. Com §E (local): 316 unitários em 32 arquivos (+8 sob demanda) e 10 roteiros de navegador, todos aprovados (§E.9).
 - **Dados:** id `6b02af464c7b` na v1.1.0-beta.1, bundle `gamedata-31piAdbb.js`, extraídos em 2026-11-30. Com §E (local) os dados ganham `endgame.json` e o id passa a `28a1cd836696` (mesmo bundle; nenhum outro arquivo de dados mudou).
 - **Publicação:** §G.11.
 
@@ -114,7 +114,8 @@ Em **todos** os objetivos, uma composição com integrante abaixo da AGI válida
 3. **Builds candidatas** por (classe, função) no Web Worker (até 4 em paralelo), com **cache** entre gerações da sessão (chave = classe, gênero, nível, função, limites, profundidade, alvo, versão da regra de AGI, arquétipo, build de partida; só candidatas genéricas — builds refeitas para uma composição nunca vão para o cache).
 4. **Feixe por distribuição de funções:** para cada distribuição permitida (DPS Principal 1+3; Torre 2+2, com suporte de buff ou de cura; DPS da Party e foco party de 4 DPS a 1+3), as vagas são preenchidas DPS antes de suportes e cada composição parcial é avaliada **com os buffs da party** (`evalGoal`). O feixe guarda as K melhores por passo; classe nunca é descartada pelo DPS individual (um suporte entra pelo que soma).
 5. **Otimização conjunta** das melhores composições distintas, em paralelo: primeiro os DPS, um a um; depois **todos os suportes ao mesmo tempo** (um por worker no navegador), cada um refeito com os outros como aliados e com os beneficiários do objetivo já ajustados; cada build nova é testada na composição corrente e fica **só se a nota da composição subir** (a próxima volta reajusta quando mais de um suporte mudou). O modo anterior (suportes um a um) ficou como opção de benchmark para comparar a qualidade. A melhor composição já vista é guardada à parte (um refinamento nunca troca o melhor por um pior).
-6. **Completo:** para cada vaga livre, as 3 melhores substitutas (pela nota da composição com a candidata) são otimizadas com a party e comparadas; depois, uma volta final com o gerador completo (profundidade 2).
+6. **Completo:** para cada vaga livre, as substitutas são ordenadas pela nota da composição com a candidata crua e otimizadas com a party **uma a uma**, sempre contra a melhor composição atual. Uma substituta que fica mais de 5% (escala log) abaixo da classe atual também crua é pulada; a busca naquela vaga **para na primeira substituta que não supera a melhor** (parada antecipada). Depois, uma volta final com o gerador completo (profundidade 2). Medido em 3 cenários: mesma qualidade que testar sempre 3 substitutas, com 35% a 48% menos tempo (E.8).
+   - **DPS com buffs de grupo no DPS da Party:** refeito como híbrido E como "DPS com os aliados" (caminho do gerador anterior); fica a melhor para a party.
 7. **Alternativas:** até 3, com conjunto de classes ou distribuição de funções diferente (mudança só de equipamento não conta como outra composição).
 
 | Parâmetro | Rápido | Completo |
@@ -123,7 +124,7 @@ Em **todos** os objetivos, uma composição com integrante abaixo da AGI válida
 | Suportes candidatos | classes com 2+ buffs de grupo (7) | classes com 1+ (10) |
 | Composições em otimização conjunta | 2 | 4 |
 | Voltas | 1 | 2 |
-| Substituição de classes | não | 3 substitutas por vaga |
+| Substituição de classes | não | até 3 substitutas por vaga, em ordem de promessa; pula a que fica >5% (log) abaixo da classe atual crua e para na primeira que não melhora |
 | Volta final | — | gerador completo (profundidade 2) |
 
 - **Progresso real** (etapas: Identificando classes elegíveis → Preparando builds candidatas → Analisando sinergias → Avaliando composições → Otimizando integrantes → Refinando resultados → Comparando alternativas), com tempo, avaliações, composições completas e a melhor até agora. Sem porcentagem.
@@ -140,7 +141,97 @@ Em **todos** os objetivos, uma composição com integrante abaixo da AGI válida
 - **Busca local:** "melhor composição encontrada", sem garantia de ótimo global.
 - **Cadeados da Forja** (peças, cartas, atributos travados na build individual) não são passados para o integrante "Só a classe"; o "Manter build" preserva a build inteira.
 
-<!--BENCH-->
+### E.8 Benchmarks (Node, gerações em fila de 1, um processo pesado por vez)
+
+`tests/perf/bench-smart.test.ts` (`RF_BENCH_SMART=…`). Condições iguais em todos: Homem, nível 175, equipamentos e cartas até Míticos, sem gemas (salvo indicado), +20, ★10, alvo da faixa ou o chefe escolhido. **Node sem paralelismo**: no navegador o gerador usa até 4 Web Workers (tempos reais em E.9). Arquivos: `bench-smart-C.json` (atual), `bench-smart-C-antes-do-cache.json` e `bench-smart-C-antes-da-correcao-hibrido.json` (etapas intermediárias), `bench-smart-B-*.json` (antes da regra de AGI).
+
+- **A** = gerador de party anterior **sem** a regra de AGI (medido na primeira rodada, com concorrência de processos: tempos não comparáveis).
+- **A'** = gerador anterior **com** a regra global de AGI (mesmo código de geração de builds do C).
+- **B** = Gerador Inteligente antes da regra de AGI (com concorrência e pressão de memória: tempos não comparáveis).
+- **C** = Gerador Inteligente atual (regra de AGI, sem prioridade de movimento, cache de beneficiários, Completo com parada antecipada, DPS com buffs de grupo testado como híbrido e como DPS).
+
+**Qualidade (métrica principal do objetivo):**
+
+| Cenário | A | A' | B Rápido | C Rápido | C Completo |
+|---|---|---|---|---|---|
+| Rune Knight de Sopro do Dragão mantido (DPS do principal) | 3,94×10¹³ | 2,62×10¹³ | 6,40×10¹³ | **6,43×10¹³** | 6,43×10¹³ |
+| O mesmo, gemas Míticas | — | 4,77×10¹³ | — | **1,19×10¹⁴** | — |
+| DPS da Party do zero | 3,21×10¹⁴ | 3,19×10¹⁴ | 3,41×10¹⁴ | **3,37×10¹⁴** | 3,39×10¹⁴ |
+| DPS da Party, refino +10 ★5 | — | 1,064×10¹³ | — | **1,064×10¹³** (igual) | — |
+| DPS da Party com RK e Arch Bishop mantidos | — | 2,62×10¹⁴ | — | **2,62×10¹⁴** (igual) | — |
+| DPS mágico (Warlock principal) | — | — | 1,061×10¹⁴ | 1,060×10¹⁴ | — |
+| DPS físico (Ranger principal) | — | — | — | 7,03×10¹³ | — |
+| Torre (nota, heurística) | — | — | 28,96 | **29,02** | 29,02 |
+| World Boss Morocc, principal (dano em 60 s, est.) | — | — | — | 5,06×10¹⁶ | — |
+| World Boss Freyja, party (dano em 60 s, est.) | — | — | — | 1,07×10¹⁷ | — |
+| Guild Boss Kades, principal | — | — | — | 1,68×10¹⁶ | — |
+| Guild Boss Gioia, party | — | — | — | 2,53×10¹⁶ | — |
+
+Leitura:
+- **Com a mesma regra (A' × C):** o C é **+145%** no DPS do principal (RK), **+150%** com gemas Míticas, **+5,6%** no DPS da Party e **igual** com refino +10 e com integrantes mantidos. Nenhum cenário ficou abaixo do anterior.
+- **Impacto da regra de AGI:** no gerador anterior, o RK principal caiu 33% (A → A'; a build individual do RK passou a ter 130 de AGI válida). No Gerador Inteligente, o RK ficou igual (B → C: 6,40 → 6,43×10¹³, os suportes compensam) e o DPS da Party caiu 1,1% (3,41 → 3,37×10¹⁴). Essas perdas vêm da restrição, não do otimizador (mesmas classes e funções).
+- **Regressão encontrada e corrigida:** com refino +10 o C ficava 3,4% abaixo do A' (mesmas classes; a build do Soul Reaper refeita como "híbrido" não chegava à build "DPS com aliados" do gerador anterior). Agora o DPS com buffs de grupo é refeito das duas formas e fica a melhor: empatou com o A'.
+- **Busca exaustiva de referência** (5 classes, 3 vagas, 114 composições, todas as distribuições): o feixe achou **a mesma melhor composição** da enumeração completa no Rápido e no Completo; a otimização conjunta depois ainda subiu o resultado.
+- **Rápido × Completo:** o Completo empatou com o Rápido no RK e na Torre e ganhou 0,6% no DPS da Party e 0,03% na exaustiva reduzida.
+
+**Tempo, avaliações e memória (C, Node, sem paralelismo):**
+
+| Cenário | Tempo | Gerações | Avaliações | Composições completas | Pico de memória |
+|---|---|---|---|---|---|
+| RK principal · Rápido / com cache | 102 s / **64 s** | 13 / 6 | 82 | 12 | 255 / 174 MB |
+| RK principal · Completo / substituição anterior | **362 s** / 559 s | 40 / 64 | 231 / 284 | 44 / 68 | 228 / 271 MB |
+| RK principal · gemas Míticas · Rápido | 218 s | 13 | 82 | 12 | 292 MB |
+| Ranger / Warlock principal · Rápido | 123 / 145 s | 16 | 86–92 | 14 | 212 / 257 MB |
+| DPS da Party · Rápido / com cache | 217 s / **134 s** | 33 / 10 | 721 | 34 | 213 / 210 MB |
+| DPS da Party · Completo / substituição anterior | **648 s** / 1.256 s | 76 / 128 | 1.585 / 1.688 | 106 / 158 | 241 / 257 MB |
+| DPS da Party · cache + alvo trocado (Ifrit) | 256 s | 33 (candidatas refeitas) | 726 | 34 | 260 MB |
+| DPS da Party · cache + classe travada | 120 s | 10 | 449 | 34 | 285 MB |
+| Torre · Rápido / Completo / substituição anterior | 182 / **412** / 660 s | 34 / 73 / 109 | 465 / 1.008 | 26 / 86 / 122 | 227 / 221 / 323 MB |
+| World / Guild Boss · Rápido | 188–217 s | 31–33 | 138–737 | 14–34 | 195–285 MB |
+| Gerador anterior (A'), RK / party / mantidos / refino +10 | 145 / 140 / 122 / 114 s | 22–27 | 111–421 | — | 200–257 MB |
+
+- **Média do Rápido (C, 4 integrantes, sem cache de candidatas, 14 cenários):** 194 s; máximo 276 s (party com classe e função travadas). Com cache de candidatas: 64–134 s.
+- **Melhorias de desempenho e efeito medido:**
+  1. **Cache exato do dano do beneficiário:** mesma build e mesma nota em 5 cenários (`tests/ben-cache.test.ts`), **45% a 65% menos tempo por geração de suporte**; RK Rápido 160 → 102 s, com gemas 517 → 218 s.
+  2. **Chave do cache de avaliações por hash de 53 bits:** pico de memória do processo de **1,6 GB → ~250 MB** (antes as chaves eram o JSON inteiro da build).
+  3. **Completo com parada antecipada na substituição de classes:** mesma qualidade nos 3 cenários comparados (RK, DPS da Party, Torre), com **35% a 48% menos tempo**; o Completo passou de ~7× para ~3,5× o tempo do Rápido.
+  4. **Suportes refeitos em paralelo:** mesmo resultado que um a um (RK: 6,43×10¹³ nos dois); em Node o tempo é igual (sem paralelismo), no navegador usa os workers.
+- **Gargalo restante:** a otimização conjunta (refazer cada integrante com a party) é 70–80% do tempo e não pode usar o cache de candidatas (cada build é feita para aquela composição). No DPS da Party, a variante extra do DPS com buffs de grupo (que corrigiu a regressão) custa ~+30% de tempo no Rápido.
+- **Responsividade e memória no navegador:** ver E.9.
+
+### E.9 Navegador, testes e validação (02/12/2026)
+
+**Tempos reais no Microsoft Edge** (build de produção em `/RagnaForge/`, até 4 Web Workers, instância de teste, 1600×900):
+
+| Geração | Tempo | Gerações (cache) | Long Tasks | Heap |
+|---|---|---|---|---|
+| Gerador individual (Rune Knight, busca normal) | 7,2 s | — | nenhuma | — |
+| DPS Principal, RK mantido, Rápido · 1ª | **23,5 s** | 13 (0) | 2 (máx. 96 ms) | 21 → 15 MB |
+| o mesmo, com cache | **15,7 s** | 6 (7) | 1 (85 ms) | 15 → 14 MB |
+| o mesmo, Completo | 83,0 s | 33 (7) | 2 (111 ms) | 15 → 12 MB |
+| DPS da Party do zero, Rápido · 1ª / com cache | **44,0 / 30,7 s** | 26 (7) / 10 (23) | 1 (89 ms) | 14 → 12 MB |
+| Torre, Rápido (candidatas reaproveitadas) | 15,8 s | 11 (23) | 1 (69 ms) | 12 → 16 MB |
+| Guild Boss Gioia, Rápido, logo depois de cancelar um World Boss | 35,8 s | 31 (0) | 1 (75 ms) | 14 → 12 MB |
+
+- **Cancelar** libera a tela em 0,1 s (workers encerrados); a geração seguinte, sem recarregar, mostra o resultado certo (nenhum resultado antigo sobrescreve o novo).
+- **Memória:** heap entre 12 e 21 MB ao longo de 8 gerações seguidas (sem crescimento progressivo; os workers são encerrados no fim de cada geração).
+- **Responsividade:** a maior tarefa longa foi 111 ms; sem travamentos.
+
+**Testes (execuções separadas, um processo pesado por vez):**
+- `npm run typecheck`: sem erros. `npm run build`: JS principal 471 KB (157 KB gzip), composição automática 47 KB sob demanda, worker 94 KB.
+- **Unitários: 316 aprovados, 0 reprovados, em 32 arquivos** (+8 suítes sob demanda). Novos nesta etapa: `agi-rule.test.ts` (17: os 15 casos pedidos — só base, base + equipamento, insuficiente, cartas, gemas, passivas, buffs, refino abaixo/igual/acima de +15, bônus só depois de +15, acima de 130, impossível, build manual preservada, configuração antiga — e os 4 objetivos do gerador individual, AGI travada e nível sem pontos), `ben-cache.test.ts` (5 cenários: mesma build com e sem o cache), `smart-party.test.ts` (23) e `smart-party-gen.test.ts` (2, gerador real). A varredura das **66 classes** do gerador individual agora confere a regra de AGI em todas as gerações (cumprida ou impossibilidade comprovada).
+- **Regressão:** as 86 comparações individuais, os 23 heróis de party e os 1070 itens conferidos com o oficial continuam idênticos (nenhuma fórmula mudou). Testes ajustados por mudança de API (sem mudar valores esperados): o campo `speedPriority` saiu das chamadas de comparação em `compare`, `gems-diagnose`, `gems-optimizer` e `advanced`; o teste de cancelamento do gerador inteligente passou a cancelar depois de 30 gerações (o Completo termina antes de 40 com a parada antecipada).
+- **Regressão encontrada e corrigida:** a penalidade da regra de AGI estava na nota usada também por comparações de builds manuais (a eficiência de uma troca de arma numa build manual com AGI < 130 saía 22,4 em vez de 1,12). A regra passou a valer só dentro do gerador.
+- **Navegador (Edge, `RF_BROWSER=msedge npm run test:e2e`): 10 de 10 roteiros** — novas-funções 22, avançado 24, party 8, party-sim 14, travas e persistência, gerar builds (10 gerações, todas com AGI válida ≥ 130), gemas 29, party dinâmica 19, **composição automática 43** (sem "Prioridade de movimento", AGI válida nos integrantes, objetivos, chefes com retratos, foco, Legião, geração baseada na build atual, progresso, desligar buffs, contribuição, ver build, aplicar com confirmação, desfazer/refazer, comparar, travas de classe/função, cancelar, persistência, JSON, aviso do link, PNG, sem rolagem, sem erros) e publicação 13. Na primeira rodada a composição automática teve 1 falha de tempo de espera no próprio roteiro (a mensagem do link aparece depois de montar o link); o roteiro passou a esperar a mensagem e passou.
+- **Build de produção servido em `/RagnaForge/`:** composição automática, publicação, gemas e party dinâmica passaram (4 de 4); retratos dos chefes carregam de `/RagnaForge/assets/bosses/`; 6 resoluções (1366×768 a 3840×2160) sem rolagem da página, sem transbordo, sem imagem quebrada e sem erro de console.
+- **Não executado:** comparação nova com o simulador oficial (as fórmulas não mudaram; as referências do oficial seguem idênticas nos testes).
+
+### E.10 Arquivos
+
+- **Adicionados:** `src/engine/agiRule.ts`, `src/engine/endgame.ts`, `src/engine/smartParty.ts`, `src/components/SmartPartyPanel.tsx`, `scripts/endgame-content.mjs`, `scripts/lib/png.mjs`, `public/data/endgame.json`, `public/assets/bosses/` (6 retratos + ícone da Torre), `tests/agi-rule.test.ts`, `tests/ben-cache.test.ts`, `tests/smart-party.test.ts`, `tests/smart-party-gen.test.ts`, `tests/perf/bench-smart.test.ts`, `tests/perf/smart-smoke.test.ts`, `tests/perf/bench-smart-*.json`, `tests/e2e/composicao-automatica.js`.
+- **Modificados:** `src/engine/optimizer.ts` (regra de AGI, alvo explícito, beneficiários, hash do cache, cache do beneficiário, prioridade de movimento ignorada), `src/engine/data.ts` (alvos de Guild Boss), `src/engine/party.ts`, `src/engine/diagnose.ts` (AGI na análise), `src/engine/compare.ts`, `src/engine/upgrades.ts`, `src/types/game.ts`, `src/utils/share.ts` (campo `automatica`), `src/components/PartyModal.tsx`, `ForgePanel.tsx`, `ResultPanel.tsx`, `CompareModal.tsx`, `CoreOrderModal.tsx`, `src/App.tsx`, `src/styles.css`, `scripts/extract-gamedata.mjs`, `scripts/data-version.mjs`, `scripts/run-e2e.mjs`, `public/data/version.json`, testes antigos (só a API de `speedPriority`), `tests/classes/run.ts` (checagem de AGI), README e documentação.
+- **Removidos:** nenhum arquivo. **Dependências novas:** nenhuma.
+
 
 ---
 

@@ -1,6 +1,6 @@
 // Gerador Inteligente com o gerador de builds REAL (pool reduzido de classes para caber na suíte).
 // Rune Knight de Sopro do Dragão (build conferida no simulador oficial) mantido como DPS principal, e
-// uma composição de Torre (2 DPS + 2 suportes, AGI ≥ 130 em todos).
+// uma composição de Torre (2 DPS + 2 suportes, AGI válida ≥ 130 em todos).
 import { beforeAll, describe, expect, it } from 'vitest';
 import fixture4 from './fixtures/official-party4.json';
 import { loadData } from './helpers';
@@ -42,7 +42,7 @@ describe('gerador inteligente com o gerador real', () => {
     for (const m of best.members) console.log('   ', toHero(m.build).job, '—', m.reason);
   }, 1_800_000);
 
-  it('Torre: 2 DPS + 2 suportes, todos com AGI ≥ 130 na ficha própria, suportes beneficiando os dois DPS', async () => {
+  it('Torre: 2 DPS + 2 suportes, todos com AGI válida ≥ 130 (regra global), suportes beneficiando os dois DPS', async () => {
     clearCandidateCache();
     const cfg: SmartCfg = {
       goal: { goal: 'torre' }, gender: 'm', limits: LIM, depth: 'rapido',
