@@ -217,9 +217,26 @@ function agiMetrics(hero: ReturnType<typeof toHero>) {
 }
 
 /** DPS do beneficiário contra o chefe, com os buffs que chegam nele vindos da equipe. */
+/**
+ * Cache EXATO do dano do beneficiário: ele só depende do próprio beneficiário (fixo durante uma geração), dos buffs
+ * que chegam nele e do alvo. A maioria das candidatas do suporte (atributos, peças, cartas que não mexem nos buffs
+ * nem na potência) manda exatamente os mesmos buffs, então o combate do beneficiário não precisa ser refeito.
+ */
+const benCache = new WeakMap<BuildState, Map<string, number>>();
+let benCacheOn = true;
+/** testes/benchmark: liga/desliga o cache do dano do beneficiário (o resultado tem de ser idêntico) */
+export function setBeneficiaryCache(on: boolean) { benCacheOn = on; }
 function beneficiaryDps(ben: ReturnType<typeof toHero>, bb: BuildState, team: ReturnType<typeof toHero>[], boss: Target) {
-  const cs = combatSheet(ben, [...partyBuffs(team, ben), ...foodBuffs(bb.com)]);
-  return fightOnSheet(cs, ben.baseLevel, boss.mob, true).dps;
+  const buffs = [...partyBuffs(team, ben), ...foodBuffs(bb.com)];
+  let m = benCache.get(bb);
+  if (!m) benCache.set(bb, (m = new Map()));
+  const k = boss.id + '|' + JSON.stringify(buffs);
+  const hit = benCacheOn ? m.get(k) : undefined;
+  if (hit !== undefined) return hit;
+  const dps = fightOnSheet(combatSheet(ben, buffs), ben.baseLevel, boss.mob, true).dps;
+  if (m.size > 20000) m.clear();
+  m.set(k, dps);
+  return dps;
 }
 
 const L = (x: number) => Math.log(Math.max(1e-9, x));
