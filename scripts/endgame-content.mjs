@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseBundle, createEvaluator } from './lib/static-eval.mjs';
-import { decodePng, cropRgba, encodePng } from './lib/png.mjs';
+import { decodePng, composeLayers, encodePng } from './lib/png.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const CACHE = path.join(ROOT, '.cache', 'official');
@@ -133,15 +133,15 @@ async function download(url) {
   return Buffer.from(await r.arrayBuffer());
 }
 
-/** retrato: primeiro quadro da ação 0 (parado, de frente), recortado da folha original sem perda */
+/** retrato: primeiro quadro da ação 0 (parado, de frente), com todas as camadas do quadro compostas como o
+ *  jogo desenha (centro de cada camada em x, y; espelho; cor/alfa), sem perda e sem reescala */
 async function portrait(sprite, dest) {
   const meta = JSON.parse((await download(`${ASSET_CDN}/sprites/mob/${sprite}.json`)).toString('utf8'));
   const sheet = decodePng(await download(`${ASSET_CDN}/sprites/mob/${sprite}.png`));
-  const fi = meta.actions?.[0]?.[0]?.[0]?.frame ?? 0;
-  const f = meta.frames[fi];
-  const img = cropRgba(sheet, f.x, f.y, f.w, f.h);
+  const layers = meta.actions?.[0]?.[0]?.length ? meta.actions[0][0] : [{ frame: 0, x: 0, y: 0, mirror: 0 }];
+  const img = composeLayers(sheet, meta.frames, layers);
   fs.writeFileSync(dest, encodePng(img));
-  return { arquivo: path.basename(dest), largura: f.w, altura: f.h };
+  return { arquivo: path.basename(dest), largura: img.width, altura: img.height, camadas: layers.length };
 }
 
 /** extrai e grava public/data/endgame.json; com sprites=true baixa e recorta os retratos dos chefes */

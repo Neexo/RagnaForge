@@ -18,6 +18,7 @@
 import { gd } from './data';
 import type { BuildState } from './build';
 import { classList, findClass } from './rules';
+import { compact } from '../utils/format';
 import { classAffinity, PARTY_MAX, PARTY_MIN, repeatedClasses, type PartyLimits } from './party';
 import type { GenOptions, GenResult, Objective } from './optimizer';
 import {
@@ -53,6 +54,8 @@ export interface SmartCfg {
   depth: Depth;
   /** restringe o universo de classes (benchmarks/testes com busca exaustiva de referência) */
   classPool?: string[];
+  /** benchmark: enumera TODAS as composições possíveis com as mesmas candidatas (só em cenários pequenos) */
+  exhaustiveCheck?: boolean;
 }
 export interface SmartMember {
   build: BuildState;
@@ -79,6 +82,8 @@ export interface SmartStats {
   evaluations: number;
   compositions: number;
   seconds: number;
+  /** benchmark (exhaustiveCheck): melhor nota da enumeração completa × melhor do feixe, com as mesmas candidatas */
+  exhaustive?: { compositions: number; bestScore: number; beamBestScore: number; bestLabel: string; beamLabel: string };
 }
 export interface SmartResult {
   best: SmartComposition;
@@ -350,6 +355,33 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
   }
   const ranked = [...uniq.values()];
   say(STAGES.compositions, `${ranked.length} composições completas avaliadas`);
+  let exhaustive: SmartStats['exhaustive'];
+  if (cfg.exhaustiveCheck) {
+    // referência: todas as atribuições válidas (todas as distribuições, classes distintas) com as mesmas candidatas
+    let count = 0, bestS = -Infinity, bestPicks: Cand[] = [];
+    for (const pattern of patterns) {
+      const roles = assignRoles(pattern);
+      if (!roles) continue;
+      const picks: (Cand | null)[] = cfg.members.map(() => null);
+      const rec = (i: number) => {
+        if (i === n) {
+          const ev = evalGoal(picks.map((p) => p!.build), { ...goal, main: goal.main }, { roles: picks.map((p) => p!.role) });
+          count++;
+          if (ev.score > bestS) { bestS = ev.score; bestPicks = picks.slice() as Cand[]; }
+          return;
+        }
+        const m = cfg.members[i];
+        const kp = keptPick(i);
+        const classLocked = !!(m.base?.chave ?? (m.chave !== 'auto' ? m.chave : null));
+        const taken = new Set(picks.slice(0, i).map((p) => p!.chave));
+        const options = kp ? [{ ...kp, role: roles[i] }] : cands.filter((c) => c.role === roles[i] && (classLocked ? c.slot === i : c.slot == null) && !taken.has(c.chave));
+        for (const c of options) { picks[i] = c; rec(i + 1); }
+        picks[i] = null;
+      };
+      rec(0);
+    }
+    exhaustive = { compositions: count, bestScore: bestS, beamBestScore: ranked[0].ev.score, bestLabel: labelOf(bestPicks), beamLabel: labelOf(ranked[0].picks) };
+  }
 
   // ---- 5) otimização conjunta ---------------------------------------------
   const roleOpts = (picks: Cand[], i: number): GenOptions => {
@@ -480,7 +512,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
       stats: {
         totalClasses: classList(cfg.gender).length,
         eligible: eligible.length, candidates: cands.length, generations, cacheHits, evaluations, compositions,
-        seconds: (performance.now() - t0) / 1000,
+        seconds: (performance.now() - t0) / 1000, ...(exhaustive ? { exhaustive } : {}),
       },
       interrupted, notes, cfg,
     };
@@ -490,7 +522,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
 // ---------------------------------------------------------------------------
 // Textos derivados dos números
 // ---------------------------------------------------------------------------
-const fmt = (x: number) => Math.round(x).toLocaleString('pt-BR');
+const fmt = (x: number) => compact(x);
 const pct = (x: number) => `${x >= 0 ? '+' : ''}${(x * 100).toFixed(1).replace('.', ',')}%`;
 
 function reasonFor(i: number, picks: Cand[], ev: GoalEval, c: ContributionReport): string {

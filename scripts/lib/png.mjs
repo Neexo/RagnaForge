@@ -85,3 +85,37 @@ export function encodePng(img) {
   ihdr[8] = 8; ihdr[9] = 6; ihdr[10] = 0; ihdr[11] = 0; ihdr[12] = 0;
   return Buffer.concat([SIG, chunk('IHDR', ihdr), chunk('IDAT', zlib.deflateSync(raw, { level: 9 })), chunk('IEND', Buffer.alloc(0))]);
 }
+
+/**
+ * Compõe as camadas de um quadro de sprite (formato ACT do jogo: cada camada é um quadro da folha com o
+ * CENTRO em (x, y), espelhamento opcional e cor/alfa `c` = [r, g, b, a]) na ordem dada, com "source-over".
+ * Devolve a imagem recortada no retângulo que contém todas as camadas.
+ */
+export function composeLayers(sheet, frames, layers) {
+  const boxes = layers.map((l) => {
+    const f = frames[l.frame];
+    const left = Math.round(l.x - f.w / 2), top = Math.round(l.y - f.h / 2);
+    return { l, f, left, top };
+  });
+  const x0 = Math.min(...boxes.map((b) => b.left)), y0 = Math.min(...boxes.map((b) => b.top));
+  const x1 = Math.max(...boxes.map((b) => b.left + b.f.w)), y1 = Math.max(...boxes.map((b) => b.top + b.f.h));
+  const W = x1 - x0, H = y1 - y0;
+  const out = Buffer.alloc(W * H * 4);
+  for (const { l, f, left, top } of boxes) {
+    const tint = l.c ?? [255, 255, 255, 255];
+    for (let j = 0; j < f.h; j++) for (let i = 0; i < f.w; i++) {
+      const si = ((f.y + j) * sheet.width + (f.x + (l.mirror ? f.w - 1 - i : i))) * 4;
+      const sa = (sheet.data[si + 3] / 255) * (tint[3] / 255);
+      if (sa <= 0) continue;
+      const di = ((top - y0 + j) * W + (left - x0 + i)) * 4;
+      const da = out[di + 3] / 255;
+      const oa = sa + da * (1 - sa);
+      for (let k = 0; k < 3; k++) {
+        const sc = (sheet.data[si + k] * tint[k]) / 255;
+        out[di + k] = Math.round((sc * sa + out[di + k] * da * (1 - sa)) / oa);
+      }
+      out[di + 3] = Math.round(oa * 255);
+    }
+  }
+  return { width: W, height: H, data: out };
+}

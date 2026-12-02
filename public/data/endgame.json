@@ -4,7 +4,7 @@
   "gamedata": "gamedata-31piAdbb.js",
   "jogo": "jogo-CFNlp7hV.js",
   "game": "Game-R12Fux3Q.js",
-  "extraidoEm": "2026-12-02T09:17:48.575Z"
+  "extraidoEm": "2026-12-02T09:39:47.703Z"
  },
  "chefesMundiais": [
   {
@@ -92,7 +92,8 @@
    "retrato": {
     "arquivo": "morocc.png",
     "largura": 213,
-    "altura": 197
+    "altura": 197,
+    "camadas": 1
    }
   },
   {
@@ -158,8 +159,9 @@
    },
    "retrato": {
     "arquivo": "ep18_md_demi_freyja.png",
-    "largura": 180,
-    "altura": 110
+    "largura": 250,
+    "altura": 250,
+    "camadas": 4
    }
   }
  ],
@@ -234,7 +236,8 @@
    "retrato": {
     "arquivo": "pyuriel.png",
     "largura": 86,
-    "altura": 108
+    "altura": 108,
+    "camadas": 1
    }
   },
   {
@@ -306,8 +309,9 @@
    },
    "retrato": {
     "arquivo": "daehyon.png",
-    "largura": 76,
-    "altura": 129
+    "largura": 129,
+    "altura": 130,
+    "camadas": 2
    }
   },
   {
@@ -380,7 +384,8 @@
    "retrato": {
     "arquivo": "kades.png",
     "largura": 71,
-    "altura": 142
+    "altura": 142,
+    "camadas": 1
    }
   },
   {
@@ -452,8 +457,9 @@
    },
    "retrato": {
     "arquivo": "gioia.png",
-    "largura": 67,
-    "altura": 76
+    "largura": 111,
+    "altura": 111,
+    "camadas": 2
    }
   }
  ],

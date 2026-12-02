@@ -23,6 +23,8 @@ import { Character } from './Character';
 import { IconCtx } from './common';
 import { MemberDetail } from './PartyModal';
 
+/** nome do elemento em português (o catálogo de monstros usa "Dark" para Sombrio) */
+const elName = (e: string) => ELEMENT[e.toUpperCase() === 'DARK' ? 'SHADOW' : e.toUpperCase()] ?? e;
 const ROLE_NAME: Record<string, string> = { dps: 'DPS', suporte: 'Suporte', cura: 'Cura', auto: 'Automática' };
 const AUTO_KEY = 'ragnaforge.party.auto.v1';
 
@@ -176,6 +178,12 @@ export function SmartPartyPanel({ current, party, onApply, flash, onBusy }: Prop
   };
 
   const comps = result ? [result.best, ...result.alternatives] : [];
+  const resRef = useRef<HTMLDivElement | null>(null);
+  const shownRef = useRef<SmartResult | null>(result);
+  // resultado novo: rola a janela até ele (a configuração fica acima)
+  useEffect(() => {
+    if (result && result !== shownRef.current && !busy) { shownRef.current = result; resRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+  }, [result, busy]);
   const comp = comps[tab];
 
   const apply = (c: SmartComposition, k: number) => {
@@ -219,7 +227,7 @@ export function SmartPartyPanel({ current, party, onApply, flash, onBusy }: Prop
                 onClick={() => setCfg((c) => (cfg.goal === 'worldBoss' ? { ...c, bossWb: b.id } : { ...c, bossGb: b.id }))}>
                 {b.retrato ? <img src={`${import.meta.env.BASE_URL}assets/bosses/${b.retrato.arquivo}`} alt="" draggable={false} /> : <span className="faint">sem imagem</span>}
                 <b>{b.nome}</b>
-                <small>Nv {b.stats.level} · {RACE[b.raca.toUpperCase()] ?? b.raca} · {ELEMENT[b.elementoMob.toUpperCase()] ?? b.elementoMob}{b.elementoNivel ? ` ${b.elementoNivel}` : ''} · {SIZE[b.tamanho.toUpperCase()] ?? b.tamanho}</small>
+                <small>Nv {b.stats.level} · {RACE[b.raca.toUpperCase()] ?? b.raca} · {elName(b.elementoMob)}{b.elementoNivel ? ` ${b.elementoNivel}` : ''} · {SIZE[b.tamanho.toUpperCase()] ?? b.tamanho}</small>
                 <small className="faint">DEF {b.stats.def} · MDEF {b.stats.mdef} · ATK {compact(b.stats.atk)} · MATK {compact(b.stats.matk)}</small>
               </button>
             );
@@ -234,10 +242,10 @@ export function SmartPartyPanel({ current, party, onApply, flash, onBusy }: Prop
             <summary>Mecânicas de {b.nome} (lidas do jogo)</summary>
             <ul className="summary">
               <li>Luta de {ar.duracaoS} s contra o chefe ({b.tipo === 'mundial' ? 'o HP da arena não acaba: conta o dano causado' : 'HP global da guilda, tier e árvore vêm do servidor'}).</li>
-              <li>Habilidades: {b.kit.map((k) => `${k.key.replace('WB_', '')} (${ELEMENT[k.elemento.toUpperCase()] ?? k.elemento}, conjura ${k.conjuracaoMs / 1000} s, recarga ${k.recargaMs / 1000} s)`).join(' · ')}.</li>
+              <li>Habilidades: {b.kit.map((k) => `${k.key.replace('WB_', '')} (${elName(k.elemento)}, conjura ${k.conjuracaoMs / 1000} s, recarga ${k.recargaMs / 1000} s)`).join(' · ')}.</li>
               {b.lacaios.length > 0 && <li>Lacaios: {b.lacaios.map((l) => l.nome).join(', ')}.</li>}
               <li>Janela de ruína: ao bater um marco a partir de {ar.janelaRuina.marcoMinimo}, {ar.janelaRuina.duracaoS} s de vulnerabilidade (recarga {ar.janelaRuina.recargaS} s). A Ruína é conjurada com {ar.ruina.restanteS.join(' e ')} s restantes. <i>Não simulado: o RagnaForge usa DPS sustentado × {ar.duracaoS} s.</i></li>
-              {b.elementoArena && b.elementoArena.toLowerCase() !== b.elementoMob.toLowerCase() && b.elementoMob !== 'Dark' && <li>Tema da arena: {b.elementoArena}; o combate usa o elemento do monstro ({b.elementoMob}).</li>}
+              {b.elementoArena && elName(b.elementoArena) !== elName(b.elementoMob) && <li>Tema da arena: {elName(b.elementoArena)}; o combate usa o elemento do monstro ({elName(b.elementoMob)}).</li>}
             </ul>
           </details>
         );
@@ -347,7 +355,10 @@ export function SmartPartyPanel({ current, party, onApply, flash, onBusy }: Prop
         })}
       </div>
 
-      <LimitsFields limits={limits} setLimits={setLimits} disabled={!!busy} />
+      <details className="more smart-limits">
+        <summary>Equipamentos {limits.eqMax === 'mythic' ? 'até míticos' : 'até lendários'} · cartas {({ none: 'sem', epic: 'até épicas', legendary: 'até lendárias', mythic: 'até míticas' } as Record<string, string>)[limits.cardMax]} · gemas {({ none: 'sem', epic: 'até épicas', legendary: 'até lendárias', mythic: 'até míticas' } as Record<string, string>)[limits.gemMax ?? 'none']} · refino +{limits.maxRefine} · despertar ★{limits.maxAwaken}</summary>
+        <LimitsFields limits={limits} setLimits={setLimits} disabled={!!busy} />
+      </details>
 
       {busy ? (
         <div className="stack smart-progress" style={{ gap: 6 }} aria-live="polite">
@@ -369,7 +380,7 @@ export function SmartPartyPanel({ current, party, onApply, flash, onBusy }: Prop
       {error && <p className="notice err">{error}</p>}
 
       {result && comp && !busy && (
-        <div className="party-res">
+        <div className="party-res" ref={resRef}>
           {result.interrupted && <p className="notice warn" style={{ margin: 0 }}>Busca interrompida: esta é a melhor composição encontrada até o cancelamento (pode não ter passado por todas as etapas).</p>}
           <div className="seg smart-tabs" role="tablist" style={{ '--n': comps.length } as React.CSSProperties}>
             {comps.map((c, k) => (
@@ -420,7 +431,7 @@ function CompositionView({ comp, k, result, party, icons, onApply }: { comp: Sma
           <b className="num">{ev.primaryKind === 'nota' ? fmt1(ev.primary) : compact(ev.primary)}</b>
           {off.size > 0 && <small className="faint num">{fmt1(delta(ev.primary, base.primary) * 100)}% sem os buffs desligados</small>}
         </div>
-        {focusMain && <div className="hl"><span>DPS do principal</span><b className="num">{compact(ev.mainDps)}</b></div>}
+        {focusMain && ev.primaryKind !== 'dps' && <div className="hl"><span>DPS do principal</span><b className="num">{compact(ev.mainDps)}</b></div>}
         <div className="hl"><span>DPS da party</span><b className="num">{compact(ev.teamDps)}</b></div>
         <div className="hl" title="Métrica de dano do objetivo com a party inteira ÷ cada um só com os próprios buffs"><span>Ganho dos buffs da party</span><b className="num">{supportGain > 0 ? `+${fmt1(supportGain * 100)}%` : '-'}</b></div>
         {goal.goal === 'torre' && <div className="hl"><span>DPS em área (grupo de {gd().game.combatCaps.TARGET_CAPS.AOE ?? 7})</span><b className="num">{compact(ev.teamPack)}</b></div>}
