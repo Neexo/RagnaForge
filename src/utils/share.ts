@@ -321,11 +321,49 @@ export function deleteSaved(nome: string): SavedBuild[] {
 export type PartyRole = 'dps' | 'suporte' | 'cura' | 'tanque' | 'hibrido';
 /** A party sempre busca DPS (parties antigas com outro objetivo abrem como DPS). */
 export type PartyObjective = 'dps';
+/** Extensão do RagnaForge: como a party foi gerada pelo Gerador Inteligente (o link oficial não leva isso). */
+export interface PartyAutoMeta {
+  objetivo: 'dpsPrincipal' | 'dpsParty' | 'torre' | 'worldBoss' | 'guildBoss';
+  chefe?: string;
+  foco?: 'principal' | 'party';
+  alvo?: string;
+  minAgi?: number;
+  tamanho: number;
+  profundidade: 'rapido' | 'completo';
+  limites?: { eqMax: string; cardMax: string; gemMax?: string; maxRefine: number; maxAwaken: number };
+  /** composição escolhida: 0 = melhor encontrada, 1..3 = alternativas */
+  escolha?: number;
+  geradoEm?: string;
+}
+const AUTO_GOALS = new Set(['dpsPrincipal', 'dpsParty', 'torre', 'worldBoss', 'guildBoss']);
+/** valida os metadados da geração automática; o que não reconhece vira aviso (nunca some em silêncio) */
+export function readAutoMeta(a: any, avisos: string[]): PartyAutoMeta | undefined {
+  if (a == null) return undefined;
+  if (typeof a !== 'object' || !AUTO_GOALS.has(a.objetivo)) {
+    avisos.push(`A configuração do Gerador Inteligente no arquivo não foi reconhecida (objetivo "${String(a?.objetivo ?? '?')}"): a party abriu sem ela.`);
+    return undefined;
+  }
+  const m: PartyAutoMeta = {
+    objetivo: a.objetivo,
+    tamanho: Number.isInteger(a.tamanho) && a.tamanho >= 1 && a.tamanho <= 4 ? a.tamanho : 4,
+    profundidade: a.profundidade === 'completo' ? 'completo' : 'rapido',
+  };
+  if (typeof a.chefe === 'string') m.chefe = a.chefe;
+  if (a.foco === 'principal' || a.foco === 'party') m.foco = a.foco;
+  if (typeof a.alvo === 'string') m.alvo = a.alvo;
+  if (Number.isFinite(a.minAgi)) m.minAgi = a.minAgi;
+  if (a.limites && typeof a.limites === 'object') m.limites = a.limites;
+  if (Number.isInteger(a.escolha)) m.escolha = a.escolha;
+  if (typeof a.geradoEm === 'string') m.geradoEm = a.geradoEm;
+  return m;
+}
 export interface PartySet {
   objective: PartyObjective;
   members: { role: PartyRole; build: BuildState }[];
   /** DPS principal escolhido (índice); ausente = automático (o de maior DPS) */
   main?: number;
+  /** gerada pelo Gerador Inteligente de Composições (extensão; o link oficial não leva) */
+  auto?: PartyAutoMeta;
   /** avisos da importação (não gravados): heróis a mais, classes repetidas */
   avisos?: string[];
 }
@@ -342,7 +380,7 @@ export function partyRuleProblems(p: PartySet): string[] {
 const ROLES_OK = new Set(['dps', 'suporte', 'cura', 'tanque', 'hibrido']);
 
 export function exportPartyJson(p: PartySet, nome?: string): string {
-  return JSON.stringify({ ragnaforge: 1, nome: nome ?? undefined, party: { objetivo: p.objective, ...(p.main != null ? { principal: p.main } : {}), membros: p.members.map((m) => ({ funcao: m.role, build: packBuild(m.build) })) } }, null, 2);
+  return JSON.stringify({ ragnaforge: 1, nome: nome ?? undefined, party: { objetivo: p.objective, ...(p.main != null ? { principal: p.main } : {}), ...(p.auto ? { automatica: p.auto } : {}), membros: p.members.map((m) => ({ funcao: m.role, build: packBuild(m.build) })) } }, null, 2);
 }
 
 function partyFromJson(j: any): PartySet | null {
@@ -356,7 +394,8 @@ function partyFromJson(j: any): PartySet | null {
   }).filter(Boolean) as PartySet['members'];
   if (!members.length) return null;
   const main = Number.isInteger(p.principal) && p.principal >= 0 && p.principal < members.length ? p.principal : undefined;
-  return { objective: 'dps', members, ...(main != null ? { main } : {}), ...(avisos.length ? { avisos } : {}) };
+  const auto = readAutoMeta(p.automatica, avisos);
+  return { objective: 'dps', members, ...(main != null ? { main } : {}), ...(auto ? { auto } : {}), ...(avisos.length ? { avisos } : {}) };
 }
 
 /** Lê uma party de JSON exportado ou de um link com várias builds (funções viram DPS). */

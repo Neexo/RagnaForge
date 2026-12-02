@@ -40,6 +40,8 @@ export interface SmartMemberCfg {
   keep?: BuildState;
   /** build de partida: mantém a classe e reotimiza junto com a party */
   base?: BuildState;
+  /** arquétipo pedido para esta vaga (só com classe travada; ausente = o gerador escolhe) */
+  archetype?: string | null;
 }
 export interface SmartCfg {
   goal: GoalCfg;
@@ -223,7 +225,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
     ...(isBossGoal(goal.goal) ? { targetOverride: target } : goal.alvo && goal.goal !== 'torre' ? { alvo: goal.alvo } : {}),
     ...(goal.goal === 'torre' ? { minAgi: goal.minAgi } : {}),
   });
-  const cacheKey = (o: GenOptions) => JSON.stringify([o.chave, o.gender, o.lv ?? null, o.objective, lim, o.depth, o.targetOverride?.id ?? o.alvo ?? null, o.minAgi ?? 0, o.base ? JSON.stringify(o.base) : null]);
+  const cacheKey = (o: GenOptions) => JSON.stringify([o.chave, o.gender, o.lv ?? null, o.objective, lim, o.depth, o.targetOverride?.id ?? o.alvo ?? null, o.minAgi ?? 0, o.archetype ?? null, o.base ? JSON.stringify(o.base) : null]);
   const gen = async (o: GenOptions, cache: boolean): Promise<BuildState> => {
     const k = cache ? cacheKey(o) : '';
     if (cache && candidateCache.has(k)) { cacheHits++; return candidateCache.get(k)!; }
@@ -241,14 +243,34 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
   const takenByKeep = new Set(cfg.members.map((m) => m.keep?.chave).filter(Boolean) as string[]);
   const lockedClass = new Set(cfg.members.map((m) => (m.keep ? null : m.base?.chave ?? (m.chave !== 'auto' ? m.chave : null))).filter(Boolean) as string[]);
   const freeClasses = eligible.filter((c) => !takenByKeep.has(c.chave) && !lockedClass.has(c.chave));
+  // só as funções que alguma vaga livre pode ocupar (ex.: DPS Principal com o principal mantido não precisa
+  // de candidatas de DPS das outras classes)
+  /** funções de cada vaga numa distribuição: travadas em função primeiro, depois as demais (o principal
+   *  escolhido e os mantidos primeiro, DPS nas primeiras vagas); null = distribuição incompatível */
+  const assignRoles = (pattern: SmartRole[]): SmartRole[] | null => {
+    const roles: (SmartRole | null)[] = cfg.members.map((m) => (m.role !== 'auto' ? m.role : null));
+    const left = pattern.slice();
+    for (const r of roles) if (r) { const k = left.indexOf(r); if (k < 0) return null; left.splice(k, 1); }
+    const order = cfg.members.map((_, i) => i).filter((i) => !roles[i]);
+    if (goal.main != null && order.includes(goal.main)) order.sort((a, b) => (a === goal.main ? -1 : b === goal.main ? 1 : a - b));
+    else order.sort((a, b) => (cfg.members[a].keep ? 0 : 1) - (cfg.members[b].keep ? 0 : 1) || a - b);
+    for (const i of order) roles[i] = left.shift() ?? 'dps';
+    return roles as SmartRole[];
+  };
+  const isFreeSlot = (m: SmartMemberCfg) => !m.keep && !m.base && m.chave === 'auto';
+  const neededFree = new Set<SmartRole>();
+  for (const pat of rolePatterns(goal, n)) {
+    const roles = assignRoles(pat);
+    if (roles) cfg.members.forEach((m, i) => { if (isFreeSlot(m)) neededFree.add(roles[i]); });
+  }
   const jobs: { key: string; slot?: number; chave: string; role: SmartRole; o: GenOptions }[] = [];
-  for (const c of freeClasses) for (const role of rolesOfClass(c.chave, cfg.gender, goal, P.minPartyBuffs)) jobs.push({ key: `${c.chave}#${role}`, chave: c.chave, role, o: genBase(c.chave, role) });
+  for (const c of freeClasses) for (const role of rolesOfClass(c.chave, cfg.gender, goal, P.minPartyBuffs).filter((r) => neededFree.has(r))) jobs.push({ key: `${c.chave}#${role}`, chave: c.chave, role, o: genBase(c.chave, role) });
   cfg.members.forEach((m, i) => {
     if (m.keep) return;
     const chave = m.base?.chave ?? (m.chave !== 'auto' ? m.chave : null);
     if (!chave) return;
     const roles = m.role !== 'auto' ? [m.role] : rolesOfClass(chave, cfg.gender, goal, 1);
-    for (const role of roles) jobs.push({ key: `${chave}#${role}@${i}`, slot: i, chave, role, o: genBase(chave, role, m.base) });
+    for (const role of roles) jobs.push({ key: `${chave}#${role}@${i}`, slot: i, chave, role, o: { ...genBase(chave, role, m.base), ...(m.archetype ? { archetype: m.archetype } : {}) } });
   });
   say(STAGES.candidates, `${eligible.length} classes elegíveis de ${classList(cfg.gender).length} · ${jobs.length} builds candidatas`);
   const cands: Cand[] = [];
@@ -278,17 +300,8 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
   const beams: State[] = [];
   for (const pattern of patterns) {
     if (cancelled()) break;
-    // atribui as funções às vagas: travadas em função primeiro, depois as demais (DPS nas primeiras vagas)
-    const roles: (SmartRole | null)[] = cfg.members.map((m) => (m.role !== 'auto' ? m.role : null));
-    const left = pattern.slice();
-    let ok = true;
-    for (const r of roles) if (r) { const k = left.indexOf(r); if (k < 0) { ok = false; break; } left.splice(k, 1); }
-    if (!ok) continue;
-    // principal escolhido/mantido fica com a vaga de DPS
-    const order = cfg.members.map((_, i) => i).filter((i) => !roles[i]);
-    if (goal.main != null && order.includes(goal.main)) order.sort((a, b) => (a === goal.main ? -1 : b === goal.main ? 1 : a - b));
-    else order.sort((a, b) => (cfg.members[a].keep ? 0 : 1) - (cfg.members[b].keep ? 0 : 1) || a - b);
-    for (const i of order) roles[i] = left.shift() ?? 'dps';
+    const roles = assignRoles(pattern);
+    if (!roles) continue;
     const slotOrder = cfg.members.map((_, i) => i).sort((a, b) => {
       const ka = cfg.members[a].keep ? 0 : 1, kb = cfg.members[b].keep ? 0 : 1;
       const ra = roles[a] === 'dps' ? 0 : 1, rb = roles[b] === 'dps' ? 0 : 1;
@@ -348,6 +361,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
     const dpsIdx = picks.map((p, j) => (p.role === 'dps' ? j : -1)).filter((j) => j >= 0 && j !== i);
     o.fresh = false;
     o.base = me.build;
+    if (m.archetype) o.archetype = m.archetype;
     if (m.base && !m.keep) o.lv = m.base.lv ?? o.lv;
     if (me.role === 'dps') {
       // DPS: o próprio dano com os buffs da party; na party/chefe-party, se tem buffs de grupo, também o
@@ -483,7 +497,7 @@ function reasonFor(i: number, picks: Cand[], ev: GoalEval, c: ContributionReport
   const me = picks[i], m = ev.members[i], k = c.members[i];
   const nome = (j: number) => className(picks[j].build);
   if (me.role === 'dps') {
-    const parts = [`DPS ${fmt(m.dpsTeam)} com a party (${fmt(m.dpsSolo)} sem os aliados).`];
+    const parts = [`DPS ${fmt(m.dpsTeam)} com a party (${fmt(m.dpsSolo)} sem buff nenhum).`];
     if (i === ev.main) parts.push('DPS principal.');
     if (k.allyGain > 0) parts.push(`Os buffs dele ainda somam ${fmt(k.allyGain)} de DPS aos aliados.`);
     return parts.join(' ');

@@ -1,6 +1,6 @@
 // Composição e otimização de party (de 1 a 4 heróis, sem repetir classe). Janela própria, sem mexer
 // na tela do simulador individual; abrir um herói no simulador pede confirmação.
-import { Fragment, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { gd } from '../engine/data';
 import { classOf, evaluate, type BuildState } from '../engine/build';
 import { classList, equipped, levelRange, skillTree, STAT_KEYS } from '../engine/rules';
@@ -22,10 +22,14 @@ import { diagnoseParty } from '../engine/partySim';
 import type { SimToggles } from '../engine/partySim';
 import { IconCtx, ItemIcon, Modal, SkillIcon } from './common';
 import { GemStrip } from './Gems';
+// o modo automático (gerador inteligente) carrega sob demanda: não pesa na abertura do app
+const SmartPartyPanel = lazy(() => import('./SmartPartyPanel').then((m) => ({ default: m.SmartPartyPanel })));
+import { goalDef, bossList } from '../engine/endgame';
 import { gemRarities } from '../engine/gems';
 import type { EquipSlot } from '../types/game';
 
 const ROLE_NAME: Record<string, string> = Object.fromEntries(ROLES.map((r) => [r.key, r.nome]));
+const MODE_KEY = 'ragnaforge.party.mode.v1';
 const SLOTS: EquipSlot[] = ['rightHand', 'leftHand', 'headTop', 'headMid', 'headLow', 'armor', 'garment', 'shoes', 'acc1', 'acc2'];
 
 export interface SlotCfg {
@@ -92,6 +96,10 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
   const pool = useRef<GenPool | null>(null);
   const cancelled = useRef(false);
   useEffect(() => () => pool.current?.cancel(), []);
+  // Manual (como sempre foi) ou Automática (Gerador Inteligente de Composições endgame)
+  const [mode, setModeState] = useState<'manual' | 'auto'>(() => { try { return localStorage.getItem(MODE_KEY) === 'auto' ? 'auto' : 'manual'; } catch { return 'manual'; } });
+  const setMode = (m: 'manual' | 'auto') => { setModeState(m); try { localStorage.setItem(MODE_KEY, m); } catch { /* sem armazenamento */ } };
+  const [smartBusy, setSmartBusy] = useState(false);
 
   const classes = useMemo(() => classList(current.gender), [current.gender]);
   const mainPhase = classOf(current).fase;
@@ -155,6 +163,24 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
 
   return (
     <Modal title="Party" onClose={onClose} wide>
+      <div className="seg party-mode" role="tablist" aria-label="modo de composição">
+        <button role="tab" aria-selected={mode === 'manual'} className={mode === 'manual' ? 'on' : ''} disabled={!!busy || smartBusy} onClick={() => setMode('manual')}>Manual</button>
+        <button role="tab" aria-selected={mode === 'auto'} className={mode === 'auto' ? 'on' : ''} disabled={!!busy || smartBusy} onClick={() => setMode('auto')} title="Gerador Inteligente de Composições (conteúdos endgame, só classes da última evolução)">Automática</button>
+      </div>
+      {mode === 'auto' && (
+        <Suspense fallback={<p className="faint">Carregando o gerador inteligente…</p>}>
+        <SmartPartyPanel current={current} party={party} flash={flash} onBusy={setSmartBusy}
+          onApply={(p) => {
+            setUi((u) => ({ ...u, party: p, slots: slotsFromParty(p), toggles: noToggles(), main: p.main ?? null }));
+            setRunnersUp([]);
+            setDetail(0);
+            setView('resumo');
+            setMode('manual');
+            flash('Composição aplicada ao simulador de party (Ctrl+Z desfaz)');
+          }} />
+        </Suspense>
+      )}
+      {mode === 'manual' && (<>
       <div className="party-cfg">
         <div className="spread">
           <span className="party-count" aria-live="polite"><b className="num">{n}/{PARTY_MAX}</b> personagens · sem repetir classe</span>
@@ -230,12 +256,20 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
         {error && <p className="notice err">{error}</p>}
       </div>
 
-      {io === 'import' && <PartyImport onClose={() => setIo(null)} onLoad={(p) => { setUi((u) => ({ ...u, party: { objective: p.objective, members: p.members, ...(p.main != null ? { main: p.main } : {}) }, slots: slotsFromParty(p), toggles: noToggles(), main: p.main ?? null })); setIo(null); flash(p.avisos?.length ? `Party importada. ${p.avisos.join(' ')}` : 'Party importada'); }} />}
+      {io === 'import' && <PartyImport onClose={() => setIo(null)} onLoad={(p) => { setUi((u) => ({ ...u, party: { objective: p.objective, members: p.members, ...(p.main != null ? { main: p.main } : {}), ...(p.auto ? { auto: p.auto } : {}) }, slots: slotsFromParty(p), toggles: noToggles(), main: p.main ?? null })); setIo(null); flash(p.avisos?.length ? `Party importada. ${p.avisos.join(' ')}` : 'Party importada'); }} />}
       {io === 'export' && party && evalRes && <PartyExport party={party} ev={evalRes} icons={icons} onClose={() => setIo(null)} />}
-      {io === 'saved' && <PartySaved party={party} onClose={() => setIo(null)} onLoad={(p) => { setUi((u) => ({ ...u, party: { objective: p.objective, members: p.members, ...(p.main != null ? { main: p.main } : {}) }, slots: slotsFromParty(p), toggles: noToggles(), main: p.main ?? null })); setIo(null); }} flash={flash} />}
+      {io === 'saved' && <PartySaved party={party} onClose={() => setIo(null)} onLoad={(p) => { setUi((u) => ({ ...u, party: { objective: p.objective, members: p.members, ...(p.main != null ? { main: p.main } : {}), ...(p.auto ? { auto: p.auto } : {}) }, slots: slotsFromParty(p), toggles: noToggles(), main: p.main ?? null })); setIo(null); }} flash={flash} />}
 
       {party && evalRes && (
         <div className="party-res">
+          {party.auto && (
+            <p className="faint" style={{ margin: 0 }}>
+              Gerada no modo automático: <b>{goalDef(party.auto.objetivo).nome}</b>
+              {party.auto.chefe ? ` · ${bossList(party.auto.objetivo).find((x) => x.id === party.auto!.chefe)?.nome ?? party.auto.chefe}` : ''}
+              {party.auto.foco ? ` · foco ${party.auto.foco === 'principal' ? 'DPS Principal' : 'DPS da Party'}` : ''}
+              {party.auto.escolha ? ` · alternativa ${party.auto.escolha}` : ' · melhor composição encontrada'}. Os números abaixo usam o simulador de party (alvo escolhido na Simulação ao vivo); editar um herói recalcula tudo.
+            </p>
+          )}
           <div className="hl-grid">
             <div className="hl focus"><span>DPS da equipe</span><b className="num">{compact(evalRes.teamDpsBoss)}</b></div>
             <div className="hl"><span>Sobrevivência<span className="est">est.</span></span><b className="num">{compact(evalRes.survival)}</b></div>
@@ -321,6 +355,7 @@ export function PartyModal({ current, ui, setUi, history, onOpenMember, flash, o
           )}
         </div>
       )}
+      </>)}
     </Modal>
   );
 }
@@ -384,7 +419,7 @@ function SlotCard({ i, s, set, classes, current, hasResult, range, taken, canRem
   );
 }
 
-function MemberDetail({ b }: { b: BuildState }) {
+export function MemberDetail({ b }: { b: BuildState }) {
   const ev = useMemo(() => evaluate(b), [b]);
   const win = ev.arch.filter((a) => a.ok).sort((x, y) => y.valor - x.valor)[0];
   return (
@@ -463,7 +498,8 @@ function PartyExport({ party, ev, icons, onClose }: { party: PartySet; ev: Party
   const copyLink = async () => {
     const h = await encodePartyHash(party);
     await navigator.clipboard.writeText(location.origin + location.pathname + h).catch(() => {});
-    setLinkMsg(party.members.some((m) => hasGems(m.build)) ? 'Link copiado (modo grupo com todos os heróis). O simulador oficial não tem gemas: lá a party abre sem elas.' : 'Link copiado (modo grupo com todos os heróis).');
+    const extra = party.auto ? ' O link segue o formato do simulador oficial e não leva o objetivo nem a configuração do gerador automático; o JSON leva.' : '';
+    setLinkMsg((party.members.some((m) => hasGems(m.build)) ? 'Link copiado (modo grupo com todos os heróis). O simulador oficial não tem gemas: lá a party abre sem elas.' : 'Link copiado (modo grupo com todos os heróis).') + extra);
   };
   const image = async () => {
     setBusy(true);
@@ -480,7 +516,7 @@ function PartyExport({ party, ev, icons, onClose }: { party: PartySet; ev: Party
       };
     });
     const cv = await renderPartyImage({
-      members, objectiveName: 'DPS', icons,
+      members, objectiveName: party.auto ? `${goalDef(party.auto.objetivo).nome}${party.auto.chefe ? ` · ${bossList(party.auto.objetivo).find((x) => x.id === party.auto!.chefe)?.nome ?? ''}` : ''}` : 'DPS', icons,
       team: [
         { label: 'DPS da equipe (chefe)', value: compact(ev.teamDpsBoss) },
         { label: 'Sobrevivência (est.)', value: compact(ev.survival) }, { label: 'Cura/s (est.)', value: compact(ev.teamHeal) },

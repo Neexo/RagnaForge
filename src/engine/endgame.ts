@@ -28,7 +28,8 @@ import type { EndgameBoss, Hero, Target } from '../types/game';
  * 1ª classe → 2ª classe → transcendental → 3ª classe (ex.: Espadachim → Cavaleiro → Lorde → Rune Knight); o
  * jogo chama essa última de "3ª classe" (o PvP diz "só para heróis de 3ª classe") e ela é a 4ª evolução da
  * cadeia. As classes expandidas (Rebellion, Star Emperor, Soul Reaper, Kagerou/Oboro) também estão nessa fase
- * e entram. Minstrel/Wanderer e Kagerou/Oboro são a mesma vaga (chave) com nome por gênero.
+ * e entram. Minstrel/Wanderer e Kagerou/Oboro são a mesma vaga (chave) com nome por gênero: 16 classes por
+ * gênero, 18 nomes.
  */
 export function endgameClasses(gender: 'm' | 'f'): ClassEntry[] {
   return classList(gender).filter((c) => c.fase === 'third');
@@ -109,7 +110,7 @@ export const isBossGoal = (g: GoalId) => g === 'worldBoss' || g === 'guildBoss';
 // Avaliação
 // ---------------------------------------------------------------------------
 export interface MemberGoalEval {
-  /** DPS contra o alvo do objetivo SEM buffs de aliados (só os próprios e comidas) — motor */
+  /** DPS contra o alvo do objetivo SEM buff de Support nenhum (só comidas) — o "sozinho seria" do simulador oficial */
   dpsSolo: number;
   /** DPS contra o alvo do objetivo COM os buffs da party — motor (modo GRUPO do oficial) */
   dpsTeam: number;
@@ -163,10 +164,10 @@ function memberEval(builds: BuildState[], heroes: Hero[], i: number, eff: Hero[]
   const hero = heroes[i];
   const lv = hero.baseLevel;
   const team = [...partyBuffs(eff, hero), ...foodBuffs(builds[i].com)];
-  const solo = [...partyBuffs([hero], hero), ...foodBuffs(builds[i].com)];
+  const foods = foodBuffs(builds[i].com);
   const cs = combatSheet(hero, team);
   const fight = fightOnSheet(cs, lv, target.mob, target.chefe);
-  const soloDps = fightOnSheet(combatSheet(hero, solo), lv, target.mob, target.chefe).dps;
+  const soloDps = fightOnSheet(combatSheet(hero, foods.length ? foods : undefined), lv, target.mob, target.chefe).dps;
   const dpsPack = pack ? fightOnSheet(cs, lv, pack.mob, pack.chefe, towerPack()).dps : 0;
   const sheet = computeSheet(hero, { buffFrom: eff });
   const def = defenseOnSheet(cs);

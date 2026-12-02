@@ -30,7 +30,7 @@ export const DEFAULT_GEN: GenSettings = {
 };
 
 export const OBJECTIVE_ICON: Record<Objective, string> = { dps: 'explosao', suporte: 'grupo', cura: 'pocao', tanque: 'escudo', hibrido: 'espadas-cruzadas' };
-const ARQS: [string, string][] = [
+export const ARQS: [string, string][] = [
   ['', 'Automático (o melhor válido)'], ['LETALIDADE', 'Letalidade'], ['COMBO', 'Combo'], ['ELEMENTAL', 'Elemental'],
   ['GUARDIAO', 'Guardião'], ['REGENCIA', 'Regência'], ['INVOCADOR', 'Invocador'],
 ];
