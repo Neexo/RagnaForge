@@ -431,7 +431,7 @@ export function MemberDetail({ b }: { b: BuildState }) {
             const p = b.eq[s];
             const it = p ? gd().items.equip[p.aegis] : undefined;
             return (
-              <div key={s} className="row" style={{ flexWrap: 'nowrap', gap: 6 }}>
+              <div key={s} className="row" style={{ flexWrap: 'nowrap', gap: 12 }}>
                 <ItemIcon aegis={p?.aegis} sm refine={p?.refino} awaken={p?.estrelas} cards={p?.cards.length} gems={p?.gemas} />
                 <span><small className="faint">{SLOT_LABEL[s]}</small><br />{it ? <span className={`rtext r-${it.rarity}`}>{it.name}</span> : <span className="faint">vazio</span>}
                   {p?.cards.length ? <small className="faint"> · {p.cards.map((c) => gd().items.cards[c]?.name ?? c).join(', ')}</small> : null}

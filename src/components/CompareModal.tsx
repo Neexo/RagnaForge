@@ -170,7 +170,7 @@ function Piece({ p }: { p?: { aegis: string; refino: number; estrelas: number; c
   if (!p) return <span className="faint">vazio</span>;
   const it = gd().items.equip[p.aegis];
   return (
-    <span className="row" style={{ flexWrap: 'nowrap', gap: 6 }}>
+    <span className="row" style={{ flexWrap: 'nowrap', gap: 12 }}>
       <ItemIcon aegis={p.aegis} sm gems={p.gemas} />
       <span>
         <span className={`rtext r-${it?.rarity}`}>{it?.name ?? p.aegis}</span> <span className="faint">{p.refino ? `+${p.refino}` : ''}{p.estrelas ? ` ★${p.estrelas}` : ''}</span>

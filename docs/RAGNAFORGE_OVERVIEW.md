@@ -3,22 +3,24 @@
 Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
 
 **Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo e do ícone; não é servida pelo app) e `docs/` (este documento e as capturas do README).
-Última atualização: 02/12/2026. Versão publicada: **v1.1.0-beta.1** ("Gemas e Party Dinâmica", §G), com a revisão da otimização das gemas (§G.9) e as gemas completas com linhas flexíveis (§G.10). **Em desenvolvimento local, não publicado:** o Gerador Inteligente de Composições endgame (§E), na branch `feature/smart-party-compositions`. A versão anterior (v1.0.0-beta.1) está em §0. Resultados de etapas anteriores ficam identificados como históricos.
+Última atualização: 02/12/2026. Versão atual: **v1.2.0-beta.1** ("Composições Inteligentes e Nova Interface"): o Gerador Inteligente de Composições endgame com a regra global de AGI (§E) e a nova identidade visual, os temas claro e escuro e a exportação PNG reformulada (§V). A v1.1.0-beta.1 ("Gemas e Party Dinâmica") está em §G e a v1.0.0-beta.1 em §0. Resultados de etapas anteriores ficam identificados com a versão correspondente.
 
-**Estado atual (v1.1.0-beta.1 publicada; §E local):**
+**Estado atual (v1.2.0-beta.1):**
+- **Gerador Inteligente:** DPS Principal, DPS da Party, Torre, World Boss e Guild Boss, com as 16 classes da última evolução (§E); regra global de AGI válida ≥ 130 em toda build gerada (§E.0).
+- **Interface:** temas claro (padrão) e escuro, preferência salva no navegador; exportação PNG resumida, completa e de party (§V).
 - **Otimizador de gemas:** v4, ou seja, gemas completas com linhas flexíveis (§G.10), sobre a otimização no herói inteiro (§G.9).
-- **Testes:** v1.1.0-beta.1: 270 testes unitários em 28 arquivos (+6 suítes sob demanda) e 9 roteiros de navegador. Com §E (local): 316 unitários em 32 arquivos (+8 sob demanda) e 10 roteiros de navegador, todos aprovados (§E.9).
-- **Dados:** id `6b02af464c7b` na v1.1.0-beta.1, bundle `gamedata-31piAdbb.js`, extraídos em 2026-11-30. Com §E (local) os dados ganham `endgame.json` e o id passa a `28a1cd836696` (mesmo bundle; nenhum outro arquivo de dados mudou).
-- **Publicação:** §G.11.
+- **Testes:** 316 testes unitários em 32 arquivos (+8 suítes sob demanda) e 11 roteiros de navegador, todos aprovados (§V.4 e §V.5). Na v1.1.0-beta.1 eram 270 unitários em 28 arquivos e 9 roteiros.
+- **Dados:** id `8801a61aea35`, bundle `gamedata-31piAdbb.js`, extraídos em 2026-11-30. Em relação à v1.1.0-beta.1 (id `6b02af464c7b`) só entrou o `endgame.json` (chefes, arena e Torre); nenhum outro arquivo de dados mudou. O id é o hash do conteúdo calculado por `scripts/data-version.mjs`.
+- **Publicação:** §V.5 (v1.2.0-beta.1); versões anteriores em §G.11 e §0.
 
 Legenda: **✅ completo** · **◐ parcial** (funciona, com lacunas descritas) · **✗ não implementado**.
 Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23 dizem o que foi e o que não foi.
 
 ---
 
-## V. Identidade visual, temas e exportação PNG (em desenvolvimento local, não publicado)
+## V. Identidade visual, temas e exportação PNG (v1.2.0-beta.1)
 
-Mesma branch local (`feature/smart-party-compositions`), depois do Gerador Inteligente (§E). Nenhuma fórmula, estratégia de otimização ou dado do jogo mudou nesta etapa.
+Desenvolvido na branch `feature/smart-party-compositions`, depois do Gerador Inteligente (§E), e publicado na v1.2.0-beta.1 (§V.5). Nenhuma fórmula, estratégia de otimização ou dado do jogo mudou nesta etapa.
 
 ### V.1 Identidade visual
 - **Referência:** as janelas do próprio Ragnarok Online (configuração, seleção de personagem, atributos, equipamentos, habilidades): faixa de título azul-clara, corpo claro, bordas finas, cantos levemente arredondados, sombra discreta, botões contornados e abas com a opção ativa preenchida de azul. Adaptado às funções do RagnaForge, sem copiar o cliente.
@@ -34,7 +36,7 @@ Mesma branch local (`feature/smart-party-compositions`), depois do Gerador Intel
 - **Troca:** botão compacto de sol/lua (ícones originais `sol` e `lua` da interface do jogo) no cabeçalho **e na barra de cada janela** (o fundo escurecido de uma janela cobre o cabeçalho; assim dá para trocar com uma janela aberta, inclusive durante uma geração). A troca muda só o atributo `data-theme` do `<html>` (`src/utils/theme.ts`): instantânea, sem recarregar, sem reavaliar a build e sem disparar geração; os botões ficam em sintonia por um evento.
 - **Persistência e sem flash:** a preferência fica em `localStorage` (`ragnaforge.theme`); um script inline no `index.html` aplica o tema salvo **antes** do React montar (conferido no navegador: o `<html>` já tem o tema quando o `DOMContentLoaded` dispara e o `#root` ainda está vazio).
 
-### V.3 Exportação PNG (referência: `assets/originais/exemplo.png`)
+### V.3 Exportação PNG (referência: uma imagem-modelo do autor, mantida só localmente)
 - **Estrutura** (`src/utils/exportImage.ts`): cabeçalho com logo, classe em Cinzel e selos (nível, objetivo); três colunas — personagem/arquétipo/desempenho · equipamentos · atributos/habilidades/ficha; rodapé com o aviso de ferramenta não oficial e valores estimados.
 - **Altura pelo conteúdo:** cada bloco mede as próprias linhas; a imagem tem a altura da coluna mais alta e o último bloco de cada coluna se estende até ela (sem buracos). Nomes, cartas e linhas de gema **quebram linha** em vez de ganhar reticências; a coluna do rótulo do slot é medida. Nada tem altura fixa.
 - **Resumida (1536 px de largura):** classe, sprite, nível, objetivo, arquétipo, os 10 equipamentos (refino/despertar no título quando são iguais em todas as peças, por peça quando não), cartas por nome curto, quantidade e raridade das gemas (selos com os ícones originais no canto do item), atributos, Core/Suporte/Passivas com ícone e nível, desempenho (6 indicadores do objetivo) e a ficha principal (12 linhas).
@@ -60,11 +62,20 @@ Outras medidas da completa (mesma classe): sem gemas 1840×1366, gemas Épicas 1
 - **Suíte de navegador completa (Edge, 11 roteiros, 11 min 44 s):** 9 passaram na primeira rodada; os 2 que falharam (`novas-funcoes` e `gemas`) conferiam a largura fixa de 1600 px da exportação antiga. As asserções foram atualizadas para as larguras novas (1536 resumida, 1840 completa), mantendo a mesma intenção (completa mais alta que a resumida; completa com gemas > 1500 px de altura), e os dois passaram ao rodar de novo (22 e 29 verificações).
 - **Build de produção** (`npm run build`, base `/RagnaForge/`) servido localmente em `http://localhost:4173/RagnaForge/`: `temas-e-exportacao`, `composicao-automatica`, `publicacao` e `novas-funcoes` passaram (4 de 4). O `index.html` do build traz o tema claro e o script sem flash.
 - **Resoluções** (Edge, os dois temas, com uma janela aberta): 1366×768, 1600×900, 1920×1080, 2560×1080, 2560×1440 e 3840×2160 — sem rolagem da página em nenhuma; a janela de Party aparece inteira em todas; em 1366 e 1600 parte do conteúdo fica nas colunas com rolagem própria, como antes (§20); em 4K o layout mantém a largura máxima, centralizado; sem erros no console.
-- **Não feito:** a página pública não foi usada nem alterada; nenhum push, merge, tag ou atualização do GitHub Pages.
+- **Antes da publicação** (revisão da v1.2.0-beta.1): no detalhe de cada integrante da party e na comparação de builds, os selos de gema (no canto do ícone, saindo 5 px para fora) cobriam a primeira letra do texto ao lado ("opo" em vez de "Topo"); o CSS era o mesmo da v1.1.0-beta.1, então o defeito já existia. O espaço entre ícone e texto passou de 6 para 12 px (folga de 9 px medida no navegador).
 
-## E. Gerador Inteligente de Composições endgame (em desenvolvimento local, não publicado)
+### V.5 Publicação (v1.2.0-beta.1)
+- **Versão:** `1.2.0-beta.1` no `package.json`, no `package-lock.json` e no `public/data/version.json` (gerado por `scripts/data-version.mjs`); a janela "Sobre o RagnaForge" mostra a versão e a data do build injetadas pelo Vite.
+- **Dados:** id `8801a61aea35` (hash do conteúdo). O `version.json` que estava na branch tinha `28a1cd836696`, calculado antes de uma atualização posterior do `endgame.json`; foi regenerado pelo script, sem editar o hash à mão.
+- **Git:** a branch `feature/smart-party-compositions` foi integrada à `main` (avanço direto, já que a `main` remota não tinha commits novos), sem reescrever histórico publicado e sem force push. Tag `v1.2.0-beta.1` e GitHub Release marcada como pré-lançamento.
+- **Publicação:** o mesmo fluxo das versões anteriores: `tests.yml` (TypeScript, unitários e navegador) e `pages.yml` (publica no GitHub Pages depois que os testes passam).
+- **GitHub Actions:** a execução da v1.1.0-beta.1 avisava que o Node.js 20 das actions está descontinuado. Cada action passou para a menor versão principal que já roda em Node.js 24 (conferido no `action.yml` de cada uma): `checkout@v5`, `setup-node@v5`, `configure-pages@v6`, `upload-pages-artifact@v5`, `deploy-pages@v5` e `upload-artifact@v6`. O fluxo e as condições não mudaram.
+- **Mantido só localmente:** a imagem-modelo da exportação (`assets/originais/exemplo.png`, no `.gitignore`), as evidências de teste em `test-results/` e o `dist/`.
+- **README:** capturas novas da interface (tema claro e escuro, composição automática, simulação da party, análise e exportação resumida); a captura antiga `party.png` saiu por não ser mais usada.
 
-Branch local `feature/smart-party-compositions`, sobre a v1.1.0-beta.1. **Nada desta seção foi publicado** (sem push, sem merge na `main`, sem GitHub Pages). O site e o repositório públicos continuam na v1.1.0-beta.1.
+## E. Gerador Inteligente de Composições endgame (v1.2.0-beta.1)
+
+Desenvolvido na branch `feature/smart-party-compositions`, sobre a v1.1.0-beta.1, e publicado na v1.2.0-beta.1 (§V.5).
 
 ### E.0 Regra global de AGI mínima (regra do RagnaForge, não do jogo)
 
@@ -1230,8 +1241,8 @@ As 66 classes, cada uma com uma combinação diferente de:
    - atributos sem efeito identificado no motor de combate: redução por raça, tamanho e chefe, resistências, acerto, regeneração, cura causada e recebida, Velocidade no PvP e `dotDmg` ("Dano de veneno e sangramento"), que nenhuma parte do motor oficial lê;
    - as gemas são otimizadas por busca local, sem garantia de ótimo global (§G.9.9 e §G.10.6).
 8. **CI:** as ações `checkout` e `setup-node` v4 geram um aviso de depreciação do Node 20 no GitHub Actions (não afeta o resultado).
-9. **Tema e plataforma:** temas claro (padrão) e escuro (§V, local); só desktop, por decisão.
-10. **Composição automática (local):** ver §E.7.
+9. **Tema e plataforma:** temas claro (padrão) e escuro (§V); só desktop, por decisão.
+10. **Composição automática:** ver §E.7.
 
 ---
 
@@ -1257,7 +1268,7 @@ As 66 classes, cada uma com uma combinação diferente de:
 | Gerador validado em todas as classes | ✅ |
 | Novas builds individuais conferidas no oficial | ✅ 72/72 idênticas (24 builds × 3 alvos, §0.2) |
 | Testes de navegador em CI | ✅ (GitHub Actions, antes de cada publicação) |
-| Publicação no GitHub Pages | ✅ https://neexo.github.io/RagnaForge/ · v1.1.0-beta.1 (§G.11) |
+| Publicação no GitHub Pages | ✅ https://neexo.github.io/RagnaForge/ · v1.2.0-beta.1 (§V.5) |
 | Composição automática endgame: DPS Principal, DPS da Party, Torre, World Boss, Guild Boss | ✅ local, não publicada (§E) · Torre e dano em 60 s são estimativas |
 | PvP, Abismo, Ascensão, Farm, Covil na composição automática | ✗ dados só no servidor (§E.4) |
 | Mobile, backend, preços, inventário | ✗ fora do escopo |

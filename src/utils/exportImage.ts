@@ -1,7 +1,7 @@
 // Exporta a build (ou a party) como PNG, desenhada num canvas a partir dos dados (nada de captura de tela),
 // depois que logo, sprites, ícones e fontes terminaram de carregar.
 //
-// Layout (referência: assets/originais/exemplo.png): cabeçalho com logo, classe e selos; três colunas
+// Layout (referência visual do autor, não publicada): cabeçalho com logo, classe e selos; três colunas
 // (personagem/arquétipo/desempenho · equipamentos · atributos/habilidades/ficha) e rodapé. Toda altura vem
 // do conteúdo medido (sem altura fixa): cada bloco mede suas linhas, a imagem tem a altura da coluna mais
 // alta e o último bloco de cada coluna se estende até lá (sem buracos entre colunas). Textos longos quebram

@@ -4,7 +4,7 @@
 
 <p align="center"><b>Simulador e gerador de builds e parties para RagnaIdle</b></p>
 
-<p align="center">Versão <b>v1.1.0-beta.1</b> · beta</p>
+<p align="center">Versão <b>v1.2.0-beta.1</b> · beta · <i>Composições Inteligentes e Nova Interface</i></p>
 
 <p align="center">
   <a href="https://neexo.github.io/RagnaForge/"><b>Abrir o RagnaForge</b></a>
@@ -22,15 +22,17 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 
 > **Beta:** o RagnaForge está em versão beta. Os números do motor são conferidos contra o simulador oficial, mas podem existir erros e mudanças. Se algo não bater com o jogo, avise pelas [Issues](https://github.com/Neexo/RagnaForge/issues).
 
-![Build gerada para Warlock, com gemas Míticas](docs/screenshots/build.png)
+| Tema claro (padrão) | Tema escuro |
+|---|---|
+| ![Build gerada para Warlock, com gemas Míticas, no tema claro](docs/screenshots/build.png) | ![A mesma build no tema escuro](docs/screenshots/build-escuro.png) |
 
-## Novidades da v1.1.0-beta.1
+## Novidades da v1.2.0-beta.1
 
-- **Sistema de gemas:** gemas Épicas, Lendárias e Míticas com as imagens originais, as regras do jogo e o efeito no motor de cálculo.
-- **Gemas completas no gerador:** todas as casas e todas as linhas preenchidas, com os atributos escolhidos para a build inteira.
-- **Classificação dos atributos:** cada linha aparece como essencial, complementar ou flexível.
-- **Party dinâmica de 1 a 4 personagens**, com os integrantes otimizados para o DPS principal.
-- Melhorias no gerador, na comparação e no Analisar build, e correções de bugs.
+- **Gerador Inteligente de Composições endgame:** escolha o objetivo (**DPS Principal**, **DPS da Party**, **Torre**, **World Boss** ou **Guild Boss**) e o RagnaForge monta a party inteira (classes, funções e builds), com as 16 classes da última evolução e os suportes otimizados para quem eles fortalecem.
+- **Regra global de AGI:** toda build gerada tem AGI válida ≥ 130 (base + equipamentos com refino contado até +15). Substitui a antiga "Prioridade de movimento".
+- **Nova interface** inspirada nas janelas do Ragnarok Online, com **tema claro e escuro** e a preferência salva no navegador.
+- **Exportação PNG reformulada:** resumida e completa mais compactas, com a altura do conteúdo e nada cortado; party de 1 a 4 integrantes no mesmo estilo.
+- Melhorias de desempenho e cache no gerador e correções de regressões.
 
 ## Funcionalidades
 
@@ -48,9 +50,16 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 - **Importar e exportar:** link compatível com o simulador oficial, JSON, imagem PNG (resumida, completa e de party, com a altura do conteúdo e nada cortado) e builds salvas no navegador. Também tem desfazer e refazer.
 - **Temas claro e escuro** inspirados nas janelas do Ragnarok Online, com a preferência salva no navegador.
 
-| Party gerada | Simulação ao vivo dos buffs | Analisar build |
+| Composição automática | Simulação ao vivo dos buffs | Analisar build |
 |---|---|---|
-| ![Party](docs/screenshots/party.png) | ![Simulação da party](docs/screenshots/party-simulacao.png) | ![Análise da build](docs/screenshots/analise.png) |
+| ![Gerador Inteligente de Composições](docs/screenshots/composicao-automatica.png) | ![Simulação da party](docs/screenshots/party-simulacao.png) | ![Análise da build](docs/screenshots/analise.png) |
+
+<details>
+<summary>Exportação PNG resumida (exemplo)</summary>
+
+![Imagem exportada da build, versão resumida](docs/screenshots/exportacao-resumida.png)
+
+</details>
 
 ## Precisão dos números
 

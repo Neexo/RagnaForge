@@ -1,10 +1,10 @@
 {
-  "ragnaforge": "1.1.0-beta.1",
+  "ragnaforge": "1.2.0-beta.1",
   "dados": {
     "fonte": "https://www.ragnaidle.com.br/wiki/builder",
     "bundle": "gamedata-31piAdbb.js",
     "extraidoEm": "2026-11-30T12:45:28.213Z",
-    "id": "28a1cd836696",
+    "id": "8801a61aea35",
     "arquivos": {
       "items": 571499,
       "skills": 169266,
@@ -17,8 +17,8 @@
       "sprites": 12083,
       "autocast": 7338,
       "gems": 21073,
-      "endgame": 9983
+      "endgame": 10094
     }
   },
-  "geradoEm": "2026-12-02T09:17:48.848Z"
+  "geradoEm": "2026-12-02T20:40:43.117Z"
 }
