@@ -14,7 +14,7 @@ import { RelBadge } from './CompareParts';
 export function CoreOrderModal({ b, cmp, onApply, onClose }: { b: BuildState; cmp: CompareCtx; onApply: (nb: BuildState) => void; onClose: () => void }) {
   const [confirm, setConfirm] = useState<number | null>(null);
   const cores = useMemo(() => equipped(toHero(b), 'core'), [b]);
-  const list = useMemo(() => coreOrders({ ...b, lo: { ...b.lo, cores } }, { objective: cmp.objective, speedPriority: cmp.speedPriority, alvo: b.alvo }), [b, cores, cmp]);
+  const list = useMemo(() => coreOrders({ ...b, lo: { ...b.lo, cores } }, { objective: cmp.objective, alvo: b.alvo }), [b, cores, cmp]);
   const cur = list.find((x) => x.cores.join() === cores.join()) ?? list[0];
   return (
     <Modal title="Ordem das Core" onClose={onClose}>

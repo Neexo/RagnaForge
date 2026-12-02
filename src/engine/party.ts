@@ -17,6 +17,7 @@ import { toHero, type BuildState } from './build';
 import { buffPotency, combatSheet, computeSheet, defenseOnSheet, fightOnSheet, partyBuffs, supportBuffs } from './calculator';
 import { classList, findClass, foodBuffs, skillDef, skillTree, type ClassEntry } from './rules';
 import { healPerSecond } from './estimates';
+import { AGI_MIN, agiOfBuild } from './agiRule';
 import { objectiveTargets, type GenOptions, type GenResult, type Objective } from './optimizer';
 
 
@@ -227,7 +228,7 @@ function genOptions(cfg: PartyCfg, chave: string, role: FixedRole, m: MemberCfg,
     chave, gender: m.base?.gender ?? cfg.gender, lv, objective: ROLE_OBJECTIVE[role],
     cores: m.cores?.filter(Boolean), allowMythicEquip: cfg.limits.eqMax === 'mythic', allowMythicCards: cfg.limits.cardMax === 'mythic',
     useCards: cfg.limits.cardMax !== 'none', cardsUpToEpic: cfg.limits.cardMax === 'epic', gemMax: cfg.limits.gemMax ?? 'none', maxRefine: cfg.limits.maxRefine, maxAwaken: cfg.limits.maxAwaken,
-    speedPriority: 1, depth: 1, fresh: !m.base, base: m.base,
+    depth: 1, fresh: !m.base, base: m.base,
     foods: m.base?.com, asc: m.base?.asc, ramo: m.base?.ramo, allies,
     beneficiary: SUPPORT_ROLES.has(role) ? beneficiary : undefined,
   };
@@ -428,6 +429,10 @@ export function partyLimits(members: PartyMember[], ev: PartyEval): string[] {
     if (e.selfOnly.length) out.push(`${nome}: ${e.selfOnly.map((g) => g.name).join(', ')} só vale(m) no próprio herói.`);
     for (const x of e.missing) out.push(`${nome}: ${x.name} precisa de ${x.needs} em outro herói da party e não está ativo.`);
     if (e.sustain < 0.95) out.push(`${nome}: falta SP, a rotação fica ativa ${Math.round(e.sustain * 100)}% do tempo.`);
+  });
+  members.forEach((m) => {
+    const r = agiOfBuild(m.build);
+    if (!r.ok) out.push(`${findClass(m.build.chave, m.build.gender)?.nome ?? m.build.chave}: AGI válida ${r.valid}/${AGI_MIN} (base ${r.base} + equipamentos até +15 ${r.equip}), abaixo da regra de geração do RagnaForge${m.kept ? ' — integrante mantido como está, não foi alterado' : ''}.`);
   });
   if (!ev.teamHeal) out.push('Nenhum herói cura a equipe.');
   out.push('O DPS de cada herói com o grupo segue o modo GRUPO do simulador oficial (conferido contra ele, ver a documentação). A soma da equipe, a sobrevivência e a cura são estimativas.');

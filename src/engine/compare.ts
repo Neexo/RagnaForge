@@ -14,7 +14,6 @@ const rank = (r: string) => RARITY_ORDER.indexOf(r);
 
 export interface CompareCtx {
   objective: Objective;
-  speedPriority: 0 | 1 | 2;
   /** limites atuais da forja (refino, despertar, raridades) */
   maxRefine?: number;
   maxAwaken?: number;
@@ -30,8 +29,8 @@ export interface Snap {
   score: number;
 }
 
-export function snapshot(b: BuildState, c: Pick<CompareCtx, 'objective' | 'speedPriority'>): Snap {
-  const m = measure(b, { objective: c.objective, alvo: b.alvo, speedPriority: c.speedPriority });
+export function snapshot(b: BuildState, c: Pick<CompareCtx, 'objective'>): Snap {
+  const m = measure(b, { objective: c.objective, alvo: b.alvo });
   return { ev: evaluate(b), m, score: score(m, c) };
 }
 
@@ -236,7 +235,7 @@ function evaluateHero(b: BuildState) {
 
 /** Calcula todas as alternativas do slot e devolve ordenadas pela nota do objetivo (melhor primeiro). */
 export function alternatives(b: BuildState, slot: EquipSlot, c: CompareCtx & { rarity?: string | null }): { current: number; list: Alternative[] } {
-  const o = { objective: c.objective, alvo: b.alvo, speedPriority: c.speedPriority };
+  const o = { objective: c.objective, alvo: b.alvo };
   const current = score(measure(b, o), c);
   const cur = b.eq[slot]?.aegis;
   const list: Alternative[] = [];
@@ -254,7 +253,7 @@ export function alternatives(b: BuildState, slot: EquipSlot, c: CompareCtx & { r
 export function cardAlternatives(b: BuildState, slot: EquipSlot, index: number, c: CompareCtx) {
   const p = b.eq[slot];
   if (!p) return { current: 0, list: [] as { card: string; rel: number; score: number; build: BuildState }[] };
-  const o = { objective: c.objective, alvo: b.alvo, speedPriority: c.speedPriority };
+  const o = { objective: c.objective, alvo: b.alvo };
   const current = score(measure(b, o), c);
   const maxRank = c.cardMax === 'epic' ? rank('epic') : c.cardMax === 'legendary' ? rank('legendary') : 99;
   const list = Object.entries(gd().items.cards)
@@ -370,7 +369,7 @@ export interface SkillAlternative extends SkillSwap {
 /** Habilidades que podem ocupar o slot, ordenadas pela eficiência para o objetivo (pontos reais). */
 export function skillAlternatives(b: BuildState, kind: LoadoutKind, index: number, c: CompareCtx) {
   const hero = toHero(b);
-  const o = { objective: c.objective, alvo: b.alvo, speedPriority: c.speedPriority };
+  const o = { objective: c.objective, alvo: b.alvo };
   const current = score(measure(b, o), c);
   const cur = equipped(hero, kind);
   const list: SkillAlternative[] = [];
@@ -407,7 +406,7 @@ const gemPairFn = (c: CompareCtx) => {
     const k = JSON.stringify(x.eq);
     let v = memo.get(k);
     if (v === undefined) {
-      const m = measure(x, { objective: c.objective, alvo: x.alvo, speedPriority: c.speedPriority });
+      const m = measure(x, { objective: c.objective, alvo: x.alvo });
       memo.set(k, (v = [score(m, c), secondaryScore(m)]));
     }
     return v;
@@ -514,7 +513,7 @@ const classCache = new WeakMap<BuildState, Map<string, Map<string, GemLineKind>>
  * menor valor relativo → última posição. Chave "slot:casa:linha". Resultado guardado por build (tooltip).
  */
 export function classifyGemLines(b: BuildState, c: CompareCtx, only?: { slot: EquipSlot; i: number }): Map<string, GemLineKind> {
-  const ck = `${c.objective}|${c.speedPriority}`;
+  const ck = `${c.objective}`;
   let byCtx = classCache.get(b);
   if (!byCtx) classCache.set(b, (byCtx = new Map()));
   let all = byCtx.get(ck);
@@ -569,7 +568,7 @@ export interface GemContribution {
 export function gemContribution(b: BuildState, slot: EquipSlot, i: number, c: CompareCtx): GemContribution | null {
   const g = b.eq[slot]?.gemas?.[i];
   if (!g) return null;
-  const o = { objective: c.objective, alvo: b.alvo, speedPriority: c.speedPriority };
+  const o = { objective: c.objective, alvo: b.alvo };
   const a = measure(b, o), z = measure(setGem(b, slot, i, null), o);
   const d = (x: number, y: number) => (y > 0 ? x / y - 1 : 0);
   const sc = gemScale(toHero(b)) ?? {};

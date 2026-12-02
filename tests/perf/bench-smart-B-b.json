@@ -1,0 +1,350 @@
+[
+ {
+  "label": "party-zero · anterior",
+  "kind": "anterior",
+  "seconds": 167.7,
+  "peakMB": 1293,
+  "stats": {
+   "evaluations": 111,
+   "runnersUp": 3
+  },
+  "best": {
+   "classes": [
+    "Soul Reaper",
+    "Rebellion",
+    "Sura",
+    "Star Emperor"
+   ],
+   "roles": [
+    "dps",
+    "dps",
+    "dps",
+    "dps"
+   ],
+   "dpsSolo": [
+    52254268075044,
+    73226798287489,
+    38196419017166,
+    27064859361288
+   ],
+   "dpsTeam": [
+    84778309026313,
+    98995183782001,
+    70144003974066,
+    67564679922752
+   ],
+   "agi": [
+    122,
+    92,
+    89,
+    154
+   ],
+   "main": -1,
+   "mainDps": 0,
+   "teamDps": 321482176705132,
+   "teamPack": 0,
+   "heal": 0,
+   "survival": 226389,
+   "primary": 321482176705131.7,
+   "primaryKind": "dps",
+   "score": 33.65056341851511,
+   "agiShort": 0,
+   "supportsGain": 0.22174203933036174,
+   "marginal": [
+    {
+     "cls": "Soul Reaper",
+     "marginal": 58347925483543,
+     "allyGain": 58347925483543,
+     "perAlly": [
+      {
+       "to": "Rebellion",
+       "pct": 21.7
+      },
+      {
+       "to": "Sura",
+       "pct": 19.7
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 75.9
+      }
+     ]
+    },
+    {
+     "cls": "Rebellion",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sura",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Star Emperor",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      }
+     ]
+    }
+   ],
+   "interaction": 0,
+   "supports": [
+    "SL_STAR,SP_SOULFALCON",
+    "RL_RICHS_COIN,RL_HEAT_BARREL",
+    "SU_FALLINGRAIN,SU_MONKMASTERY",
+    "SG_FUSION,SJ_BOOKOFCREATINGSTAR"
+   ],
+   "cores": [
+    "SP_SPA,SP_SWHOO,SP_SHA",
+    "RL_FIREDANCE,GS_DESPERADO,RL_BANISHING_BUSTER",
+    "SU_TIGERCANNON,SU_ASURA,CH_CHAINCRUSH",
+    "SJ_FLASHKICK,SJ_FALLINGSTAR,TK_COUNTER"
+   ]
+  }
+ },
+ {
+  "label": "party-zero · rapido",
+  "kind": "novo",
+  "depth": "rapido",
+  "seconds": 281.3,
+  "peakMB": 1535,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 23,
+   "generations": 31,
+   "cacheHits": 0,
+   "evaluations": 719,
+   "compositions": 32,
+   "seconds": 281.28573769999997
+  },
+  "best": {
+   "classes": [
+    "Soul Reaper",
+    "Rebellion",
+    "Star Emperor",
+    "Minstrel"
+   ],
+   "roles": [
+    "dps",
+    "dps",
+    "dps",
+    "suporte"
+   ],
+   "dpsSolo": [
+    52254268075044,
+    51865510235528,
+    27064859361288,
+    855670971545
+   ],
+   "dpsTeam": [
+    102587237505450,
+    141492134152210,
+    94835040019332,
+    1607341063553
+   ],
+   "agi": [
+    122,
+    92,
+    154,
+    156
+   ],
+   "main": -1,
+   "mainDps": 0,
+   "teamDps": 340521752740545,
+   "teamPack": 0,
+   "heal": 0,
+   "survival": 226389,
+   "primary": 340521752740545.06,
+   "primaryKind": "dps",
+   "score": 33.708100322554934,
+   "agiShort": 0,
+   "supportsGain": 0.8698328909899942,
+   "marginal": [
+    {
+     "cls": "Soul Reaper",
+     "marginal": 99889598744397,
+     "allyGain": 99889598744397,
+     "perAlly": [
+      {
+       "to": "Rebellion",
+       "pct": 71.1
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 75.5
+      },
+      {
+       "to": "Minstrel",
+       "pct": 22.9
+      }
+     ]
+    },
+    {
+     "cls": "Rebellion",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Star Emperor",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 87761097248919,
+     "allyGain": 87761097248919,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 21
+      },
+      {
+       "to": "Rebellion",
+       "pct": 43.2
+      },
+      {
+       "to": "Star Emperor",
+       "pct": 40.4
+      }
+     ]
+    }
+   ],
+   "interaction": -29242411457010,
+   "supports": [
+    "SL_STAR,SP_SOULFALCON",
+    "RL_RICHS_COIN,RL_HEAT_BARREL",
+    "SG_FUSION,SJ_BOOKOFCREATINGSTAR",
+    "MI_TALENT,CG_MARIONETTE"
+   ],
+   "cores": [
+    "SP_SPA,SP_SWHOO,SP_SHA",
+    "RL_FIREDANCE,GS_DESPERADO,RL_BANISHING_BUSTER",
+    "SJ_FLASHKICK,SJ_FALLINGSTAR,TK_COUNTER",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE"
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Soul Reaper",
+     "Rebellion",
+     "Sura",
+     "Minstrel"
+    ],
+    "roles": [
+     "dps",
+     "dps",
+     "dps",
+     "suporte"
+    ],
+    "primary": 340127415109318.06,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Soul Reaper",
+     "Rebellion",
+     "Guillotine Cross",
+     "Minstrel"
+    ],
+    "roles": [
+     "dps",
+     "dps",
+     "dps",
+     "suporte"
+    ],
+    "primary": 322656835653574.5,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Soul Reaper",
+     "Rebellion",
+     "Shadow Chaser",
+     "Minstrel"
+    ],
+    "roles": [
+     "dps",
+     "dps",
+     "dps",
+     "suporte"
+    ],
+    "primary": 317008511575243,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ }
+]

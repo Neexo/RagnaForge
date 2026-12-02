@@ -21,12 +21,11 @@ export interface GenSettings {
   gemMax: 'none' | 'epic' | 'legendary' | 'mythic';
   maxRefine: number;
   maxAwaken: number;
-  speed: 0 | 1 | 2;
   arq: string;
   depth: 1 | 2;
 }
 export const DEFAULT_GEN: GenSettings = {
-  objective: 'dps', picks: { core: [], support: [], passive: [] }, eqMax: 'mythic', cardMax: 'mythic', gemMax: 'none', maxRefine: 20, maxAwaken: 10, speed: 1, arq: '', depth: 2,
+  objective: 'dps', picks: { core: [], support: [], passive: [] }, eqMax: 'mythic', cardMax: 'mythic', gemMax: 'none', maxRefine: 20, maxAwaken: 10, arq: '', depth: 2,
 };
 
 export const OBJECTIVE_ICON: Record<Objective, string> = { dps: 'explosao', suporte: 'grupo', cura: 'pocao', tanque: 'escudo', hibrido: 'espadas-cruzadas' };
@@ -94,7 +93,7 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
       chave: b.chave, gender: b.gender, lv: b.lv, objective: gen.objective,
       cores: gen.picks.core.filter(Boolean), supports: gen.picks.support.filter(Boolean), passives: gen.picks.passive.filter(Boolean),
       allowMythicEquip: gen.eqMax === 'mythic', allowMythicCards: gen.cardMax === 'mythic', useCards: gen.cardMax !== 'none', cardsUpToEpic: gen.cardMax === 'epic', gemMax: gen.gemMax, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken,
-      speedPriority: gen.speed, archetype: locks.archetype ? b.arq : gen.arq || null, alvo: gen.objective === 'dps' ? b.alvo : undefined,
+      archetype: locks.archetype ? b.arq : gen.arq || null, alvo: gen.objective === 'dps' ? b.alvo : undefined,
       foods: b.com, asc: b.asc, ramo: b.ramo, depth: gen.depth,
       base: hasLocks(locks) ? b : undefined,
       locks: hasLocks(locks) ? locks : undefined,
@@ -250,14 +249,7 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
           </select>
         </label>
       </div>
-      <div className="field">
-        Prioridade de movimento (AGI)
-        <div className="row">
-          {(['ignorar', 'normal', 'alta'] as const).map((l, i) => (
-            <button key={l} className={`chip ${gen.speed === i ? 'on' : ''}`} onClick={() => setGen((g) => ({ ...g, speed: i as 0 | 1 | 2 }))}>{l}</button>
-          ))}
-        </div>
-      </div>
+      <small className="faint agi-rule-note" title="Regra do RagnaForge (não é do jogo): AGI base + AGI dos equipamentos até +15 ≥ 130. Cartas, gemas, despertar, passivas e buffs não contam. A AGI total da ficha continua normal.">Toda build gerada tem AGI válida ≥ 130 (base + equipamentos até +15).</small>
 
       <details className="adv">
         <summary>Opções avançadas</summary>

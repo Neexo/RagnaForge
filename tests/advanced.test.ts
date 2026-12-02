@@ -14,7 +14,7 @@ import type { EquipSlot } from '../src/types/game';
 
 const data = loadData();
 const load = async (chave: string) => (await decodeHash(fixture.builds.find((b) => b.chave === chave)!.hash))!.build;
-const C = { objective: 'dps' as const, speedPriority: 1 as const };
+const C = { objective: 'dps' as const };
 const cost = (b: BuildState) => Object.entries(b.skillLv).reduce((t, [id, l]) => t + skillTotalCost(id, l), 0);
 const prereqsOk = (b: BuildState) => {
   const tree = new Map(skillTree(toHero(b)).map((n) => [n.id, n]));

@@ -10,7 +10,7 @@ import type { CompareCtx } from '../src/engine/compare';
 
 loadData();
 const load = async (chave: string) => (await decodeHash(fixture.builds.find((b) => b.chave === chave)!.hash))!.build;
-const ctx = (gemMax: CompareCtx['gemMax']): CompareCtx => ({ objective: 'dps', speedPriority: 1, maxRefine: 20, maxAwaken: 10, eqMax: 'mythic', cardMax: 'mythic', gemMax });
+const ctx = (gemMax: CompareCtx['gemMax']): CompareCtx => ({ objective: 'dps', maxRefine: 20, maxAwaken: 10, eqMax: 'mythic', cardMax: 'mythic', gemMax });
 
 describe('Analisar build com gemas', () => {
   it('gema impossível, teto da soma, linha sem efeito e casa livre', async () => {

@@ -1,0 +1,758 @@
+[
+ {
+  "label": "rk-principal · anterior",
+  "kind": "anterior",
+  "seconds": 243,
+  "peakMB": 1604,
+  "stats": {
+   "evaluations": 421,
+   "runnersUp": 3
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Soul Reaper",
+    "Rebellion",
+    "Sura"
+   ],
+   "roles": [
+    "dps",
+    "dps",
+    "dps",
+    "dps"
+   ],
+   "dpsSolo": [
+    24035099689042,
+    52254268075044,
+    73226798287489,
+    38196419017166
+   ],
+   "dpsTeam": [
+    39368185088791,
+    84778309026313,
+    98995183782001,
+    70144003974066
+   ],
+   "agi": [
+    125,
+    122,
+    92,
+    89
+   ],
+   "main": 0,
+   "mainDps": 39368185088791,
+   "teamDps": 293285681871171,
+   "teamPack": 0,
+   "heal": 0,
+   "survival": 226389,
+   "primary": 39368185088791.414,
+   "primaryKind": "dps",
+   "score": 31.550579319361503,
+   "agiShort": 0,
+   "supportsGain": 0.18469347735350983,
+   "marginal": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 6137492220678,
+     "allyGain": 35327251635469,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 18.5
+      },
+      {
+       "to": "Rebellion",
+       "pct": 21.7
+      },
+      {
+       "to": "Sura",
+       "pct": 19.7
+      }
+     ]
+    },
+    {
+     "cls": "Rebellion",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Sura",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sura",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      },
+      {
+       "to": "Rebellion",
+       "pct": 0
+      }
+     ]
+    }
+   ],
+   "interaction": 0,
+   "supports": [
+    "RK_TWOHAND3,LK_BERSERK",
+    "SL_STAR,SP_SOULFALCON",
+    "RL_RICHS_COIN,RL_HEAT_BARREL",
+    "SU_FALLINGRAIN,SU_MONKMASTERY"
+   ],
+   "cores": [
+    "RK_HUNDREDSPEAR,RK_DRAGONWATER,RK_DRAGONBREATH",
+    "SP_SPA,SP_SWHOO,SP_SHA",
+    "RL_FIREDANCE,GS_DESPERADO,RL_BANISHING_BUSTER",
+    "SU_TIGERCANNON,SU_ASURA,CH_CHAINCRUSH"
+   ]
+  }
+ },
+ {
+  "label": "rk-principal · rapido",
+  "kind": "novo",
+  "depth": "rapido",
+  "seconds": 153.7,
+  "peakMB": 526,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 7,
+   "generations": 13,
+   "cacheHits": 0,
+   "evaluations": 86,
+   "compositions": 12,
+   "seconds": 153.72471430000004
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Minstrel",
+    "Arch Bishop",
+    "Soul Reaper"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    24035099689042,
+    855670971545,
+    89402957019,
+    839868155970
+   ],
+   "dpsTeam": [
+    63984158306840,
+    2157325536794,
+    267116734494,
+    2042848878222
+   ],
+   "agi": [
+    125,
+    156,
+    130,
+    130
+   ],
+   "main": 0,
+   "mainDps": 63984158306840,
+   "teamDps": 68451449456351,
+   "teamPack": 0,
+   "heal": 0,
+   "survival": 4759509,
+   "primary": 63984158306840.305,
+   "primaryKind": "dps",
+   "score": 32.097169744781546,
+   "agiShort": 0,
+   "supportsGain": 0.9254536329044469,
+   "marginal": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 14479674286001,
+     "allyGain": 15285206286666,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 29.2
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 41.7
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 55.2
+      }
+     ]
+    },
+    {
+     "cls": "Arch Bishop",
+     "marginal": 14664950265970,
+     "allyGain": 15941696664110,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 29.7
+      },
+      {
+       "to": "Minstrel",
+       "pct": 43.5
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 43.9
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 8345688949420,
+     "allyGain": 8652905577850,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 15
+      },
+      {
+       "to": "Minstrel",
+       "pct": 15
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 10.7
+      }
+     ]
+    }
+   ],
+   "interaction": -6736848062664,
+   "supports": [
+    "RK_TWOHAND3,LK_BERSERK",
+    "MI_TALENT,CG_MARIONETTE",
+    "AB_CLEMENTIA,AB_ODINSMASTERY",
+    "SL_STAR,SP_SOULGOLEM"
+   ],
+   "cores": [
+    "RK_HUNDREDSPEAR,RK_DRAGONWATER,RK_DRAGONBREATH",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "AB_MAGNUSEXORCISMUS,HP_BASILICA,PR_MAGNUS",
+    "SP_SPA,SP_SWHOO,SP_SHA"
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Rune Knight",
+     "Minstrel",
+     "Arch Bishop",
+     "Royal Guard"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 61252917450895.95,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Minstrel",
+     "Arch Bishop",
+     "Sura"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 52622673395327.46,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Minstrel",
+     "Royal Guard",
+     "Soul Reaper"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 51918624181757.11,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ },
+ {
+  "label": "rk-principal · completo",
+  "kind": "novo",
+  "depth": "completo",
+  "seconds": 990.6,
+  "peakMB": 595,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 10,
+   "generations": 64,
+   "cacheHits": 0,
+   "evaluations": 287,
+   "compositions": 68,
+   "seconds": 990.5813074
+  },
+  "best": {
+   "classes": [
+    "Rune Knight",
+    "Minstrel",
+    "Arch Bishop",
+    "Soul Reaper"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    24035099689042,
+    855670971545,
+    89402957019,
+    839868155970
+   ],
+   "dpsTeam": [
+    63984158306840,
+    2157325536794,
+    267116734494,
+    2042848878222
+   ],
+   "agi": [
+    125,
+    156,
+    130,
+    130
+   ],
+   "main": 0,
+   "mainDps": 63984158306840,
+   "teamDps": 68451449456351,
+   "teamPack": 0,
+   "heal": 0,
+   "survival": 4759509,
+   "primary": 63984158306840.305,
+   "primaryKind": "dps",
+   "score": 32.097169744781546,
+   "agiShort": 0,
+   "supportsGain": 0.9254536329044469,
+   "marginal": [
+    {
+     "cls": "Rune Knight",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 0
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 14479674286001,
+     "allyGain": 15285206286666,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 29.2
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 41.7
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 55.2
+      }
+     ]
+    },
+    {
+     "cls": "Arch Bishop",
+     "marginal": 14664950265970,
+     "allyGain": 15941696664110,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 29.7
+      },
+      {
+       "to": "Minstrel",
+       "pct": 43.5
+      },
+      {
+       "to": "Soul Reaper",
+       "pct": 43.9
+      }
+     ]
+    },
+    {
+     "cls": "Soul Reaper",
+     "marginal": 8345688949420,
+     "allyGain": 8652905577850,
+     "perAlly": [
+      {
+       "to": "Rune Knight",
+       "pct": 15
+      },
+      {
+       "to": "Minstrel",
+       "pct": 15
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 10.7
+      }
+     ]
+    }
+   ],
+   "interaction": -6736848062664,
+   "supports": [
+    "RK_TWOHAND3,LK_BERSERK",
+    "MI_TALENT,CG_MARIONETTE",
+    "AB_CLEMENTIA,AB_ODINSMASTERY",
+    "SL_STAR,SP_SOULGOLEM"
+   ],
+   "cores": [
+    "RK_HUNDREDSPEAR,RK_DRAGONWATER,RK_DRAGONBREATH",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "AB_MAGNUSEXORCISMUS,HP_BASILICA,PR_MAGNUS",
+    "SP_SPA,SP_SWHOO,SP_SHA"
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Rune Knight",
+     "Minstrel",
+     "Royal Guard",
+     "Soul Reaper"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 60080219331774.34,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Minstrel",
+     "Arch Bishop",
+     "Royal Guard"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 61252917450895.95,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rune Knight",
+     "Minstrel",
+     "Arch Bishop",
+     "Sorcerer"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 60478502637343.805,
+    "refined": true
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ },
+ {
+  "label": "warlock-principal · rapido",
+  "kind": "novo",
+  "depth": "rapido",
+  "seconds": 142.1,
+  "peakMB": 518,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 8,
+   "generations": 16,
+   "cacheHits": 0,
+   "evaluations": 86,
+   "compositions": 14,
+   "seconds": 142.10020319999987
+  },
+  "best": {
+   "classes": [
+    "Warlock",
+    "Sorcerer",
+    "Minstrel",
+    "Arch Bishop"
+   ],
+   "roles": [
+    "dps",
+    "suporte",
+    "suporte",
+    "suporte"
+   ],
+   "dpsSolo": [
+    8795033872949,
+    1916154999035,
+    855670971545,
+    128894579031
+   ],
+   "dpsTeam": [
+    106063342046270,
+    4282670657597,
+    1875954871371,
+    509782181184
+   ],
+   "agi": [
+    141,
+    129,
+    156,
+    130
+   ],
+   "main": 0,
+   "mainDps": 106063342046270,
+   "teamDps": 112731749756421,
+   "teamPack": 0,
+   "heal": 0,
+   "survival": 108725,
+   "primary": 106063342046269.94,
+   "primaryKind": "dps",
+   "score": 32.5269891942797,
+   "agiShort": 0,
+   "supportsGain": 2.242206054218032,
+   "marginal": [
+    {
+     "cls": "Warlock",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Sorcerer",
+       "pct": 0
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Sorcerer",
+     "marginal": 49814022392833,
+     "allyGain": 49909397221599,
+     "perAlly": [
+      {
+       "to": "Warlock",
+       "pct": 88.6
+      },
+      {
+       "to": "Minstrel",
+       "pct": 0
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 23
+      }
+     ]
+    },
+    {
+     "cls": "Minstrel",
+     "marginal": 18196378787839,
+     "allyGain": 19314298845586,
+     "perAlly": [
+      {
+       "to": "Warlock",
+       "pct": 20.7
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 28
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 55.1
+      }
+     ]
+    },
+    {
+     "cls": "Arch Bishop",
+     "marginal": 27907765579178,
+     "allyGain": 29460706360382,
+     "perAlly": [
+      {
+       "to": "Warlock",
+       "pct": 35.7
+      },
+      {
+       "to": "Sorcerer",
+       "pct": 29.9
+      },
+      {
+       "to": "Minstrel",
+       "pct": 43.5
+      }
+     ]
+    }
+   ],
+   "interaction": -22568150231026,
+   "supports": [
+    "WL_HELLINFERNO,WL_TETRAMASTERY",
+    "SC_STRIKING,SC_ENDOWFIRE",
+    "MI_TALENT,CG_MARIONETTE",
+    "AB_CLEMENTIA,AB_ODINSMASTERY"
+   ],
+   "cores": [
+    "MG_BOLT,WL_SOULEXPANSION,WL_COMET",
+    "SC_PSYCHICWAVE,SC_VARETYR,SO_SUMMON_VENTUS",
+    "MI_ARROWVULCAN,CG_ARROWVULCAN,AR_DBLSTRAFE",
+    "AB_MAGNUSEXORCISMUS,HP_BASILICA,PR_MAGNUS"
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Warlock",
+     "Sorcerer",
+     "Minstrel",
+     "Soul Reaper"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 89152751245831.83,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Warlock",
+     "Sorcerer",
+     "Arch Bishop",
+     "Soul Reaper"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 86675596863615.39,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Warlock",
+     "Sorcerer",
+     "Minstrel",
+     "Sura"
+    ],
+    "roles": [
+     "dps",
+     "suporte",
+     "suporte",
+     "suporte"
+    ],
+    "primary": 84169402887730.61,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ }
+]

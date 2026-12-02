@@ -19,6 +19,7 @@ import {
   canEquip, cardFits, equipped, foodBuffs, isTwoHanded, learnWithPrereqs, skillTotalCost, skillTree, STAT_KEYS, statCap, statSteps, totalSkillPoints, traitOptions,
 } from './rules';
 import type { EquipSlot, LoadoutKind, StatKey } from '../types/game';
+import { AGI_MIN, agiOfBuild } from './agiRule';
 
 export type DiagLevel = 'problema' | 'oportunidade' | 'positivo';
 export interface Diag {
@@ -129,6 +130,13 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
   if (over.length) out.push({ level: 'problema', title: 'Atributo acima do teto', what: `${over.map((k) => k.toUpperCase()).join(', ')} acima de ${cap}.`, why: 'O jogo não deixa passar do teto.' });
   if (bud.free < 0) out.push({ level: 'problema', title: 'Pontos de atributo além do que o herói tem', what: `${-bud.free} ponto(s) a mais que o total do nível ${hero.baseLevel}.`, why: 'Impossível no jogo; reduza algum atributo.' });
   const lockedStats = new Set<StatKey>((locks.stats ?? []) as StatKey[]);
+  // regra global de AGI do RagnaForge (só informa: a build manual não é alterada nem bloqueada)
+  {
+    const r = agiOfBuild(b, true);
+    const det = `AGI base ${r.base} + equipamentos até +15 ${r.equip} = AGI válida ${r.valid}/${AGI_MIN} · AGI total da ficha ${Math.round(r.total ?? 0)} · velocidade ${(r.speed ?? 0).toFixed(1).replace('.', ',')}.`;
+    if (r.ok) out.push({ level: 'positivo', title: `AGI válida ${r.valid}/${AGI_MIN}: cumpre a regra do gerador`, what: det, why: 'Regra do RagnaForge para builds geradas (não é exigência do jogo).' });
+    else out.push({ level: 'oportunidade', title: `AGI válida ${r.valid}/${AGI_MIN}: faltam ${r.short} para a regra do gerador`, what: det + ' Não contam para a regra: cartas, gemas, despertar, passivas, buffs, comidas e o refino acima de +15.', why: 'Regra do RagnaForge (não é exigência do jogo): toda build gerada automaticamente tem AGI válida ≥ 130. Esta build manual continua funcionando no simulador.' });
+  }
   if (bud.free > 0) {
     const x = allocateFree(b, bud.free, lockedStats, scoreOf);
     const rel = relative(base.score, scoreOf(x));
@@ -214,7 +222,7 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
   // ordem das Core
   const cores = equipped(hero, 'core');
   if (cores.length > 1 && !(locks.skills ?? []).some((s) => cores.includes(s))) {
-    const orders = coreOrders({ ...b, lo: { ...b.lo, cores } }, { objective: c.objective, speedPriority: c.speedPriority, alvo: b.alvo });
+    const orders = coreOrders({ ...b, lo: { ...b.lo, cores } }, { objective: c.objective, alvo: b.alvo });
     const cur = orders.find((o) => o.cores.join() === cores.join());
     if (cur && orders[0] && orders[0].cores.join() !== cores.join()) {
       const rel = relative(cur.s, orders[0].s);

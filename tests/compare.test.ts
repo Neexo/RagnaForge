@@ -32,7 +32,7 @@ describe('deltas', () => {
   });
   it('build igual: nenhum indicador muda', async () => {
     const b = await load('Acolyte|A|third');
-    const s = snapshot(b, { objective: 'suporte', speedPriority: 1 });
+    const s = snapshot(b, { objective: 'suporte' });
     expect(diff(s, s).every((d) => d.sign === 0)).toBe(true);
   });
 });
@@ -105,7 +105,7 @@ describe('troca simulada de peça', () => {
 describe('alternativas por slot', () => {
   it('ordenadas pela nota do objetivo; desempenho relativo = e^(Δnota); referência = peça atual', async () => {
     const b = await load('Acolyte|A|third');
-    const c = { objective: 'suporte' as const, speedPriority: 1 as const };
+    const c = { objective: 'suporte' as const };
     const r = alternatives(b, 'rightHand', c);
     expect(r.list.length).toBeGreaterThan(3);
     for (let i = 1; i < r.list.length; i++) expect(r.list[i - 1].score).toBeGreaterThanOrEqual(r.list[i].score);
@@ -116,14 +116,14 @@ describe('alternativas por slot', () => {
 
   it('o objetivo muda a ordem (suporte não é classificado só pelo DPS)', async () => {
     const b = await load('Acolyte|A|third');
-    const dps = alternatives(b, 'rightHand', { objective: 'dps', speedPriority: 1 }).list.map((x) => x.aegis);
-    const sup = alternatives(b, 'rightHand', { objective: 'suporte', speedPriority: 1 }).list.map((x) => x.aegis);
+    const dps = alternatives(b, 'rightHand', { objective: 'dps' }).list.map((x) => x.aegis);
+    const sup = alternatives(b, 'rightHand', { objective: 'suporte' }).list.map((x) => x.aegis);
     expect(dps.slice(0, 5)).not.toEqual(sup.slice(0, 5));
   });
 
   it('para DPS máximo, o desempenho relativo acompanha o DPS (velocidade pesa pouco)', async () => {
     const b = await load('Mage|A|third');
-    const c = { objective: 'dps' as const, speedPriority: 0 as const };
+    const c = { objective: 'dps' as const };
     const r = alternatives(b, 'rightHand', c);
     const base = measure(b, { ...c, alvo: b.alvo });
     for (const x of r.list.slice(0, 3)) {
@@ -134,7 +134,7 @@ describe('alternativas por slot', () => {
 
   it('respeita a raridade: até lendários exclui míticos; filtro por raridade', async () => {
     const b = await load('Swordman|A|third');
-    const c = { objective: 'dps' as const, speedPriority: 1 as const };
+    const c = { objective: 'dps' as const };
     const noMyth = alternatives(b, 'armor', { ...c, eqMax: 'legendary' });
     expect(noMyth.list.every((x) => x.rarity !== 'mythic')).toBe(true);
     const epic = alternatives(b, 'armor', { ...c, rarity: 'epic' });
@@ -145,7 +145,7 @@ describe('alternativas por slot', () => {
   it('cartas: mesma lógica, respeitando o limite de raridade', async () => {
     const b = await load('Swordman|A|third');
     const slot = (Object.keys(b.eq) as EquipSlot[]).find((s) => (data.items.equip[b.eq[s]!.aegis]?.slots ?? 0) > 0)!;
-    const r = cardAlternatives(b, slot, 0, { objective: 'dps', speedPriority: 1, cardMax: 'epic' });
+    const r = cardAlternatives(b, slot, 0, { objective: 'dps', cardMax: 'epic' });
     expect(r.list.length).toBeGreaterThan(0);
     expect(r.list.every((x) => !['legendary', 'mythic'].includes(data.items.cards[x.card].rarity))).toBe(true);
     for (let i = 1; i < r.list.length; i++) expect(r.list[i - 1].score).toBeGreaterThanOrEqual(r.list[i].score);

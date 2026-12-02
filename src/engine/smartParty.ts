@@ -56,6 +56,8 @@ export interface SmartCfg {
   classPool?: string[];
   /** benchmark: enumera TODAS as composições possíveis com as mesmas candidatas (só em cenários pequenos) */
   exhaustiveCheck?: boolean;
+  /** benchmark: refaz os suportes um a um (modo anterior) em vez de em paralelo */
+  sequentialRefine?: boolean;
 }
 export interface SmartMember {
   build: BuildState;
@@ -82,6 +84,8 @@ export interface SmartStats {
   evaluations: number;
   compositions: number;
   seconds: number;
+  /** segundos gastos em cada etapa (candidatas, feixe, otimização conjunta, substituição, alternativas) */
+  phases?: Record<string, number>;
   /** benchmark (exhaustiveCheck): melhor nota da enumeração completa × melhor do feixe, com as mesmas candidatas */
   exhaustive?: { compositions: number; bestScore: number; beamBestScore: number; bestLabel: string; beamLabel: string };
 }
@@ -180,7 +184,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
   const n = cfg.members.length;
   if (n < PARTY_MIN || n > PARTY_MAX) throw new Error(`A party tem de ${PARTY_MIN} a ${PARTY_MAX} heróis.`);
   const P = DEPTHS[cfg.depth];
-  const goal: GoalCfg = { ...cfg.goal, ...(cfg.goal.goal === 'torre' ? { minAgi: cfg.goal.minAgi ?? TOWER_MIN_AGI } : {}) };
+  const goal: GoalCfg = { ...cfg.goal };
   const notes: string[] = [];
   let evaluations = 0, compositions = 0, generations = 0, cacheHits = 0;
   let best: { picks: Cand[]; ev: GoalEval; refined: boolean } | null = null;
@@ -208,6 +212,10 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
   };
 
   // ---- 1) classes elegíveis -------------------------------------------------
+  // tempo por etapa (medição real, para achar gargalos)
+  const phases: Record<string, number> = {};
+  let phaseName = 'classes', phaseT = performance.now();
+  const phase = (name: string) => { const now = performance.now(); phases[phaseName] = (phases[phaseName] ?? 0) + (now - phaseT) / 1000; phaseName = name; phaseT = now; };
   say(STAGES.classes);
   const fixedChaves = cfg.members.map((m) => m.keep?.chave ?? m.base?.chave ?? (m.chave !== 'auto' ? m.chave : null)).filter(Boolean) as string[];
   const dup = repeatedClasses(fixedChaves);
@@ -225,12 +233,11 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
     chave, gender: base?.gender ?? cfg.gender, lv: base?.lv ?? cfg.lv, objective: OBJ[role],
     allowMythicEquip: lim.eqMax === 'mythic', allowMythicCards: lim.cardMax === 'mythic',
     useCards: lim.cardMax !== 'none', cardsUpToEpic: lim.cardMax === 'epic', gemMax: lim.gemMax ?? 'none',
-    maxRefine: lim.maxRefine, maxAwaken: lim.maxAwaken, speedPriority: 1, depth: P.genDepth,
+    maxRefine: lim.maxRefine, maxAwaken: lim.maxAwaken, depth: P.genDepth,
     fresh: !base, base, foods: base?.com, asc: base?.asc, ramo: base?.ramo,
     ...(isBossGoal(goal.goal) ? { targetOverride: target } : goal.alvo && goal.goal !== 'torre' ? { alvo: goal.alvo } : {}),
-    ...(goal.goal === 'torre' ? { minAgi: goal.minAgi } : {}),
   });
-  const cacheKey = (o: GenOptions) => JSON.stringify([o.chave, o.gender, o.lv ?? null, o.objective, lim, o.depth, o.targetOverride?.id ?? o.alvo ?? null, o.minAgi ?? 0, o.archetype ?? null, o.base ? JSON.stringify(o.base) : null]);
+  const cacheKey = (o: GenOptions) => JSON.stringify([o.chave, o.gender, o.lv ?? null, o.objective, lim, o.depth, o.targetOverride?.id ?? o.alvo ?? null, `agi${TOWER_MIN_AGI}`, o.archetype ?? null, o.base ? JSON.stringify(o.base) : null]);
   const gen = async (o: GenOptions, cache: boolean): Promise<BuildState> => {
     const k = cache ? cacheKey(o) : '';
     if (cache && candidateCache.has(k)) { cacheHits++; return candidateCache.get(k)!; }
@@ -277,6 +284,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
     const roles = m.role !== 'auto' ? [m.role] : rolesOfClass(chave, cfg.gender, goal, 1);
     for (const role of roles) jobs.push({ key: `${chave}#${role}@${i}`, slot: i, chave, role, o: { ...genBase(chave, role, m.base), ...(m.archetype ? { archetype: m.archetype } : {}) } });
   });
+  phase('candidatas');
   say(STAGES.candidates, `${eligible.length} classes elegíveis de ${classList(cfg.gender).length} · ${jobs.length} builds candidatas`);
   const cands: Cand[] = [];
   let done = 0;
@@ -296,6 +304,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
   cands.sort((a, b) => (a.chave + a.role + (a.slot ?? '')).localeCompare(b.chave + b.role + (b.slot ?? '')));
 
   // ---- 4) busca em feixe por distribuição de funções ----------------------
+  phase('feixe');
   say(STAGES.synergy);
   const keptPick = (i: number): Cand | null => {
     const m = cfg.members[i];
@@ -422,17 +431,35 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
     for (let r = 0; r < rounds; r++) {
       let improved = false;
       // DPS primeiro (recebem os buffs atuais), depois os suportes (miram nos DPS já ajustados)
-      const order = picks.map((_, i) => i).filter((i) => !cfg.members[i].keep).sort((a, b) => (picks[a].role === 'dps' ? 0 : 1) - (picks[b].role === 'dps' ? 0 : 1) || a - b);
-      for (const i of order) {
-        if (cancelled()) return { picks, ev };
-        say(STAGES.members, `${className(picks[i].build)} (${picks[i].role === 'dps' ? 'DPS' : picks[i].role === 'cura' ? 'Cura' : 'Suporte'}) com ${picks.filter((_, j) => j !== i).map((p) => className(p.build)).join(', ')}`);
-        const o = { ...roleOpts(picks, i), depth: genDepth };
-        let nb: BuildState;
-        try { nb = await gen(o, false); } catch (e) { if (cancelled()) return { picks, ev }; throw e; }
+      const free = picks.map((_, i) => i).filter((i) => !cfg.members[i].keep);
+      const roleTxt = (i: number) => (picks[i].role === 'dps' ? 'DPS' : picks[i].role === 'cura' ? 'Cura' : 'Suporte');
+      const tryAccept = (i: number, nb: BuildState) => {
         const next = picks.map((p, j) => (j === i ? { ...p, build: { ...nb, look: p.build.look } } : p));
         const ne = evalPicks(next);
         compositions++;
         if (ne.score > ev.score + 1e-9) { picks = next; ev = ne; improved = true; consider(picks, ev, true); }
+      };
+      // DPS um a um (recebem os buffs atuais); no modo sequencial (benchmark), os suportes também
+      for (const i of free.filter((k) => picks[k].role === 'dps' || cfg.sequentialRefine)) {
+        if (cancelled()) return { picks, ev };
+        say(STAGES.members, `${className(picks[i].build)} (${roleTxt(i)}) com ${picks.filter((_, j) => j !== i).map((p) => className(p.build)).join(', ')}`);
+        let nb: BuildState;
+        try { nb = await gen({ ...roleOpts(picks, i), depth: genDepth }, false); } catch (e) { if (cancelled()) return { picks, ev }; throw e; }
+        tryAccept(i, nb);
+      }
+      // suportes: refeitos AO MESMO TEMPO (um por worker no navegador), todos no contexto dos DPS já ajustados;
+      // depois cada nova build é testada na composição corrente e só fica se a nota da party subir
+      const sups = cfg.sequentialRefine ? [] : free.filter((k) => picks[k].role !== 'dps');
+      if (sups.length) {
+        if (cancelled()) return { picks, ev };
+        say(STAGES.members, `${sups.map((i) => `${className(picks[i].build)} (${roleTxt(i)})`).join(', ')} para ${picks.filter((p) => p.role === 'dps').map((p) => className(p.build)).join(', ') || 'a party'}`);
+        const snapshot = picks;
+        let built: BuildState[];
+        try {
+          built = await Promise.all(sups.map((i) => gen({ ...roleOpts(snapshot, i), depth: genDepth }, false)));
+        } catch (e) { if (cancelled()) return { picks, ev }; throw e; }
+        sups.forEach((i, k) => tryAccept(i, built[k]));
+        // um suporte aceito muda o contexto dos outros: se mais de um mudou, a próxima volta reajusta
       }
       if (!improved) break;
     }
@@ -440,6 +467,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
     return { picks, ev };
   };
 
+  phase('otimizacao-conjunta');
   const refined: { picks: Cand[]; ev: GoalEval }[] = [];
   const top = ranked.slice(0, P.refineTop);
   say(STAGES.members, `${top.length} composição(ões) em otimização conjunta`);
@@ -449,6 +477,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
 
   // ---- 6) substituição de classes (Completo) ------------------------------
   if (P.substitute > 0 && best) {
+    phase('substituicao');
     say(STAGES.refine, 'testando substituições de classe');
     const cur = (best as { picks: Cand[] }).picks;
     for (let i = 0; i < n; i++) {
@@ -479,6 +508,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
   // ---- 7) alternativas e relatório -----------------------------------------
   function finish(interrupted: boolean): SmartResult | null {
     if (!best) return null;
+    phase('alternativas');
     say(STAGES.alternatives);
     const pool: { picks: Cand[]; ev: GoalEval; refined: boolean }[] = [
       ...refined.map((r) => ({ ...r, refined: true })),
@@ -512,7 +542,7 @@ export async function generateSmartParty(cfg: SmartCfg, deps: SmartDeps): Promis
       stats: {
         totalClasses: classList(cfg.gender).length,
         eligible: eligible.length, candidates: cands.length, generations, cacheHits, evaluations, compositions,
-        seconds: (performance.now() - t0) / 1000, ...(exhaustive ? { exhaustive } : {}),
+        seconds: (performance.now() - t0) / 1000, ...(exhaustive ? { exhaustive } : {}), phases: (phase('fim'), { ...phases }),
       },
       interrupted, notes, cfg,
     };
@@ -547,7 +577,7 @@ function strengthsOf(ev: GoalEval, c: ContributionReport, picks: Cand[]): string
   if (c.joint > 0 && c.noBuffs > 0) out.push(`Buffs da party: ${pct(c.full / c.noBuffs - 1)} na métrica de dano do objetivo.`);
   if (ev.teamHeal > 0) out.push(`Cura da equipe ~${fmt(ev.teamHeal)}/s (estimativa).`);
   if (c.interaction > 0.01 * Math.max(1, c.full)) out.push('Sinergia: os buffs juntos rendem mais que a soma das contribuições separadas.');
-  if (!ev.agiShort.length && ev.goal === 'torre') out.push(`Todos com AGI ≥ ${TOWER_MIN_AGI} na ficha própria.`);
+  if (!ev.agiShort.length) out.push(`Todos cumprem a regra de AGI válida ≥ ${TOWER_MIN_AGI} (base + equipamentos até +15).`);
   const sup = picks.filter((p) => p.role !== 'dps').length;
   if (sup) out.push(`${picks.length - sup} DPS e ${sup} suporte(s): a distribuição foi escolhida pela nota do objetivo.`);
   return out;
@@ -561,7 +591,7 @@ function limitsOf(ev: GoalEval, c: ContributionReport, picks: Cand[], goal: Goal
     for (const x of m.missing) out.push(`${nome}: ${x.name} precisa de ${x.needs} em outro herói e não está ativo.`);
     if (m.sustain < 0.95) out.push(`${nome}: falta SP, a rotação fica ativa ${Math.round(m.sustain * 100)}% do tempo.`);
   });
-  for (const a of ev.agiShort) out.push(`${className(picks[a.i].build)}: AGI ${Math.round(a.agi)} abaixo de ${goal.minAgi ?? TOWER_MIN_AGI} (falta ${Math.ceil(a.falta)}).`);
+  for (const a of ev.agiShort) out.push(`${className(picks[a.i].build)}: AGI válida ${Math.round(a.agi)} abaixo de ${TOWER_MIN_AGI} (falta ${Math.ceil(a.falta)}).`);
   if (c.interaction < -0.01 * Math.max(1, c.full)) out.push(`Sobreposição: os buffs juntos rendem ${fmt(-c.interaction)} a menos que a soma das contribuições separadas (tetos ou efeitos que se cobrem).`);
   if (!ev.teamHeal && goal.goal === 'torre') out.push('Nenhum integrante cura a equipe.');
   if (goal.goal === 'torre') out.push('Andares, quota e chefes da Torre vêm do servidor: a nota usa o chefe e o comum da faixa de nível (estimativa).');

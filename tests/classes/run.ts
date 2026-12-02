@@ -9,6 +9,7 @@ import {
   canEquip, cardFits, classList, equipped, levelRange, skillTotalCost, skillTree, statCap, totalSkillPoints, traitOptions,
 } from '../../src/engine/rules';
 import type { EquipSlot, LoadoutKind } from '../../src/types/game';
+import { agiImpossibleReason, agiOfBuild } from '../../src/engine/agiRule';
 
 const data = loadData();
 const OBJ: Objective[] = ['dps', 'suporte', 'cura', 'tanque'];
@@ -69,6 +70,14 @@ function check(o: GenOptions, b: BuildState, label: string) {
   }
 }
 
+/** regra global de AGI: cumprida, ou impossibilidade COMPROVADA (pontos do nível/travas), nunca "válida" sem cumprir */
+function agiCheck(r: Awaited<ReturnType<typeof generate>>, tag: string) {
+  expect(r.agi.valid, `${tag}: AGI válida coerente`).toBe(agiOfBuild(r.build).valid);
+  if (r.agi.ok) return;
+  expect(agiImpossibleReason(r.build, false, statCap()), `${tag}: AGI válida ${r.agi.valid} < 130 sem impossibilidade comprovada`).not.toBeNull();
+  expect(r.complete, `${tag}: build fora da regra não pode sair completa`).toBe(false);
+}
+
 export async function runChunk(part: number, parts: number) {
   const list = ALL.filter((_, i) => i % parts === part);
   const report: string[] = [];
@@ -90,17 +99,19 @@ export async function runChunk(part: number, parts: number) {
     const t0 = Date.now();
     const r = await generate(o);
     check(o, r.build, `${chave}/${o.objective}`);
+    agiCheck(r, `${chave}/${o.objective}`);
     let lockMsg = '';
     // cadeados em 1 de cada 4: arma e FOR travadas, nova geração com outro objetivo
     if (i % 4 === 3 && r.build.eq.rightHand && r.build.stats) {
       const o2: GenOptions = { ...o, objective: OBJ[(i + 1) % 4], base: r.build, locks: { slots: ['rightHand'], stats: ['str'] } };
       const r2 = await generate(o2);
       check(o2, r2.build, `${chave}/travas`);
+      agiCheck(r2, `${chave}/travas`);
       expect(r2.build.eq.rightHand?.aegis, `${chave}: arma travada`).toBe(r.build.eq.rightHand.aegis);
       expect(r2.build.stats?.str, `${chave}: FOR travada`).toBe(r.build.stats.str);
       lockMsg = ' · travas ok';
     }
-    report.push(`${chave} ${gender} ${o.objective} lv=${o.lv ?? 'máx'} mítico=${o.allowMythicEquip ? 's' : 'n'} cartas=${card} +${o.maxRefine}★${o.maxAwaken}${o.cores ? ' core-manual' : ''} · ${((Date.now() - t0) / 1000).toFixed(1)}s · ${r.complete ? 'completa' : 'incompleta: ' + r.notes.join(' / ')}${lockMsg}`);
+    report.push(`AGI válida ${r.agi.valid}${r.agi.ok ? '' : ' (impossível: ' + r.agiProblem + ')'} · ${chave} ${gender} ${o.objective} lv=${o.lv ?? 'máx'} mítico=${o.allowMythicEquip ? 's' : 'n'} cartas=${card} +${o.maxRefine}★${o.maxAwaken}${o.cores ? ' core-manual' : ''} · ${((Date.now() - t0) / 1000).toFixed(1)}s · ${r.complete ? 'completa' : 'incompleta: ' + r.notes.join(' / ')}${lockMsg}`);
     void n;
   }
   console.log(report.join('\n'));

@@ -47,6 +47,8 @@ function readPrefs(): { gen: GenSettings; locks: Locks } {
     const p = JSON.parse(localStorage.getItem(PREFS) ?? '{}');
     const gen = { ...DEFAULT_GEN, ...(p.gen ?? {}), picks: { ...DEFAULT_GEN.picks, ...(p.gen?.picks ?? {}) } };
     if (!OBJECTIVES.some((o) => o.key === gen.objective)) gen.objective = DEFAULT_GEN.objective;
+    // "Prioridade de movimento" saiu (regra global de AGI); preferências antigas com o campo abrem normalmente
+    delete (gen as Partial<GenSettings> & { speed?: unknown }).speed;
     const legacy = p.gen ?? {};
     if (!['legendary', 'mythic'].includes(gen.eqMax)) gen.eqMax = legacy.mythEq === false ? 'legendary' : 'mythic';
     if (!['none', 'epic', 'legendary', 'mythic'].includes(gen.cardMax))
@@ -259,8 +261,8 @@ export default function App() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [party]);
-  const cmp = useMemo<CompareCtx>(() => ({ objective: gen.objective, speedPriority: gen.speed, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken, eqMax: gen.eqMax, cardMax: gen.cardMax, gemMax: gen.gemMax }),
-    [gen.objective, gen.speed, gen.maxRefine, gen.maxAwaken, gen.eqMax, gen.cardMax, gen.gemMax]);
+  const cmp = useMemo<CompareCtx>(() => ({ objective: gen.objective, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken, eqMax: gen.eqMax, cardMax: gen.cardMax, gemMax: gen.gemMax }),
+    [gen.objective, gen.maxRefine, gen.maxAwaken, gen.eqMax, gen.cardMax, gen.gemMax]);
 
   const set = useCallback((fn: (x: BuildState) => BuildState) => setB((x) => fn(x)), []);
   const setGenCb = useCallback((fn: (g: GenSettings) => GenSettings) => setGen((g) => fn(g)), []);
@@ -385,7 +387,7 @@ export default function App() {
           <CharacterPanel b={b} ev={ev} set={set} locks={locks} setLocks={setLocksCb} cmp={cmp} />
         </div>
         <div className="col col-result">
-          <ResultPanel b={b} ev={ev} set={set} objective={gen.objective} speedPriority={gen.speed} />
+          <ResultPanel b={b} ev={ev} set={set} objective={gen.objective} />
         </div>
       </main>
       <footer className="footer">
@@ -396,10 +398,10 @@ export default function App() {
       </footer>
 
       {modal === 'import' && <ImportModal onClose={() => setModal(null)} onLoad={(r) => { setPartyEdit(null); setB(r.build); setReport(r); setModal(null); flash('Build importada'); }} />}
-      {modal === 'export' && <ExportModal b={b} ev={ev} objective={gen.objective} speedPriority={gen.speed} onClose={() => setModal(null)} />}
+      {modal === 'export' && <ExportModal b={b} ev={ev} objective={gen.objective} onClose={() => setModal(null)} />}
       {modal === 'about' && <AboutModal onClose={() => setModal(null)} />}
       {modal === 'compare' && (
-        <CompareModal current={b} reference={reference} setReference={setReference} objective={gen.objective} speedPriority={gen.speed}
+        <CompareModal current={b} reference={reference} setReference={setReference} objective={gen.objective}
           onApply={(nb) => { setPartyEdit(null); setB(nb); flash('Build aplicada (Ctrl+Z desfaz)'); }} onClose={() => setModal(null)} />
       )}
       {modal === 'party' && (
@@ -449,7 +451,7 @@ function ImportModal({ onClose, onLoad }: { onClose: () => void; onLoad: (r: Unp
   );
 }
 
-function ExportModal({ b, ev, objective, speedPriority, onClose }: { b: BuildState; ev: Evaluation; objective: GenSettings['objective']; speedPriority: 0 | 1 | 2; onClose: () => void }) {
+function ExportModal({ b, ev, objective, onClose }: { b: BuildState; ev: Evaluation; objective: GenSettings['objective']; onClose: () => void }) {
   const icons = useContext(IconCtx);
   const [tab, setTab] = useState<'json' | 'png'>('json');
   const [mode, setMode] = useState<'resumo' | 'completa'>('resumo');
@@ -470,7 +472,7 @@ function ExportModal({ b, ev, objective, speedPriority, onClose }: { b: BuildSta
     let alive = true;
     setBusy(true);
     setPng(null);
-    const snap = snapshot(b, { objective, speedPriority });
+    const snap = snapshot(b, { objective });
     renderBuildImage({
       b, ev, mode, icons, objectiveName: OBJECTIVES.find((o) => o.key === objective)?.nome ?? objective,
       indicators: indicatorsFor(ev, objective, snap.m),
@@ -482,7 +484,7 @@ function ExportModal({ b, ev, objective, speedPriority, onClose }: { b: BuildSta
     return () => {
       alive = false;
     };
-  }, [tab, mode, b, ev, objective, speedPriority, icons]);
+  }, [tab, mode, b, ev, objective, icons]);
   return (
     <Modal title="Exportar build" onClose={onClose} wide={tab === 'png'}>
       <div className="seg" role="tablist">

@@ -124,7 +124,7 @@ function* upgradeSteps(b: BuildState, c: CompareCtx, base: Snap): Generator<void
   const evalScore = (x: BuildState) => {
     const k = JSON.stringify(x.eq);
     let v = scoreCache.get(k);
-    if (v === undefined) scoreCache.set(k, (v = score(measure(x, { objective: c.objective, alvo: x.alvo, speedPriority: c.speedPriority }), c)));
+    if (v === undefined) scoreCache.set(k, (v = score(measure(x, { objective: c.objective, alvo: x.alvo }), c)));
     return v;
   };
   const out: UpgradeOption[] = [];

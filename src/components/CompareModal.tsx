@@ -21,14 +21,13 @@ interface Props {
   reference: BuildState | null;
   setReference: (b: BuildState | null) => void;
   objective: Objective;
-  speedPriority: 0 | 1 | 2;
   onApply: (b: BuildState) => void;
   onClose: () => void;
 }
 
 type Src = { b: BuildState; label: string };
 
-export function CompareModal({ current, reference, setReference, objective, speedPriority, onApply, onClose }: Props) {
+export function CompareModal({ current, reference, setReference, objective, onApply, onClose }: Props) {
   const [A, setA] = useState<Src>(() => (reference ? { b: reference, label: 'Referência' } : { b: current, label: 'Build atual' }));
   const [B, setB] = useState<Src>(() => ({ b: current, label: 'Build atual' }));
   const [obj, setObj] = useState<Objective>(objective);
@@ -38,7 +37,7 @@ export function CompareModal({ current, reference, setReference, objective, spee
   const alvo = A.b.alvo;
   const bA = A.b;
   const bB = useMemo(() => ({ ...B.b, alvo }), [B.b, alvo]);
-  const ctx = useMemo(() => ({ objective: obj, speedPriority }), [obj, speedPriority]);
+  const ctx = useMemo(() => ({ objective: obj }), [obj]);
   const sA = useMemo(() => snapshot(bA, ctx), [bA, ctx]);
   const sB = useMemo(() => snapshot(bB, ctx), [bB, ctx]);
   const deltas = diff(sA, sB);

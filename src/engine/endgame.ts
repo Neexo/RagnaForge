@@ -18,6 +18,7 @@ import { classList, findClass, foodBuffs, skillDef, type ClassEntry } from './ru
 import { healPerSecond } from './estimates';
 import { objectiveTargets } from './optimizer';
 import { effectiveParty } from './partySim';
+import { AGI_MIN, agiOfHero } from './agiRule';
 import type { EndgameBoss, Hero, Target } from '../types/game';
 
 // ---------------------------------------------------------------------------
@@ -51,7 +52,7 @@ export interface GoalDef {
 export const GOALS: GoalDef[] = [
   { id: 'dpsPrincipal', nome: 'DPS Principal', desc: 'Um DPS principal e o resto da party como suportes escolhidos pelo dano real que somam a ele.', metrica: 'DPS efetivo do principal com a party' },
   { id: 'dpsParty', nome: 'DPS da Party', desc: 'Maior dano somado da party contra o mesmo alvo, com qualquer distribuição de funções.', metrica: 'DPS efetivo somado da party' },
-  { id: 'torre', nome: 'Torre', desc: '2 DPS + 2 suportes que beneficiam os dois. Dano no chefe, dano em área, sobrevivência e AGI mínima.', metrica: 'Nota de progressão da Torre (heurística)' },
+  { id: 'torre', nome: 'Torre', desc: '2 DPS + 2 suportes que beneficiam os dois. Dano no chefe, dano em área e sobrevivência.', metrica: 'Nota de progressão da Torre (heurística)' },
   { id: 'worldBoss', nome: 'World Boss', desc: 'Dano contra o Chefe Mundial escolhido, em DPS e no total dos 60 s de luta.', metrica: 'Dano em 60 s contra o chefe' },
   { id: 'guildBoss', nome: 'Guild Boss', desc: 'Dano contra o Chefe de Guilda escolhido, em DPS e no total dos 60 s de luta.', metrica: 'Dano em 60 s contra o chefe' },
 ];
@@ -66,8 +67,8 @@ export const DISCARDED_GOALS: { nome: string; motivo: string }[] = [
   { nome: 'Covil (expedições)', motivo: 'Expedição por fases de 2 a 3 heróis com decks; regras de fase e escala por volta dependem do servidor. Fora do formato de party de 1 a 4.' },
 ];
 
-/** AGI mínima na Torre (regra informada pelo jogador: movimentação até os monstros). Não está no código do cliente. */
-export const TOWER_MIN_AGI = 130;
+/** AGI válida mínima: agora é a regra GLOBAL do gerador (agiRule.ts), para todos os objetivos. */
+export const TOWER_MIN_AGI = AGI_MIN;
 /** Monstros comuns atingidos por uma habilidade em área na Torre: o teto de alvos de área do motor (TARGET_CAPS.AOE). */
 export const towerPack = () => gd().game.combatCaps.TARGET_CAPS.AOE ?? 7;
 
@@ -81,8 +82,6 @@ export interface GoalCfg {
   alvo?: string;
   /** índice do DPS principal (DPS Principal e foco principal) */
   main?: number;
-  /** Torre: AGI mínima (padrão 130) */
-  minAgi?: number;
 }
 
 export const bossList = (goal: GoalId): EndgameBoss[] =>
@@ -124,8 +123,11 @@ export interface MemberGoalEval {
   heal: number;
   potency: number;
   speed: number;
-  /** AGI total na ficha do próprio herói (sem buffs de aliados) */
+  /** regra global de AGI: base, equipamentos até +15, válida (base + equip), total da ficha e velocidade */
   agi: number;
+  agiBase: number;
+  agiEquip: number;
+  agiTotal: number;
   gives: { id: string; name: string }[];
   selfOnly: { id: string; name: string }[];
   missing: { id: string; name: string; needs: string }[];
@@ -160,7 +162,7 @@ const L = (x: number) => Math.log(Math.max(1e-9, x));
 const mixEhp = (m: { ehp: number; ehpMag: number }) => 1 / (0.65 / Math.max(1, m.ehp) + 0.35 / Math.max(1, m.ehpMag));
 
 /** DPS de cada herói da party contra um alvo, com os heróis "efetivos" dados (para desligar buffs). */
-function memberEval(builds: BuildState[], heroes: Hero[], i: number, eff: Hero[], target: Target, pack: Target | null, minAgi: number | undefined): MemberGoalEval {
+function memberEval(builds: BuildState[], heroes: Hero[], i: number, eff: Hero[], target: Target, pack: Target | null): MemberGoalEval {
   const hero = heroes[i];
   const lv = hero.baseLevel;
   const team = [...partyBuffs(eff, hero), ...foodBuffs(builds[i].com)];
@@ -188,7 +190,7 @@ function memberEval(builds: BuildState[], heroes: Hero[], i: number, eff: Hero[]
     dpsSolo: soloDps, dpsTeam: fight.dps, dpsPack, sustain: fight.sustain, maxHp: sheet.maxHp,
     ehp: sheet.maxHp / Math.max(0.01, def.red), ehpMag: sheet.maxHp / Math.max(0.01, def.redMag),
     heal: healPerSecond(hero, sheet, def.cdr, pot, cs.gear.hps ?? 0), potency: pot, speed: sheet.speed,
-    agi: minAgi ? computeSheet(hero).totalStats.agi : sheet.totalStats.agi,
+    ...(() => { const r = agiOfHero(hero, true); return { agi: r.valid, agiBase: r.base, agiEquip: r.equip, agiTotal: r.total ?? 0 }; })(),
     gives, selfOnly, missing,
   };
 }
@@ -222,9 +224,8 @@ export function evalGoal(builds: BuildState[], cfg: GoalCfg, opts: EvalOpts = {}
   const lv = heroes[0]?.baseLevel ?? 175;
   const target = goalTarget(cfg, lv);
   const pack = cfg.goal === 'torre' ? towerMobTarget(lv) : null;
-  const minAgi = cfg.goal === 'torre' ? cfg.minAgi ?? TOWER_MIN_AGI : undefined;
   const toggles = { providersOff: opts.providersOff ?? new Set<number>(), buffsOff: opts.buffsOff ?? new Set<string>() };
-  const members = heroes.map((_, i) => memberEval(builds, heroes, i, effectiveParty(heroes, i, toggles), target, pack, minAgi));
+  const members = heroes.map((_, i) => memberEval(builds, heroes, i, effectiveParty(heroes, i, toggles), target, pack));
   const main = focusIsMain(cfg) ? pickMain(members, opts.roles ?? [], cfg.main) : -1;
   const teamDps = members.reduce((s, m) => s + m.dpsTeam, 0);
   const teamDpsSolo = members.reduce((s, m) => s + m.dpsSolo, 0);
@@ -235,7 +236,8 @@ export function evalGoal(builds: BuildState[], cfg: GoalCfg, opts: EvalOpts = {}
   const survival = minEhp * (1 + Math.min(5, (teamHeal * 10) / Math.max(1, avgHp)));
   const sustain = members.length ? Math.min(...members.map((m) => m.sustain)) : 1;
   const mainDps = main >= 0 ? members[main].dpsTeam : 0;
-  const agiShort = minAgi ? members.map((m, i) => ({ i, agi: m.agi, falta: Math.max(0, minAgi - m.agi) })).filter((x) => x.falta > 0) : [];
+  // regra global de AGI (todos os objetivos): integrante abaixo torna a composição inválida
+  const agiShort = members.map((m, i) => ({ i, agi: m.agi, falta: Math.max(0, AGI_MIN - m.agi) })).filter((x) => x.falta > 0);
 
   let primary: number, primaryKind: GoalEval['primaryKind'], score: number;
   let windowDamage: number | undefined, windowS: number | undefined;
@@ -260,12 +262,14 @@ export function evalGoal(builds: BuildState[], cfg: GoalCfg, opts: EvalOpts = {}
       // vence o andar quem mata a quota (dano em área), derruba o chefe (dano em alvo único) e não cai
       // (sobrevivência), tudo no tempo do andar. Pesos: heurística do RagnaForge.
       primaryKind = 'nota';
-      const short = agiShort.reduce((s, x) => s + x.falta, 0);
-      score = 0.4 * L(teamDps) + 0.4 * L(teamPack) + 0.2 * L(survival) + 0.05 * L(sustain) - (short > 0 ? 5 * (1 + short / 10) : 0);
+      score = 0.4 * L(teamDps) + 0.4 * L(teamPack) + 0.2 * L(survival) + 0.05 * L(sustain);
       primary = score;
       break;
     }
   }
+  // composição com integrante fora da regra (só acontece com build mantida/travada) perde de qualquer válida
+  const short = agiShort.reduce((s, x) => s + x.falta, 0);
+  if (short > 0) score -= 1000 + short;
   return { goal: cfg.goal, target, members, main, mainDps, teamDps, teamDpsSolo, teamPack, teamHeal, minEhp, survival, primary, primaryKind, windowDamage, windowS, agiShort, score };
 }
 

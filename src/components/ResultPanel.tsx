@@ -13,17 +13,16 @@ interface Props {
   ev: Evaluation;
   set: (fn: (b: BuildState) => BuildState) => void;
   objective: Objective;
-  speedPriority: 0 | 1 | 2;
 }
 
 const TIPOS: [string, string][] = [['boneco', 'Boneco de treino'], ['chefe', 'Chefes de faixa'], ['comum', 'Mobs comuns de mapa'], ['mundial', 'Chefe Mundial']];
 
-export function ResultPanel({ b, ev, set, objective, speedPriority }: Props) {
+export function ResultPanel({ b, ev, set, objective }: Props) {
   const f = ev.fight;
   const L = ev.layers;
   const x = ev.extra;
   // estimativas do RagnaForge para o objetivo (alvos da faixa do nível)
-  const est = useMemo(() => measure(b, { objective, alvo: b.alvo, speedPriority }), [b, objective, speedPriority]);
+  const est = useMemo(() => measure(b, { objective, alvo: b.alvo }), [b, objective]);
   // indicador principal e destaques mudam com o objetivo (só a hierarquia; os números são os mesmos)
   const sups = ev.activeBuffs;
   const groupBuffs = sups.filter((y) => (skillDef(y.id)?.scope ?? 'party') === 'party');

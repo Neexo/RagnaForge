@@ -13,7 +13,7 @@ import type { EquipSlot, GemRarity } from '../src/types/game';
 
 loadData();
 const opts = (chave: string, objective: Objective): GenOptions => ({
-  chave, gender: 'm', objective, allowMythicEquip: true, allowMythicCards: true, maxRefine: 20, maxAwaken: 10, speedPriority: 1, depth: 1,
+  chave, gender: 'm', objective, allowMythicEquip: true, allowMythicCards: true, maxRefine: 20, maxAwaken: 10, depth: 1,
 });
 function evaluator(o: GenOptions, b: BuildState) {
   const tg = objectiveTargets(o, toHero(b).baseLevel);
@@ -122,7 +122,7 @@ describe('regras e distribuição', () => {
     const ev = evaluator(o, b);
     const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: ev });
     expect(res.report.flexible).toBeGreaterThan(0);
-    const kinds = classifyGemLines(res.build, { objective: o.objective, speedPriority: o.speedPriority, gemMax: 'mythic' });
+    const kinds = classifyGemLines(res.build, { objective: o.objective, gemMax: 'mythic' });
     const flex = [...kinds].filter(([, k]) => k === 'flexivel');
     expect(flex.length).toBeGreaterThan(0);
     // tirar todas as flexíveis de uma vez não muda nada (objetivo e nota secundária)
@@ -140,7 +140,7 @@ describe('regras e distribuição', () => {
     for (const { g } of allGems(res.build)) for (const l of g.l) { sum.set(l.s, (sum.get(l.s) ?? 0) + l.v); cnt.set(l.s, (cnt.get(l.s) ?? 0) + 1); }
     expect([...cnt.values()].some((c) => c > 1)).toBe(true);
     // linhas que rendem (essenciais/complementares): o excesso sobre o teto é menor que o mínimo da faixa
-    const kinds = classifyGemLines(res.build, { objective: o.objective, speedPriority: o.speedPriority, gemMax: 'epic' });
+    const kinds = classifyGemLines(res.build, { objective: o.objective, gemMax: 'epic' });
     const useful = new Map<string, number>();
     for (const [slot, p] of Object.entries(res.build.eq)) (p?.gemas ?? []).forEach((g, i) => g.l.forEach((l, j) => {
       if (kinds.get(`${slot}:${i}:${j}`) !== 'flexivel') useful.set(l.s, (useful.get(l.s) ?? 0) + l.v);
@@ -165,7 +165,7 @@ describe('regras e distribuição', () => {
     const intSum = allGems(res.build).flatMap(({ g }) => g.l).filter((l) => l.s === 'int').reduce((a, l) => a + l.v, 0);
     expect(intSum * ((gemScale(h) ?? {}).int ?? 1)).toBeGreaterThanOrEqual(12 - 1e-9);
     // outros status foram escolhidos e rendem
-    const kinds = classifyGemLines(res.build, { objective: o.objective, speedPriority: o.speedPriority, gemMax: 'mythic' });
+    const kinds = classifyGemLines(res.build, { objective: o.objective, gemMax: 'mythic' });
     expect([...kinds.values()].filter((k) => k === 'essencial').length).toBeGreaterThan(3);
   });
 
@@ -186,7 +186,7 @@ describe('regras e distribuição', () => {
   it('linha sem efeito no combate só entra como flexível (nunca no lugar de uma que rende)', () => {
     for (const { o, b } of Object.values(builds)) {
       const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: evaluator(o, b) });
-      const kinds = classifyGemLines(res.build, { objective: o.objective, speedPriority: o.speedPriority, gemMax: 'mythic' });
+      const kinds = classifyGemLines(res.build, { objective: o.objective, gemMax: 'mythic' });
       for (const [slot, p] of Object.entries(res.build.eq)) (p?.gemas ?? []).forEach((g, i) => g.l.forEach((l, j) => {
         if (!gemHasEffect(l.s)) expect(kinds.get(`${slot}:${i}:${j}`)).toBe('flexivel');
       }));

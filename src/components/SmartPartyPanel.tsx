@@ -35,7 +35,6 @@ export interface AutoCfg {
   focus: BossFocus;
   /** alvo (DPS Principal / DPS da Party); '' = chefe da faixa de nível */
   alvo: string;
-  minAgi: number;
   size: number;
   depth: Depth;
   /** personagem atual: não usar, manter a build exatamente, ou manter só a classe e reotimizar */
@@ -46,7 +45,7 @@ export interface AutoCfg {
 }
 const emptyAutoSlot = (): AutoCfg['slots'][number] => ({ chave: 'auto', role: 'auto', keepParty: false, arq: '' });
 export function defaultAutoCfg(): AutoCfg {
-  return { goal: 'dpsPrincipal', bossWb: 'morocc', bossGb: 'pyuriel', focus: 'principal', alvo: '', minAgi: TOWER_MIN_AGI, size: 4, depth: 'rapido', useCurrent: 'manter', lv: '', slots: Array.from({ length: 4 }, emptyAutoSlot) };
+  return { goal: 'dpsPrincipal', bossWb: 'morocc', bossGb: 'pyuriel', focus: 'principal', alvo: '', size: 4, depth: 'rapido', useCurrent: 'manter', lv: '', slots: Array.from({ length: 4 }, emptyAutoSlot) };
 }
 export function readAutoCfg(): AutoCfg {
   try {
@@ -55,6 +54,7 @@ export function readAutoCfg(): AutoCfg {
     const j = JSON.parse(raw);
     const d = defaultAutoCfg();
     const c: AutoCfg = { ...d, ...j };
+    delete (c as Partial<AutoCfg> & { minAgi?: number }).minAgi; // AGI mínima exclusiva da Torre saiu (regra global)
     if (!GOALS.some((g) => g.id === c.goal)) c.goal = d.goal;
     c.size = Math.max(PARTY_MIN, Math.min(PARTY_MAX, Number(c.size) || d.size));
     c.depth = c.depth === 'completo' ? 'completo' : 'rapido';
@@ -82,7 +82,6 @@ interface Props {
 const goalCfgOf = (c: AutoCfg): GoalCfg => ({
   goal: c.goal,
   ...(c.goal === 'worldBoss' ? { bossId: c.bossWb, focus: c.focus } : c.goal === 'guildBoss' ? { bossId: c.bossGb, focus: c.focus } : {}),
-  ...(c.goal === 'torre' ? { minAgi: c.minAgi } : {}),
   ...((c.goal === 'dpsPrincipal' || c.goal === 'dpsParty') && c.alvo ? { alvo: c.alvo } : {}),
 });
 
@@ -191,7 +190,7 @@ export function SmartPartyPanel({ current, party, onApply, flash, onBusy }: Prop
     const meta: PartyAutoMeta = {
       objetivo: r.cfg.goal.goal, tamanho: c.members.length, profundidade: r.cfg.depth, escolha: k, geradoEm: new Date().toISOString(),
       ...(r.cfg.goal.bossId ? { chefe: r.cfg.goal.bossId } : {}), ...(r.cfg.goal.focus ? { foco: r.cfg.goal.focus } : {}),
-      ...(r.cfg.goal.alvo ? { alvo: r.cfg.goal.alvo } : {}), ...(r.cfg.goal.minAgi ? { minAgi: r.cfg.goal.minAgi } : {}),
+      ...(r.cfg.goal.alvo ? { alvo: r.cfg.goal.alvo } : {}),
       limites: { ...r.cfg.limits },
     };
     onApply({
@@ -268,12 +267,6 @@ export function SmartPartyPanel({ current, party, onApply, flash, onBusy }: Prop
               <option value="">Chefe da faixa de nível</option>
               {gd().targets.targets.filter((t) => t.tipo !== 'boneco').map((t) => <option key={t.id} value={t.id}>{t.nome} · Nv {t.nivel}</option>)}
             </select>
-          </label>
-        )}
-        {cfg.goal === 'torre' && (
-          <label className="field">AGI mínima de cada integrante
-            <input className="input" type="number" min={1} max={gd().game.scalars.statCap ?? 175} value={cfg.minAgi} disabled={!!busy} onChange={(e) => setCfg((c) => ({ ...c, minAgi: Math.max(1, +e.target.value || TOWER_MIN_AGI) }))} />
-            <small className="faint">Movimentação até os monstros. Regra informada pelos jogadores (não está no código do jogo). Conta a AGI total da ficha do próprio herói.</small>
           </label>
         )}
         {cfg.goal === 'torre' && (
@@ -424,6 +417,7 @@ function CompositionView({ comp, k, result, party, icons, onApply }: { comp: Sma
   const supportGain = contrib.noBuffs > 0 ? contrib.full / contrib.noBuffs - 1 : 0;
   return (
     <div className="stack">
+      {comp.eval.agiShort.length > 0 && <p className="notice err" style={{ margin: 0 }}>Composição <b>inválida</b> pela regra de AGI do RagnaForge: {comp.eval.agiShort.map((x) => `${className(comp.members[x.i].build)} (AGI válida ${Math.round(x.agi)}/${TOWER_MIN_AGI}${comp.members[x.i].kept ? ', mantido como está' : ''})`).join(', ')}. O gerador não altera integrantes mantidos: troque a build ou deixe a vaga livre.</p>}
       {!comp.refined && <p className="faint" style={{ margin: 0 }}>Composição do feixe, sem a otimização conjunta das builds (as builds são as candidatas de cada classe).</p>}
       <div className="hl-grid smart-hl">
         <div className="hl focus" title={ev.primaryKind === 'nota' ? 'Heurística do RagnaForge: 0,4·log(DPS no chefe) + 0,4·log(DPS em área) + 0,2·log(sobrevivência), com penalidade de AGI' : ev.primaryKind === 'dano60' ? 'DPS sustentado do motor × duração da luta (estimativa)' : 'DPS do motor com os buffs da party'}>
@@ -453,7 +447,8 @@ function CompositionView({ comp, k, result, party, icons, onApply }: { comp: Sma
                 <span>DPS sem buffs</span><b className="num">{compact(e.dpsSolo)}</b>
                 <span>DPS com buffs</span><b className="num">{compact(e.dpsTeam)}</b>
                 <span>ganho com os buffs</span><b className={`num ${gain > 0.0005 ? 'up' : 'same'}`}>{gain > 0.0005 ? `+${fmt1(gain * 100)}%` : '-'}</b>
-                {goal.goal === 'torre' && <><span>AGI (ficha própria)</span><b className={`num ${ev.agiShort.some((x) => x.i === i) ? 'bad-t' : ''}`}>{Math.round(e.agi)}</b></>}
+                <span title="Regra do RagnaForge: AGI base + AGI dos equipamentos até +15 (sem cartas, gemas, despertar, passivas e buffs)">AGI válida</span><b className={`num ${ev.agiShort.some((x) => x.i === i) ? 'bad-t' : ''}`} title={`Base ${e.agiBase} + equipamentos até +15 ${e.agiEquip} = ${e.agi} (mín. ${TOWER_MIN_AGI}) · AGI total da ficha ${Math.round(e.agiTotal)} · velocidade ${fmt1(e.speed)}`}>{Math.round(e.agi)}/{TOWER_MIN_AGI}</b>
+                <span>AGI total · velocidade</span><b className="num">{Math.round(e.agiTotal)} · {fmt1(e.speed)}</b>
                 <span>Potência de buff</span><b className="num">{mult(e.potency)}</b>
                 <span>Vida efetiva</span><b className="num">{compact(e.ehp)}</b>
                 {e.heal > 0 && <><span>Cura/s <span className="est">est.</span></span><b className="num">{compact(e.heal)}</b></>}

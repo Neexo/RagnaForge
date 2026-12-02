@@ -17,8 +17,9 @@
 import { gd } from './data';
 import {
   canEquip, cardFits, classList, equipped, foodBuffs, learnWithPrereqs, skillDef, skillTree, statCost, statCap,
-  STAT_KEYS, totalSkillPoints, traitOptions, skillTotalCost, isTwoHanded, kindOfSkill,
+  STAT_KEYS, totalSkillPoints, traitOptions, skillTotalCost, isTwoHanded, kindOfSkill, heroRamo,
 } from './rules';
+import { AGI_MIN, agiImpossibleReason, agiOfBuild, agiOfHero, agiValidFast, type AgiBreakdown } from './agiRule';
 import { buffPotency, combatSheet, computeSheet, defenseOnSheet, fightOnSheet, partyBuffs, supportBuffs } from './calculator';
 import { emptyBuild, toHero, baseHero, type BuildPiece, type BuildState } from './build';
 import { gemIdealValue, gemLineCount, gemRarities, gemSockets, gemStatus, gemTypeOfItem } from './gems';
@@ -65,8 +66,9 @@ export interface GenOptions {
   maxAwaken: number;
   /** raridade máxima das gemas (cumulativo, como as cartas); ausente/'none' = sem gemas */
   gemMax?: 'none' | GemRarity;
-  /** 0 = ignorar, 1 = normal, 2 = alta. */
-  speedPriority: 0 | 1 | 2;
+  /** @deprecated "Prioridade de movimento" foi removida (a regra global de AGI mínima a substitui). Aceita e
+   *  ignorada para builds, links e configurações antigas que ainda mandam o campo. */
+  speedPriority?: 0 | 1 | 2;
   archetype?: string | null;
   /** Alvo para o objetivo DPS (id de targets.json). */
   alvo?: string;
@@ -94,9 +96,6 @@ export interface GenOptions {
   /** Como juntar o dano dos beneficiários: 'sum' (dano somado) ou 'geo' (média geométrica, para que
    *  TODOS ganhem; usado na Torre). Padrão: 'sum'. */
   benefMode?: 'sum' | 'geo';
-  /** Endgame (Torre): AGI total mínima na ficha do próprio herói (sem buffs de aliados). Regra informada pelo
-   *  jogador (130 na Torre, pela movimentação); não está no código do cliente. Abaixo dela a nota cai muito. */
-  minAgi?: number;
 }
 
 export interface GenProgress {
@@ -117,6 +116,10 @@ export interface GenResult {
   seconds: number;
   /** gemas: casas, linhas e motivo das linhas livres (só com gemas) */
   gemReport?: GemOptReport;
+  /** regra global de AGI na build final (base, equipamentos até +15, válida, total da ficha) */
+  agi: AgiBreakdown;
+  /** por que a regra não foi cumprida (impossível pelas travas/nível, ou a busca não achou) */
+  agiProblem?: string;
 }
 
 export interface Metrics {
@@ -134,10 +137,10 @@ export interface Metrics {
   reflect: number;
   /** Party: DPS do beneficiário contra o chefe da faixa, com os buffs da equipe (inclusive os deste herói). */
   benefDps?: number;
-  /** AGI total na ficha do próprio herói (sem buffs de aliados); só medida quando há `minAgi`. */
-  agi?: number;
-  /** AGI que falta para `minAgi` (0 = cumpre). */
-  agiShort?: number;
+  /** AGI válida da regra global (base + equipamentos até +15; ver agiRule.ts) */
+  agiValid: number;
+  /** AGI que falta para a regra global (0 = cumpre) */
+  agiShort: number;
 }
 
 
@@ -172,7 +175,7 @@ function cachedHero(b: BuildState, id: string) {
   return h;
 }
 
-export function measure(b: BuildState, o: Pick<GenOptions, 'objective' | 'alvo' | 'speedPriority' | 'allies' | 'beneficiary' | 'beneficiaries' | 'benefMode' | 'targetOverride' | 'minAgi'>, tg = objectiveTargets(o, toHero(b).baseLevel)): Metrics {
+export function measure(b: BuildState, o: Pick<GenOptions, 'objective' | 'alvo' | 'speedPriority' | 'allies' | 'beneficiary' | 'beneficiaries' | 'benefMode' | 'targetOverride'>, tg = objectiveTargets(o, toHero(b).baseLevel)): Metrics {
   const hero = toHero(b);
   const bens = o.beneficiaries?.length ? o.beneficiaries : o.beneficiary ? [o.beneficiary] : [];
   const benHeroes = bens.map((x, i) => cachedHero(x, i ? `ben${i}` : 'ben'));
@@ -196,7 +199,7 @@ export function measure(b: BuildState, o: Pick<GenOptions, 'objective' | 'alvo' 
     heal,
     reflect: def.reflect,
     benefDps: ben ? joinBenef(benHeroes.map((h, i) => beneficiaryDps(h, bens[i], team, tg.boss)), o.benefMode) : undefined,
-    ...(o.minAgi ? agiCheck(hero, o.minAgi) : {}),
+    ...agiMetrics(hero),
   };
 }
 
@@ -207,10 +210,10 @@ function joinBenef(list: number[], mode: GenOptions['benefMode']): number {
   return list.reduce((s, x) => s + x, 0);
 }
 
-/** AGI total na ficha do próprio herói (equipamento, cartas, gemas e passivas; sem buffs de aliados) */
-function agiCheck(hero: ReturnType<typeof toHero>, min: number) {
-  const agi = computeSheet(hero).totalStats.agi;
-  return { agi, agiShort: Math.max(0, min - agi) };
+/** regra global de AGI (agiRule.ts) */
+function agiMetrics(hero: ReturnType<typeof toHero>) {
+  const r = agiOfHero(hero);
+  return { agiValid: r.valid, agiShort: r.short };
 }
 
 /** DPS do beneficiário contra o chefe, com os buffs que chegam nele vindos da equipe. */
@@ -221,17 +224,29 @@ function beneficiaryDps(ben: ReturnType<typeof toHero>, bb: BuildState, team: Re
 
 const L = (x: number) => Math.log(Math.max(1e-9, x));
 
+/** cyrb53: hash de 53 bits (chave do cache de avaliações do gerador) */
+export function hash53(str: string, seed = 0): number {
+  let h1 = 0xdeadbeef ^ seed, h2 = 0x41c6ce57 ^ seed;
+  for (let i = 0; i < str.length; i++) {
+    const ch = str.charCodeAt(i);
+    h1 = Math.imul(h1 ^ ch, 2654435761);
+    h2 = Math.imul(h2 ^ ch, 1597334677);
+  }
+  h1 = Math.imul(h1 ^ (h1 >>> 16), 2246822507) ^ Math.imul(h2 ^ (h2 >>> 13), 3266489909);
+  h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
+  return 4294967296 * (2097151 & h2) + (h1 >>> 0);
+}
+
 /** Pontuação do objetivo (heurística do RagnaForge, não é fórmula do jogo). */
 export function score(m: Metrics, o: Pick<GenOptions, 'objective' | 'speedPriority'>): number {
-  // restrição de AGI mínima (Torre): cada ponto que falta custa mais que qualquer ganho de nota
-  // (as notas são logarítmicas; 5 por ponto domina), então a busca primeiro cumpre a AGI e depois otimiza.
-  if (m.agiShort) return baseScore(m, o) - 5 * (1 + m.agiShort);
+  // a regra global de AGI NÃO entra aqui: esta nota também mede builds manuais (comparações, eficiência,
+  // análise), que não são obrigadas a cumprir a regra. O gerador trata a regra em evalBoth (ensureAgi).
   return baseScore(m, o);
 }
 
 function baseScore(m: Metrics, o: Pick<GenOptions, 'objective' | 'speedPriority'>): number {
-  const sp = o.speedPriority;
-  const speedW = sp === 0 ? 0 : sp === 1 ? 0.15 : 0.35;
+  // a "prioridade de movimento" saiu: velocidade não tem peso próprio (a regra global de AGI a substitui)
+  const speedW = 0;
   const ehp = 0.65 * L(m.ehp) + 0.35 * L(m.ehpMag);
   if (m.benefDps !== undefined) {
     // party: suporte e cura existem para o DPS principal; o dano próprio só desempata.
@@ -345,14 +360,59 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
   };
   // cache: a mesma build (mesmo conteúdo) não é recalculada
   // (nota do objetivo e nota secundária de desempate, calculadas da mesma medição)
-  const memo = new Map<string, [number, number]>();
+  // chave = hash de 53 bits do conteúdo da build (antes era o JSON inteiro: até 60 mil strings de 2–5 KB por
+  // geração, centenas de MB por worker). Mesmo resultado; colisão de 53 bits é desprezível.
+  const memo = new Map<number, [number, number]>();
+  const baseAgi = baseHero(b).stats.agi;
+  const ramo0 = heroRamo(toHero(b));
+  /**
+   * Regra global de AGI como RESTRIÇÃO (não só penalidade): se a build candidata ficou abaixo da AGI válida
+   * mínima (ex.: trocou uma peça com AGI, tirou pontos de AGI), compra os pontos que faltam — primeiro dos
+   * pontos livres, depois do atributo cuja retirada menos piora a nota (medido pelo motor). Altera x no lugar,
+   * então quem aceita a candidata leva a versão que cumpre a regra. Devolve false se não dá (AGI travada,
+   * teto do atributo, pontos insuficientes).
+   */
+  const ensureAgi = (x: BuildState): boolean => {
+    const short = AGI_MIN - agiValidFast(x, baseAgi, ramo0);
+    if (short <= 0) return true;
+    if (lockedStats.has('agi')) return false;
+    const base = baseHero(x).stats;
+    const stats: Stats = { ...(x.stats ?? base) };
+    const target = stats.agi + short;
+    if (target > statCap()) return false;
+    let cost = 0;
+    for (let v = stats.agi; v < target; v++) cost += statCost(v);
+    let free = freePoints(x, stats);
+    stats.agi = target;
+    const donors = STAT_KEYS.filter((k) => k !== 'agi' && !lockedStats.has(k));
+    while (free < cost) {
+      let best: { k: StatKey; s: number; refund: number; v: number } | null = null;
+      for (const k of donors) {
+        if (stats[k] <= base[k]) continue;
+        // tira até 5 pontos (ou o que falta) do atributo k e mede
+        let v = stats[k], refund = 0;
+        while (v > base[k] && free + refund < cost && stats[k] - v < 5) { v--; refund += statCost(v); }
+        const y = { ...x, stats: { ...stats, [k]: v } };
+        evals++;
+        const sc = score(measure(y, o, tg), o);
+        if (!best || sc > best.s) best = { k, s: sc, refund, v };
+      }
+      if (!best) return false;
+      stats[best.k] = best.v;
+      free += best.refund;
+    }
+    x.stats = stats;
+    return true;
+  };
   const evalBoth = (x: BuildState): [number, number] => {
-    const k = JSON.stringify(x);
+    const feasible = ensureAgi(x);
+    const k = hash53(JSON.stringify(x));
     const hit = memo.get(k);
     if (hit !== undefined) return hit;
     evals++;
     const m = measure(x, o, tg);
-    const v: [number, number] = [score(m, o), secondaryScore(m)];
+    // inviável pela regra de AGI (travas/pontos): perde de qualquer build válida, mas ainda ordena entre inviáveis
+    const v: [number, number] = feasible && m.agiShort <= 0 ? [score(m, o), secondaryScore(m)] : [score(m, o) - 1000 - m.agiShort, secondaryScore(m)];
     if (memo.size > 60000) memo.clear();
     memo.set(k, v);
     return v;
@@ -562,9 +622,20 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
         (gemReport.free.length ? ` ${empty ? `${empty} casa(s) vazia(s); ` : ''}linhas livres: ${why}.` : ''));
     }
   }
+  // ---- regra global de AGI: conferência obrigatória ---------------------------
+  ensureAgi(b);
+  const agi = agiOfBuild(b, true);
+  let agiProblem: string | undefined;
+  if (!agi.ok) {
+    complete = false;
+    agiProblem = agiImpossibleReason(b, lockedStats.has('agi'), statCap())
+      ?? `A busca não encontrou uma build com AGI válida ≥ ${AGI_MIN} dentro das travas e do orçamento (AGI válida ${agi.valid}).`;
+    notes.unshift(`Build NÃO cumpre a regra de AGI mínima do RagnaForge: ${agiProblem}`);
+  }
   const metrics = measure(b, o, tg);
   await progress('Pronto', 100);
   return {
+    agi, agiProblem,
     build: b, score: score(metrics, o), metrics, notes, summary: summarize(b, o, metrics, tg), complete, evaluations: evals, gemReport,
     skillPointsUsed: spUsed, skillPointsGame: spGame, seconds: (Date.now() - t0) / 1000,
   };
@@ -848,6 +919,14 @@ function seedStats(b: BuildState, ctx: Ctx): Stats {
   const s = { ...base };
   const from = ctx.o.base?.stats;
   if (from) for (const k of ctx.lockedStats) s[k] = from[k];
+  // regra global de AGI desde o início: reserva só a AGI que os equipamentos atuais não dão (não 130 cheios)
+  if (!ctx.lockedStats.has('agi')) {
+    const need = AGI_MIN - agiValidFast({ ...b, stats: s }, base.agi, heroRamo(toHero(b)));
+    if (need > 0) {
+      const r = addPoints(s, 'agi', need, freePoints(b, s));
+      if (r) return r.stats;
+    }
+  }
   return s;
 }
 

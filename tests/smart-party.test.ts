@@ -8,11 +8,12 @@ import { decodeHashAll, exportPartyJson, importPartyText } from '../src/utils/sh
 import { emptyBuild, toHero, type BuildState } from '../src/engine/build';
 import { classList, findClass } from '../src/engine/rules';
 import { combat, computeSheet } from '../src/engine/calculator';
+import { AGI_MIN, agiOfBuild } from '../src/engine/agiRule';
 import { foodBuffs } from '../src/engine/rules';
 import { evalParty } from '../src/engine/party';
 import { measure, type GenOptions, type GenResult } from '../src/engine/optimizer';
 import {
-  bossList, contributions, endgameClasses, evalGoal, goalTarget, isEndgameClass, GOALS, DISCARDED_GOALS, TOWER_MIN_AGI, towerPack,
+  bossList, contributions, endgameClasses, evalGoal, goalTarget, isEndgameClass, GOALS, DISCARDED_GOALS, towerPack,
   type GoalCfg,
 } from '../src/engine/endgame';
 import { clearCandidateCache, compareWithCurrent, generateSmartParty, rolePatterns, type SmartCfg } from '../src/engine/smartParty';
@@ -153,17 +154,23 @@ describe('avaliação (mesmo motor do simulador de party)', () => {
     expect(g.members[0].dpsTeam).toBeCloseTo(direct.dps, 6);
   });
 
-  it('Torre: AGI mínima por integrante (ficha própria), dano em área no grupo de comuns e nota com penalidade', () => {
+  it('regra global de AGI em todos os objetivos: AGI válida (base + equipamentos até +15) separada da AGI total; Torre com dano em área', () => {
+    for (const goal of ['dpsPrincipal', 'dpsParty', 'torre', 'worldBoss', 'guildBoss'] as const) {
+      const ev = evalGoal(party4, { goal, main: 0 });
+      ev.members.forEach((m, i) => {
+        const r = agiOfBuild(party4[i], true);
+        expect(m.agi).toBe(r.valid);
+        expect(m.agiBase + m.agiEquip).toBe(m.agi);
+        expect(m.agiTotal).toBe(computeSheet(toHero(party4[i])).totalStats.agi);
+      });
+      expect(ev.agiShort.length).toBe(ev.members.filter((m) => m.agi < AGI_MIN).length);
+    }
     const ev = evalGoal(party4, { goal: 'torre' });
     expect(towerPack()).toBe(data.game.combatCaps.TARGET_CAPS.AOE);
-    ev.members.forEach((m, i) => expect(m.agi).toBe(computeSheet(toHero(party4[i])).totalStats.agi));
-    const short = ev.members.filter((m) => m.agi < TOWER_MIN_AGI).length;
-    expect(ev.agiShort.length).toBe(short);
     expect(ev.teamPack).toBeGreaterThan(0);
-    // com AGI mínima 1 ninguém fica abaixo e a nota sobe (sem a penalidade)
-    const free = evalGoal(party4, { goal: 'torre', minAgi: 1 });
-    expect(free.agiShort.length).toBe(0);
-    if (short) expect(free.score).toBeGreaterThan(ev.score + 4);
+    // as builds do oficial (manuais) ficam abaixo de 130: a composição é inválida (perde de qualquer válida)
+    expect(ev.agiShort.length).toBeGreaterThan(0);
+    expect(ev.score).toBeLessThan(-900);
   });
 });
 
@@ -220,22 +227,21 @@ describe('otimizador: extensões endgame', () => {
   it('vários beneficiários: soma e média geométrica pelo motor', () => {
     const [rk, ab, so] = party4;
     const team = evalGoal([ab, rk, so], { goal: 'dpsParty' });
-    const sum = measure(ab, { objective: 'suporte', speedPriority: 1, beneficiaries: [rk, so], benefMode: 'sum' });
+    const sum = measure(ab, { objective: 'suporte', beneficiaries: [rk, so], benefMode: 'sum' });
     expect(sum.benefDps).toBeCloseTo(team.members[1].dpsTeam + team.members[2].dpsTeam, 3);
-    const geo = measure(ab, { objective: 'suporte', speedPriority: 1, beneficiaries: [rk, so], benefMode: 'geo' });
+    const geo = measure(ab, { objective: 'suporte', beneficiaries: [rk, so], benefMode: 'geo' });
     expect(geo.benefDps).toBeCloseTo(Math.sqrt(team.members[1].dpsTeam * team.members[2].dpsTeam), 0);
     // um beneficiário: igual ao caminho antigo
-    const one = measure(ab, { objective: 'suporte', speedPriority: 1, beneficiary: rk });
-    const oneNew = measure(ab, { objective: 'suporte', speedPriority: 1, beneficiaries: [rk] });
+    const one = measure(ab, { objective: 'suporte', beneficiary: rk });
+    const oneNew = measure(ab, { objective: 'suporte', beneficiaries: [rk] });
     expect(oneNew.benefDps).toBe(one.benefDps);
   });
 
-  it('AGI mínima entra na métrica (falta) só quando pedida', () => {
-    const m = measure(party4[0], { objective: 'dps', speedPriority: 1, minAgi: 130 });
-    const agi = computeSheet(toHero(party4[0])).totalStats.agi;
-    expect(m.agi).toBe(agi);
-    expect(m.agiShort).toBe(Math.max(0, 130 - agi));
-    expect(measure(party4[0], { objective: 'dps', speedPriority: 1 }).agi).toBeUndefined();
+  it('a métrica traz a AGI válida da regra global (não a AGI total da ficha)', () => {
+    const m = measure(party4[0], { objective: 'dps' });
+    const r = agiOfBuild(party4[0]);
+    expect(m.agiValid).toBe(r.valid);
+    expect(m.agiShort).toBe(Math.max(0, 130 - r.valid));
   });
 });
 
@@ -244,8 +250,11 @@ describe('otimizador: extensões endgame', () => {
 function fakeGen(lib: Record<string, BuildState>, calls: GenOptions[]) {
   return async (o: GenOptions): Promise<GenResult> => {
     calls.push(o);
-    const b = o.base && o.base.chave === o.chave ? o.base : lib[o.chave] ?? emptyBuild(o.chave, o.gender);
-    return { build: JSON.parse(JSON.stringify(b)), score: 0, metrics: {} as GenResult['metrics'], notes: [], summary: [], complete: true, evaluations: 1, skillPointsUsed: 0, skillPointsGame: 0, seconds: 0 };
+    const b: BuildState = JSON.parse(JSON.stringify(o.base && o.base.chave === o.chave ? o.base : lib[o.chave] ?? emptyBuild(o.chave, o.gender)));
+    // simulado: sobe a AGI base até a regra global (o gerador real cumpre a regra pelos pontos do nível)
+    const a = agiOfBuild(b);
+    if (!a.ok) b.stats = { ...(b.stats ?? toHero(b).stats), agi: a.base + a.short };
+    return { build: b, score: 0, metrics: {} as GenResult['metrics'], notes: [], summary: [], complete: true, evaluations: 1, skillPointsUsed: 0, skillPointsGame: 0, seconds: 0, agi: agiOfBuild(b) };
   };
 }
 const LIM = { eqMax: 'mythic' as const, cardMax: 'mythic' as const, gemMax: 'none' as const, maxRefine: 20, maxAwaken: 10 };
@@ -297,14 +306,15 @@ describe('busca (gerador simulado)', () => {
     expect(best.eval.mainDps).toBeGreaterThanOrEqual(evalGoal([rk], { goal: 'dpsPrincipal', main: 0 }).mainDps);
   });
 
-  it('Torre: 2 DPS + 2 suportes, AGI mínima pedida ao gerador e suportes mirando nos dois DPS (média geométrica)', async () => {
+  it('Torre: 2 DPS + 2 suportes, todos com AGI válida ≥ 130 e suportes mirando nos dois DPS (média geométrica)', async () => {
     clearCandidateCache();
     const calls: GenOptions[] = [];
     const cfg: SmartCfg = { goal: { goal: 'torre' }, gender: 'm', members: [0, 1, 2, 3].map(() => ({ chave: 'auto', role: 'auto' })), limits: LIM, depth: 'rapido' };
     const r = await generateSmartParty(cfg, { generate: fakeGen(lib(), calls) });
     const roles = r!.best.members.map((m) => m.role);
     expect(roles.filter((x) => x === 'dps').length).toBe(2);
-    expect(calls.every((o) => o.minAgi === TOWER_MIN_AGI)).toBe(true);
+    expect(r!.best.members.every((m) => agiOfBuild(m.build).ok)).toBe(true);
+    expect(r!.best.eval.agiShort.length).toBe(0);
     const sup = calls.filter((o) => (o.objective === 'suporte' || o.objective === 'cura') && o.beneficiaries?.length);
     expect(sup.length).toBeGreaterThan(0);
     expect(sup.every((o) => o.beneficiaries!.length === 2 && o.benefMode === 'geo')).toBe(true);

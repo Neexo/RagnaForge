@@ -1,0 +1,206 @@
+[
+ {
+  "label": "torre · rapido",
+  "kind": "novo",
+  "depth": "rapido",
+  "seconds": 291.4,
+  "peakMB": 1850,
+  "stats": {
+   "totalClasses": 66,
+   "eligible": 16,
+   "candidates": 26,
+   "generations": 34,
+   "cacheHits": 0,
+   "evaluations": 461,
+   "compositions": 26,
+   "seconds": 291.3694321
+  },
+  "best": {
+   "classes": [
+    "Rebellion",
+    "Shadow Chaser",
+    "Royal Guard",
+    "Arch Bishop"
+   ],
+   "roles": [
+    "dps",
+    "dps",
+    "suporte",
+    "cura"
+   ],
+   "dpsSolo": [
+    71821788358408,
+    42805184950678,
+    8118996015807,
+    18997983818
+   ],
+   "dpsTeam": [
+    89792314142934,
+    55163929212376,
+    10278278097912,
+    18997983818
+   ],
+   "agi": [
+    130,
+    199,
+    130,
+    130
+   ],
+   "main": -1,
+   "mainDps": 0,
+   "teamDps": 155253519437040,
+   "teamPack": 54742170062465,
+   "heal": 12163289,
+   "survival": 10577375,
+   "primary": 28.95873996387001,
+   "primaryKind": "nota",
+   "score": 28.95873996387001,
+   "agiShort": 0,
+   "supportsGain": 0.16048335131290803,
+   "marginal": [
+    {
+     "cls": "Rebellion",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Shadow Chaser",
+       "pct": 0
+      },
+      {
+       "to": "Royal Guard",
+       "pct": 0
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Shadow Chaser",
+     "marginal": 0,
+     "allyGain": 0,
+     "perAlly": [
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Royal Guard",
+       "pct": 0
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Royal Guard",
+     "marginal": 19415869383518,
+     "allyGain": 19415869383518,
+     "perAlly": [
+      {
+       "to": "Rebellion",
+       "pct": 12.5
+      },
+      {
+       "to": "Shadow Chaser",
+       "pct": 20.6
+      },
+      {
+       "to": "Arch Bishop",
+       "pct": 0
+      }
+     ]
+    },
+    {
+     "cls": "Arch Bishop",
+     "marginal": 2054154356324,
+     "allyGain": 2054154356324,
+     "perAlly": [
+      {
+       "to": "Rebellion",
+       "pct": 0
+      },
+      {
+       "to": "Shadow Chaser",
+       "pct": 0
+      },
+      {
+       "to": "Royal Guard",
+       "pct": 25
+      }
+     ]
+    }
+   ],
+   "interaction": 0,
+   "supports": [
+    "RL_RICHS_COIN,RL_HEAT_BARREL",
+    "TH_DODGE,SH_THIEFMASTERY",
+    "RG3_INSPIRATION,RG3_FAITH",
+    "AB_LAUDA,AB_HEALPARTY"
+   ],
+   "cores": [
+    "RL_FIREDANCE,GS_DESPERADO,RL_BANISHING_BUSTER",
+    "SH_FATALMENACE,SH_TRIANGLESHOT,SH_ROLLINGCUTTER_SH",
+    "RG3_CANNONSPEAR,RG3_BANISHING,RG3_OVERBRAND",
+    "AB_MAGNUSEXORCISMUS,PR_SANCTUARY,AC_HEAL"
+   ]
+  },
+  "alternatives": [
+   {
+    "classes": [
+     "Rebellion",
+     "Soul Reaper",
+     "Royal Guard",
+     "Arch Bishop"
+    ],
+    "roles": [
+     "dps",
+     "dps",
+     "suporte",
+     "cura"
+    ],
+    "primary": 28.91629184725615,
+    "refined": true
+   },
+   {
+    "classes": [
+     "Rebellion",
+     "Shadow Chaser",
+     "Soul Reaper",
+     "Arch Bishop"
+    ],
+    "roles": [
+     "dps",
+     "dps",
+     "suporte",
+     "cura"
+    ],
+    "primary": 28.897622499465893,
+    "refined": false
+   },
+   {
+    "classes": [
+     "Rebellion",
+     "Shadow Chaser",
+     "Minstrel",
+     "Arch Bishop"
+    ],
+    "roles": [
+     "dps",
+     "dps",
+     "suporte",
+     "cura"
+    ],
+    "primary": 28.858450775144014,
+    "refined": false
+   }
+  ],
+  "notes": [
+   "No RagnaIdle o 4º integrante exige o nó \"Legião\" da Ascensão. A simulação não depende disso."
+  ]
+ }
+]
