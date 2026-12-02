@@ -262,7 +262,7 @@ export interface Target {
   nome: string;
   nivel: number;
   chefe: boolean;
-  tipo: 'boneco' | 'chefe' | 'comum' | 'mundial';
+  tipo: 'boneco' | 'chefe' | 'comum' | 'mundial' | 'guilda';
   mob: Mob;
 }
 
@@ -280,6 +280,49 @@ export interface RawData {
   autocast: { skills: Record<string, { nomePt?: string; nome?: string; tipo?: string | null; elemento?: string | null; categoria?: string }> };
   /** sistema de gemas (scripts/gems.mjs) */
   gems: GemsJson;
+  /** conteúdos endgame: chefes mundiais e de guilda, arena e Torre (scripts/endgame-content.mjs) */
+  endgame: EndgameJson;
+}
+
+// ---------------------------------------------------------------------------
+// Conteúdos endgame (lidos do cliente do jogo; ver scripts/endgame-content.mjs)
+// ---------------------------------------------------------------------------
+export interface EndgameBoss {
+  id: string;
+  tipo: 'mundial' | 'guilda';
+  nome: string;
+  apelido: string | null;
+  mobId: number;
+  nomeCatalogo: string;
+  sprite: string | null;
+  elementoMob: string;
+  elementoNivel: number | null;
+  /** elemento da arena (Chefes de Guilda); o combate usa o elemento do monstro */
+  elementoArena: string | null;
+  raca: string;
+  tamanho: string;
+  hpCatalogo: number;
+  stats: { level: number; atk: number; matk: number; def: number; mdef: number; aspd: number };
+  kit: { key: string; elemento: string; conjuracaoMs: number; recargaMs: number }[];
+  lacaios: { mobId: number; nome: string; sprite: string | null }[];
+  /** monstro como o jogo monta na arena (catálogo + status da arena) */
+  mob: Mob;
+  retrato?: { arquivo: string; largura: number; altura: number };
+}
+export interface EndgameJson {
+  chefesMundiais: EndgameBoss[];
+  chefesGuilda: EndgameBoss[];
+  arena: {
+    duracaoS: number;
+    marcos: { nome: string; danoMin: number }[];
+    janelaRuina: { duracaoS: number; multDefChefe: number; marcoMinimo: string; recargaS: number };
+    ruina: { restanteS: number[]; conjuracaoS: number };
+  };
+  torre: {
+    tempoPadraoS: number; guardiaoACada: number; thanatosACada: number; vitoria: string;
+    falhas: { quota: string; tempo: string; wipe: string };
+    thanatos: string;
+  };
 }
 
 // ---------------------------------------------------------------------------

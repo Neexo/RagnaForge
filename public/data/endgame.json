@@ -1,0 +1,526 @@
+{
+ "_meta": {
+  "fonte": "https://www.ragnaidle.com.br",
+  "gamedata": "gamedata-31piAdbb.js",
+  "jogo": "jogo-CFNlp7hV.js",
+  "game": "Game-R12Fux3Q.js",
+  "extraidoEm": "2026-12-02T09:17:48.575Z"
+ },
+ "chefesMundiais": [
+  {
+   "id": "morocc",
+   "tipo": "mundial",
+   "nome": "SATAN MOROCC",
+   "apelido": null,
+   "mobId": 1916,
+   "nomeCatalogo": "Satan Morocc",
+   "sprite": "morocc",
+   "elementoMob": "Dark",
+   "elementoNivel": 4,
+   "elementoArena": null,
+   "raca": "Demon",
+   "tamanho": "Large",
+   "hpCatalogo": 7000000,
+   "stats": {
+    "level": 160,
+    "atk": 3200,
+    "matk": 4200,
+    "def": 220,
+    "mdef": 180,
+    "aspd": 1400
+   },
+   "kit": [
+    {
+     "key": "WB_LABAREDA",
+     "elemento": "Fire",
+     "conjuracaoMs": 900,
+     "recargaMs": 6500
+    },
+    {
+     "key": "WB_BANIMENTO",
+     "elemento": "Shadow",
+     "conjuracaoMs": 1100,
+     "recargaMs": 9000
+    },
+    {
+     "key": "WB_TERREMOTO",
+     "elemento": "Earth",
+     "conjuracaoMs": 700,
+     "recargaMs": 5000
+    }
+   ],
+   "lacaios": [
+    {
+     "mobId": 1919,
+     "nome": "Encarnação da Ira",
+     "sprite": "morocc_2"
+    },
+    {
+     "mobId": 1920,
+     "nome": "Encarnação do Desespero",
+     "sprite": "morocc_3"
+    },
+    {
+     "mobId": 1921,
+     "nome": "Encarnação da Falsa Luz",
+     "sprite": "morocc_4"
+    },
+    {
+     "mobId": 1918,
+     "nome": "Sombra de Morroc",
+     "sprite": "morocc_1"
+    }
+   ],
+   "mob": {
+    "id": 1916,
+    "aegis": "MOROCC",
+    "name": "SATAN MOROCC",
+    "level": 160,
+    "hp": 7000000,
+    "atk": 3200,
+    "atk2": 4200,
+    "def": 220,
+    "mdef": 180,
+    "dex": 270,
+    "element": "Dark",
+    "race": "Demon",
+    "size": "Large",
+    "boss": true,
+    "mvp": false,
+    "aspd": 1400
+   },
+   "retrato": {
+    "arquivo": "morocc.png",
+    "largura": 213,
+    "altura": 197
+   }
+  },
+  {
+   "id": "freyja",
+   "tipo": "mundial",
+   "nome": "TWISTED GOD FREYJA",
+   "apelido": null,
+   "mobId": 21315,
+   "nomeCatalogo": "Twisted God Freyja",
+   "sprite": "ep18_md_demi_freyja",
+   "elementoMob": "Holy",
+   "elementoNivel": 2,
+   "elementoArena": null,
+   "raca": "Angel",
+   "tamanho": "Medium",
+   "hpCatalogo": 23834938,
+   "stats": {
+    "level": 175,
+    "atk": 3600,
+    "matk": 5600,
+    "def": 320,
+    "mdef": 320,
+    "aspd": 1600
+   },
+   "kit": [
+    {
+     "key": "WB_JULGAMENTO",
+     "elemento": "Holy",
+     "conjuracaoMs": 900,
+     "recargaMs": 6500
+    },
+    {
+     "key": "WB_LAGRIMA",
+     "elemento": "Water",
+     "conjuracaoMs": 1100,
+     "recargaMs": 9000
+    },
+    {
+     "key": "WB_VENDAVAL",
+     "elemento": "Wind",
+     "conjuracaoMs": 700,
+     "recargaMs": 5000
+    }
+   ],
+   "lacaios": [],
+   "mob": {
+    "id": 21315,
+    "aegis": "EP18_MD_DEMI_FREYJA",
+    "name": "TWISTED GOD FREYJA",
+    "level": 175,
+    "hp": 23834938,
+    "atk": 3600,
+    "atk2": 5600,
+    "def": 320,
+    "mdef": 320,
+    "dex": 186,
+    "element": "Holy",
+    "race": "Angel",
+    "size": "Medium",
+    "boss": true,
+    "mvp": false,
+    "aspd": 1600
+   },
+   "retrato": {
+    "arquivo": "ep18_md_demi_freyja.png",
+    "largura": 180,
+    "altura": 110
+   }
+  }
+ ],
+ "chefesGuilda": [
+  {
+   "id": "pyuriel",
+   "tipo": "guilda",
+   "nome": "PYURIEL, O ESTUDANTE FURIOSO",
+   "apelido": "o Estudante",
+   "mobId": 2249,
+   "nomeCatalogo": "Angry Student Pyuriel",
+   "sprite": "pyuriel",
+   "elementoMob": "Fire",
+   "elementoNivel": 4,
+   "elementoArena": "Fire",
+   "raca": "Demihuman",
+   "tamanho": "Medium",
+   "hpCatalogo": 2205000,
+   "stats": {
+    "level": 150,
+    "atk": 3000,
+    "matk": 3900,
+    "def": 388,
+    "mdef": 206,
+    "aspd": 900
+   },
+   "kit": [
+    {
+     "key": "WB_FORNALHA",
+     "elemento": "Fire",
+     "conjuracaoMs": 900,
+     "recargaMs": 6500
+    },
+    {
+     "key": "WB_FURIA",
+     "elemento": "Fire",
+     "conjuracaoMs": 700,
+     "recargaMs": 5000
+    },
+    {
+     "key": "WB_CINZAS",
+     "elemento": "Shadow",
+     "conjuracaoMs": 1100,
+     "recargaMs": 9000
+    }
+   ],
+   "lacaios": [
+    {
+     "mobId": 2277,
+     "nome": "Warrior Laura",
+     "sprite": "lora"
+    }
+   ],
+   "mob": {
+    "id": 2249,
+    "aegis": "PYURIEL",
+    "name": "PYURIEL, O ESTUDANTE FURIOSO",
+    "level": 150,
+    "hp": 2205000,
+    "atk": 3000,
+    "atk2": 3900,
+    "def": 388,
+    "mdef": 206,
+    "dex": 401,
+    "element": "Fire",
+    "race": "Demihuman",
+    "size": "Medium",
+    "boss": true,
+    "mvp": true,
+    "aspd": 900
+   },
+   "retrato": {
+    "arquivo": "pyuriel.png",
+    "largura": 86,
+    "altura": 108
+   }
+  },
+  {
+   "id": "daehyun",
+   "tipo": "guilda",
+   "nome": "DAEHYUN, O GENERAL",
+   "apelido": "o General",
+   "mobId": 2253,
+   "nomeCatalogo": "General Daehyun",
+   "sprite": "daehyon",
+   "elementoMob": "Earth",
+   "elementoNivel": 3,
+   "elementoArena": "Earth",
+   "raca": "Demihuman",
+   "tamanho": "Large",
+   "hpCatalogo": 2500148,
+   "stats": {
+    "level": 152,
+    "atk": 3300,
+    "matk": 3400,
+    "def": 494,
+    "mdef": 180,
+    "aspd": 1100
+   },
+   "kit": [
+    {
+     "key": "WB_TERREMOTO",
+     "elemento": "Earth",
+     "conjuracaoMs": 700,
+     "recargaMs": 5000
+    },
+    {
+     "key": "WB_ESTOCADA",
+     "elemento": "Earth",
+     "conjuracaoMs": 900,
+     "recargaMs": 6500
+    },
+    {
+     "key": "WB_CORTE",
+     "elemento": "Wind",
+     "conjuracaoMs": 1100,
+     "recargaMs": 9000
+    }
+   ],
+   "lacaios": [
+    {
+     "mobId": 2279,
+     "nome": "Samurai Soheon",
+     "sprite": "soheon"
+    }
+   ],
+   "mob": {
+    "id": 2253,
+    "aegis": "DAEHYON",
+    "name": "DAEHYUN, O GENERAL",
+    "level": 152,
+    "hp": 2500148,
+    "atk": 3300,
+    "atk2": 3400,
+    "def": 494,
+    "mdef": 180,
+    "dex": 217,
+    "element": "Earth",
+    "race": "Demihuman",
+    "size": "Large",
+    "boss": true,
+    "mvp": true,
+    "aspd": 1100
+   },
+   "retrato": {
+    "arquivo": "daehyon.png",
+    "largura": 76,
+    "altura": 129
+   }
+  },
+  {
+   "id": "kades",
+   "tipo": "guilda",
+   "nome": "KADES, O GUARDIÃO SOMBRIO",
+   "apelido": "o Guardião Sombrio",
+   "mobId": 2255,
+   "nomeCatalogo": "Dark Guardian Kades",
+   "sprite": "kades",
+   "elementoMob": "Dark",
+   "elementoNivel": 3,
+   "elementoArena": "Shadow",
+   "raca": "Formless",
+   "tamanho": "Large",
+   "hpCatalogo": 2505000,
+   "stats": {
+    "level": 154,
+    "atk": 3100,
+    "matk": 4100,
+    "def": 479,
+    "mdef": 262,
+    "aspd": 1100
+   },
+   "kit": [
+    {
+     "key": "WB_TREVAS",
+     "elemento": "Shadow",
+     "conjuracaoMs": 900,
+     "recargaMs": 6500
+    },
+    {
+     "key": "WB_SOMBRA",
+     "elemento": "Shadow",
+     "conjuracaoMs": 700,
+     "recargaMs": 5000
+    },
+    {
+     "key": "WB_BANIMENTO",
+     "elemento": "Shadow",
+     "conjuracaoMs": 1100,
+     "recargaMs": 9000
+    }
+   ],
+   "lacaios": [
+    {
+     "mobId": 2280,
+     "nome": "Rudo",
+     "sprite": "rudo"
+    }
+   ],
+   "mob": {
+    "id": 2255,
+    "aegis": "KADES",
+    "name": "KADES, O GUARDIÃO SOMBRIO",
+    "level": 154,
+    "hp": 2505000,
+    "atk": 3100,
+    "atk2": 4100,
+    "def": 479,
+    "mdef": 262,
+    "dex": 362,
+    "element": "Dark",
+    "race": "Formless",
+    "size": "Large",
+    "boss": true,
+    "mvp": true,
+    "aspd": 1100
+   },
+   "retrato": {
+    "arquivo": "kades.png",
+    "largura": 71,
+    "altura": 142
+   }
+  },
+  {
+   "id": "gioia",
+   "tipo": "guilda",
+   "nome": "GIOIA",
+   "apelido": "a Senhora dos Ventos",
+   "mobId": 2251,
+   "nomeCatalogo": "Gioia",
+   "sprite": "gioia",
+   "elementoMob": "Wind",
+   "elementoNivel": 4,
+   "elementoArena": "Wind",
+   "raca": "Formless",
+   "tamanho": "Large",
+   "hpCatalogo": 2507989,
+   "stats": {
+    "level": 156,
+    "atk": 2800,
+    "matk": 4400,
+    "def": 436,
+    "mdef": 218,
+    "aspd": 1300
+   },
+   "kit": [
+    {
+     "key": "WB_VENDAVAL",
+     "elemento": "Wind",
+     "conjuracaoMs": 700,
+     "recargaMs": 5000
+    },
+    {
+     "key": "WB_TUFAO",
+     "elemento": "Wind",
+     "conjuracaoMs": 900,
+     "recargaMs": 6500
+    },
+    {
+     "key": "WB_REFLUXO",
+     "elemento": "Water",
+     "conjuracaoMs": 1100,
+     "recargaMs": 9000
+    }
+   ],
+   "lacaios": [
+    {
+     "mobId": 2278,
+     "nome": "Elvira",
+     "sprite": "elvira"
+    }
+   ],
+   "mob": {
+    "id": 2251,
+    "aegis": "GIOIA",
+    "name": "GIOIA",
+    "level": 156,
+    "hp": 2507989,
+    "atk": 2800,
+    "atk2": 4400,
+    "def": 436,
+    "mdef": 218,
+    "dex": 299,
+    "element": "Wind",
+    "race": "Formless",
+    "size": "Large",
+    "boss": true,
+    "mvp": true,
+    "aspd": 1300
+   },
+   "retrato": {
+    "arquivo": "gioia.png",
+    "largura": 67,
+    "altura": 76
+   }
+  }
+ ],
+ "arena": {
+  "duracaoS": 60,
+  "marcos": [
+   {
+    "nome": "F",
+    "danoMin": 0
+   },
+   {
+    "nome": "E",
+    "danoMin": 500000
+   },
+   {
+    "nome": "D",
+    "danoMin": 2000000
+   },
+   {
+    "nome": "C",
+    "danoMin": 8000000
+   },
+   {
+    "nome": "B",
+    "danoMin": 30000000
+   },
+   {
+    "nome": "A",
+    "danoMin": 120000000
+   },
+   {
+    "nome": "S",
+    "danoMin": 1000000000
+   },
+   {
+    "nome": "SS",
+    "danoMin": 12000000000
+   },
+   {
+    "nome": "SSS",
+    "danoMin": 80000000000
+   }
+  ],
+  "janelaRuina": {
+   "duracaoS": 7,
+   "multDefChefe": 1.5,
+   "marcoMinimo": "C",
+   "recargaS": 12
+  },
+  "ruina": {
+   "restanteS": [
+    45,
+    25
+   ],
+   "conjuracaoS": 5
+  }
+ },
+ "torre": {
+  "tempoPadraoS": 30,
+  "guardiaoACada": 10,
+  "thanatosACada": 50,
+  "vitoria": "matar a quota de monstros comuns E derrubar o chefe do andar dentro do tempo",
+  "falhas": {
+   "quota": "Faltou dano em área: os monstros comuns não caíram rápido o bastante. Refino, Despertar e equipamento melhor encurtam a limpeza.",
+   "tempo": "O chefe aguentou até o relógio zerar. Dano em alvo único é o que derruba esta barra — arma refinada e carta certa pesam aqui.",
+   "wipe": "Faltou aguentar: este andar bate forte. Mais VIT, redução de dano ou um tanque na Legião mudam esse resultado."
+  },
+  "thanatos": "muito mais vida e dano, e corta sua cura — é o degrau que separa"
+ }
+}

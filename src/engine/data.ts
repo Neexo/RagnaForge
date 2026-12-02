@@ -2,7 +2,7 @@
 // O motor usa um único "GameData" ativo (setGameData). Na aplicação ele vem de
 // fetch em public/data; nos testes, da leitura dos mesmos arquivos em disco.
 import type {
-  Bonus, CardItem, EquipItem, Homunculus, ItemProc, RawData, Skill,
+  Bonus, CardItem, EquipItem, Homunculus, ItemProc, RawData, Skill, Target,
 } from '../types/game';
 
 export interface GameData extends RawData {
@@ -25,9 +25,15 @@ export function gd(): GameData {
   return G;
 }
 
-export const DATA_FILES = ['items', 'skills', 'classes', 'game', 'ascension', 'foods', 'companions', 'targets', 'sprites', 'autocast', 'gems'] as const;
+export const DATA_FILES = ['items', 'skills', 'classes', 'game', 'ascension', 'foods', 'companions', 'targets', 'sprites', 'autocast', 'gems', 'endgame'] as const;
 
 export function buildGameData(raw: RawData): GameData {
+  // Chefes de Guilda (endgame.json) entram como alvos `gb-<id>` do tipo 'guilda', montados como o jogo
+  // monta o monstro da arena (catálogo + status da arena). Os Chefes Mundiais já estão em targets.json (wb-*).
+  const guildTargets: Target[] = (raw.endgame?.chefesGuilda ?? []).map((b) => ({
+    id: `gb-${b.id}`, nome: `${b.nome} · Chefe de Guilda`, nivel: b.stats.level, chefe: true, tipo: 'guilda', mob: b.mob,
+  }));
+  if (guildTargets.length && !raw.targets.targets.some((t) => t.tipo === 'guilda')) raw = { ...raw, targets: { ...raw.targets, targets: [...raw.targets.targets, ...guildTargets] } };
   const skillById: Record<string, Skill> = {};
   const skillsByBaseClass: Record<string, Skill[]> = {};
   for (const s of raw.skills.skills) {

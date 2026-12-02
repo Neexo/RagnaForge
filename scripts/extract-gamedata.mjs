@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import { writeDataVersion } from './data-version.mjs';
 import { writeAutocastNames } from './autocast-names.mjs';
 import { writeGems, downloadGemIcons } from './gems.mjs';
+import { writeEndgame } from './endgame-content.mjs';
 import { parseBundle, createEvaluator, NotStatic } from './lib/static-eval.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -640,6 +641,8 @@ async function main() {
   const gameChunk = manifest.game ?? fs.readdirSync(CACHE).find((x) => /^Game-[w-]+.js$/.test(x));
   const gems = writeGems({ gamedataFile: file, gameChunkFile: gameChunk ? path.join(CACHE, gameChunk) : null, outDir: OUT, meta });
   console.log(`• gemas: ${gems.status.length} status, ${Object.keys(gems.itens).length} gemas (public/data/gems.json)`);
+  const eg = await writeEndgame({ sprites: args.has('--icons') });
+  console.log(`• endgame: ${eg.chefesMundiais.length} chefes mundiais, ${eg.chefesGuilda.length} de guilda (public/data/endgame.json)`);
   const ac = writeAutocastNames();
   console.log(`• autoconjurações: ${ac.named} de ${ac.total} com nome (public/data/autocast.json)`);
   const ver = writeDataVersion();

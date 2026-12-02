@@ -4,7 +4,7 @@
     "fonte": "https://www.ragnaidle.com.br/wiki/builder",
     "bundle": "gamedata-31piAdbb.js",
     "extraidoEm": "2026-11-30T12:45:28.213Z",
-    "id": "6b02af464c7b",
+    "id": "28a1cd836696",
     "arquivos": {
       "items": 571499,
       "skills": 169266,
@@ -16,8 +16,9 @@
       "targets": 11761,
       "sprites": 12083,
       "autocast": 7338,
-      "gems": 21073
+      "gems": 21073,
+      "endgame": 9983
     }
   },
-  "geradoEm": "2026-12-01T04:22:04.627Z"
+  "geradoEm": "2026-12-02T09:17:48.848Z"
 }

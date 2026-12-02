@@ -85,6 +85,18 @@ export interface GenOptions {
   /** Party: DPS principal que recebe os buffs. A nota do suporte passa a ser o dano real que ele
    *  tira dos buffs (motor do jogo), e não a potência genérica. */
   beneficiary?: BuildState;
+  /** Endgame: alvo explícito (ex.: chefe do World Boss ou do Guild Boss). Vale como alvo principal E como
+   *  chefe (o DPS do beneficiário também é medido contra ele). Ausente = alvos de sempre (faixa de nível). */
+  targetOverride?: Target;
+  /** Endgame: vários beneficiários (Torre: os dois DPS; DPS da Party: os aliados de dano). Substitui
+   *  `beneficiary` quando presente. O dano de cada um é medido pelo motor com os buffs da equipe. */
+  beneficiaries?: BuildState[];
+  /** Como juntar o dano dos beneficiários: 'sum' (dano somado) ou 'geo' (média geométrica, para que
+   *  TODOS ganhem; usado na Torre). Padrão: 'sum'. */
+  benefMode?: 'sum' | 'geo';
+  /** Endgame (Torre): AGI total mínima na ficha do próprio herói (sem buffs de aliados). Regra informada pelo
+   *  jogador (130 na Torre, pela movimentação); não está no código do cliente. Abaixo dela a nota cai muito. */
+  minAgi?: number;
 }
 
 export interface GenProgress {
@@ -122,6 +134,10 @@ export interface Metrics {
   reflect: number;
   /** Party: DPS do beneficiário contra o chefe da faixa, com os buffs da equipe (inclusive os deste herói). */
   benefDps?: number;
+  /** AGI total na ficha do próprio herói (sem buffs de aliados); só medida quando há `minAgi`. */
+  agi?: number;
+  /** AGI que falta para `minAgi` (0 = cumpre). */
+  agiShort?: number;
 }
 
 
@@ -134,9 +150,10 @@ function bandTarget(lv: number, tipo: Target['tipo']): Target {
   return ok[ok.length - 1] ?? list[0] ?? gd().targets.targets[0];
 }
 
-export function objectiveTargets(o: Pick<GenOptions, 'objective' | 'alvo'>, lv: number) {
-  const boss = bandTarget(lv, 'chefe');
+export function objectiveTargets(o: Pick<GenOptions, 'objective' | 'alvo' | 'targetOverride'>, lv: number) {
   const mob = bandTarget(lv, 'comum');
+  if (o.targetOverride) return { boss: o.targetOverride, mob, main: o.targetOverride };
+  const boss = bandTarget(lv, 'chefe');
   const chosen = gd().targets.targets.find((t) => t.id === o.alvo);
   const main = o.objective === 'dps' ? (chosen ?? boss) : boss;
   return { boss, mob, main };
@@ -155,10 +172,12 @@ function cachedHero(b: BuildState, id: string) {
   return h;
 }
 
-export function measure(b: BuildState, o: Pick<GenOptions, 'objective' | 'alvo' | 'speedPriority' | 'allies' | 'beneficiary'>, tg = objectiveTargets(o, toHero(b).baseLevel)): Metrics {
+export function measure(b: BuildState, o: Pick<GenOptions, 'objective' | 'alvo' | 'speedPriority' | 'allies' | 'beneficiary' | 'beneficiaries' | 'benefMode' | 'targetOverride' | 'minAgi'>, tg = objectiveTargets(o, toHero(b).baseLevel)): Metrics {
   const hero = toHero(b);
-  const ben = o.beneficiary ? cachedHero(o.beneficiary, 'ben') : null;
-  const team = [hero, ...(ben ? [ben] : []), ...(o.allies ?? []).map((a, i) => cachedHero(a, `a${i}`))];
+  const bens = o.beneficiaries?.length ? o.beneficiaries : o.beneficiary ? [o.beneficiary] : [];
+  const benHeroes = bens.map((x, i) => cachedHero(x, i ? `ben${i}` : 'ben'));
+  const ben = benHeroes[0] ?? null;
+  const team = [hero, ...benHeroes, ...(o.allies ?? []).map((a, i) => cachedHero(a, `a${i}`))];
   const buffs = [...partyBuffs(team, hero), ...foodBuffs(b.com)];
   const sheet = computeSheet(hero, team.length > 1 ? { buffFrom: team } : {});
   const cs = combatSheet(hero, buffs);
@@ -176,8 +195,22 @@ export function measure(b: BuildState, o: Pick<GenOptions, 'objective' | 'alvo' 
     partyBuffs: party.reduce((s, p) => s + p.lv * pot * Math.min(1, p.durationS / Math.max(1, p.cooldownS)), 0),
     heal,
     reflect: def.reflect,
-    benefDps: ben && o.beneficiary ? beneficiaryDps(ben, o.beneficiary, team, tg.boss) : undefined,
+    benefDps: ben ? joinBenef(benHeroes.map((h, i) => beneficiaryDps(h, bens[i], team, tg.boss)), o.benefMode) : undefined,
+    ...(o.minAgi ? agiCheck(hero, o.minAgi) : {}),
   };
+}
+
+/** dano dos beneficiários: soma ou média geométrica (todos precisam ganhar) */
+function joinBenef(list: number[], mode: GenOptions['benefMode']): number {
+  if (list.length <= 1) return list[0] ?? 0;
+  if (mode === 'geo') return Math.exp(list.reduce((s, x) => s + Math.log(Math.max(1e-9, x)), 0) / list.length);
+  return list.reduce((s, x) => s + x, 0);
+}
+
+/** AGI total na ficha do próprio herói (equipamento, cartas, gemas e passivas; sem buffs de aliados) */
+function agiCheck(hero: ReturnType<typeof toHero>, min: number) {
+  const agi = computeSheet(hero).totalStats.agi;
+  return { agi, agiShort: Math.max(0, min - agi) };
 }
 
 /** DPS do beneficiário contra o chefe, com os buffs que chegam nele vindos da equipe. */
@@ -190,6 +223,13 @@ const L = (x: number) => Math.log(Math.max(1e-9, x));
 
 /** Pontuação do objetivo (heurística do RagnaForge, não é fórmula do jogo). */
 export function score(m: Metrics, o: Pick<GenOptions, 'objective' | 'speedPriority'>): number {
+  // restrição de AGI mínima (Torre): cada ponto que falta custa mais que qualquer ganho de nota
+  // (as notas são logarítmicas; 5 por ponto domina), então a busca primeiro cumpre a AGI e depois otimiza.
+  if (m.agiShort) return baseScore(m, o) - 5 * (1 + m.agiShort);
+  return baseScore(m, o);
+}
+
+function baseScore(m: Metrics, o: Pick<GenOptions, 'objective' | 'speedPriority'>): number {
   const sp = o.speedPriority;
   const speedW = sp === 0 ? 0 : sp === 1 ? 0.15 : 0.35;
   const ehp = 0.65 * L(m.ehp) + 0.35 * L(m.ehpMag);
