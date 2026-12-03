@@ -56,6 +56,11 @@ export const AUX = {
   sprites: ['bodies', 'weapons', 'hatViews', 'transAlias', 'weaponType', 'mounts', 'jobAlias', 'hairMax', 'hairDefault', 'hairColors'],
   gems: ['fonte', 'probabilidades'],
 };
+/**
+ * Metadados por arquivo (nomes dos arquivos de origem que mudam a CADA build do jogo): não são dados e não contam
+ * como mudança, como o _meta. Sem isso, um build novo sem nenhuma mudança de conteúdo viraria "atualização".
+ */
+export const META = { gems: ['fonte'] };
 /** campos de texto livre (nome/descrição): mudança é só de texto */
 const TEXT_FIELDS = new Set(['name', 'nome', 'desc', 'descricao', 'apelido', 'nomeCatalogo', 'icon']);
 /** limite de valores distintos para tratar um campo de texto como vocabulário (enum) */
@@ -179,7 +184,7 @@ export function compareData(oldD, newD) {
   for (const f of DATA_FILES) {
     const a = oldD[f], b = newD[f];
     const covered = new Set(COLLECTIONS.filter((c) => c.file === f).map((c) => c.path.split('.')[0]));
-    const keys = new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})].filter((k) => k !== '_meta' && !covered.has(k)));
+    const keys = new Set([...Object.keys(a ?? {}), ...Object.keys(b ?? {})].filter((k) => k !== '_meta' && !(META[f] ?? []).includes(k) && !covered.has(k)));
     for (const k of keys) {
       const campos = leafDiff(a?.[k], b?.[k], `${f}.${k}`);
       if (!campos.length) continue;

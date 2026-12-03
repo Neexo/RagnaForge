@@ -64,6 +64,8 @@ describe('comparação e classificação (fixtures)', () => {
       d.skills.skills.reverse();
       d.items.equip = Object.fromEntries(Object.entries(d.items.equip).reverse());
       d.items._meta = { ...d.items._meta, bundle: 'gamedata-OUTRO.js', extraidoEm: '2030-01-01T00:00:00Z' };
+      // nomes dos arquivos de origem (mudam a cada build do jogo) também não são dados
+      d.gems.fonte = { gamedata: 'gamedata-OUTRO.js', jogo: 'Game-OUTRO.js' };
     });
     const c = cmpOf(dir);
     expect(c.mudou).toBe(false);

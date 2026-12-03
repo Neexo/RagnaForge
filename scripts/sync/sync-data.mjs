@@ -76,7 +76,8 @@ export function reportMarkdown(r) {
   L.push(`## Sincronização dos dados do RagnaIdle: ${titulo}`, '');
   L.push(`- Verificado em: ${brt(r.verificadoEm)} (Brasília)`);
   if (r.bundles) L.push(`- Bundles: ${Object.entries(r.bundles).map(([k, v]) => `${k} \`${v.nome}\``).join(' · ')}`);
-  if (r.dadosAntes) L.push(`- Dados: \`${r.dadosAntes}\`${r.dadosDepois && r.dadosDepois !== r.dadosAntes ? ` → \`${r.dadosDepois}\`` : ''}`);
+  // a seta só aparece com mudança real de conteúdo (o id do arquivo candidato também muda com metadados)
+  if (r.dadosAntes) L.push(`- Dados: \`${r.dadosAntes}\`${r.dadosDepois && r.dadosDepois !== r.dadosAntes && r.cmp?.mudou ? ` → \`${r.dadosDepois}\`` : ''}`);
   if (r.nomes) L.push(`- Nomes minificados: ${r.nomes.remapeados} de ${r.nomes.total} remapeados pelo contexto (build novo)`);
   for (const f of r.extracao?.falhas ?? []) L.push(`- Extrator de ${f.parte}: não reconheceu o código novo (${f.erro}); ${f.arquivo} mantido como estava`);
   if (r.impressao) L.push(`- Código de cálculo: ${r.impressao.iguais ? 'igual à referência' : `mudou (${r.impressao.novas} função(ões) nova(s)/alterada(s), ${r.impressao.removidas} removida(s))`}`);

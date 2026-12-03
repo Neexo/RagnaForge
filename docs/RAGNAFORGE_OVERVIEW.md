@@ -83,6 +83,7 @@ O jogo publicou dois builds novos no mesmo dia: `gamedata-Cy6pI_GL.js` e, cerca 
 - o limite de tamanho do download agora vale durante a transferência (leitura em fluxo);
 - a aplicação dos 12 arquivos é integral (temporários e troca);
 - os manifestos de imagem não são regravados sem imagem nova;
+- os nomes dos arquivos de origem guardados em `gems.fonte` passaram a ser metadado. Isso foi encontrado na primeira execução real no GitHub: um build novo do jogo (`gamedata-D1v6I2GY.js`), sem nenhuma mudança de conteúdo, foi classificado como "A" só por esse nome. A execução foi cancelada antes de publicar, e agora o mesmo caso dá "sem alterações";
 - o resumo da janela Sobre tem rótulos legíveis e a origem por categoria.
 
 ### S.6 Testes (03/12/2026, depois das últimas alterações; execução sequencial, 2 processos)
