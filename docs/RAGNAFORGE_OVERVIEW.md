@@ -111,8 +111,21 @@ O jogo publicou dois builds novos no mesmo dia: `gamedata-Cy6pI_GL.js` e, cerca 
   - e os demais.
 - **Build de produção:** concluído. Servido localmente em `/RagnaForge/`, passou nos roteiros `dados-atualizacao`, `publicacao` e `gerar-builds` (com Web Workers).
 
-### S.7 Publicação
-Ver o relatório da publicação.
+### S.7 Publicação (03/12/2026)
+- **Versão:** v1.2.1-beta.1, tag  no commit  (main), release de pré-lançamento: https://github.com/Neexo/RagnaForge/releases/tag/v1.2.1-beta.1
+- **Commits:**  (versão),  (aspas na expressão do YAML: o GitHub recusava o arquivo do workflow),  (nome de arquivo de origem das gemas como metadado) e  (texto do modo no relatório). Avanço direto na main, sem force push.
+- **GitHub Actions:**
+  - publicação de : testes unitários, testes no navegador, build e deploy aprovados;
+  - as execuções de  e  passaram nos testes e no build, mas **não publicaram** (proteção contra deploy desatualizado, conferida na prática).
+- **Sincronização no GitHub:**
+  - dry-run manual: sem alterações;
+  - 1ª execução real: um build novo do jogo (), sem mudança de conteúdo, foi classificado como A por causa do nome de arquivo em . A execução foi cancelada antes de publicar e o erro corrigido (§S.5);
+  - execução real com a correção: sem alterações, sem commit e sem deploy.
+- **Agendamento:**  UTC (00h, 06h, 12h e 18h de Brasília).
+- **Página pública no Edge:** 8 roteiros aprovados contra https://neexo.github.io/RagnaForge/:
+  - ,  (18/18),  e ;
+  - , ,  e .
+- **Pendência de configuração:** "Allow GitHub Actions to create and approve pull requests" está desligado. Enquanto isso, a categoria B cria a branch e abre uma Issue com o link do PR.
 
 ---
 
