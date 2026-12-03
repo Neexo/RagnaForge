@@ -81,7 +81,7 @@ async page => {
   await page.locator('button:has-text("Sobre o RagnaForge")').click();
   await page.waitForTimeout(600);
   const about = await page.locator('.modal').innerText();
-  ok(/[0-9a-f]{12}/.test(about) && /Extraídos em/.test(about), 'Sobre mostra id e data dos dados');
+  ok(/[0-9a-f]{12}/.test(about) && /Dados atualizados em/.test(about), 'Sobre mostra id e data dos dados');
   await close();
   const autos = await page.locator('.auto-row').count();
   ok(true, `autoconjurações no Resultado: ${autos} linha(s)${autos ? '' : ' (build sem autoconjuração)'}`);

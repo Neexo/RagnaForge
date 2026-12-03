@@ -16,9 +16,32 @@ export interface GameData extends RawData {
   skillIconSet: Set<string>;
   selfAliasSet: Set<string>;
   autocastExcludedSet: Set<string>;
+  /** identificador dos dados (hash do conteúdo, public/data/version.json), quando carregado pelo app */
+  dataId?: string;
+  /** public/data/version.json como veio do servidor (versão, origem, última atualização) */
+  version?: DataVersionInfo;
+}
+
+export interface DataVersionInfo {
+  ragnaforge?: string;
+  dados: { fonte: string | null; bundle: string | null; extraidoEm: string | null; id: string };
+  geradoEm?: string;
+  /** última sincronização automática que ALTEROU os dados (ausente = nenhuma ainda) */
+  sincronizacao?: { atualizadoEm: string; origem?: string; frequencia?: string; resumo?: string[] };
 }
 
 let G: GameData | null = null;
+/** geração dos dados ativos: muda a cada setGameData (versão nova dos dados = caches antigos inválidos) */
+let generation = 0;
+const resetters: (() => void)[] = [];
+export const dataGeneration = () => generation;
+/**
+ * Registra a limpeza de um cache de avaliação/otimização. Todo cache que guarda resultado calculado com os
+ * dados do jogo se registra aqui: trocar os dados (setGameData) limpa todos de uma vez.
+ */
+export function onDataReset(fn: () => void): void {
+  resetters.push(fn);
+}
 
 export function gd(): GameData {
   if (!G) throw new Error('GameData não carregado');
@@ -87,18 +110,33 @@ export function homunFoodNeed(p: { base: number; desde: number }, lv: number, s0
 
 export function setGameData(data: GameData): void {
   G = data;
+  generation++;
+  for (const f of resetters) f();
 }
 
 export async function loadGameData(base = `${import.meta.env?.BASE_URL ?? '/'}data/`): Promise<GameData> {
+  // a versão dos dados vem sempre do servidor (sem cache) e entra na URL dos arquivos: depois de uma
+  // atualização dos dados o navegador não reaproveita JSON antigo do cache HTTP
+  let dataId: string | undefined;
+  let version: DataVersionInfo | undefined;
+  try {
+    const v = await fetch(`${base}version.json`, { cache: 'no-cache' });
+    if (v.ok) { version = await v.json(); dataId = version?.dados?.id; }
+  } catch {
+    dataId = undefined;
+  }
+  const q = dataId ? `?v=${encodeURIComponent(dataId)}` : '';
   const entries = await Promise.all(
     DATA_FILES.map(async (f) => {
-      const r = await fetch(`${base}${f}.json`);
+      const r = await fetch(`${base}${f}.json${q}`);
       if (!r.ok) throw new Error(`Falha ao carregar ${f}.json (${r.status}). Rode "npm run extract".`);
       return [f, await r.json()] as const;
     }),
   );
   const raw = Object.fromEntries(entries) as unknown as RawData;
   const data = buildGameData(raw);
+  if (dataId) data.dataId = dataId;
+  if (version) data.version = version;
   setGameData(data);
   return data;
 }

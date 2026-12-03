@@ -4,10 +4,11 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { gd } from '../engine/data';
 import { canEquip, cardFits, refineChance, traitOptions, traitScale } from '../engine/rules';
 import { awakenMult } from '../engine/calculator';
+import { agiOfBuild } from '../engine/agiRule';
 import type { BuildPiece, BuildState, Evaluation } from '../engine/build';
 import type { GenLocks } from '../engine/optimizer';
 import {
-  alternatives, cardAlternatives, relative, snapshot, swapCard, swapPiece, synergyNotes, topChanges, type Alternative, type CompareCtx, type Snap,
+  agiSwapNote, ALT_RARITY_LABEL, alternatives, cardAlternatives, partyImpact, relative, snapshot, swapCard, swapPiece, synergyNotes, topChanges, type Alternative, type AltRarity, type CompareCtx, type Snap,
 } from '../engine/compare';
 import { ItemIcon, ItemTip, Modal, Tip } from './common';
 import { DeltaTable, GainsLosses, RelBadge } from './CompareParts';
@@ -54,13 +55,16 @@ export function SlotEditor({ slot, b, ev, set, locks, setLocks, cmp, onClose }: 
 
   // comparação: a build atual vira referência; candidatas calculadas sob demanda e guardadas
   const base = useMemo<Snap>(() => snapshot(b, cmp), [b, cmp]);
+  // peças: no herói aberto de uma party, a nota é a da função dele na equipe (aliados e beneficiário reais)
+  const pbase = useMemo<Snap>(() => (cmp.party ? snapshot(b, cmp, true) : base), [b, cmp, base]);
   const cache = useRef(new Map<string, { snap: Snap; notes: string[]; build: BuildState }>());
   useEffect(() => cache.current.clear(), [b, cmp]);
   const simulate = (aegis: string) => {
     let r = cache.current.get(aegis);
     if (!r) {
       const s = swapPiece(b, slot, aegis, cmp);
-      r = { snap: snapshot(s.build, cmp), notes: s.notes, build: s.build };
+      const an = agiSwapNote(agiOfBuild(b).valid, agiOfBuild(s.build).valid);
+      r = { snap: snapshot(s.build, cmp, true), notes: an ? [...s.notes, an] : s.notes, build: s.build };
       cache.current.set(aegis, r);
     }
     return r;
@@ -142,7 +146,7 @@ export function SlotEditor({ slot, b, ev, set, locks, setLocks, cmp, onClose }: 
         </div>
       )}
 
-      {altOpen && p && <AltPanel b={b} base={base} slot={slot} cmp={cmp} onCompare={(a) => { setCand(a); setAltOpen(false); }} onEquip={(nb) => { equipBuild(nb); setAltOpen(false); }} />}
+      {altOpen && p && <AltPanel b={b} base={pbase} slot={slot} cmp={cmp} onCompare={(a) => { setCand(a); setAltOpen(false); }} onEquip={(nb) => { equipBuild(nb); setAltOpen(false); }} />}
 
       {cand && candSim && p && (
         <div className="cmp-panel" role="region" aria-label="comparação">
@@ -152,11 +156,12 @@ export function SlotEditor({ slot, b, ev, set, locks, setLocks, cmp, onClose }: 
               <b className={`rtext r-${items.equip[cand].rarity}`}>{items.equip[cand].name}</b> <span className="faint">no lugar de</span> <b className={`rtext r-${it?.rarity}`}>{it?.name}</b>
               <div className="faint">mesmas condições: +{candSim.build.eq[slot]?.refino} ★{candSim.build.eq[slot]?.estrelas}, cartas e marcos compatíveis mantidos</div>
             </div>
-            <RelBadge rel={relative(base.score, candSim.snap.score)} />
+            <RelBadge rel={relative(pbase.score, candSim.snap.score)} />
           </div>
           {candSim.notes.length > 0 && <ul className="cmp-notes">{candSim.notes.map((n) => <li key={n}>{n}</li>)}</ul>}
-          {synergyNotes(base, candSim.snap, cand).map((n) => <div key={n} className="faint">✦ {n}</div>)}
-          <DeltaTable a={base} b={candSim.snap} labels={['Atual', 'Com a nova']} />
+          {synergyNotes(pbase, candSim.snap, cand).map((n) => <div key={n} className="faint">✦ {n}</div>)}
+          {cmp.party && <PartyImpactLine party={cmp.party} build={candSim.build} />}
+          <DeltaTable a={pbase} b={candSim.snap} labels={['Atual', 'Com a nova']} />
           <div className="row">
             <button className="btn" onClick={() => equipBuild(candSim.build)}>Equipar esta peça</button>
             <button className="btn ghost" onClick={() => setCand(null)}>Cancelar</button>
@@ -175,7 +180,7 @@ export function SlotEditor({ slot, b, ev, set, locks, setLocks, cmp, onClose }: 
           <Tip key={a} content={() => (
             <>
               <ItemTip aegis={a} hero={hero} />
-              {p && p.aegis !== a && <QuickCompare base={base} sim={simulate(a)} />}
+              {p && p.aegis !== a && <QuickCompare base={pbase} sim={simulate(a)} />}
             </>
           )}>
             <button className={`pick ${p?.aegis === a ? 'on' : ''} ${cand === a ? 'cand' : ''}`} onClick={() => pick(a)}>
@@ -214,22 +219,27 @@ function QuickCompare({ base, sim }: { base: Snap; sim: { snap: Snap; notes: str
   );
 }
 
-const ALT_FILTERS: { k: string | null; label: string }[] = [
-  { k: null, label: 'todas' }, { k: 'no-mythic', label: 'sem míticas' }, ...RAR.map((r) => ({ k: r, label: RARITY[r] })),
-];
+const ALT_FILTERS: AltRarity[] = ['all', 'upToLegendary', 'mythic'];
+const ROLE_PT: Record<string, string> = { dps: 'DPS', suporte: 'Suporte', cura: 'Cura', tanque: 'Tanque', hibrido: 'Híbrido' };
+const pctSigned = (x: number) => `${x >= 0 ? '+' : '−'}${fmt1(Math.abs(x) * 100)}%`;
+
+/** Impacto na party (DPS da equipe contra o chefe e sobrevivência), sem mudar os outros heróis. */
+function PartyImpactLine({ party, build }: { party: NonNullable<CompareCtx['party']>; build: BuildState }) {
+  const r = useMemo(() => partyImpact(party, build), [party, build]);
+  return <div className="faint">Na party: DPS da equipe contra o chefe {pctSigned(r.teamDps)} · sobrevivência {pctSigned(r.survival)}</div>;
+}
 
 function AltPanel({ b, base, slot, cmp, onCompare, onEquip }: { b: BuildState; base: Snap; slot: EquipSlot; cmp: CompareCtx; onCompare: (a: string) => void; onEquip: (nb: BuildState) => void }) {
-  const [filter, setFilter] = useState<string | null>(null);
+  // filtro SÓ da consulta: não muda a raridade máxima da geração (forja); padrão "Todas"
+  const [filter, setFilter] = useState<AltRarity>('all');
   const [res, setRes] = useState<{ list: Alternative[] } | null>(null);
   const [shown, setShown] = useState(5);
   useEffect(() => {
-    setRes(null);
     setShown(5);
-    // calcula só quando pedido, fora do ciclo de pintura (a lista mostra "calculando" antes)
-    const t = setTimeout(() => {
-      const ctx = { ...cmp, rarity: filter && filter !== 'no-mythic' ? filter : null, eqMax: filter === 'no-mythic' ? ('legendary' as const) : cmp.eqMax };
-      setRes(alternatives(b, slot, ctx));
-    }, 30);
+    // calcula só quando pedido, fora do ciclo de pintura (a lista mostra "calculando" antes); a lista completa
+    // fica em cache, então trocar o filtro só recorta
+    setRes(null);
+    const t = setTimeout(() => setRes(alternatives(b, slot, { ...cmp, altRarity: filter })), 30);
     return () => clearTimeout(t);
   }, [b, slot, cmp, filter]);
   const cur = b.eq[slot];
@@ -239,15 +249,19 @@ function AltPanel({ b, base, slot, cmp, onCompare, onEquip }: { b: BuildState; b
         <b>Melhores alternativas para {SLOT_LABEL[slot].toLowerCase()}</b>
         <span className="faint">referência: {cur ? gd().items.equip[cur.aegis]?.name : 'slot vazio'} = 100%</span>
       </div>
-      <div className="row">
+      <div className="seg three" role="radiogroup" aria-label="raridade das alternativas">
         {ALT_FILTERS.map((f) => (
-          <button key={String(f.k)} className={`chip ${filter === f.k ? 'on' : ''}`} onClick={() => setFilter(f.k)}>
-            {f.k && f.k !== 'no-mythic' ? <span className={`rtext r-${f.k}`}>{f.label}</span> : f.label}
+          <button key={f} role="radio" aria-checked={filter === f} className={filter === f ? 'on' : ''} onClick={() => setFilter(f)}>
+            {ALT_RARITY_LABEL[f]}
           </button>
         ))}
       </div>
       <p className="faint" style={{ margin: 0 }}>
-        Ordenadas pela eficiência para o objetivo (a nota do gerador, não o DPS; passe o mouse no selo), com refino, despertar, cartas e marcos da peça atual quando compatíveis, dentro dos limites da forja.
+        {cmp.party
+          ? <>Herói da party ({ROLE_PT[cmp.party.role] ?? cmp.party.role}): ordem pela nota da função na equipe, com os aliados e o DPS principal reais (como o gerador de party). Os outros heróis não mudam.</>
+          : <>Ordenadas pelo benefício para o objetivo (a nota do gerador, não o DPS; passe o mouse no selo), sem preferência por raridade.</>}
+        {' '}Mesmo refino e despertar da peça atual (dentro dos limites da forja) e só as cartas, gemas e marcos que a nova peça aceita.
+        {cmp.eqMax === 'legendary' && ' A geração está em "Até lendários": este filtro vale só para esta consulta.'}
       </p>
       {!res && <div className="faint">Calculando…</div>}
       {res && !res.list.length && <div className="faint">Nenhuma alternativa com esse filtro.</div>}
@@ -258,18 +272,27 @@ function AltPanel({ b, base, slot, cmp, onCompare, onEquip }: { b: BuildState; b
 }
 
 function AltRow({ i, alt, base, cmp, onCompare, onEquip }: { i: number; alt: Alternative; base: Snap; cmp: CompareCtx; onCompare: (a: string) => void; onEquip: (nb: BuildState) => void }) {
-  const snap = useMemo(() => snapshot(alt.build, cmp), [alt.build, cmp]);
+  const snap = useMemo(() => snapshot(alt.build, cmp, true), [alt.build, cmp]);
   const { gains, losses } = topChanges(base, snap, 2);
   const it = gd().items.equip[alt.aegis];
   const syn = synergyNotes(base, snap, alt.aegis);
+  const worse = alt.rel < 0.9995;
   return (
     <div className="alt-row">
       <span className="alt-n">{i + 1}</span>
       <ItemIcon aegis={alt.aegis} sm />
       <div className="alt-main">
-        <div className="spread"><span><b className={`rtext r-${it.rarity}`}>{it.name}</b> <span className="faint">{RARITY[it.rarity]}{it.slots ? ` · [${it.slots}]` : ''}</span></span><RelBadge rel={alt.rel} /></div>
+        <div className="spread">
+          <span>
+            <b className={`rtext r-${it.rarity}`}>{it.name}</b>{' '}
+            <span className="faint">{RARITY[it.rarity]} · +{alt.refino} ★{alt.estrelas}{it.slots ? ` · [${it.slots}]` : ''}{alt.adjust ? ' · requer ajustes' : ''}</span>
+          </span>
+          <RelBadge rel={alt.rel} />
+        </div>
+        {worse && <div className="faint">Rende menos que a peça atual para este objetivo.</div>}
         <GainsLosses gains={gains} losses={losses} />
-        {[...alt.notes, ...syn].map((n) => <div key={n} className="faint">{n}</div>)}
+        {cmp.party && <PartyImpactLine party={cmp.party} build={alt.build} />}
+        {[...alt.notes, ...syn].map((n) => <div key={n} className={n.startsWith('AGI válida cai') ? 'bad-t' : 'faint'}>{n}</div>)}
       </div>
       <div className="alt-act">
         <button className="btn sm" onClick={() => onCompare(alt.aegis)}>Comparar</button>

@@ -4,7 +4,8 @@ import { emptyBuild, evaluate, type BuildState } from './engine/build';
 import { OBJECTIVES, type GenLocks, type GenResult } from './engine/optimizer';
 import { decodeHash, encodeHash, exportJson, hasGems, hashFromText, importJson, listSaved, saveBuild, deleteSaved, importPartyText, exportPartyJson, type PartySet, type SavedBuild, type UnpackReport } from './utils/share';
 import { initHistory, record, redo, replacePresent, undo, isTextTarget, shortcut, useUndoable, type History } from './utils/history';
-import { snapshot, type CompareCtx } from './engine/compare';
+import { snapshot, type CompareCtx, type PartyCompareCtx } from './engine/compare';
+import { evalParty, mainDpsIndex } from './engine/party';
 import { downloadCanvas, indicatorsFor, renderBuildImage } from './utils/exportImage';
 import { CompareModal } from './components/CompareModal';
 import { PartyModal, defaultSlots, noToggles, slotsFromParty, type PartyUi } from './components/PartyModal';
@@ -13,8 +14,11 @@ import { CharacterPanel } from './components/CharacterPanel';
 import { ResultPanel } from './components/ResultPanel';
 import { IconCtx, Modal, ThemeToggle, UiIcon, type IconManifest } from './components/common';
 import type { Evaluation } from './engine/build';
+import { dataChangeNotice, type DataHistory } from './utils/dataNotice';
 
 const LAST = 'ragnaforge.last.v1';
+/** identificador dos dados do RagnaIdle com que a última build foi gravada (aviso quando os dados mudam) */
+const LAST_DATA = 'ragnaforge.last.data.v1';
 const PREFS = 'ragnaforge.prefs.v2';
 const REF = 'ragnaforge.ref.v1';
 const PARTY = 'ragnaforge.party.last.v1';
@@ -23,6 +27,15 @@ const PARTY_UI = 'ragnaforge.party.ui.v1';
 type Snap = { b: BuildState; locks: Required<GenLocks> };
 /** true quando só a aparência mudou (não entra no histórico). */
 const onlyLook = (x: BuildState, y: BuildState) => JSON.stringify({ ...x, look: undefined }) === JSON.stringify({ ...y, look: undefined });
+/** histórico das atualizações dos dados (public/data/data-history.json); null se indisponível */
+async function loadDataHistory(): Promise<DataHistory | null> {
+  try {
+    const r = await fetch(`${import.meta.env.BASE_URL}data/data-history.json`, { cache: 'no-cache' });
+    return r.ok ? ((await r.json()) as DataHistory) : null;
+  } catch {
+    return null;
+  }
+}
 const readStored = <T,>(key: string, parse: (raw: string) => T | null): T | null => {
   try {
     const raw = localStorage.getItem(key);
@@ -90,6 +103,8 @@ export default function App() {
   const bRef = useRef<BuildState | null>(null);
   const partyTravel = useRef<(d: 'undo' | 'redo') => void>(() => {});
   const [report, setReport] = useState<UnpackReport | null>(null);
+  /** aviso de build gravada com dados anteriores do RagnaIdle */
+  const [dataNotice, setDataNotice] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
   const [confirmClear, setConfirmClear] = useState(false);
   const lastHash = useRef('');
@@ -112,11 +127,12 @@ export default function App() {
           sprites: !!sm?.job?.length,
         });
         let rep: UnpackReport | null = null;
+        let fromLast = false;
         if (location.hash.length > 3) rep = await decodeHash(location.hash);
         if (!rep) {
           try {
             const raw = localStorage.getItem(LAST);
-            if (raw) rep = importJson(raw);
+            if (raw) { rep = importJson(raw); fromLast = !!rep; }
           } catch {
             /* ignore */
           }
@@ -124,7 +140,12 @@ export default function App() {
         if (rep) {
           prevClass.current = rep.build.chave; // carregar não é "trocar de classe" (não gera entrada no histórico)
           setB(rep.build);
-          if (location.hash.length > 3) setReport(rep);
+          // a última build também avisa se algo dela deixou de existir nos dados atuais
+          if (location.hash.length > 3 || (fromLast && (rep.perdidos.length || rep.vetados.length || rep.desencaixadas.length))) setReport(rep);
+          if (fromLast) {
+            const saved = readStored(LAST_DATA, (raw) => raw);
+            if (saved && saved !== gd().dataId) setDataNotice(dataChangeNotice(saved, gd().dataId, await loadDataHistory(), rep.build));
+          }
         }
         setReferenceState(readStored(REF, (raw) => importJson(raw)?.build ?? null));
         const lastParty = readStored(PARTY, (raw) => raw);
@@ -156,6 +177,7 @@ export default function App() {
     });
     try {
       localStorage.setItem(LAST, exportJson(b));
+      if (gd().dataId) localStorage.setItem(LAST_DATA, gd().dataId!);
     } catch {
       /* ignore */
     }
@@ -262,8 +284,16 @@ export default function App() {
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [party]);
-  const cmp = useMemo<CompareCtx>(() => ({ objective: gen.objective, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken, eqMax: gen.eqMax, cardMax: gen.cardMax, gemMax: gen.gemMax }),
-    [gen.objective, gen.maxRefine, gen.maxAwaken, gen.eqMax, gen.cardMax, gen.gemMax]);
+  // herói aberto da party: as comparações de peça usam a função dele na equipe e os beneficiários reais
+  const partyCmp = useMemo<PartyCompareCtx | undefined>(() => {
+    if (partyEdit == null || !party || partyEdit >= party.members.length || party.members.length < 2) return undefined;
+    const builds = party.members.map((m, i) => (i === partyEdit ? b : m.build));
+    const roles = party.members.map((m) => m.role);
+    const main = party.main != null && party.main < builds.length ? party.main : mainDpsIndex(roles, evalParty(builds, 'dps'));
+    return { builds, index: partyEdit, role: roles[partyEdit], main };
+  }, [party, partyEdit, b]);
+  const cmp = useMemo<CompareCtx>(() => ({ objective: gen.objective, maxRefine: gen.maxRefine, maxAwaken: gen.maxAwaken, eqMax: gen.eqMax, cardMax: gen.cardMax, gemMax: gen.gemMax, ...(partyCmp ? { party: partyCmp } : {}) }),
+    [gen.objective, gen.maxRefine, gen.maxAwaken, gen.eqMax, gen.cardMax, gen.gemMax, partyCmp]);
 
   const set = useCallback((fn: (x: BuildState) => BuildState) => setB((x) => fn(x)), []);
   const setGenCb = useCallback((fn: (g: GenSettings) => GenSettings) => setGen((g) => fn(g)), []);
@@ -373,6 +403,14 @@ export default function App() {
           </div>
         </div>
       ) : null}
+      {dataNotice && (
+        <div style={{ padding: '12px 18px 0', maxWidth: 1720, margin: '0 auto' }}>
+          <div className="notice warn" role="status">
+            <div>{dataNotice}</div>
+            <button className="btn sm" style={{ marginTop: 6 }} onClick={() => setDataNotice(null)}>ok</button>
+          </div>
+        </div>
+      )}
 
       <main className="layout">
         <div className="col">
@@ -394,7 +432,7 @@ export default function App() {
       </main>
       <footer className="footer">
         Desenvolvido por <b className="gold-t">@Matchuska</b> · Ferramenta <b>não oficial</b>, feita por jogadores para a comunidade. Dados, fórmulas, ícones e sprites do{' '}
-        <a href="https://www.ragnaidle.com.br/" target="_blank" rel="noreferrer">RagnaIdle</a> (extraídos em {meta._meta?.extraidoEm?.slice(0, 10) ?? '-'}).{' '}
+        <a href="https://www.ragnaidle.com.br/" target="_blank" rel="noreferrer">RagnaIdle</a> (dados de {brasilia(gd().version?.sincronizacao?.atualizadoEm ?? gd().version?.dados.extraidoEm ?? meta._meta?.extraidoEm).split(' às ')[0]}).{' '}
         <button className="linkish" onClick={() => setModal('about')}>Sobre o RagnaForge</button>
       </footer>
 
@@ -420,7 +458,7 @@ export default function App() {
             flash('Herói da party aberto no simulador');
           }} onClose={() => setModal(null)} />
       )}
-      {modal === 'saved' && <SavedModal b={b} onClose={() => setModal(null)} onLoad={(r) => { setPartyEdit(null); setB(r.build); setReport(r); setModal(null); }} flash={flash} />}
+      {modal === 'saved' && <SavedModal b={b} onClose={() => setModal(null)} onLoad={async (r, dados) => { setPartyEdit(null); setB(r.build); setReport(r); setModal(null); setDataNotice(dados && dados !== gd().dataId ? dataChangeNotice(dados, gd().dataId, await loadDataHistory(), r.build) : null); }} flash={flash} />}
     </IconCtx.Provider>
   );
 }
@@ -528,20 +566,20 @@ function Arrow({ dir }: { dir: 'undo' | 'redo' }) {
   );
 }
 
-function SavedModal({ b, onClose, onLoad, flash }: { b: BuildState; onClose: () => void; onLoad: (r: UnpackReport) => void; flash: (t: string) => void }) {
+function SavedModal({ b, onClose, onLoad, flash }: { b: BuildState; onClose: () => void; onLoad: (r: UnpackReport, dados?: string) => void; flash: (t: string) => void }) {
   const [list, setList] = useState<SavedBuild[]>(listSaved);
   const [name, setName] = useState('');
   return (
     <Modal title="Builds salvas neste navegador" onClose={onClose}>
       <div className="row">
         <input className="input" style={{ flex: 1 }} placeholder="Nome da build" value={name} onChange={(e) => setName(e.target.value)} />
-        <button className="btn" disabled={!name.trim()} onClick={() => { setList(saveBuild(name.trim(), b)); setName(''); flash('Build salva'); }}>Salvar atual</button>
+        <button className="btn" disabled={!name.trim()} onClick={() => { setList(saveBuild(name.trim(), b, gd().dataId)); setName(''); flash('Build salva'); }}>Salvar atual</button>
       </div>
       <div>
         {list.map((s) => (
           <div key={s.nome} className="saved-row">
             <span>{s.nome}<div className="faint">{new Date(s.salvoEm).toLocaleString('pt-BR')}</div></span>
-            <button className="btn sm" onClick={() => { const r = importJson(JSON.stringify(s.build)); if (r) onLoad(r); }}>Carregar</button>
+            <button className="btn sm" onClick={() => { const r = importJson(JSON.stringify(s.build)); if (r) onLoad(r, s.dados); }}>Carregar</button>
             <button className="btn sm ghost" onClick={() => setList(deleteSaved(s.nome))} aria-label={`apagar ${s.nome}`}>Apagar</button>
           </div>
         ))}
@@ -551,29 +589,64 @@ function SavedModal({ b, onClose, onLoad, flash }: { b: BuildState; onClose: () 
   );
 }
 
-interface DataVersion { ragnaforge: string; dados: { fonte: string | null; bundle: string | null; extraidoEm: string | null; id: string }; geradoEm: string }
+/** data e hora no fuso de Brasília ("03/12/2026 às 12h05") */
+const brasilia = (iso?: string | null) => {
+  if (!iso) return '-';
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return '-';
+  const p = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(d);
+  const g = (t: string) => p.find((x) => x.type === t)?.value ?? '';
+  return `${g('day')}/${g('month')}/${g('year')} às ${g('hour')}h${g('minute')}`;
+};
 function AboutModal({ onClose }: { onClose: () => void }) {
-  const [v, setV] = useState<DataVersion | null | 'erro'>(null);
+  const v = gd().version;
+  const [hist, setHist] = useState<DataHistory | null | 'erro'>(null);
   useEffect(() => {
-    fetch(`${import.meta.env.BASE_URL}data/version.json`).then((r) => (r.ok ? r.json() : 'erro')).then(setV).catch(() => setV('erro'));
+    loadDataHistory().then((h) => setHist(h ?? 'erro'));
   }, []);
-  const d = (iso?: string | null) => (iso ? new Date(iso).toLocaleString('pt-BR') : '-');
+  const sync = v?.sincronizacao;
+  const list = hist && hist !== 'erro' ? hist.atualizacoes : [];
   return (
     <Modal title="Sobre o RagnaForge" onClose={onClose}>
       <table className="kv">
         <tbody>
           <tr><th>Versão do RagnaForge</th><td>{__APP_VERSION__}</td></tr>
-          <tr><th>Build da aplicação</th><td>{d(__BUILD_DATE__)}</td></tr>
-          <tr><th>Dados do RagnaIdle (identificador)</th><td className="num">{v && v !== 'erro' ? v.dados.id : '-'}</td></tr>
-          <tr><th>Extraídos em</th><td>{v && v !== 'erro' ? d(v.dados.extraidoEm) : '-'}</td></tr>
-          <tr><th>Origem</th><td>{v && v !== 'erro' ? `${v.dados.bundle ?? '-'}` : '-'}</td></tr>
+          <tr><th>Build da aplicação</th><td>{brasilia(__BUILD_DATE__)}</td></tr>
+          <tr><th>Versão dos dados do RagnaIdle</th><td className="num">{v?.dados.id ?? '-'}</td></tr>
+          <tr><th>Dados atualizados em</th><td>{sync ? `${brasilia(sync.atualizadoEm)} (${sync.origem ?? "sincronização"})` : `${brasilia(v?.dados.extraidoEm)} (extração manual)`}</td></tr>
+          <tr><th>Origem</th><td>{v?.dados.bundle ?? '-'}</td></tr>
+          <tr><th>Verificação automática</th><td>programada a cada 6 horas (00h, 06h, 12h e 18h de Brasília); o GitHub pode atrasar as execuções</td></tr>
         </tbody>
       </table>
+      <div>
+        <b>Última atualização dos dados</b>
+        {sync?.resumo?.length ? <ul className="cmp-notes">{sync.resumo.map((x) => <li key={x}>{x}</li>)}</ul>
+          : <p className="faint" style={{ margin: '4px 0 0' }}>Nenhuma atualização automática publicada ainda: os dados atuais vêm da extração manual acima.</p>}
+      </div>
+      {list.length > 0 && (
+        <details>
+          <summary>Histórico de atualizações dos dados ({list.length})</summary>
+          <div className="stack" style={{ gap: 6, marginTop: 6 }}>
+            {list.map((h) => (
+              <div key={h.data + h.dados} className="saved-row" style={{ alignItems: 'start' }}>
+                <span>
+                  <b>{brasilia(h.data)}</b> <span className="faint num">dados {h.dados}</span>
+                  <div className="faint">{h.adicionados ?? 0} adicionado(s) · {h.modificados ?? 0} modificado(s) · {h.removidos ?? 0} removido(s){h.categorias?.length ? ` · ${h.categorias.join(', ')}` : ''}</div>
+                  {h.rebalanceamentos?.slice(0, 6).map((x) => (
+                    <div key={x.area + x.id} className="faint">{x.nome}: {x.campos.slice(0, 3).map((c) => `${c.campo} ${String(c.antes ?? '—')} → ${String(c.depois ?? '—')}`).join('; ')}</div>
+                  ))}
+                </span>
+              </div>
+            ))}
+          </div>
+        </details>
+      )}
+      {hist === 'erro' && <p className="faint" style={{ margin: 0 }}>Histórico de atualizações indisponível.</p>}
       <p className="faint" style={{ margin: 0 }}>
         O RagnaIdle não publica um número de versão dos dados; o identificador é um hash do conteúdo extraído do simulador oficial
-        {v && v !== 'erro' && v.dados.fonte ? ` (${v.dados.fonte})` : ''}. Ferramenta não oficial, desenvolvida por @Matchuska.
+        {v?.dados.fonte ? ` (${v.dados.fonte})` : ''}. As datas acima são as da última mudança efetiva nos dados, não uma garantia de que estão iguais aos do jogo neste momento. Ferramenta não oficial, desenvolvida por @Matchuska.
       </p>
-      {v === 'erro' && <p className="notice warn">Não encontrei public/data/version.json. Rode npm run extract ou node scripts/data-version.mjs.</p>}
+      {!v && <p className="notice warn">Não encontrei public/data/version.json. Rode npm run extract ou node scripts/data-version.mjs.</p>}
     </Modal>
   );
 }

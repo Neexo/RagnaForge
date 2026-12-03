@@ -132,14 +132,18 @@ describe('alternativas por slot', () => {
     }
   });
 
-  it('respeita a raridade: até lendários exclui míticos; filtro por raridade', async () => {
+  it('raridade: o limite da GERAÇÃO não filtra as alternativas; o filtro próprio da consulta sim', async () => {
     const b = await load('Swordman|A|third');
     const c = { objective: 'dps' as const };
-    const noMyth = alternatives(b, 'armor', { ...c, eqMax: 'legendary' });
+    const slots = (Object.keys(b.eq) as EquipSlot[]);
+    const both = slots.find((s) => { const l = alternatives(b, s, { ...c, eqMax: 'legendary' }).list; return l.some((x) => x.rarity === 'mythic') && l.some((x) => x.rarity !== 'mythic'); });
+    expect(both).toBeDefined();
+    const noMyth = alternatives(b, both!, { ...c, altRarity: 'upToLegendary' });
+    expect(noMyth.list.length).toBeGreaterThan(0);
     expect(noMyth.list.every((x) => x.rarity !== 'mythic')).toBe(true);
-    const epic = alternatives(b, 'armor', { ...c, rarity: 'epic' });
-    expect(epic.list.length).toBeGreaterThan(0);
-    expect(epic.list.every((x) => x.rarity === 'epic')).toBe(true);
+    const myth = alternatives(b, both!, { ...c, altRarity: 'mythic' });
+    expect(myth.list.length).toBeGreaterThan(0);
+    expect(myth.list.every((x) => x.rarity === 'mythic')).toBe(true);
   });
 
   it('cartas: mesma lógica, respeitando o limite de raridade', async () => {

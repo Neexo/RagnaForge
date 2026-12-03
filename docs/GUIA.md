@@ -28,9 +28,21 @@ avisos quando não dá (encaixes a menos, carta que não cabe, marco sem equival
 melhora, vermelho é perda; taxas (crítico, recarga, penetração, redução) aparecem em pontos percentuais.
 
 **Melhores alternativas** lista as peças do slot ordenadas pela **mesma nota do objetivo usada pelo gerador**, com a
-peça atual = 100% (desempenho relativo = e^(diferença de nota); no objetivo DPS isso é a razão de DPS). Dá para filtrar
-por raridade (ou "sem míticas") e equipar direto da lista; nada mais da build muda. **Comparar cartas** faz o mesmo
-para cada encaixe, respeitando a raridade máxima de cartas.
+peça atual = 100% (desempenho relativo = e^(diferença de nota); no objetivo DPS isso é a razão de DPS). A ordem é só pelo
+benefício: um lendário aparece acima de um mítico quando rende mais, e a raridade não desempata. Cada linha mostra
+raridade, refino e despertar considerados (os da peça atual, dentro dos limites da forja), ganhos e perdas, cartas,
+gemas e marcos que não cabem ("requer ajustes") e, se for o caso, que a AGI válida cai abaixo de 130 (a peça continua
+na lista e os atributos não são mexidos). Dá para equipar direto da lista; nada mais da build muda.
+
+**Raridade da geração × filtro das alternativas.** "Até lendários / Até míticos" na forja vale **só para a geração
+automática**. A janela de alternativas tem o próprio filtro (**Todas**, padrão · **Até lendários** · **Míticos**), que
+não muda a forja: uma build gerada "até lendários" mostra as alternativas míticas, e dá para equipar um mítico à mão.
+Uma nova geração "até lendários" volta a não escolher míticos; se houver um mítico **travado**, ele é mantido (o cadeado
+manda) e a forja e o resultado avisam do conflito. "Analisar build" continua sugerindo trocas dentro do limite da forja.
+Num herói aberto da party, as alternativas são avaliadas pela **função dele na equipe** (suporte e cura pelo dano que o
+DPS principal tira dos buffs, com os aliados reais, como no gerador de party) e cada linha mostra o impacto no DPS da
+equipe contra o chefe e na sobrevivência; os outros heróis não mudam. **Comparar cartas** faz o mesmo para cada
+encaixe, respeitando a raridade máxima de cartas.
 
 ### Prioridade de aprimoramento, habilidades e análise
 
@@ -73,7 +85,9 @@ salva no navegador para os próximos acessos.
 ### Gemas
 
 Peças Épicas têm 1 casa de gema; Lendárias e Míticas, 2. Gemas Épicas têm 2 linhas, Lendárias 3 e Míticas 4; o status não
-repete dentro da mesma gema, mas pode repetir em outras gemas. Na Forja, **Gemas (raridade máxima)** liga as gemas no gerador
+repete dentro da mesma gema, mas pode repetir em outras gemas. Desde o build do jogo de 03/12/2026 não há mais teto da soma
+por status: linhas do mesmo status em gemas diferentes valem o valor inteiro (continuam os tetos de recarga, crítico, perfuração e
+reflexão, que só a parte das gemas ultrapassa). Na Forja, **Gemas (raridade máxima)** liga as gemas no gerador
 (padrão: Sem). O gerador recomenda gemas **completas** escolhidas para a build inteira, nos valores ideais. No jogo os valores
 são sorteados e a chance não é publicada. No editor de peça dá para mudar raridade, linhas e valores dentro das regras, travar
 uma gema ou uma linha, ver **Melhores gemas** e **alternativas** de cada linha. O tooltip da gema mostra a contribuição dela (build
@@ -230,16 +244,22 @@ Os downloads só buscam o que ainda não existe. O que foi investigado:
 
 ## Atualizar os dados do jogo
 
+Os dados se atualizam sozinhos: o GitHub Actions verifica o RagnaIdle a cada 6 horas (00h, 06h, 12h e 18h de Brasília), publica as atualizações seguras depois dos testes e encaminha mudanças de fórmula, mecânica ou estrutura para revisão manual. A janela **Sobre** mostra a versão dos dados, a data da última atualização (Brasília) e o histórico das últimas 20 atualizações, com os valores anteriores e novos dos rebalanceamentos. Uma build salva com dados anteriores abre recalculada, com um aviso do que mudou nela. Detalhes, execução manual, dry-run e recuperação: [`SINCRONIZACAO.md`](SINCRONIZACAO.md).
+
+À mão:
+
 ```bash
-npm run extract              # baixa o simulador oficial atual e regenera public/data
+npm run sync:check           # dry-run: descobre os bundles, extrai numa área temporária, compara, valida e classifica
+npm run sync:apply           # idem e aplica A/B em public/data (sem commit; revise com git diff)
+npm run extract              # extrator direto: baixa o simulador oficial atual e regenera public/data
 npm run extract -- --offline # reaproveita os bundles já baixados em .cache/official
 npm test                     # confira se tudo continua batendo
 ```
 
 O extrator (`scripts/extract-gamedata.mjs`) **não executa** o JavaScript do site: lê o bundle como texto, monta a
 árvore sintática (acorn) e converte só os literais em JSON; as montagens que o jogo faz ao carregar estão
-reescritas no script. Os nomes minificados mudam a cada versão do site; o script tenta relocalizar cada tabela pela
-forma dos dados e, se não conseguir, avisa qual nome atualizar em `NAMES`. Depois de uma versão nova do site, vale
+reescritas no script. Os nomes minificados mudam a cada versão do site: a sincronização os remapeia pelo contexto
+(`data-sync/names.json`) e passa o mapa novo ao extrator (`RF_NAMES`). Depois de uma versão nova do site, vale
 recapturar `tests/fixtures/official-builds.json` abrindo os links no simulador oficial.
 
 ## Testes de interface
@@ -253,6 +273,7 @@ npx playwright cli open about:blank
 npx playwright cli --raw run-code --filename=tests/e2e/gerar-builds.js           # 10 gerações pela tela
 npx playwright cli --raw run-code --filename=tests/e2e/travas-e-persistencia.js  # cadeados, limites, recarregar, importar/exportar
 npx playwright cli --raw run-code --filename=tests/e2e/novas-funcoes.js          # indicadores, comparações, alternativas, desfazer, PNG
+npx playwright cli --raw run-code --filename=tests/e2e/alternativas-raridade.js   # raridade da geração × filtro das alternativas, cadeado, party, temas
 npx playwright cli --raw run-code --filename=tests/e2e/party.js                  # party: gerar, travar, PNG, salvar, abrir no simulador
 npx playwright cli --raw run-code --filename=tests/e2e/temas-e-exportacao.js     # temas claro/escuro, persistência, PNG (resumida, completa, party 1–4)
 npx playwright cli --raw run-code --filename=tests/e2e/party-sim.js              # simulação ao vivo, interruptores, edição vinculada

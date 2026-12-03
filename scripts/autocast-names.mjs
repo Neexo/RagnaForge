@@ -12,9 +12,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import * as acorn from 'acorn';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CACHE = path.join(ROOT, '.cache', 'official');
-const OUT = path.join(ROOT, 'public', 'data');
+import { CACHE, DATA_OUT as OUT } from './lib/paths.mjs';
 
 const keyOf = (p) => (p.key.type === 'Identifier' ? p.key.name : p.key.type === 'Literal' ? String(p.key.value) : null);
 const lit = (n) => (n && n.type === 'Literal' && (typeof n.value === 'string' || typeof n.value === 'number') ? n.value : undefined);

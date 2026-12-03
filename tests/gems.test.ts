@@ -4,10 +4,10 @@
 // teto da soma (y1), e as gemas sobem os tetos de recarga/crítico/perfuração/reflexão (f1).
 import fs from 'node:fs';
 import path from 'node:path';
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import fixture from './fixtures/official-builds.json';
 import extra from './fixtures/official-builds-extra.json';
-import { loadData } from './helpers';
+import { loadData, useLegacyGemCap } from './helpers';
 import { decodeHash } from '../src/utils/share';
 import { evaluate, toHero, type BuildState } from '../src/engine/build';
 import { combatSheet, computeSheet } from '../src/engine/calculator';
@@ -28,8 +28,9 @@ describe('dados das gemas (extraídos do bundle oficial)', () => {
     expect(['epic', 'legendary', 'mythic'].map((r) => gemLineCount(r as Gem['r']))).toEqual([2, 3, 4]);
     expect(G.casasPorRaridadeDaPeca).toEqual({ epic: 1, legendary: 2, mythic: 2 });
     expect(G.tetoExtra).toEqual({ cdr: 3, pierce: 3, reflect: 5, crit: 5 });
-    expect(G.somaLinhas).toBe(1);
-    expect(G.familias).toEqual([{ id: 'atributo', membros: ['str', 'agi', 'vit', 'int', 'dex', 'luk'], linhas: 2 }, { id: 'vida', membros: ['hp', 'hp_pct', 'vit'], linhas: 1 }]);
+    // build de 03/12/2026 (gamedata-C5ZncH-F.js): o jogo removeu o teto da soma por status e por família
+    expect(G.somaLinhas).toBeNull();
+    expect(G.familias).toEqual([]);
     expect(G.status.length).toBe(70);
     expect(G.tipos.map((t) => t.id)).toEqual(['arma', 'escudo', 'armadura', 'capa', 'calcado', 'topo', 'meio', 'base', 'acessorio']);
   });
@@ -84,7 +85,25 @@ describe('regras de uma gema', () => {
   });
 });
 
-describe('teto da soma por status e por família (y1)', () => {
+describe('build de 03/12/2026: sem teto da soma (as linhas valem o valor inteiro)', () => {
+  it('duas linhas de ATK 60 rendem 120: nenhum fator de redução', async () => {
+    const b = await load('Mage|A|third');
+    const h = { ...toHero(b), equip: { ...toHero(b).equip, acc1: { ...toHero(b).equip.acc1!, gemas: [{ r: 'mythic' as const, l: [{ s: 'atk', v: 60 }] }, { r: 'mythic' as const, l: [{ s: 'atk', v: 60 }] }] } } };
+    expect(gemScale(h)).toBeNull();
+    expect(gemOverCap(h)).toEqual([]);
+    const one = { ...h, equip: { ...h.equip, acc1: { ...h.equip.acc1!, gemas: [{ r: 'mythic' as const, l: [{ s: 'atk', v: 60 }] }] } } };
+    const none = { ...h, equip: { ...h.equip, acc1: { ...h.equip.acc1!, gemas: [] } } };
+    const atk = (x: typeof h) => computeSheet(x).atk;
+    // a segunda linha soma o mesmo que a primeira (antes rendia 0 por causa do teto)
+    expect(Math.abs((atk(h) - atk(one)) - (atk(one) - atk(none)))).toBeLessThanOrEqual(1); // só arredondamento (floor) da ficha
+    expect(atk(h) - atk(one)).toBeGreaterThan(50);
+  });
+});
+
+describe('teto da soma por status e por família (y1) — regra até o build de 30/11/2026 (histórico)', () => {
+  let restore: () => void;
+  beforeAll(() => { restore = useLegacyGemCap(); });
+  afterAll(() => restore());
   const heroWith = (gems: Gem[]) => ({ ...toHero(fixtureBuild), equip: { ...toHero(fixtureBuild).equip, acc1: { ...toHero(fixtureBuild).equip.acc1!, gemas: gems } } });
   let fixtureBuild: BuildState;
   it('prepara', async () => { fixtureBuild = await load('Mage|A|third'); expect(fixtureBuild.eq.acc1).toBeTruthy(); });

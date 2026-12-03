@@ -2,7 +2,7 @@
 // não aproveitado, casa livre (com ganho confirmado pela simulação) e o teto mostrado com a parte das gemas.
 import { describe, expect, it } from 'vitest';
 import fixture from './fixtures/official-builds.json';
-import { loadData } from './helpers';
+import { loadData, useLegacyGemCap } from './helpers';
 import { decodeHash } from '../src/utils/share';
 import { evaluate, type BuildState } from '../src/engine/build';
 import { capWaste, diagnose } from '../src/engine/diagnose';
@@ -13,7 +13,9 @@ const load = async (chave: string) => (await decodeHash(fixture.builds.find((b) 
 const ctx = (gemMax: CompareCtx['gemMax']): CompareCtx => ({ objective: 'dps', maxRefine: 20, maxAwaken: 10, eqMax: 'mythic', cardMax: 'mythic', gemMax });
 
 describe('Analisar build com gemas', () => {
-  it('gema impossível, teto da soma, linha sem efeito e casa livre', async () => {
+  it('gema impossível, teto da soma (regra até 30/11/2026), linha sem efeito e casa livre', async () => {
+    const restore = useLegacyGemCap();
+    try {
     const b0 = await load('Mage|A|third');
     const b: BuildState = {
       ...b0,
@@ -34,6 +36,14 @@ describe('Analisar build com gemas', () => {
       expect(x.fix).toBeTruthy();
     }
     expect(d.some((x) => /casa de gema livre/.test(x.title))).toBe(true);
+    } finally { restore(); }
+  }, 300000);
+
+  it('build de 03/12/2026 (sem teto da soma): a mesma build não aponta excedente de gema', async () => {
+    const b0 = await load('Mage|A|third');
+    const b: BuildState = { ...b0, eq: { ...b0.eq, acc1: { ...b0.eq.acc1!, gemas: [{ r: 'mythic', l: [{ s: 'matk_pct', v: 12 }] }, { r: 'mythic', l: [{ s: 'matk_pct', v: 12 }] }] } } };
+    const d = (await diagnose(b, ctx('mythic')))!;
+    expect(d.some((x) => /acima do teto da soma/.test(x.title))).toBe(false);
   }, 300000);
 
   it('"Sem gemas" na forja: casa livre não vira oportunidade', async () => {

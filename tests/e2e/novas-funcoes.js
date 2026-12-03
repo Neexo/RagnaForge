@@ -2,7 +2,7 @@
 //   npx playwright cli open about:blank
 //   npx playwright cli --raw run-code --filename=tests/e2e/novas-funcoes.js
 // Cobre: indicador principal por objetivo, resumo expansível, comparação de peça
-// (sem equipar antes de confirmar), alternativas por slot e filtro de raridade,
+// (sem equipar antes de confirmar), alternativas por slot e filtro de raridade próprio,
 // comparação de cartas, comparar builds, desfazer/refazer (inclusive uma geração
 // inteira) e atalhos, exportação PNG resumida/completa e rolagem da página.
 async page => {
@@ -56,16 +56,16 @@ async page => {
   await page.locator('.cmp-panel button:has-text("Equipar esta peça")').click(); await page.waitForTimeout(300);
   ok((await page.locator('.modal .row b.rtext').first().innerText()).trim() === candName, `confirmar equipa ${candName}`);
 
-  // 4) alternativas: top 5, ordenadas, filtro sem míticas
+  // 4) alternativas: top 5, ordenadas, filtro "Até lendários" (filtro próprio da janela, separado da forja)
   await page.locator('.modal button:has-text("Melhores alternativas")').click();
   await page.waitForSelector('.alt-row', { timeout: 20000 });
   const rels = await page.locator('.cmp-panel .alt-row .rel').allInnerTexts();
   const nums = rels.map((r) => parseFloat(r.replace(/[^0-9,]/g, '').replace(',', '.')));
   ok(rels.length === 5 && nums.every((v, i) => i === 0 || nums[i - 1] >= v), 'alternativas (5, ordenadas): ' + rels.join(' '));
-  await page.locator('.cmp-panel .chip:has-text("sem míticas")').click();
+  await page.locator('.cmp-panel [aria-label="raridade das alternativas"] button:has-text("Até lendários")').click();
   await page.waitForTimeout(200); await page.waitForSelector('.alt-row', { timeout: 20000 });
   const myth = await page.locator('.cmp-panel .alt-row .rtext.r-mythic').count();
-  ok(myth === 0, 'filtro "sem míticas" não mostra míticas');
+  ok(myth === 0, 'filtro "Até lendários" não mostra míticas');
   const before = await weapon();
   await page.locator('.alt-row').first().locator('button:has-text("Equipar")').click(); await page.waitForTimeout(300);
   ok((await weapon()) !== before, 'equipar pela lista troca a peça');

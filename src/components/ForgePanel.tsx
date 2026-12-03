@@ -98,6 +98,7 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
       base: hasLocks(locks) ? b : undefined,
       locks: hasLocks(locks) ? locks : undefined,
       fresh: true,
+      dataId: gd().dataId,
     };
     w.onmessage = (e) => {
       const m = e.data;
@@ -128,6 +129,8 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
     return s + c;
   }, 0);
   const desc = OBJECTIVES.find((o) => o.key === gen.objective)?.desc;
+  // cadeado de peça mítica com a geração em "Até lendários": só avisa (o cadeado não é removido)
+  const lockedMythic = gen.eqMax === 'legendary' ? locks.slots.map((s) => b.eq[s] && gd().items.equip[b.eq[s]!.aegis]).filter((it) => it && it.rarity === 'mythic').map((it) => it!.name) : [];
   const nLocks = locks.slots.length + locks.cards.length + locks.skills.length + locks.stats.length + (locks.archetype ? 1 : 0);
 
   return (
@@ -218,6 +221,11 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
             <button key={k} role="radio" aria-checked={gen.eqMax === k} className={gen.eqMax === k ? 'on' : ''} onClick={() => setGen((g) => ({ ...g, eqMax: k }))}>{l}</button>
           ))}
         </div>
+        {lockedMythic.length > 0 && (
+          <div className="notice warn" role="status">
+            {lockedMythic.join(', ')} {lockedMythic.length > 1 ? 'são míticos travados' : 'é mítico e está travado'}: a geração mantém {lockedMythic.length > 1 ? 'essas peças' : 'a peça'} mesmo em "Até lendários". Destrave para gerar sem míticos.
+          </div>
+        )}
       </div>
       <div className="field">
         Cartas (raridade máxima)

@@ -1,0 +1,28 @@
+{
+ "atualizacoes": [
+  {
+   "data": "2026-12-03T19:45:25.913Z",
+   "dados": "4d0d2930209a",
+   "dadosAnteriores": "e57e52368523",
+   "bundle": "gamedata-C5ZncH-F.js",
+   "categoria": "B",
+   "adicionados": 2,
+   "modificados": 0,
+   "removidos": 0,
+   "categorias": [
+    "cartas"
+   ],
+   "resumo": [
+    "cartas: 2 adicionado(s)",
+    "regras do jogo alteradas: teto da soma por status das gemas, teto por família das gemas"
+   ],
+   "rebalanceamentos": [],
+   "ids": {
+    "cartas": [
+     "Natal_Hatii_Card",
+     "Natal_Ktullanux_Card"
+    ]
+   }
+  }
+ ]
+}

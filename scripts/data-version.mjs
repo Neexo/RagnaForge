@@ -9,15 +9,19 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const DATA = path.join(ROOT, 'public', 'data');
+const DATA = process.env.RF_DATA_OUT ? path.resolve(process.env.RF_DATA_OUT) : path.join(ROOT, 'public', 'data');
 const FILES = ['items', 'skills', 'classes', 'game', 'ascension', 'foods', 'companions', 'targets', 'sprites', 'autocast', 'gems', 'endgame'];
 
-export function writeDataVersion() {
+/**
+ * `sincronizacao` (opcional): metadados da última sincronização automática com alterações. Sem ele, o bloco que
+ * já existe no version.json é mantido (regravar a versão não muda a data da última atualização).
+ */
+export function writeDataVersion(sincronizacao, dir = DATA) {
   const hash = crypto.createHash('sha256');
   const files = {};
   let meta = {};
   for (const name of FILES) {
-    const file = path.join(DATA, `${name}.json`);
+    const file = path.join(dir, `${name}.json`);
     const raw = fs.readFileSync(file, 'utf8');
     const json = JSON.parse(raw);
     if (name === 'items' && json._meta) meta = json._meta;
@@ -28,6 +32,9 @@ export function writeDataVersion() {
     files[name] = fs.statSync(file).size;
   }
   const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8'));
+  let prev = null;
+  try { prev = JSON.parse(fs.readFileSync(path.join(dir, 'version.json'), 'utf8')); } catch { prev = null; }
+  const sync = sincronizacao ?? prev?.sincronizacao ?? null;
   const out = {
     ragnaforge: pkg.version,
     dados: {
@@ -38,8 +45,9 @@ export function writeDataVersion() {
       arquivos: files,
     },
     geradoEm: new Date().toISOString(),
+    ...(sync ? { sincronizacao: sync } : {}),
   };
-  fs.writeFileSync(path.join(DATA, 'version.json'), JSON.stringify(out, null, 2));
+  fs.writeFileSync(path.join(dir, 'version.json'), JSON.stringify(out, null, 2));
   return out;
 }
 

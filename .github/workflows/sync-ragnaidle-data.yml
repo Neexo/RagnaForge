@@ -1,0 +1,241 @@
+# Sincronização automática dos dados públicos do RagnaIdle (ver docs/SINCRONIZACAO.md).
+#
+# A cada 6 horas (00h, 06h, 12h e 18h de Brasília = 03h, 09h, 15h e 21h UTC; Brasília não tem horário de
+# verão desde 2019) e sob demanda (workflow_dispatch). O GitHub pode atrasar execuções agendadas.
+#
+#   sincronizar (só leitura) → descobre os bundles, extrai numa área temporária, compara, valida, verifica no
+#                              motor e classifica. Com dados candidatos, roda TypeScript e testes unitários.
+#   publicar   (A)           → commit dos dados na main (GITHUB_TOKEN) e publicação explícita no GitHub Pages
+#                              pelo pipeline de sempre (pages.yml: testes + build + deploy do commit certo).
+#   revisao    (B)           → branch sync/… com os dados candidatos + Pull Request (ou Issue, se o repositório
+#                              não permitir PR pelo Actions). Nada é publicado.
+#   falha      (C)           → nada muda; Issue única (atualizada, nunca duplicada) quando a falha persiste.
+# O workflow só mexe em dados (public/data, public/assets, data-sync): nunca em código, fórmulas ou interface.
+name: Sincronizar dados do RagnaIdle
+on:
+  schedule:
+    - cron: '0 3,9,15,21 * * *'
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: 'dry-run só verifica e gera o relatório; sincronizar aplica (A publica, B abre revisão)'
+        type: choice
+        options: [sincronizar, dry-run]
+        default: sincronizar
+      forcar:
+        description: 'Verificar de novo mesmo que a página use o mesmo script da última verificação'
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: sync-ragnaidle-data
+  cancel-in-progress: false
+defaults:
+  run:
+    shell: bash
+env:
+  MODO: ${{ github.event_name == 'workflow_dispatch' && inputs.modo || 'sincronizar' }}
+jobs:
+  sincronizar:
+    name: Verificar e extrair
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    permissions:
+      contents: read
+    outputs:
+      categoria: ${{ steps.final.outputs.categoria }}
+      aplicado: ${{ steps.sync.outputs.aplicado }}
+      chave: ${{ steps.sync.outputs.chave }}
+      resumo: ${{ steps.sync.outputs.resumo }}
+      falhas_seguidas: ${{ steps.sync.outputs.falhas_seguidas }}
+      base: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: { ref: main, persist-credentials: false }
+      - id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      # bundles baixados e estado da última verificação (não vão para o repositório)
+      - uses: actions/cache/restore@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        with:
+          path: .cache/sync
+          key: ragnaidle-sync-${{ github.run_id }}
+          restore-keys: ragnaidle-sync-
+      - id: sync
+        name: Sincronização (${{ env.MODO }})
+        run: |
+          set +e
+          flags="--report sync-report"
+          if [ "$MODO" = "dry-run" ]; then flags="$flags --dry-run"; else flags="$flags --apply"; fi
+          if [ "${{ github.event_name == 'workflow_dispatch' && inputs.forcar }}" = "true" ]; then flags="$flags --force"; fi
+          node scripts/sync/sync-data.mjs $flags
+          echo "codigo=$?" >> "$GITHUB_OUTPUT"
+          exit 0
+      - name: TypeScript e testes unitários com os dados novos
+        id: testes
+        if: steps.sync.outputs.aplicado == 'true' && steps.sync.outputs.categoria == 'A'
+        continue-on-error: true
+        run: |
+          npm run typecheck 2>&1 | tail -n 30
+          npx vitest run 2>&1 | tee sync-report/testes.log | tail -n 40
+          exit ${PIPESTATUS[0]}
+      - id: final
+        name: Categoria final
+        run: |
+          cat="${{ steps.sync.outputs.categoria }}"
+          if [ "${{ steps.testes.outcome }}" = "failure" ]; then
+            cat="B"
+            printf '\n### Testes reprovados com os dados novos\nOs dados foram encaminhados para revisão manual (podem ser referências antigas invalidadas por balanceamento). Veja testes.log no artefato.\n' >> sync-report/relatorio.md
+            cat sync-report/relatorio.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo "categoria=$cat" >> "$GITHUB_OUTPUT"
+      - name: Pacote das mudanças
+        if: steps.sync.outputs.aplicado == 'true'
+        run: |
+          git add -A public/data public/assets data-sync
+          git diff --cached --binary > sync-report/mudancas.patch
+          git diff --cached --stat | tail -n 5
+      - uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        if: always()
+        with: { name: relatorio-sincronizacao, path: sync-report, retention-days: 30, if-no-files-found: ignore }
+      - uses: actions/cache/save@0057852bfaa89a56745cba8c7296529d2fc39830 # v4
+        if: always()
+        with:
+          path: .cache/sync
+          key: ragnaidle-sync-${{ github.run_id }}
+
+  publicar:
+    name: Publicar dados (categoria A)
+    needs: sincronizar
+    if: needs.sincronizar.outputs.categoria == 'A' && needs.sincronizar.outputs.aplicado == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    outputs:
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: { ref: main }
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with: { name: relatorio-sincronizacao, path: /tmp/sync-report }
+      - id: commit
+        run: |
+          base="${{ needs.sincronizar.outputs.base }}"
+          if [ "$(git rev-parse HEAD)" != "$base" ]; then
+            echo "A main mudou durante a sincronização; os dados serão verificados de novo na próxima execução."
+            exit 1
+          fi
+          git apply --index /tmp/sync-report/mudancas.patch
+          # só dados: o commit automático nunca toca em código
+          if git diff --cached --name-only | grep -vE '^(public/data/|public/assets/|data-sync/)'; then echo "arquivo fora das pastas de dados"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dados do RagnaIdle: ${{ needs.sincronizar.outputs.chave }}" -m "${{ needs.sincronizar.outputs.resumo }}" -m "Sincronização automática (categoria A): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+  pages:
+    name: GitHub Pages
+    needs: publicar
+    uses: ./.github/workflows/pages.yml
+    with:
+      ref: ${{ needs.publicar.outputs.sha }}
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+  revisao:
+    name: Encaminhar para revisão (categoria B)
+    needs: sincronizar
+    if: needs.sincronizar.outputs.categoria == 'B' && needs.sincronizar.outputs.aplicado == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      CHAVE: ${{ needs.sincronizar.outputs.chave }}
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: { ref: ${{ needs.sincronizar.outputs.base }} }
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with: { name: relatorio-sincronizacao, path: /tmp/sync-report }
+      - name: Branch com os dados candidatos
+        id: branch
+        run: |
+          branch="sync/dados-$CHAVE"
+          echo "branch=$branch" >> "$GITHUB_OUTPUT"
+          if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
+            echo "existe=true" >> "$GITHUB_OUTPUT"; echo "A branch $branch já existe: não duplica."; exit 0
+          fi
+          git switch -c "$branch"
+          git apply --index /tmp/sync-report/mudancas.patch
+          if git diff --cached --name-only | grep -vE '^(public/data/|public/assets/|data-sync/)'; then echo "arquivo fora das pastas de dados"; exit 1; fi
+          cp /tmp/sync-report/relatorio.md data-sync/ultima-revisao.md && git add data-sync/ultima-revisao.md
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Dados do RagnaIdle para revisão: $CHAVE" -m "Sincronização automática (categoria B): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git push origin "$branch"
+      - name: Pull Request (ou Issue, se o Actions não puder abrir PR)
+        run: |
+          branch="${{ steps.branch.outputs.branch }}"
+          body=$(printf '%s\n\n---\nRevise os motivos acima antes de aprovar: mudanças de fórmula, mecânica ou estrutura podem exigir ajuste no motor (src/engine) além dos dados. Aprovar = fazer o merge deste PR na main (o push dispara testes e publicação).\n\nExecução: %s' "$(cat /tmp/sync-report/relatorio.md)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+          body="${body:0:60000}"
+          if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then echo "PR já aberto para $branch"; exit 0; fi
+          if gh pr create --base main --head "$branch" --title "Dados do RagnaIdle para revisão manual ($CHAVE)" --body "$body"; then exit 0; fi
+          echo "::warning::O Actions não pôde abrir o Pull Request (Settings → Actions → General → 'Allow GitHub Actions to create and approve pull requests'). Abrindo/atualizando uma Issue."
+          gh label create sincronizacao-revisao --color FBCA04 --description "Dados do RagnaIdle aguardando revisão manual" 2>/dev/null || true
+          link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"
+          ibody=$(printf 'Branch com os dados candidatos: `%s` · abrir PR: %s\n\n%s' "$branch" "$link" "$body")
+          n=$(gh issue list --label sincronizacao-revisao --state open --json number --jq '.[0].number')
+          if [ -n "$n" ]; then gh issue edit "$n" --title "Dados do RagnaIdle aguardando revisão ($CHAVE)" --body "${ibody:0:60000}"; else gh issue create --label sincronizacao-revisao --title "Dados do RagnaIdle aguardando revisão ($CHAVE)" --body "${ibody:0:60000}"; fi
+
+  falha:
+    name: Registrar falha (categoria C)
+    needs: sincronizar
+    if: needs.sincronizar.outputs.categoria == 'C'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
+        with: { name: relatorio-sincronizacao, path: /tmp/sync-report }
+      - name: Issue única quando a falha persiste (2 execuções seguidas)
+        run: |
+          n=$(gh issue list --label sincronizacao-falha --state open --json number --jq '.[0].number')
+          body=$(printf '%s\n\nÚltima execução: %s\n\nOs dados publicados continuam os da última versão válida.' "$(cat /tmp/sync-report/relatorio.md)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
+          if [ -n "$n" ]; then gh issue edit "$n" --body "${body:0:60000}"; exit 0; fi
+          if [ "${{ needs.sincronizar.outputs.falhas_seguidas }}" -ge 2 ]; then
+            gh label create sincronizacao-falha --color D93F0B --description "Sincronização dos dados do RagnaIdle falhando" 2>/dev/null || true
+            gh issue create --label sincronizacao-falha --title "Sincronização dos dados do RagnaIdle falhando" --body "${body:0:60000}"
+          else
+            echo "Primeira falha seguida: sem Issue (pode ser instabilidade passageira)."
+          fi
+
+  recuperada:
+    name: Encerrar aviso de falha
+    needs: sincronizar
+    if: needs.sincronizar.outputs.categoria == 'A' || needs.sincronizar.outputs.categoria == 'sem-alteracoes' || needs.sincronizar.outputs.categoria == 'B'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: |
+          for n in $(gh issue list --label sincronizacao-falha --state open --json number --jq '.[].number'); do
+            gh issue close "$n" --comment "A sincronização voltou a funcionar: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          done

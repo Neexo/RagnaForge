@@ -18,8 +18,8 @@ import { fileURLToPath } from 'node:url';
 import { parseBundle, createEvaluator } from './lib/static-eval.mjs';
 import { decodePng, composeLayers, encodePng } from './lib/png.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CACHE = path.join(ROOT, '.cache', 'official');
+import { ROOT, CACHE, DATA_OUT } from './lib/paths.mjs';
+import { safeGet } from './lib/net.mjs';
 const ASSET_CDN = 'https://arquivos.ragnaidle-cdn.com';
 const ORIGIN = 'https://www.ragnaidle.com.br';
 
@@ -33,6 +33,34 @@ function declNameAt(src, idx, what) {
   return must(head.match(/([\w$]+)=$/), what)[1];
 }
 const num = (s) => Number(s);
+
+/** regras da arena dos chefes (duração, marcos, janela de ruína e conjurações da Ruína) no motor jogo-*.js */
+export function extractArena(jogo) {
+  const constVal = (name, what) => num(must(jogo.match(new RegExp(`[,;\\s]${name.replace(/\$/g, '\\$')}=([\\d.e+]+)[,;]`)), what)[1]);
+  const durName = must(jogo.match(/fase:"luta",startedAt:t,endsAt:t\+([\w$]+),lutaMs:0/), 'a duração da luta de chefe')[1];
+  const marcos = must(jogo.match(/=(\["F","E","D","C","B","A","S","SS","SSS"\]),[\w$]+=(\[[\d.e,]+\])/), 'os marcos de dano');
+  // os nomes minificados mudam a cada build do jogo: as regex usam só a FORMA do código (grupos [\w$]+);
+  // o nome do estado da janela vem da própria declaração e é reaproveitado nas outras buscas
+  const janela = must(jogo.match(/([\w$]+)=\{fase:"janela",ate:t\+([\w$]+),quebra:0,alvo:0,danoNoInicio:0\},[\w$]+\.anim="die"[^;]*?push\(\{kind:"def",mult:([\w$]+),until:t\+\2\}\)/), 'a janela de ruína');
+  const est = janela[1].replace(/\$/g, '\\$');
+  const marcoMin = must(jogo.match(new RegExp('[\\w$]+>=([\\w$]+)&&t>=[\\w$]+&&' + est + '\\.fase!=="janela"')), 'o marco mínimo da janela')[1];
+  const recJan = must(jogo.match(new RegExp('\\{[\\w$]+=t\\+([\\w$]+);const [\\w$]+=' + est + '\\.fase==="cast"')), 'a recarga da janela')[1];
+  const ruina = must(jogo.match(new RegExp(est + '\\.fase==="padrao"&&[\\w$]+<([\\w$]+)\\.length&&([\\w$]+)<=\\1\\[[\\w$]+\\]&&\\2>([\\w$]+)\\+2e3')), 'as conjurações da Ruína');
+  return {
+    duracaoS: constVal(durName, 'a duração da luta') / 1000,
+    marcos: JSON.parse(marcos[1]).map((nome, i) => ({ nome, danoMin: JSON.parse(marcos[2])[i] })),
+    janelaRuina: {
+      duracaoS: constVal(janela[2], 'a duração da janela') / 1000,
+      multDefChefe: constVal(janela[3], 'o multiplicador da janela'),
+      marcoMinimo: JSON.parse(marcos[1])[constVal(marcoMin, 'o marco mínimo')],
+      recargaS: constVal(recJan, 'a recarga da janela') / 1000,
+    },
+    ruina: {
+      restanteS: JSON.parse(must(jogo.match(new RegExp(`[,;\\s]${ruina[1].replace(/\$/g, '\\$')}=(\\[[\\d.e,]+\\])`)), 'os tempos da Ruína')[1]).map((x) => x / 1000),
+      conjuracaoS: constVal(ruina[3], 'a conjuração da Ruína') / 1000,
+    },
+  };
+}
 
 export function extractEndgame({ gamedataFile, jogoFile, gameFile }) {
   const src = fs.readFileSync(gamedataFile, 'utf8');
@@ -81,28 +109,7 @@ export function extractEndgame({ gamedataFile, jogoFile, gameFile }) {
   };
 
   // ---- motor da arena (jogo-*.js) -----------------------------------------
-  const jogo = fs.readFileSync(jogoFile, 'utf8');
-  const constVal = (name, what) => num(must(jogo.match(new RegExp(`[,;\\s]${name.replace(/\$/g, '\\$')}=([\\d.e+]+)[,;]`)), what)[1]);
-  const durName = must(jogo.match(/fase:"luta",startedAt:t,endsAt:t\+([\w$]+),lutaMs:0/), 'a duração da luta de chefe')[1];
-  const marcos = must(jogo.match(/=(\["F","E","D","C","B","A","S","SS","SSS"\]),[\w$]+=(\[[\d.e,]+\])/), 'os marcos de dano');
-  const janela = must(jogo.match(/wt=\{fase:"janela",ate:t\+([\w$]+),quebra:0,alvo:0,danoNoInicio:0\},u\.anim="die"[^;]*?push\(\{kind:"def",mult:([\w$]+),until:t\+[\w$]+\}\)/), 'a janela de ruína');
-  const marcoMin = must(jogo.match(/le>=([\w$]+)&&t>=Au&&wt\.fase!=="janela"/) ?? jogo.match(/>=([\w$]+)&&t>=[\w$]+&&wt\.fase!=="janela"/), 'o marco mínimo da janela')[1];
-  const recJan = must(jogo.match(/=[\w$]+,[\w$]+\)\{[\w$]+=t\+([\w$]+)[;,]const G=wt\.fase==="cast"/), 'a recarga da janela')[1];
-  const ruina = must(jogo.match(/[\w$]+<([\w$]+)\.length&&re<=\1\[[\w$]+\]&&re>([\w$]+)\+2e3/), 'as conjurações da Ruína');
-  const arena = {
-    duracaoS: constVal(durName, 'a duração da luta') / 1000,
-    marcos: JSON.parse(marcos[1]).map((nome, i) => ({ nome, danoMin: JSON.parse(marcos[2])[i] })),
-    janelaRuina: {
-      duracaoS: constVal(janela[1], 'a duração da janela') / 1000,
-      multDefChefe: constVal(janela[2], 'o multiplicador da janela'),
-      marcoMinimo: JSON.parse(marcos[1])[constVal(marcoMin, 'o marco mínimo')],
-      recargaS: constVal(recJan, 'a recarga da janela') / 1000,
-    },
-    ruina: {
-      restanteS: JSON.parse(must(jogo.match(new RegExp(`[,;\\s]${ruina[1].replace(/\$/g, '\\$')}=(\\[[\\d.e,]+\\])`)), 'os tempos da Ruína')[1]).map((x) => x / 1000),
-      conjuracaoS: constVal(ruina[2], 'a conjuração da Ruína') / 1000,
-    },
-  };
+  const arena = extractArena(fs.readFileSync(jogoFile, 'utf8'));
 
   // ---- Torre (Game-*.js: regras exibidas; os andares vêm do servidor) ------
   const game = fs.readFileSync(gameFile, 'utf8');
@@ -127,15 +134,11 @@ export function extractEndgame({ gamedataFile, jogoFile, gameFile }) {
   };
 }
 
-async function download(url) {
-  const r = await fetch(url);
-  if (!r.ok) throw new Error(`${r.status} ao baixar ${url}`);
-  return Buffer.from(await r.arrayBuffer());
-}
+const download = (url) => safeGet(url, { maxBytes: 16 << 20 });
 
 /** retrato: primeiro quadro da ação 0 (parado, de frente), com todas as camadas do quadro compostas como o
  *  jogo desenha (centro de cada camada em x, y; espelho; cor/alfa), sem perda e sem reescala */
-async function portrait(sprite, dest) {
+export async function portrait(sprite, dest) {
   const meta = JSON.parse((await download(`${ASSET_CDN}/sprites/mob/${sprite}.json`)).toString('utf8'));
   const sheet = decodePng(await download(`${ASSET_CDN}/sprites/mob/${sprite}.png`));
   const layers = meta.actions?.[0]?.[0]?.length ? meta.actions[0][0] : [{ frame: 0, x: 0, y: 0, mirror: 0 }];
@@ -162,12 +165,18 @@ export async function writeEndgame({ sprites = false } = {}) {
     }
     fs.writeFileSync(path.join(imgDir, 'tower.png'), await download(`${ORIGIN}/icons/tower.png`));
   } else {
-    // mantém os retratos já baixados
+    // mantém os retratos já baixados (e os metadados do recorte gravados quando foram gerados)
+    let prev = {};
+    try {
+      const old = JSON.parse(fs.readFileSync(path.join(ROOT, 'public', 'data', 'endgame.json'), 'utf8'));
+      for (const x of [...(old.chefesMundiais ?? []), ...(old.chefesGuilda ?? [])]) if (x.sprite && x.retrato) prev[x.sprite] = x.retrato;
+    } catch { prev = {}; }
     for (const b of [...out.chefesMundiais, ...out.chefesGuilda]) {
       const f = path.join(imgDir, `${b.sprite}.png`);
       if (b.sprite && fs.existsSync(f)) {
         const img = decodePng(fs.readFileSync(f));
-        b.retrato = { arquivo: `${b.sprite}.png`, largura: img.width, altura: img.height };
+        const p0 = prev[b.sprite];
+        b.retrato = p0 && p0.largura === img.width && p0.altura === img.height ? p0 : { arquivo: `${b.sprite}.png`, largura: img.width, altura: img.height };
       }
     }
   }
@@ -175,7 +184,7 @@ export async function writeEndgame({ sprites = false } = {}) {
     _meta: { fonte: ORIGIN, gamedata: man.gamedata, jogo: man.entry, game: man.game ?? null, extraidoEm: new Date().toISOString() },
     ...out,
   };
-  fs.writeFileSync(path.join(ROOT, 'public', 'data', 'endgame.json'), JSON.stringify(data, null, 1));
+  fs.writeFileSync(path.join(DATA_OUT, 'endgame.json'), JSON.stringify(data, null, 1));
   return out;
 }
 

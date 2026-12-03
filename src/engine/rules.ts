@@ -1,7 +1,7 @@
 // Regras do herói: classes, níveis, pontos, árvore de habilidades, loadout,
 // restrições de item, atributos, Ascensão e comidas.
 // Cada função traz o nome da função original do jogo para conferência.
-import { gd, equipItem, cardItem, itemRarity } from './data';
+import { gd, equipItem, cardItem, itemRarity, onDataReset } from './data';
 import type {
   AppliedBuff, Bonus, EquipPiece, EquipSlot, Gendered, Hero, Loadout, LoadoutKind, Phase, Ramo, Skill, Stats, StatKey,
 } from '../types/game';
@@ -200,6 +200,7 @@ function trans2Key(e: Hero): string | null {
 }
 
 const treeCache = new Map<string, SkillNode[]>();
+onDataReset(() => treeCache.clear());
 /** cr: skills disponíveis para o herói na fase atual (resultado depende só de classe/ramo/gênero; em cache). */
 export function skillTree(e: Hero): SkillNode[] {
   const key = `${e.line}|${e.job}|${e.classBranch ?? ""}|${e.reborn}|${e.gender}|${heroRamo(e) ?? ""}`;

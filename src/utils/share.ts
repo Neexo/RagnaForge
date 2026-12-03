@@ -282,6 +282,8 @@ export interface SavedBuild {
   nome: string;
   salvoEm: string;
   build: Record<string, unknown>;
+  /** identificador dos dados do RagnaIdle quando a build foi salva (builds antigas não têm) */
+  dados?: string;
 }
 
 export function listSaved(): SavedBuild[] {
@@ -294,9 +296,9 @@ export function listSaved(): SavedBuild[] {
   }
 }
 
-export function saveBuild(nome: string, b: BuildState): SavedBuild[] {
+export function saveBuild(nome: string, b: BuildState, dados?: string): SavedBuild[] {
   const list = listSaved().filter((s) => s.nome !== nome);
-  list.unshift({ nome, salvoEm: new Date().toISOString(), build: packBuild(b) });
+  list.unshift({ nome, salvoEm: new Date().toISOString(), build: packBuild(b), ...(dados ? { dados } : {}) });
   try {
     localStorage.setItem(KEY, JSON.stringify(list.slice(0, 50)));
   } catch {

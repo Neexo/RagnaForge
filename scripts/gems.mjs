@@ -40,13 +40,24 @@ export function extractGems({ gamedataFile, gameChunkFile }) {
   const tetoExtra = val(tetoName);
 
   // soma por status (y1): t=typeof a=="number"&&Number.isFinite(a)?a:NOME  (dentro da função de __GEMA_SOMA_LINHAS__)
-  const ySrc = src.slice(src.indexOf('__GEMA_SOMA_LINHAS__') - 200, src.indexOf('__GEMA_SOMA_LINHAS__') + 2500);
-  const somaName = declNameBefore(ySrc, /Number\.isFinite\(a\)\?a:([\w$]+);/, 'o fator de soma por status');
-  const somaLinhas = val(somaName);
-  const famName = declNameBefore(ySrc, /__GEMA_SOMA_FAMILIA__\?\?([\w$]+);/, 'o teto por família');
-  const familiasLinhas = val(famName);
-  const membrosName = declNameBefore(ySrc, /const y=([\w$]+)\[u\]\?\?\[\];/, 'os membros das famílias');
-  const membros = val(membrosName);
+  // Desde o build gamedata-Cy6pI_GL.js (03/12/2026) o jogo NÃO tem mais esse teto: a função que transforma as
+  // linhas em bônus deixou de receber o fator (um parâmetro só) e as linhas valem o valor inteiro. A ausência só
+  // é aceita com essa prova no código; qualquer outra forma é erro (a mecânica pode ter mudado de outro jeito).
+  let somaLinhas = null, familiasLinhas = {}, membros = {};
+  if (src.includes('__GEMA_SOMA_LINHAS__')) {
+    const ySrc = src.slice(src.indexOf('__GEMA_SOMA_LINHAS__') - 200, src.indexOf('__GEMA_SOMA_LINHAS__') + 2500);
+    const somaName = declNameBefore(ySrc, /Number\.isFinite\(a\)\?a:([\w$]+);/, 'o fator de soma por status');
+    somaLinhas = val(somaName);
+    const famName = declNameBefore(ySrc, /__GEMA_SOMA_FAMILIA__\?\?([\w$]+);/, 'o teto por família');
+    familiasLinhas = val(famName);
+    const membrosName = declNameBefore(ySrc, /const y=([\w$]+)\[u\]\?\?\[\];/, 'os membros das famílias');
+    membros = val(membrosName);
+  } else {
+    const lineFn = /function [\w$]+\(e\)\{var ([\w$]+);if\(!\(\(\1=e==null\?void 0:e\.l\)!=null&&\1\.length\)\)return null;const ([\w$]+)=\{\};for\(const ([\w$]+) of e\.l\)\{const ([\w$]+)=([\w$]+)\[\3\.s\];if\(!\(\4!=null&&\4\.motor\)\|\|!Number\.isFinite\(\3\.v\)\)continue;/;
+    const oldFn = /function [\w$]+\(e,a=null\)\{var [\w$]+;if\(!\(\(([\w$]+)=e==null\?void 0:e\.l\)!=null&&\1\.length\)\)return null;/;
+    if (!lineFn.test(src) || oldFn.test(src) || src.includes('__GEMA_SOMA_FAMILIA__'))
+      throw new Error('gemas: não achei o fator de soma por status no bundle nem a forma nova sem teto (o código mudou?)');
+  }
 
   // posição do item → tipo de gema: {Right_Hand:"arma",...}
   const locName = declNameBefore(src, /([\w$]+)=\{Right_Hand:"arma",Both_Hand:"arma"/, 'o mapa posição→tipo');
@@ -95,7 +106,7 @@ export function extractGems({ gamedataFile, gameChunkFile }) {
     /** casas de gema por raridade da PEÇA (configuração padrão do cliente; o servidor pode mudar) */
     casasPorRaridadeDaPeca: cfg.engastes,
     status: status.map((x) => ({ ...x, passo: x.passo ?? 1, unico: !!x.unico })),
-    /** soma do mesmo status em todas as gemas do herói rende no máximo somaLinhas × máximo da linha Mítica */
+    /** soma do mesmo status em todas as gemas do herói rende no máximo somaLinhas × máximo da linha Mítica (null = sem teto, como no jogo desde 03/12/2026) */
     somaLinhas,
     familias: Object.entries(familiasLinhas).map(([id, l]) => ({ id, membros: membros[id] ?? [], linhas: l })),
     /** teto extra das gemas, em pontos percentuais (só a parte que vem das gemas passa do teto normal) */

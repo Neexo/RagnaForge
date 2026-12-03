@@ -1,6 +1,6 @@
 {
   "name": "ragnaforge",
-  "version": "1.2.0-beta.1",
+  "version": "1.2.1-beta.1",
   "private": true,
   "description": "Simulador e gerador de builds e parties para RagnaIdle (ferramenta não oficial, feita pela comunidade).",
   "license": "MIT",
@@ -25,7 +25,9 @@
     "test:e2e": "node scripts/run-e2e.mjs",
     "test:all": "npm run test:unit && npm run test:e2e",
     "test:bench": "node scripts/bench.mjs",
-    "capture:official": "node scripts/official-capture.mjs tests/fixtures/official-candidates.json tests/fixtures/official-builds-extra.json"
+    "capture:official": "node scripts/official-capture.mjs tests/fixtures/official-candidates.json tests/fixtures/official-builds-extra.json",
+    "sync:check": "node scripts/sync/sync-data.mjs --dry-run --report .cache/sync/relatorio",
+    "sync:apply": "node scripts/sync/sync-data.mjs --apply --report .cache/sync/relatorio"
   },
   "dependencies": {
     "@fontsource/cinzel": "^5.1.0",

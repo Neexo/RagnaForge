@@ -8,6 +8,11 @@ on:
   push:
     branches-ignore: [main]
   workflow_call:
+    inputs:
+      ref:
+        description: 'Commit a testar (padrão: o do evento)'
+        type: string
+        required: false
 permissions:
   contents: read
 jobs:
@@ -16,6 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5
+        with: { ref: '${{ inputs.ref || github.sha }}' }
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -28,6 +34,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v5
+        with: { ref: '${{ inputs.ref || github.sha }}' }
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci

@@ -3,18 +3,210 @@
 Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
 
 **Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo e do ícone; não é servida pelo app) e `docs/` (este documento e as capturas do README).
-Última atualização: 02/12/2026. Versão atual: **v1.2.0-beta.1** ("Composições Inteligentes e Nova Interface"): o Gerador Inteligente de Composições endgame com a regra global de AGI (§E) e a nova identidade visual, os temas claro e escuro e a exportação PNG reformulada (§V). A v1.1.0-beta.1 ("Gemas e Party Dinâmica") está em §G e a v1.0.0-beta.1 em §0. Resultados de etapas anteriores ficam identificados com a versão correspondente.
+Última atualização: 03/12/2026. Versão atual: **v1.2.1-beta.1** ("Alternativas de Equipamentos e Sincronização Automática"): a sincronização automática dos dados do RagnaIdle (§S) e a separação entre a raridade da geração e o filtro das alternativas de equipamento (§R). A v1.2.0-beta.1 ("Composições Inteligentes e Nova Interface") está em §E e §V, a v1.1.0-beta.1 em §G e a v1.0.0-beta.1 em §0. Resultados de etapas anteriores ficam identificados com a versão correspondente.
 
-**Estado atual (v1.2.0-beta.1):**
+**Estado atual (v1.2.1-beta.1):**
+- **Dados:** sincronização automática pelo GitHub Actions a cada 6 horas, com descoberta dos bundles, remapeamento dos nomes minificados, verificação no motor e classificação A/B/C (§S, detalhes em [SINCRONIZACAO.md](SINCRONIZACAO.md)). Dados publicados: id `4d0d2930209a`, bundle `gamedata-C5ZncH-F.js` (build do jogo de 03/12/2026: 2 cartas de Natal e gemas sem teto da soma; §S.5).
+- **Alternativas de equipamento:** filtro próprio de raridade, independente da geração (§R).
 - **Gerador Inteligente:** DPS Principal, DPS da Party, Torre, World Boss e Guild Boss, com as 16 classes da última evolução (§E); regra global de AGI válida ≥ 130 em toda build gerada (§E.0).
-- **Interface:** temas claro (padrão) e escuro, preferência salva no navegador; exportação PNG resumida, completa e de party (§V).
-- **Otimizador de gemas:** v4, ou seja, gemas completas com linhas flexíveis (§G.10), sobre a otimização no herói inteiro (§G.9).
-- **Testes:** 316 testes unitários em 32 arquivos (+8 suítes sob demanda) e 11 roteiros de navegador, todos aprovados (§V.4 e §V.5). Na v1.1.0-beta.1 eram 270 unitários em 28 arquivos e 9 roteiros.
-- **Dados:** id `8801a61aea35`, bundle `gamedata-31piAdbb.js`, extraídos em 2026-11-30. Em relação à v1.1.0-beta.1 (id `6b02af464c7b`) só entrou o `endgame.json` (chefes, arena e Torre); nenhum outro arquivo de dados mudou. O id é o hash do conteúdo calculado por `scripts/data-version.mjs`.
-- **Publicação:** §V.5 (v1.2.0-beta.1); versões anteriores em §G.11 e §0.
+- **Interface:** temas claro (padrão) e escuro; exportação PNG resumida, completa e de party (§V); janela Sobre com a versão dos dados, a última atualização em Brasília e o histórico (§S).
+- **Otimizador de gemas:** v4, ou seja, gemas completas com linhas flexíveis (§G.10).
+- **Testes:** ver §S.6.
+- **Publicação:** §S.7 (v1.2.1-beta.1); versões anteriores em §V.5, §G.11 e §0.
 
 Legenda: **✅ completo** · **◐ parcial** (funciona, com lacunas descritas) · **✗ não implementado**.
 Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23 dizem o que foi e o que não foi.
+
+---
+
+## S. Sincronização automática dos dados do RagnaIdle (v1.2.1-beta.1)
+
+Documentação completa, com fluxo, critérios, segurança, execução manual e recuperação: [SINCRONIZACAO.md](SINCRONIZACAO.md).
+
+### S.1 Arquitetura
+GitHub Actions (`sync-ragnaidle-data.yml`), sem servidor. Executa a cada 6 horas (`0 3,9,15,21 * * *` UTC = 00h, 06h, 12h e 18h de Brasília) e por `workflow_dispatch` (sincronizar ou dry-run), com `concurrency` sem execuções simultâneas.
+
+**Jobs:**
+- **verificar** (só leitura): descobre os bundles, extrai numa área temporária, compara, valida, verifica no motor e classifica. Com dados candidatos seguros, roda TypeScript e os testes unitários.
+- **publicar** (categoria A): commit dos dados na `main` (só pastas de dados) e chamada explícita de `pages.yml` com o commit exato.
+- **revisão** (categoria B): branch `sync/dados-<id>`, Pull Request ou Issue.
+- **falha** (categoria C): Issue única se a falha persistir.
+- **recuperada:** fecha a Issue de falha quando a sincronização volta a funcionar.
+
+O código fica em `scripts/sync/` e `scripts/lib/`. Os extratores são os de sempre, agora com saída configurável (`RF_DATA_OUT`), nomes por override (`RF_NAMES`) e modo tolerante.
+
+### S.2 Descoberta e nomes minificados
+- **Bundles:** saem dos scripts da página pública. O nome tem o hash do conteúdo, e só o que mudou é baixado.
+- **Nomes minificados:** remapeados pelo **contexto** de cada tabela no build de referência (assinatura própria e das 8 declarações vizinhas de cada lado). Só resultado único é aceito.
+- **Auto-teste:** no build de referência, 174 de 174 tabelas localizadas.
+- **Build novo publicado pelo jogo em 03/12/2026** (`gamedata-Cy6pI_GL.js`): 174 de 174 localizadas, 163 com nome novo. Os dados extraídos bateram com os anteriores, exceto 2 cartas novas, o que confirma o mapeamento.
+- **Impressão digital do código de cálculo:** cada função do bundle com os identificadores mascarados (1.023 funções no build de referência). Detecta mudança de fórmula ou coeficiente embutido.
+
+### S.3 Classificação, validação e verificação no motor
+Veja SINCRONIZACAO.md. Na dúvida, B.
+- **Verificação no motor:** cada registro alterado ou novo é calculado com a base antiga e a candidata. Se um valor numérico mudou e o resultado não, vai para B.
+- **Balanceamento ponta a ponta** (`tests/balance.test.ts`): nerfs e buffs de habilidade, escalonamento, item, carta, gema, arquétipo e composição mudam as escolhas do gerador individual e do gerador de party na direção esperada.
+
+### S.4 Auditoria de valores fixos no motor
+- **Agora vêm dos dados:** os conjuntos fixos do código oficial (`Ops`, `Gps`, `Ips`, `qps`, `p3s`, `k5`, `N4s`), extraídos para `game.json → conjuntos`. Os valores atuais ficam no código só como reserva.
+- **Continuam transcritos:** os coeficientes embutidos nas fórmulas, que estão dentro das funções e não são tabelas. A impressão digital do código os vigia, e qualquer mudança vai para B.
+- **Todo o resto já vinha dos dados:** números de itens, cartas, gemas, habilidades, classes, monstros, arquétipos, tetos e escalares.
+
+### S.5 Atualização real do RagnaIdle (03/12/2026)
+
+O jogo publicou dois builds novos no mesmo dia: `gamedata-Cy6pI_GL.js` e, cerca de uma hora depois, `gamedata-C5ZncH-F.js`. Os dois têm o mesmo conjunto de mudanças; entre eles só houve recompilação. O primeiro dry-run deu **B**: código de cálculo alterado, extratores de gemas e da janela de ruína sem reconhecer o código novo, e 2 cartas novas.
+
+**Como as mudanças foram separadas:**
+- As funções foram pareadas por similaridade.
+- Depois, um diff por instrução com os identificadores mascarados (`stmtdiff`) mostrou só o que mudou de fato, separado de renomeação e de reorganização da minificação.
+
+**O que mudou no jogo:**
+
+| Mudança | Real? | O que foi feito |
+|---|---|---|
+| 26 funções novas ou alteradas, 16 removidas | Em maioria **não**: são renomeação e código novo de interface (traje/fantasia, evento de Natal, sprites, XP de pet) | Diff por instrução: só 4 mudanças tocam o cálculo (abaixo) |
+| **Gemas:** a função de soma por status (`f1`) e o teto por família saíram; as linhas entram com o valor inteiro (`K5(L, f1(e))` → `Q5(E)` no combate, na ficha e no bônus do equipamento) | **Sim** | Extrator aceita a forma nova só com prova no código (`somaLinhas: null`, `familias: []`); o motor já tratava "sem teto"; textos da interface dependem dos dados |
+| **Elemento da Core principal:** a Core recebe o elemento escolhido (brisa, talismã, espírito do Ventus) — `y9s` chama `i2` | **Sim** | Portado em `anchor` (`calculator.ts`); **validado no simulador oficial**: 4 builds de Sorcerer contra o Ifrit, DPS idêntico ao oficial (sem o ajuste, 3 das 4 davam outro número) — `tests/official-elemento.test.ts` |
+| **Alcance:** a ficha separa `range` (arma/classe) de `rangeLinha` (com habilidades à distância) | Sim, só exibição | Portado na ficha; nenhum cálculo de dano usa o alcance |
+| **Pets:** novos bônus de pet `dmgRed` e `maxHpPct` (pet de Natal "Anjo de Helheim") | Sim | O RagnaForge não modela pets (limitação já existente); fica de fora |
+| **Janela de ruína dos chefes** | **Não**: mesma lógica, nomes minificados trocados (`wt`→`Ft`, `le`→`me`...) | Regex do extrator sem nomes fixos; arena, Torre e chefes idênticos aos anteriores |
+| **2 cartas de Natal:** Carta Hatii de Inverno (lendária, armadura: dano em chefe +10%, Lanças de Gelo Nv 5 a 5% ao atacar, Nova de Gelo Nv 3 a 10% ao ser atingido) e Carta do Ktullanux Desperto (mítica, capa: dano em chefe +30%, ATQ/ATQM +15%, dano recebido −10%, Nevasca Nv 5 a 6% ao atacar) | Sim | Efeitos já suportados; verificadas no motor e no gerador (`tests/natal-cards.test.ts`). Não há ícone próprio no servidor; o jogo e o RagnaForge usam o ícone padrão de carta. Os IDs são herdados das cartas de origem (4324 e 4419) |
+| Habilidades, classes, buffs, nerfs, itens, monstros e regras | **Nenhuma mudança** | Comparação registro a registro |
+
+**Resultado:**
+- Dados publicados: `4d0d2930209a` (bundle `gamedata-C5ZncH-F.js`). A atualização é a primeira do histórico, aplicada como "sincronização com revisão manual".
+- A referência (`data-sync/`) passou ao build novo só depois de o motor interpretar e validar as mudanças.
+- O remapeamento foi conferido nas duas direções: do build novo para o antigo, ele reproduz exatamente os dados anteriores (`e57e52368523`).
+
+**Correções da sincronização encontradas no processo:**
+- o mapa de nomes não era passado ao extrator quando o build era o da referência;
+- o limite de tamanho do download agora vale durante a transferência (leitura em fluxo);
+- a aplicação dos 12 arquivos é integral (temporários e troca);
+- os manifestos de imagem não são regravados sem imagem nova;
+- o resumo da janela Sobre tem rótulos legíveis e a origem por categoria.
+
+### S.6 Testes (03/12/2026, depois das últimas alterações; execução sequencial, 2 processos)
+- **TypeScript:** sem erros.
+- **Unitários:** **381 aprovados** em 39 arquivos, nenhuma falha. As suítes sob demanda (benchmarks e captura) ficam de fora. Os novos e alterados:
+  - sincronização: 23;
+  - extratores com trechos sintéticos: 5;
+  - balanceamento: 10, preservados;
+  - cartas de Natal: 4;
+  - referência oficial do elemento: 4;
+  - gemas: teto da soma como referência histórica (regra até 30/11/2026, com `useLegacyGemCap`) e testes da regra nova.
+
+  As 94 referências anteriores do simulador oficial continuam idênticas. A captura oficial de itens (118 cartas) continua valendo: as únicas cartas a mais são as 2 de Natal.
+- **Dry-runs:**
+  - offline: sem alterações;
+  - online: sem alterações (com e sem o atalho);
+  - remapeamento ao contrário: reproduz os dados antigos.
+- **Microsoft Edge:** 13 de 13 roteiros aprovados:
+  - `dados-atualizacao` (18 de 18, versão 1.2.1-beta.1);
+  - `alternativas-raridade` (27);
+  - `gemas` (29);
+  - `composicao-automatica` (43);
+  - `temas-e-exportacao` (21);
+  - `avancado` (24; o texto da janela Sobre foi atualizado);
+  - e os demais.
+- **Build de produção:** concluído. Servido localmente em `/RagnaForge/`, passou nos roteiros `dados-atualizacao`, `publicacao` e `gerar-builds` (com Web Workers).
+
+### S.7 Publicação
+Ver o relatório da publicação.
+
+---
+
+## R. Raridade da geração × alternativas de equipamento (v1.2.1-beta.1)
+
+Ajuste feito antes da atualização automática dos dados do RagnaIdle (ainda não implementada). Nenhuma fórmula do motor, estratégia de otimização ou dado do jogo mudou.
+
+### R.1 O problema
+"Até lendários" na forja também filtrava a janela **Melhores alternativas** (`equipCandidates` aplicava o `eqMax` da forja). Uma build gerada sem míticos não mostrava nenhum mítico como alternativa, mesmo quando ele era uma melhoria clara.
+
+### R.2 O que mudou
+- **Duas restrições separadas:**
+  - **Raridade da geração** (forja, gerador de party e Gerador Inteligente): continua igual. "Até lendários" não escolhe míticos; "Até míticos" escolhe pela eficiência.
+  - **Filtro das alternativas** (`AltRarity` em `compare.ts`): **Todas** (padrão), **Até lendários** ou **Míticos**. Fica só na janela de alternativas e não muda a forja.
+- **Cálculo único e recorte:** `alternatives` calcula a lista completa (todas as raridades que a classe pode usar) e o filtro só recorta essa lista. O filtro é aplicado antes de escolher as primeiras, então continuam aparecendo 5 por vez ("mostrar mais 5").
+- **Ordem só pelo benefício:** a raridade deixou de desempatar (antes, num empate exato de nota, o mítico vinha primeiro). Agora o desempate é pelo nome. "Míticos" mostra os melhores míticos mesmo quando nenhum supera a peça atual, e a linha diz "Rende menos que a peça atual".
+- **Mesmas condições:** refino e despertar da peça atual, dentro dos limites da forja, aparecem na linha (`+20 ★10`). Cartas, gemas e marcos só são mantidos quando a nova peça os aceita (`swapPiece`, sem mudança de regra). A troca que perde algo, deixa encaixe livre, tira a outra mão ou derruba a AGI aparece como **"requer ajustes"**.
+- **Regra global de AGI:** cada alternativa recalcula a AGI válida (base + equipamentos, refino contado até +15). Se a troca deixar a build abaixo de 130, a linha avisa em vermelho quanto falta. A peça continua na lista e os atributos não são redistribuídos. O mesmo aviso aparece na comparação direta (clicar na peça ou "Comparar").
+- **Substituição manual:** "Equipar" na janela troca a peça (entra no desfazer/refazer, os cadeados não mudam, a ficha é recalculada). A forja continua no que estava. Uma nova geração "Até lendários" volta a não usar míticos.
+- **Mítico travado com "Até lendários":** o cadeado manda e a peça é mantida, sem remover o cadeado. O conflito aparece na forja (aviso abaixo do seletor de raridade) e nas notas do resultado da geração.
+- **Party:** num herói aberto da party ("Abrir no simulador"), as alternativas de peça usam a **função dele na equipe**, com os aliados reais e, para suporte, cura e híbrido, o DPS principal como beneficiário. É a mesma nota do gerador de party (`measure` com `allies`/`beneficiary`): o suporte vale pelo dano que o DPS tira dos buffs, não pelo próprio DPS. Cada linha também mostra o impacto na party (DPS da equipe contra o chefe da faixa e sobrevivência, por `evalParty`). Nenhum outro herói muda.
+- **Fica como estava, de propósito:** cartas, gemas, habilidades, aprimoramentos e "Analisar build" continuam individuais. A análise continua sugerindo trocas **dentro** do limite da forja.
+
+### R.3 Exemplos reais (builds geradas "Até lendários", busca rápida, +20 ★10, cartas até míticas)
+Levantados por `tests/perf/alt-examples.test.ts` (`RF_ALT=1`). Os dados completos estão em `tests/perf/alt-examples.json`. "Relativo" é a eficiência para o objetivo com a peça atual = 100% (no objetivo DPS, é a razão de DPS). As classes aparecem pela chave do teste: classe base e ramo (A ou B), terceira classe.
+
+**Míticos que melhoram uma build lendária:**
+
+| Classe · objetivo | Slot | Peça atual (lendária ou inferior) | Melhor mítico | Relativo |
+|---|---|---|---|---|
+| Swordman A · DPS | Armadura | Cota de Batalha | Escamas do Dragão Rúnico | 339% |
+| Archer A · DPS | Arma | Balestra Colossal | Arco da Soberba | 380% |
+| Mage A · DPS | Arma | Cajado Sinistro | Cajado do Orgulho | 294% |
+| Thief A · DPS | Arma | Katar Guilhotina | Katar da Avareza | 336% |
+| Acolyte A · Suporte | Escudo | Égide do Guardião | Escrituras Sagradas | 188% |
+| Swordman B · Tanque | Armadura | Cota de Batalha | Couraça do Guardião | 137% |
+
+**Lendários que continuam melhores que qualquer mítico:**
+
+| Classe · objetivo | Slot | Peça atual | Melhor mítico | Melhor lendário alternativo |
+|---|---|---|---|---|
+| Acolyte A · Cura | Botas | Botas da Gratidão (100%) | Botas da Justiça, 87% | Botas do Rumo Certo, 93% |
+| Acolyte A · Cura | Meio | Arauto da Esperança (100%) | Sombra da Temperança, 94% | Chifres da Têmpera, 94% |
+| Swordman B · Tanque | Baixo | Mordaça da Humildade (100%) | Máscara da Justiça Ardente, 81% | Máscara do Ânimo, 92% |
+| Swordman B · Tanque | Botas | Botas da Gratidão (100%) | Botas da Prudência, 96% | Botas do Rumo Certo, 93% |
+
+**Mítico melhor, mas que quebra a AGI mínima:** em 5 dos 67 slots levantados, o melhor mítico deixa a build abaixo de 130 de AGI válida (por exemplo, Archer DPS: Botas do Caçador, 351%; Mage DPS: Botas da Prudência, 166%). A janela mostra a peça com o aviso e não muda os atributos.
+
+Nos 67 slots, 42 têm um mítico melhor que a peça atual, 4 têm míticos que só pioram e em 21 a classe não tem mítico para aquele slot (acessórios, por exemplo).
+
+### R.4 Desempenho
+- **Lista completa por slot (frio, Node):** mediana de 19 ms e máximo de 97 ms (Topo do Swordman, 179 candidatas). São as mesmas candidatas que a janela já calculava com a forja em "Até míticos". Com "Até lendários", agora entram também os míticos.
+- **Trocar o filtro ou reabrir a janela:** ≤ 0,1 ms. A lista fica em cache por build, contexto de party, slot, objetivo e limites de refino/despertar; o alvo vem da própria build. `altEvaluationCount` permite verificar isso nos testes.
+- **Gerador:** nenhuma candidata a mais. O filtro de míticos do gerador (`allowMythicEquip`) não mudou.
+- **Party:** o contexto (DPS principal e builds) é montado uma vez por alteração da build aberta. As linhas da janela calculam o impacto na party só para as alternativas mostradas.
+
+### R.5 Testes executados (03/12/2026)
+- **TypeScript:** `tsc --noEmit` sem erros.
+- **Unitários:** **331 aprovados** em 33 arquivos (+9 suítes sob demanda puladas, como antes), incluindo as referências do simulador oficial (`official-builds`, `official-extra`, `party-official`), que continuam iguais. Antes eram 316. Testes novos em `tests/alt-rarity.test.ts`:
+  - geração "Até lendários" sem míticos; "Até míticos" escolhendo mítico;
+  - build lendária com alternativas míticas;
+  - Todas = Até lendários ∪ Míticos, na mesma ordem e com a mesma contagem;
+  - lendário acima de mítico (Cura); "Míticos" mostrando míticos piores que a peça atual, com a relação exata;
+  - refino, despertar, cartas e encaixes equivalentes; peça com menos encaixes pede ajuste;
+  - AGI válida abaixo de 130 avisada, sem esconder a peça e sem mexer nos atributos;
+  - mítico equipado à mão, nova geração sem mítico, mítico travado mantido com aviso;
+  - Suporte, Cura e Tanque;
+  - suporte na party avaliado pelo beneficiário (diferente da avaliação individual), sem alterar os outros;
+  - cache: repetir e trocar o filtro não reavalia; outro objetivo, outra party ou outra build recalcula;
+  - "Analisar build" dentro do limite da forja.
+  - Em `compare.test.ts`, o teste antigo ("até lendários exclui míticos das alternativas") virou o oposto: o limite da geração não filtra as alternativas, e o filtro próprio sim.
+- **Navegador (Microsoft Edge, instância de teste):** **12 de 12 roteiros aprovados**. O roteiro novo `alternativas-raridade.js` teve 27 verificações:
+  - geração lendária; filtro "Todas" por padrão com míticos; "Até lendários" e "Míticos"; refino e despertar na linha;
+  - equipar mítico sem mudar a forja; Ctrl+Z/Ctrl+Y;
+  - mítico travado com aviso na forja e no resultado, cadeado mantido; nova geração sem cadeado volta sem mítico;
+  - filtro nos temas claro e escuro, sem rolagem lateral em 1440, 768 e 375 px;
+  - suporte da party com avaliação pela função e impacto na party, sem mudar os outros heróis;
+  - sem erros no console.
+  - O roteiro `novas-funcoes.js` passou a usar o filtro novo no lugar do chip "sem míticas".
+- **Build de produção local:** `npm run build` concluído.
+- **Limitação conhecida (anterior a esta etapa):** em larguras de celular, a janela do slot corta o cabeçalho e os botões das linhas. O app não tem interface mobile por decisão do projeto (§20).
+
+### R.6 Arquivos
+```
+src/engine/compare.ts          AltRarity/altRarityOk, equipCandidates sem eqMax, alternatives com cache (lista completa + recorte),
+                               AGI por alternativa (agiSwapNote), "requer ajustes", contexto de party (measureOpts, compareScore,
+                               partyImpact), snapshot(withParty)
+src/engine/optimizer.ts        aviso de mítico travado com "Até lendários" (cadeado mantido)
+src/engine/diagnose.ts         análise continua dentro do limite da forja
+src/components/SlotEditor.tsx  filtro Todas / Até lendários / Míticos, refino e despertar na linha, AGI, impacto na party
+src/components/ForgePanel.tsx  aviso de conflito cadeado × "Até lendários"
+src/App.tsx                    contexto de party do herói aberto
+tests/alt-rarity.test.ts, tests/e2e/alternativas-raridade.js, tests/perf/alt-examples.test.ts (+ .json)
+```
+
 
 ---
 
@@ -940,7 +1132,7 @@ O ganho grande do Swordman de 2ª vem principalmente da etapa de níveis reais (
 
 ## 8. Comparação de equipamentos e cartas, e alternativas (✅, sem mudança de comportamento)
 
-Funciona como antes, com o novo selo de eficiência (`SlotEditor.tsx`, `compare.ts`).
+Funciona como antes, com o novo selo de eficiência (`SlotEditor.tsx`, `compare.ts`). A raridade das alternativas de equipamento passou a ter filtro próprio, separado da raridade da geração (§R).
 
 ---
 

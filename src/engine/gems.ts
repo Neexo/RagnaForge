@@ -103,6 +103,9 @@ export function heroHasGems(e: Hero): boolean {
 }
 const NO_CAPS: GemCapExtra = { cdr: 0, pierce: 0, pierceMag: 0, reflect: 0, crit: 0 };
 
+/** os dados do jogo têm o teto da soma por status? (removido do jogo no build de 03/12/2026) */
+export const gemHasSumCap = () => G().somaLinhas != null;
+
 /** soma bruta de cada status em todas as gemas do herói */
 export function gemSums(e: Hero): Record<string, number> {
   const t: Record<string, number> = {};

@@ -1,10 +1,12 @@
 // Comparações: troca simulada de peça/carta, alternativas por slot e diferença
 // indicador a indicador entre duas builds. Tudo usa o motor e a nota do gerador;
 // nenhuma build real é alterada aqui.
-import { gd } from './data';
+import { gd, onDataReset } from './data';
 import { classOf, evaluate, toHero, type BuildPiece, type BuildState, type Evaluation } from './build';
 import { gemCapBreak, gemHasEffect, gemIdealValue, gemLineCount, gemProblems, gemScale, gemSockets, gemStatus, gemStatusFor, gemStatusSum, gemTypeOfItem } from './gems';
 import { lexGt, type FreeReason, type Pair } from './gemOpt';
+import { AGI_MIN, agiOfBuild } from './agiRule';
+import { evalParty } from './party';
 import { measure, score, secondaryScore, type Metrics, type Objective } from './optimizer';
 import { autocastInfo, canEquip, cardFits, equipped, isTwoHanded, learnWithPrereqs, skillTotalCost, skillTree, totalSkillPoints, traitOptions } from './rules';
 import type { EquipSlot, LoadoutKind, Gem, GemLine, GemRarity } from '../types/game';
@@ -12,14 +14,52 @@ import type { EquipSlot, LoadoutKind, Gem, GemLine, GemRarity } from '../types/g
 export const RARITY_ORDER = ['common', 'uncommon', 'rare', 'epic', 'legendary', 'mythic'];
 const rank = (r: string) => RARITY_ORDER.indexOf(r);
 
+/**
+ * Contexto de party para comparar peças de um herói aberto da party: a nota passa a ser a da FUNÇÃO dele na
+ * equipe (mesmo critério do gerador de party), com os aliados reais e, para suporte/cura/híbrido, o DPS
+ * principal como beneficiário (o suporte vale pelo dano que tira dos buffs, não pelo próprio DPS).
+ */
+export interface PartyCompareCtx {
+  /** builds da party na ordem (a do herói `index` é a build aberta) */
+  builds: BuildState[];
+  index: number;
+  role: 'dps' | 'suporte' | 'cura' | 'tanque' | 'hibrido';
+  /** índice do DPS principal (beneficiário dos buffs) */
+  main: number;
+}
+
 export interface CompareCtx {
   objective: Objective;
   /** limites atuais da forja (refino, despertar, raridades) */
   maxRefine?: number;
   maxAwaken?: number;
+  /** raridade máxima da GERAÇÃO automática. Não limita as alternativas de equipamento (veja AltRarity). */
   eqMax?: 'legendary' | 'mythic';
   cardMax?: 'none' | 'epic' | 'legendary' | 'mythic';
   gemMax?: 'none' | 'epic' | 'legendary' | 'mythic';
+  /** herói aberto a partir de uma party: alternativas avaliadas pela função dele na equipe */
+  party?: PartyCompareCtx;
+}
+
+const PARTY_ROLE_OBJECTIVE: Record<PartyCompareCtx['role'], Objective> = { dps: 'dps', suporte: 'suporte', cura: 'cura', tanque: 'tanque', hibrido: 'hibrido' };
+const BENEFIT_ROLES = new Set<PartyCompareCtx['role']>(['suporte', 'cura', 'hibrido']);
+
+/** Opções de medida para a build `b` (com o contexto de party, quando houver). */
+export function measureOpts(b: BuildState, c: CompareCtx) {
+  const p = c.party;
+  if (!p) return { objective: c.objective, alvo: b.alvo };
+  const others = p.builds.filter((_, i) => i !== p.index);
+  const ben = BENEFIT_ROLES.has(p.role) && p.main !== p.index ? p.builds[p.main] : undefined;
+  return {
+    objective: PARTY_ROLE_OBJECTIVE[p.role], alvo: b.alvo,
+    allies: ben ? others.filter((x) => x !== ben) : others,
+    beneficiary: ben,
+  };
+}
+/** Nota usada nas comparações de peça (objetivo da forja ou, na party, o da função do herói). */
+export function compareScore(b: BuildState, c: CompareCtx): number {
+  const o = measureOpts(b, c);
+  return score(measure(b, o), o);
 }
 
 export interface Snap {
@@ -29,9 +69,14 @@ export interface Snap {
   score: number;
 }
 
-export function snapshot(b: BuildState, c: Pick<CompareCtx, 'objective'>): Snap {
-  const m = measure(b, { objective: c.objective, alvo: b.alvo });
-  return { ev: evaluate(b), m, score: score(m, c) };
+/**
+ * Retrato da build pelo motor. `withParty` = usar o contexto de party (função do herói, aliados e
+ * beneficiário), só nas comparações de PEÇA; cartas, gemas, habilidades e análise continuam individuais.
+ */
+export function snapshot(b: BuildState, c: Pick<CompareCtx, 'objective' | 'party'>, withParty = false): Snap {
+  const o = measureOpts(b, withParty ? c : { objective: c.objective });
+  const m = measure(b, o);
+  return { ev: evaluate(b), m, score: score(m, o) };
 }
 
 /** Desempenho relativo pela nota do objetivo: e^(Δnota). Para o objetivo DPS equivale à razão de DPS. */
@@ -146,6 +191,8 @@ export interface SwapResult {
   build: BuildState;
   piece: BuildPiece;
   notes: string[];
+  /** a troca pede ajustes do jogador: cartas/gemas/marcos que não cabem, encaixes livres, outra mão que sai */
+  adjust: boolean;
 }
 
 export function swapPiece(b: BuildState, slot: EquipSlot, aegis: string, c?: Pick<CompareCtx, 'maxRefine' | 'maxAwaken'>): SwapResult {
@@ -160,6 +207,7 @@ export function swapPiece(b: BuildState, slot: EquipSlot, aegis: string, c?: Pic
   if (prev && refino < prev.refino) notes.push(`Refino limitado a +${refino} (limite atual).`);
   if (prev && estrelas < prev.estrelas) notes.push(`Despertar limitado a ★${estrelas} (limite atual).`);
   if (!prev) notes.push('Slot vazio na build: a peça entra +0 ★0, sem cartas.');
+  const n0 = notes.length;
   const slots = it?.slots ?? 0;
   const keptCards: string[] = [];
   const lost: string[] = [];
@@ -189,7 +237,7 @@ export function swapPiece(b: BuildState, slot: EquipSlot, aegis: string, c?: Pic
     notes.push(`A arma atual é de duas mãos: sai ${items.equip[eq.rightHand.aegis]?.name ?? 'a arma'}.`);
     delete eq.rightHand;
   }
-  return { build: { ...b, eq }, piece, notes };
+  return { build: { ...b, eq }, piece, notes, adjust: notes.length > n0 };
 }
 
 export function swapCard(b: BuildState, slot: EquipSlot, index: number, card: string | null): BuildState {
@@ -212,18 +260,34 @@ export interface Alternative {
   score: number;
   notes: string[];
   build: BuildState;
+  /** refino e despertar considerados na peça alternativa (mesmas condições da atual, dentro dos limites) */
+  refino: number;
+  estrelas: number;
+  /** regra global de AGI (130 válida, refino contado até +15) antes e depois da troca */
+  agi: { before: number; after: number; ok: boolean; wasOk: boolean };
+  /** a troca pede ajustes (cartas/gemas/marcos que não cabem, encaixes livres, AGI abaixo do mínimo...) */
+  adjust: boolean;
 }
 
-export function equipCandidates(b: BuildState, slot: EquipSlot, c: CompareCtx & { rarity?: string | null }) {
+/**
+ * Filtro de raridade da janela de alternativas. É INDEPENDENTE da raridade máxima da geração automática
+ * (CompareCtx.eqMax): uma build gerada "até lendários" continua podendo consultar e equipar míticos.
+ */
+export type AltRarity = 'all' | 'upToLegendary' | 'mythic';
+export const ALT_RARITY_LABEL: Record<AltRarity, string> = { all: 'Todas', upToLegendary: 'Até lendários', mythic: 'Míticos' };
+export const altRarityOk = (f: AltRarity | undefined, rarity: string) =>
+  !f || f === 'all' ? true : f === 'mythic' ? rarity === 'mythic' : rarity !== 'mythic';
+
+/** Peças que a classe pode usar no slot (todas as raridades, ou as do filtro das alternativas). */
+export function equipCandidates(b: BuildState, slot: EquipSlot, filter: AltRarity = 'all') {
   const hero = evaluateHero(b);
   return Object.entries(gd().items.equip)
     .filter(([, it]) => it.builderSlots.includes(slot))
-    .filter(([, it]) => (c.eqMax === 'legendary' ? it.rarity !== 'mythic' : true))
-    .filter(([, it]) => !c.rarity || it.rarity === c.rarity)
+    .filter(([, it]) => altRarityOk(filter, it.rarity))
     .filter(([a]) => canEquip(hero, a).ok)
     .map(([a]) => a);
 }
-const heroCache = new WeakMap<BuildState, Evaluation['hero']>();
+let heroCache = new WeakMap<BuildState, Evaluation['hero']>();
 function evaluateHero(b: BuildState) {
   let h = heroCache.get(b);
   if (!h) {
@@ -233,20 +297,77 @@ function evaluateHero(b: BuildState) {
   return h;
 }
 
-/** Calcula todas as alternativas do slot e devolve ordenadas pela nota do objetivo (melhor primeiro). */
-export function alternatives(b: BuildState, slot: EquipSlot, c: CompareCtx & { rarity?: string | null }): { current: number; list: Alternative[] } {
-  const o = { objective: c.objective, alvo: b.alvo };
-  const current = score(measure(b, o), c);
+/**
+ * Cache das alternativas: a lista COMPLETA (todas as raridades) por build, contexto de party e
+ * slot/objetivo/limites. O filtro de raridade só recorta essa lista (trocar o filtro não recalcula nada).
+ * O alvo vem da própria build; a party entra pela identidade do objeto de contexto (muda quando a party muda).
+ */
+const NO_PARTY = {};
+let altCache = new WeakMap<BuildState, WeakMap<object, Map<string, { current: number; list: Alternative[] }>>>();
+let altEvaluations = 0;
+/** avaliações feitas pelas alternativas desde o início (testes de cache e desempenho) */
+export const altEvaluationCount = () => altEvaluations;
+
+function allAlternatives(b: BuildState, slot: EquipSlot, c: CompareCtx): { current: number; list: Alternative[] } {
+  let byParty = altCache.get(b);
+  if (!byParty) altCache.set(b, (byParty = new WeakMap()));
+  let byKey = byParty.get(c.party ?? NO_PARTY);
+  if (!byKey) byParty.set(c.party ?? NO_PARTY, (byKey = new Map()));
+  const key = `${slot}|${c.objective}|${c.maxRefine ?? ''}|${c.maxAwaken ?? ''}`;
+  const hit = byKey.get(key);
+  if (hit) return hit;
+  const current = compareScore(b, c);
+  const agiBefore = agiOfBuild(b).valid;
   const cur = b.eq[slot]?.aegis;
   const list: Alternative[] = [];
-  for (const a of equipCandidates(b, slot, c)) {
+  for (const a of equipCandidates(b, slot, 'all')) {
     if (a === cur) continue;
     const s = swapPiece(b, slot, a, c);
-    const sc = score(measure(s.build, o), c);
-    list.push({ aegis: a, rarity: gd().items.equip[a].rarity, rel: relative(current, sc), score: sc, notes: s.notes, build: s.build });
+    const sc = compareScore(s.build, c);
+    altEvaluations++;
+    const after = agiOfBuild(s.build).valid;
+    const agi = { before: agiBefore, after, ok: after >= AGI_MIN, wasOk: agiBefore >= AGI_MIN };
+    const an = agiSwapNote(agiBefore, after);
+    const notes = an ? [...s.notes, an] : s.notes;
+    list.push({
+      aegis: a, rarity: gd().items.equip[a].rarity, rel: relative(current, sc), score: sc, notes, build: s.build,
+      refino: s.piece.refino, estrelas: s.piece.estrelas, agi, adjust: s.adjust || (!agi.ok && agi.wasOk),
+    });
   }
-  list.sort((x, y) => y.score - x.score || rank(y.rarity) - rank(x.rarity));
-  return { current, list };
+  // só o benefício conta: raridade NÃO desempata (empate exato = mesma nota; ordem estável pelo nome)
+  list.sort((x, y) => y.score - x.score || gd().items.equip[x.aegis].name.localeCompare(gd().items.equip[y.aegis].name, 'pt-BR'));
+  const res = { current, list };
+  byKey.set(key, res);
+  return res;
+}
+
+/**
+ * Alternativas do slot ordenadas pelo benefício real para o objetivo (melhor primeiro), de TODAS as raridades
+ * que a classe pode usar; `altRarity` recorta a lista antes de o chamador escolher as primeiras. A raridade
+ * máxima da geração (c.eqMax) não entra aqui.
+ */
+export function alternatives(b: BuildState, slot: EquipSlot, c: CompareCtx & { altRarity?: AltRarity }): { current: number; list: Alternative[] } {
+  const all = allAlternatives(b, slot, c);
+  const f = c.altRarity ?? 'all';
+  return f === 'all' ? all : { current: all.current, list: all.list.filter((x) => altRarityOk(f, x.rarity)) };
+}
+
+/**
+ * Regra global de AGI numa troca (AGI válida = base + equipamentos com refino contado até +15): texto quando a
+ * troca deixa a build abaixo de 130 ou muda a AGI de uma build que já estava abaixo. A peça nunca é escondida
+ * e os atributos não são redistribuídos: o jogador decide.
+ */
+export function agiSwapNote(before: number, after: number): string | null {
+  if (after >= AGI_MIN) return null;
+  if (before >= AGI_MIN) return `AGI válida cai de ${before} para ${after}: a build deixa de cumprir o mínimo de ${AGI_MIN} (faltam ${AGI_MIN - after}). Ajuste os atributos se equipar.`;
+  return after !== before ? `AGI válida ${before} → ${after} (a build já estava abaixo do mínimo de ${AGI_MIN}).` : null;
+}
+
+/** Impacto de trocar a build do herói na party (DPS da equipe contra o chefe e sobrevivência), sem mudar ninguém. */
+export function partyImpact(p: PartyCompareCtx, nb: BuildState) {
+  const before = evalParty(p.builds, 'dps');
+  const after = evalParty(p.builds.map((x, i) => (i === p.index ? nb : x)), 'dps');
+  return { teamDps: after.teamDpsBoss / Math.max(1e-9, before.teamDpsBoss) - 1, survival: after.survival / Math.max(1e-9, before.survival) - 1, rel: relative(before.score, after.score) };
 }
 
 /** Cartas que cabem no encaixe, ordenadas pela nota do objetivo. */
@@ -505,7 +626,8 @@ export function gemAlternatives(b: BuildState, slot: EquipSlot, i: number, c: Co
 /** essencial: tirar a linha piora o objetivo; complementar: só a nota secundária (sobrevivência, SP…);
  *  flexível: nada muda — pode ser trocada por outro status válido sem comprometer a build */
 export type GemLineKind = 'essencial' | 'complementar' | 'flexivel';
-const classCache = new WeakMap<BuildState, Map<string, Map<string, GemLineKind>>>();
+let classCache = new WeakMap<BuildState, Map<string, Map<string, GemLineKind>>>();
+onDataReset(() => { heroCache = new WeakMap(); altCache = new WeakMap(); classCache = new WeakMap(); });
 /**
  * Classifica cada linha de cada gema da build pelo motor, por remoção CUMULATIVA: as linhas marcadas como
  * flexíveis podem sair TODAS juntas sem mudar objetivo nem nota secundária (uma linha repetida acima do teto

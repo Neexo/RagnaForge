@@ -4,7 +4,7 @@
 // original para conferência. Nenhum valor aqui é inventado: constantes vêm de
 // public/data/game.json e as fórmulas reproduzem o código oficial.
 // =============================================================================
-import { gd, equipItem, itemBaseFx, itemFx, itemProc, itemRefineFx, itemRarity } from './data';
+import { gd, equipItem, itemBaseFx, itemFx, itemProc, itemRefineFx, itemRarity, onDataReset } from './data';
 import {
   equipped, heroPhase, heroRamo, itemCategory, kindOfSkill, learnedOfKind, skillDef, skillLv, traitsFx, HOMUN_SKILL,
 } from './rules';
@@ -17,17 +17,30 @@ const SLOTS = (): EquipSlot[] => gd().game.equipSlots;
 const STATS6: StatKey[] = ['str', 'agi', 'vit', 'int', 'dex', 'luk'];
 
 // Conjuntos fixos do código oficial ------------------------------------------
-const CASTER_JOBS = new Set(['Mage', 'Wizard', 'Sage', 'Acolyte', 'Priest']); // Ops
-const RANGED_WEAPONS = new Set(['Bow', 'Musical', 'Whip', 'Staff', '2hStaff', '1hStaff', 'Book', 'Revolver', 'Rifle', 'Shotgun', 'Gatling', 'Grenade']); // Gps
-const RANGED_JOBS = new Set(['Archer', 'Hunter', 'Sniper', 'Ranger', 'Bard', 'Dancer', 'Clown', 'Gypsy', 'Minstrel', 'Wanderer', 'Mage', 'Wizard', 'High Wizard', 'Warlock', 'Sage', 'Scholar', 'Sorcerer', 'Priest', 'High Priest', 'Arch Bishop', 'Gunslinger', 'High Gunslinger', 'Rebellion', 'Soul Linker', 'Soul Reaper']); // Ips
-const RANGED_SKILLS = new Set(['GN_CARTCANNON', 'ME_ARMCANNON', 'SH_TRIANGLESHOT', 'GN_ACIDDEMON', 'NJ_KOUENKA', 'NJ_BAKUENRYU', 'NJ_HYOUSENSOU', 'NJ_HYOUSYOURAKU', 'NJ_HUUJIN', 'NJ_RAIGEKISAI', 'KO_KAHU_ENTEN', 'KO_KAIHOU', 'KO_ZENKAI', 'NJ_KUNAI', 'KO_BAKURETSU']); // qps
-const CRIT_FULL_JOBS = new Set(['Thief', 'High Thief', 'Assassin', 'Assassin Cross', 'Guillotine Cross', 'Rogue', 'Stalker', 'Shadow Chaser', 'Rune Knight', 'Warlock', 'Ranger', 'Mechanic']); // p3s
-const DEX_COMBO_LINES = new Set(['Gunslinger']); // k5
+// Lidos dos dados (game.json → conjuntos, extraídos do bundle: Ops, Gps, Ips, qps, p3s, k5, N4s); os valores
+// abaixo são a reserva para dados antigos sem esse campo. Uma mudança deles no jogo chega pela sincronização.
+const CODE_SETS: Record<string, string[]> = {
+  casterJobs: ['Mage', 'Wizard', 'Sage', 'Acolyte', 'Priest'],
+  rangedWeapons: ['Bow', 'Musical', 'Whip', 'Staff', '2hStaff', '1hStaff', 'Book', 'Revolver', 'Rifle', 'Shotgun', 'Gatling', 'Grenade'],
+  rangedJobs: ['Archer', 'Hunter', 'Sniper', 'Ranger', 'Bard', 'Dancer', 'Clown', 'Gypsy', 'Minstrel', 'Wanderer', 'Mage', 'Wizard', 'High Wizard', 'Warlock', 'Sage', 'Scholar', 'Sorcerer', 'Priest', 'High Priest', 'Arch Bishop', 'Gunslinger', 'High Gunslinger', 'Rebellion', 'Soul Linker', 'Soul Reaper'],
+  rangedSkills: ['GN_CARTCANNON', 'ME_ARMCANNON', 'SH_TRIANGLESHOT', 'GN_ACIDDEMON', 'NJ_KOUENKA', 'NJ_BAKUENRYU', 'NJ_HYOUSENSOU', 'NJ_HYOUSYOURAKU', 'NJ_HUUJIN', 'NJ_RAIGEKISAI', 'KO_KAHU_ENTEN', 'KO_KAIHOU', 'KO_ZENKAI', 'NJ_KUNAI', 'KO_BAKURETSU'],
+  critFullJobs: ['Thief', 'High Thief', 'Assassin', 'Assassin Cross', 'Guillotine Cross', 'Rogue', 'Stalker', 'Shadow Chaser', 'Rune Knight', 'Warlock', 'Ranger', 'Mechanic'],
+  dexComboLines: ['Gunslinger'],
+  magicReceivedStats: ['dano_magico_recebido'],
+};
+let codeSetCache: Record<string, Set<string>> | null = null;
+onDataReset(() => (codeSetCache = null));
+function codeSet(k: string): Set<string> {
+  if (!codeSetCache) {
+    const c = gd().game.conjuntos ?? {};
+    codeSetCache = Object.fromEntries(Object.entries(CODE_SETS).map(([n, fb]) => [n, new Set(Array.isArray(c[n]) ? c[n] : fb)]));
+  }
+  return codeSetCache[k];
+}
 const VENTUS = 'SO_SUMMON_VENTUS'; // hr
 const DECOY = 'ME_MAGICDECOY'; // _9s
 const SEVENWIND = 'TK_SEVENWIND'; // lt
 const TALISMAN = 'KO_KAHU_ENTEN'; // it
-const MAGIC_RECEIVED_STATS = new Set(['dano_magico_recebido']); // N4s
 
 // =============================================================================
 // Itens: despertar e refino
@@ -355,7 +368,7 @@ const buffAspdFactor = (flat: number, pct: number) => Math.max(sc().buffAspdFloo
 
 export interface Sheet {
   maxHp: number; maxSp: number; atk: number; matk: number; def: number; mdef: number; hit: number; flee: number;
-  crit: number; interval: number; range: number; speed: number; element: string; caster: boolean;
+  crit: number; interval: number; range: number; rangeLinha: number; speed: number; element: string; caster: boolean;
   softDef: number; softMdef: number; hpLegado: number;
   totalStats: Record<StatKey, number>;
 }
@@ -365,7 +378,7 @@ export function computeSheet(e: Hero, opts: { noSkills?: boolean; buffFrom?: Her
   const S = sc();
   const t = Math.min(S.maxLevelClamp, Math.max(1, e.baseLevel || 1));
   const n = e.stats;
-  const s = CASTER_JOBS.has(e.job);
+  const s = codeSet('casterJobs').has(e.job);
   const l = gearBase(e);
   const i = gearTotals(e);
   const p = opts.noSkills ? emptyMods() : sheetMods(e, opts.buffFrom);
@@ -389,10 +402,14 @@ export function computeSheet(e: Hero, opts: { noSkills?: boolean; buffFrom?: Her
   const X = Math.floor(f * (1 + i.matkPct / 100 + p.matkPct));
   const E = e.equip.rightHand ? equipItem(e.equip.rightHand.aegis)?.subType : null;
   const V = equipped(e, 'core');
-  const range = (E ? RANGED_WEAPONS.has(E) : RANGED_JOBS.has(e.job)) || V.some((x) => RANGED_SKILLS.has(x)) ? 190 : 46;
+  // Be (build de 03/12/2026): o alcance da ficha vem só da arma/classe; o alcance da linha também conta as
+  // habilidades à distância (antes os dois eram um só). Só exibição: nenhum cálculo de dano usa o alcance.
+  const rangedBase = E ? codeSet('rangedWeapons').has(E) : codeSet('rangedJobs').has(e.job);
+  const range = rangedBase ? 190 : 46;
+  const rangeLinha = rangedBase || V.some((x) => codeSet('rangedSkills').has(x)) ? 190 : 46;
   const speed = (60 + c.agi * 1.5) * (1 + p.moveSpd);
   return {
-    maxHp: g, maxSp: A, atk: Q, matk: X, def: C, mdef: R, hit: N, flee: k, crit: B, interval: T, range, speed,
+    maxHp: g, maxSp: A, atk: Q, matk: X, def: C, mdef: R, hit: N, flee: k, crit: B, interval: T, range, rangeLinha, speed,
     element: l.element, caster: s,
     softDef: Math.floor((t + c.vit) / 2 + c.agi / 5),
     softMdef: Math.floor(c.int + t / 4 + (c.dex + c.vit) / 5),
@@ -842,7 +859,7 @@ const isPriestLine = (e: Hero) => e.line === 'Acolyte' && /Priest|Bishop/i.test(
 /** U1: crítico conta inteiro (classes de crítico). */
 const critFull = (e: Hero) => {
   const a = heroRamo(e);
-  return a ? a === 'TAI' : CRIT_FULL_JOBS.has(e.job);
+  return a ? a === 'TAI' : codeSet('critFullJobs').has(e.job);
 };
 
 /** n9s: skill âncora, papel e aplicação de passivas. */
@@ -852,6 +869,12 @@ function anchor(e: Hero) {
   const s = cores.find((c) => (coreSkill(c)?.base_mod_pct ?? 0) > 0) ?? cores[0] ?? null;
   let l = coreSkill(s) ?? coreSkill(gd().defaultCore[base]) ?? coreSkill(gd().defaultCore.SWORD)!;
   l = withSynergy(e, l);
+  // y9s (build de 03/12/2026): a Core principal recebe o elemento escolhido (brisa dos Sete Ventos, talismã,
+  // espírito do Ventus), como a lista de Cores já recebia (i2 = skillElement)
+  {
+    const el = skillElement(e, l.skill_id, l.element as string);
+    if (el !== l.element) l = { ...l, element: el };
+  }
   const coreLv = s ? skillLv(e, s) : 0;
   if (l.consumes_charges) l = { ...l, max_charges: chargeCap(e, cores, equipped(e, 'support')) };
   const role = /Crusader|Paladin|Royal ?Guard/i.test(`${e.line} ${e.job}`) ? 'TANK' : isPriestLine(e) ? 'SUPPORT' : 'DPS';
@@ -1014,7 +1037,7 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
   if (buffs)
     for (const x of buffs)
       for (const L of x.effects) {
-        applyCombatEffect(L, MAGIC_RECEIVED_STATS.has(L.stat) ? x.lv : buffLevel(x), m, v);
+        applyCombatEffect(L, codeSet('magicReceivedStats').has(L.stat) ? x.lv : buffLevel(x), m, v);
         if (x.proprio && L.stat === 'max_hp_pct') N *= 1 + L.per_lv * buffLevel(x);
       }
   m.hp_dano = (m.hp_sem_buff ?? m.max_hp) * N;
@@ -1057,7 +1080,7 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
       const attrMin = ar.minAttrBy[key] ?? ar.minAttr;
       return { key, nome, cond, condOk, attr, attrVal: b2, attrMin, gearFrac, asc, ok: condOk && b2 >= attrMin, valor, mult: (1 + valor) * (1 + valor) };
     };
-    const dexCombo = DEX_COMBO_LINES.has(e.line);
+    const dexCombo = codeSet('dexComboLines').has(e.line);
     const rows: ArchetypeRow[] = [
       Z('INVOCADOR', 'Invocador', 'âncora de invocação equipada', summons(e).length > 0, 'INT', 'int', 'pet'),
       Z('LETALIDADE', 'Letalidade', 'dano crítico ≥ 1,80×', m.crit_dmg >= ar.letalCritDmg, 'AGI', 'agi', 'letal'),

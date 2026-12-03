@@ -26,75 +26,20 @@ import { writeAutocastNames } from './autocast-names.mjs';
 import { writeGems, downloadGemIcons } from './gems.mjs';
 import { writeEndgame } from './endgame-content.mjs';
 import { parseBundle, createEvaluator, NotStatic } from './lib/static-eval.mjs';
+import { ROOT, CACHE, DATA_OUT } from './lib/paths.mjs';
+import { safeGet } from './lib/net.mjs';
+import { NAMES, SCALARS, applyNameOverrides, applyNameMap } from './lib/official-names.mjs';
+import { remapNames } from './sync/names.mjs';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const ORIGIN = 'https://www.ragnaidle.com.br';
-const CACHE = path.join(ROOT, '.cache', 'official');
-const OUT = path.join(ROOT, 'public', 'data');
+const OUT = DATA_OUT;
 const args = new Set(process.argv.slice(2));
-const UA = { 'User-Agent': 'RagnaForge-data-extractor (local, non-commercial)' };
 
-// ---------------------------------------------------------------------------
-// Nomes minificados do build analisado (gamedata-31piAdbb.js, 29/11/2026).
-// ---------------------------------------------------------------------------
-const NAMES = {
-  // itens
-  itemsBase: 'RY', itemFx: 'WIr', refineTrack: 'Djr', itemProc: 'N$1', itemReq: 'hH1',
-  itemNamesPt: 'TD2', iconAlias: 'be', nameOverrides: 'Jzr', customItems: 'M5',
-  specialItems: 'dn', refineMarkItems: 'cn', itemPierceCap: 'Sa', reqLv1Items: 'ris',
-  addRetier: 'Ia', extraItems: 'Ie', extraItems2: 'H0', aliasRetier: 'Ga',
-  miscItemMaps: ['C2', 'K1', 'z1', 'J1', 'qa', 'ia', 'Wa', 'Fa', 'E2', 'L2'],
-  nonStacking: 'vn', awakenMultOverride: 'b4s', mythicRefineFloor: 'y4s',
-  iconList: '$Z5', iconAliasExtra: 'x3s', iconAliasB: 'o2s', defaultCardIcon: 'W3s',
-  hiddenItems: 'zgo', locToSlots: 'Wn', cardSlotMap: 'ais', itemHealProcs: 'L5o',
-  builderVisibleJobs: 'Zgo', builderVisibleLocs: 'Jgo',
-  // habilidades
-  skillSources: 'T4s', baseClassAlias: 'w4s', skillIconAlias: 'sis', skillIconList: 'l2s',
-  legacySkillAlias: 'g9s', gunslingerSkills: 'ar', autocastSkills: 'E5o', autocastExcluded: 't8s',
-  // classes
-  lines: 'R0', baseStats: 'c1', loadoutSlots: '$', jobCap: 'He', baseCap: 'w0',
-  secondJobMinBase: 'ue', rebirthBonusPoints: 'je', lineSkillClass: '_r', lineNamesPt: 'm6s',
-  hpTables: 'Lps', jobAlias: 'U2',
-  // regras e constantes
-  combatCaps: 'z', statDivisors: 'V2', elementTable: 'J2', elementOrder: 'D6s', allElements: 'Uho',
-  equipSlots: 'r0', awakenTraits: 'U', awakenTraitsBySlot: 'et', awakenRarityMult: 'm5',
-  maxAwaken: 'G0', awakenDefaultMult: 'Qn', traitScale: 'p4s', awakenMilestones: '_5', maxRefine: 'ya',
-  refineSafe: 'v0', refineChanceLow: 'w9s', refineChanceHigh: 'T9s', refineCoef: 'Cr',
-  archetypeRef: 'Qe', archetypeMax: 'St', archetypeStatCoef: 's2o', archetypeMinAttr: 'es',
-  archetypeMinAttrBy: 'o2o', letalCritDmg: 'Dr', rotationPower: 'ot', tierWeight: 'B4s',
-  baseCritDmg: 'Xps', partyMods: '$5', gemCaps: 't4s', castToCdr: 't2o', mobAtkMult: 'ha',
-  ascension: 'ne', foods: 'bgo', maxFoods: 'ygo', homunculi: 'G4s', homunRoles: 'c8s',
-  homunRoleDefault: 'd8s', petVitals: 'i8s', petVitalsDefault: 'p8s', turrets: 'm9s',
-  elementals: 'p9s', mobSkills: 'b8s', mobBuffs: 'dt',
-  // monstros e mapas
-  mobs: 'js', mobHpFix: 'h3s', maps: 'R10', mapsRaw: 'T10', mapNames: 'MYr', mvpOverrides: 'E3s',
-  starterMap: '_0', starterMobs: 'L3s', extraMapMobs: 'M3s', worldBosses: 'Ms',
-  bossScale: 'G2o', bossHpMult: 'M2o', bossAtkMult: 'P2o', bossMapHpMult: 'E2o', bossMapDpsMult: 'L2o',
-  eliteRegex: 'x2o',
-  // sprites do personagem
-  spriteJobs: 'bU5', spriteWeapons: 'uU5', spriteHats: '$I5', spriteTransAlias: 'T3s', spriteWeaponType: 'H3s',
-  spriteMounts: 'W5', spriteJobAlias: 'Aa', spriteHairMax: 'pis', spriteHairDefault: 'fis', spriteHairColors: '_is',
-};
 const ASSET_CDN = 'https://arquivos.ragnaidle-cdn.com';
-
-// Escalares (formula/regra). Saem em game.json com nome semântico.
-const SCALARS = {
-  maxLevelClamp: 'ct', maxStatClamp: 'pe', vitHpCoef: 'Hps', intMdefCoef: 'Tr', agiAspdCoef: 'Pr',
-  dexAspdCoef: 'wr', aspdPctFloor: 'Nr', buffAspdFloor: 'Yps', buffAspdFlatCoef: 'Jps',
-  pierceCap: 'Fe', pierceGearCap: 'Ct', lukCritCoef: 'Q5o', lukCritDmgCoef: 'X5o', intCdrCap: 'a2o',
-  intCdrCoef: 'e2o', vitDefCoef: 'n2o', vitRedCap: 'i2o', vitRedCoef: 'r2o', tankRedBonus: 'p2o',
-  tankReflectBase: 'as', tankReflectVit: 'ts', reflectCap: 'ns', lowHpRef: 'K6s', rangedPenalty: 'N6s',
-  critCap: 'j5', hpPctExecuteCap: 'U6s', spRegenCoef: 'W6s', spRegenFlat: 'F6s', reviveDefault: 'pt',
-  homunMaxLv: 'k0', homunMinLv: 's0', homunFedRef: 'j4s', homunFoodGrowth: 'I4s', homunHpBase: '_8s',
-  homunHpDiv: 'm8s', enemyDefRedCap: 'D4s', statCap: 'h6s', mobNukeBoss: 'Gr', mobNukeNormal: 'Ir',
-  secondJobBonusPoints: null, // regra fixa (+5) no código, não há constante
-};
 
 // ---------------------------------------------------------------------------
 async function download(url, file) {
-  const r = await fetch(url, { headers: UA });
-  if (!r.ok) throw new Error(`${r.status} ao baixar ${url}`);
-  const buf = Buffer.from(await r.arrayBuffer());
+  const buf = await safeGet(url);
   fs.mkdirSync(path.dirname(file), { recursive: true });
   fs.writeFileSync(file, buf);
   return buf;
@@ -116,7 +61,7 @@ async function getBundles() {
   if (!gamedata) throw new Error('Não achei o chunk gamedata.');
   await download(`${ORIGIN}/assets/${gamedata}`, path.join(CACHE, gamedata));
   // tela do jogo (Guia das gemas: linhas por raridade da gema)
-  const game = jogo.match(/Game-[w-]+.js/)?.[0] ?? null;
+  const game = jogo.match(/Game-[\w-]+\.js/)?.[0] ?? null;
   if (game) await download(`${ORIGIN}/assets/${game}`, path.join(CACHE, game));
   const m = { gamedata, entry, game, downloadedAt: new Date().toISOString() };
   fs.writeFileSync(manifest, JSON.stringify(m, null, 2));
@@ -541,6 +486,20 @@ function buildSkills(bundle, ev, g) {
 async function main() {
   const manifest = await getBundles();
   const file = path.join(CACHE, manifest.gamedata);
+  // nomes minificados: RF_NAMES (sincronização) > referência data-sync/names.json do mesmo build > remapeados pelo
+  // contexto da referência (build novo) > os padrões de lib/official-names.mjs
+  if (process.env.RF_NAMES) applyNameOverrides(process.env.RF_NAMES);
+  else {
+    let ref = null;
+    try { ref = JSON.parse(fs.readFileSync(path.join(ROOT, 'data-sync', 'names.json'), 'utf8')); } catch { ref = null; }
+    if (ref?.bundle === manifest.gamedata) applyNameMap(ref.nomes);
+    else if (ref) {
+      const rm = remapNames(ref, file);
+      if (rm.erros.length) throw new Error(`não consegui localizar as tabelas no build novo (${rm.erros.length}): ${rm.erros.slice(0, 4).join('; ')}`);
+      applyNameMap(rm.nomes);
+      console.log(`• nomes minificados: ${rm.mudados} de ${Object.keys(rm.nomes).length} remapeados pelo contexto (${ref.bundle} → ${manifest.gamedata})`);
+    }
+  }
   console.log(`• analisando ${manifest.gamedata} (estático, sem executar)…`);
   const bundle = parseBundle(fs.readFileSync(file, 'utf8'));
   const idioma = [...bundle.imports].filter(([, v]) => /idioma/.test(v.from) && (v.imported === 't' || v.imported === 'a')).map(([k]) => k);
@@ -615,6 +574,7 @@ async function main() {
     rotationPower: g.get('rotationPower'), tierWeight: g.get('tierWeight'), baseCritDmg: g.get('baseCritDmg'),
     partyMods: g.get('partyMods'), gemCaps: g.get('gemCaps'), castToCdr: g.get('castToCdr'), mobAtkMult: g.get('mobAtkMult'),
     mobSkills: g.get('mobSkills'), mobBuffs: g.get('mobBuffs'),
+    conjuntos: Object.fromEntries(['casterJobs', 'rangedWeapons', 'rangedJobs', 'rangedSkills', 'critFullJobs', 'dexComboLines', 'magicReceivedStats'].map((k) => [k, g.setArray(k)])),
   });
   write('ascension.json', { nodes: g.get('ascension').map(clean) });
   const foods = g.get('foods');
@@ -638,13 +598,28 @@ async function main() {
 
   if (g.report.length) console.log('• tabelas relocalizadas (atualize NAMES):\n' + g.report.join('\n'));
   console.log(`• ${Object.keys(equip).length} equipamentos, ${Object.keys(cards).length} cartas.`);
-  const gameChunk = manifest.game ?? fs.readdirSync(CACHE).find((x) => /^Game-[w-]+.js$/.test(x));
-  const gems = writeGems({ gamedataFile: file, gameChunkFile: gameChunk ? path.join(CACHE, gameChunk) : null, outDir: OUT, meta });
-  console.log(`• gemas: ${gems.status.length} status, ${Object.keys(gems.itens).length} gemas (public/data/gems.json)`);
-  const eg = await writeEndgame({ sprites: args.has('--icons') });
-  console.log(`• endgame: ${eg.chefesMundiais.length} chefes mundiais, ${eg.chefesGuilda.length} de guilda (public/data/endgame.json)`);
-  const ac = writeAutocastNames();
-  console.log(`• autoconjurações: ${ac.named} de ${ac.total} com nome (public/data/autocast.json)`);
+  const gameChunk = manifest.game ?? fs.readdirSync(CACHE).find((x) => /^Game-[\w-]+\.js$/.test(x));
+  // Modo tolerante (sincronização, RF_TOLERANT=1): se um extrator secundário não reconhecer o código novo do
+  // jogo, a parte dele fica como na versão anterior (public/data) e o motivo vai para extract-report.json. A
+  // sincronização trata isso como mudança que exige revisão manual (nunca publica sozinha).
+  const tolerant = process.env.RF_TOLERANT === '1';
+  const falhas = [];
+  const part = async (nome, arquivo, fn) => {
+    try { return await fn(); } catch (e) {
+      if (!tolerant) throw e;
+      falhas.push({ parte: nome, arquivo, erro: e.message });
+      fs.copyFileSync(path.join(ROOT, 'public', 'data', arquivo), path.join(OUT, arquivo));
+      console.warn(`  ! ${nome}: ${e.message} — mantida a versão anterior de ${arquivo}`);
+      return null;
+    }
+  };
+  const gems = await part('gemas', 'gems.json', () => writeGems({ gamedataFile: file, gameChunkFile: gameChunk ? path.join(CACHE, gameChunk) : null, outDir: OUT, meta }));
+  if (gems) console.log(`• gemas: ${gems.status.length} status, ${Object.keys(gems.itens).length} gemas (public/data/gems.json)`);
+  const eg = await part('chefes e arena', 'endgame.json', () => writeEndgame({ sprites: args.has('--icons') }));
+  if (eg) console.log(`• endgame: ${eg.chefesMundiais.length} chefes mundiais, ${eg.chefesGuilda.length} de guilda (public/data/endgame.json)`);
+  const ac = await part('autoconjurações', 'autocast.json', () => writeAutocastNames());
+  if (ac) console.log(`• autoconjurações: ${ac.named} de ${ac.total} com nome (public/data/autocast.json)`);
+  if (tolerant) fs.writeFileSync(path.join(OUT, 'extract-report.json'), JSON.stringify({ falhas, relocalizadas: g.report }, null, 1));
   const ver = writeDataVersion();
   console.log(`• versão dos dados: ${ver.dados.id} (public/data/version.json)`);
 

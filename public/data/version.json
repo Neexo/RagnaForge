@@ -1,24 +1,33 @@
 {
-  "ragnaforge": "1.2.0-beta.1",
+  "ragnaforge": "1.2.1-beta.1",
   "dados": {
     "fonte": "https://www.ragnaidle.com.br/wiki/builder",
-    "bundle": "gamedata-31piAdbb.js",
-    "extraidoEm": "2026-11-30T12:45:28.213Z",
-    "id": "8801a61aea35",
+    "bundle": "gamedata-C5ZncH-F.js",
+    "extraidoEm": "2026-12-03T19:45:38.209Z",
+    "id": "4d0d2930209a",
     "arquivos": {
-      "items": 571499,
+      "items": 572029,
       "skills": 169266,
       "classes": 58133,
-      "game": 126182,
+      "game": 127136,
       "ascension": 6114,
       "foods": 2249,
       "companions": 8852,
       "targets": 11761,
       "sprites": 12083,
       "autocast": 7338,
-      "gems": 21073,
+      "gems": 20943,
       "endgame": 10094
     }
   },
-  "geradoEm": "2026-12-02T20:40:43.117Z"
+  "geradoEm": "2026-12-03T19:45:55.229Z",
+  "sincronizacao": {
+    "atualizadoEm": "2026-12-03T19:45:25.913Z",
+    "origem": "sincronização com revisão manual",
+    "frequencia": "a cada 6 horas (00h, 06h, 12h e 18h de Brasília; o GitHub Actions pode atrasar)",
+    "resumo": [
+      "cartas: 2 adicionado(s)",
+      "regras do jogo alteradas: teto da soma por status das gemas, teto por família das gemas"
+    ]
+  }
 }

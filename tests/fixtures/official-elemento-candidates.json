@@ -1,0 +1,42 @@
+[
+ {
+  "nome": "Sorcerer · Ventus · espírito WIND",
+  "chave": "Mage|B|third",
+  "config": "cores SO_SUMMON_VENTUS,SC_PSYCHICWAVE,SC_VARETYR elem=WIND",
+  "hash": "#z=xZVdb9owFIb_y7n2JEI7bctdgIyikoAIBXUosg7JIbFI7Mxxu1WU_z45FChKtW672U1sv_Y5z-v4aweP4F4xWIO72tm6wyABFwLM6Ln3bHKhU2CQgQslMKjBXV0z56rDDt8vXVvEDAjc1Qq0yHJzg9KG-JXzqcudnPeU2nZ5X61FgsC6HeZ02Ao8iYmSKX7nfWwQA6orFHqo0kBplSQHPWYrSJXhJdaG9BOw37RiO7igzdHBkDYbkgIbB3yJhnTLxljVhg80ZkoejbSkxkOZcU22u11ruKhLpYFBX4uyVpLP1JpatJ4SBg0eSRdNmySveJUYYK1Kg8hQlyStOhWUEJ9suCczkoZHWyH5QmjzkNKZdqtxS6dp3WJK9Rm1KYiAXRQNpM4V1cAgeqiqgiyPT1Eb7mWiTRgKJU6zedV4fy45YTpXFTCYC9TYTj3NUaPKj8k9neQoMyqEzM6MMqUNsIvilD0QNm6BRY5FgXyUqoK3Me28_8Iaqx_2l1VC_uQ3VJR_xhmg3vKpFlSb9zGYJI5deZIpSmPXPkAqaqN02dpmt9Kew2Z_rJ_q-rQD3pL_-oBhknT_v5GYwba5cqIJj-6CYBLyhR_O7yJgH22mqM-n0X3_ZtRfegv_LC68mT-_nwG7fhH8cDBZBl4092f3L8OmX_lgctcb-30vmo_C4Yu8_MaDUTgA5nSOsWM_8MO5Nz7Fn7pGYTQahiOvkWIGCtydvVjfMtwy-9pofLh021bbNmMGlR16Mvq2xwt78Z7Bk_VG4MLSRu0ZYPGo7IX_WH1wPl91YR83L8DhaZAPRbH_BQ",
+  "previsto": {
+   "dps": 48950272511838.016,
+   "porGolpe": null
+  }
+ },
+ {
+  "nome": "Sorcerer · Ventus · espírito FIRE",
+  "chave": "Mage|B|third",
+  "config": "cores SO_SUMMON_VENTUS,SC_PSYCHICWAVE,SC_VARETYR elem=FIRE",
+  "hash": "#z=xZVdb9owFIb_y7n2JEI7bctdCimNSgIiFNShyDokh8QisTPH7Va1_PfJoUBRqn3d7Ca2X_uc93H89QyP4F4wWIO7erZ1h0EKLoSY08vViymEzoBBDi5UwKABd3XJnIse23-_9G2RMCBwVyvQIi_MDUob4tfOpz53Cn6l1LbPB2otUgTW7zGnx1bgSUyVzPAbH2BrMaSmRqFHKguVVmm61xO2gkwZXmFjSD8B-0UrsYNL2hwIRrTZkBTYEvAlGtIdjLFqDB9qzJU8gHSklqHKuSbb3a21vqgrpYHBQIuqUZLP1Jo6bldKGDR4cDpr2iRFzevUAOtUWoscdUXSqlNBKfHJhnsyJ2l4vBWSL4Q2Dxmd3G41buk4rVvMqDlZbUoiYGdFa9IUihpgED_UdUnWj09RG-7louswEkocZ_Om8fu5FITZXNXAYC5QYzf1tECNqjgk93RaoMypFDI_eVQZbYCdFcfsobBxCywLLEvkQaZK3rXp5v0Xr7H6bn9ZLeQPfkNl9Wc-Q9RbPtWCGvN7G0xTx648yQylsWsfIpWNUbrqbLNbac9huz_WT01z3AHvyX99wDBN-_8fJGGwba-ceMLjuzCcRHzhR_O7GNhHmyke8Gl8P7gJBktv4Z_EhTfz5_czYJevgh8NJ8vQi-f-7P512PSaDyd3V2N_4MXzIBq9ysuvPAyiITCnd4gd-6Efzb3xMf7YFURxMIoCr5USBgrcZ3uxvgfcgX0Lmuwv3S5qFzNhUNuhR9D3Gc_wkh2DJ8tG4MJ1MPNhxwDLR2Uv_Mf6g_P5og-7pH0B9k-DfCjL3U8",
+  "previsto": {
+   "dps": 46948981075743.04,
+   "porGolpe": null
+  }
+ },
+ {
+  "nome": "Sorcerer · Ventus · espírito WATER",
+  "chave": "Mage|B|third",
+  "config": "cores SO_SUMMON_VENTUS,SC_PSYCHICWAVE,SC_VARETYR elem=WATER",
+  "hash": "#z=xZVdb9owFIb_y7n2JEI7bctdChlFJQGRFNShyDokh8QisTPH7Va1_PfJoUBRqnXbzW5i-7XPeR_HX0_wAO4FgzW4qydbdxik4EKAOT1fPZtC6AwY5OBCBQwacFeXzLnosf33S98WCQMCd7UCLfLCXKO0IX7tfOpzp-BXSm37fKDWIkVg_R5zemwFnsRUyQy_8wG2FkNqahR6pLJAaZWmez1hK8iU4RU2hvQjsN-0Eju4pM2BYESbDUmBLQFfoiHdwZioxvChxlzJA0hHahmqnGuy3d1a64u6UhoYDLSoGiX5XK2p43alhEGDB6ezpk1S1LxODbBOpbXIUVckrToTlBKfbrgnc5KGR1sh-UJoc5_Rye1G45aO07rBjJqT1aYkAnZWtCZNoagBBtF9XZdk_fgMteFeLroOI6HEcTavGu_PpSDMYlUDg1igxm7qWYEaVXFI7um0QJlTKWR-8qgy2gA7K47ZA2HjFlgWWJbIx5kqedemm_dfvCbqh_1ltZA_-TWV1Z_5DFFv-UwLasz7Npimjl15khlKY9c-QCobo3TV2WY30p7Ddn-sH5vmuAPekv_6gGGa9v8_SMJg21450ZRHt0EwDfnCD-PbCNhHmyka8Fl0N7geD5bewj-JC2_ux3dzYJcvgh8Op8vAi2J_fvcybPaVD6e3VxN_4EXxOBy9yMtvPBiHQ2BO7xA78QM_jL3JMf7YNQ6j8Sgce62UMFDgPtmL9S3gDuxr0GR_6XZRu5gJg9oOPYK-zXiGl-wYPFo2AheWXuzPYccAywdlb_yH-oPz-aIPu6R9AvZvg7wvy90v",
+  "previsto": {
+   "dps": 50951563947932.984,
+   "porGolpe": null
+  }
+ },
+ {
+  "nome": "Sorcerer · Ventus · espírito EARTH",
+  "chave": "Mage|B|third",
+  "config": "cores SO_SUMMON_VENTUS,SC_PSYCHICWAVE,SC_VARETYR elem=EARTH",
+  "hash": "#z=xZVdb5swFIb_y7n2pJB22sYdISxBDSQKNFEXIesEHLACNjNut6rNf59MGtKIat12sxtsv_Y572P89QQPYF8R2IK9eTJ1i0AKNgSYs-fRsy64yoBADjZUQKABe3NNrKsBOX6_DE2REGBgbzageF7oKQoT4tXWpyG1CjqScj-krtzyFIEMB8QakA04AlMpMvxOXWwtxqypkauJzAKpZJoe9YRsIJOaVthoph6B_KaVmMEl250IJmy3Y4JjS0DXqJnqYcxko-lYYS7FCaQntQxVThUz3f1a64uqkgoIuIpXjRR0Kbes5zaSXKPGk9NF0yQpalqnGkiv0lrkqComjLrgLGV0vqOOyJnQNNpzQVdc6fuMnd1uFO5ZN60bzFhzttqVjAG5KFqTppCsAQLRfV2XzPjRBSpNnZz3HSZc8m42rxrvz6VgmMWyBgIxR4X91IsCFcrilNxRaYEiZyUX-dmjytgOyEXRZQ-4iVthWWBZIvUzWdK-TT_vv3jN5A_zy2ouftIpK6s_8xmj2tOF4qzR79tgmlpm5ZnIUGiz9gGystFSVb1tdiPMOWz3x_axabod8Jb81wcM03T4_0ESAvv2yonmNLoNgnlIV14Y30ZAPppMkUsX0Z079d21s_LO4spZevHdEsj1i-CF4_k6cKLYW969DFt8peP57WjmuU4U--HkRV5_o4EfjoFYg1PszAu8MHZmXXzX5YeRPwl9p5USAhLsJ3OxvgXcg30Nmhwv3T5qHzMhUJuhHejbjBd4yYHAo2FjYIPnLOMpHAhg-SDNjf9Qf7A-Xw3hkLRPwPFtEPdlefgF",
+  "previsto": {
+   "dps": 47616078221108.016,
+   "porGolpe": null
+  }
+ }
+]

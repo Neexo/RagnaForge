@@ -15,7 +15,7 @@
 //  7. alternativas com diferença real de classes ou de distribuição de funções.
 // Notas de objetivo: heurísticas do RagnaForge (endgame.ts); danos: motor validado.
 // =============================================================================
-import { gd } from './data';
+import { gd, onDataReset } from './data';
 import type { BuildState } from './build';
 import { classList, findClass } from './rules';
 import { compact } from '../utils/format';
@@ -140,6 +140,7 @@ export const DEPTHS: Record<Depth, { beam: number; refineTop: number; rounds: nu
 // ---------------------------------------------------------------------------
 const candidateCache = new Map<string, BuildState>();
 export function clearCandidateCache() { candidateCache.clear(); }
+onDataReset(clearCandidateCache);
 export const candidateCacheSize = () => candidateCache.size;
 
 // ---------------------------------------------------------------------------

@@ -1,6 +1,7 @@
 // Fila de Web Workers do gerador: várias gerações em paralelo, fora da thread
 // da interface, com cancelamento (encerra todos os workers).
 import type { GenOptions, GenResult } from './optimizer';
+import { gd } from './data';
 
 export interface GenPool {
   generate: (o: GenOptions) => Promise<GenResult>;
@@ -42,7 +43,7 @@ export function createGenPool(size = Math.max(1, Math.min(4, (navigator.hardware
       job.rej(new Error(e.message || 'falha no gerador'));
       next(w);
     };
-    w.postMessage(job.o);
+    w.postMessage({ ...job.o, dataId: gd().dataId });
   };
   return {
     size,

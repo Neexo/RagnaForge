@@ -5,7 +5,7 @@ import { gd } from '../engine/data';
 import type { BuildState } from '../engine/build';
 import type { GenLocks } from '../engine/optimizer';
 import {
-  gemAegis, gemCapBreak, gemHasEffect, gemLineCount, gemLineText, gemName, gemOverCap, gemProblems, gemRarities, gemRarityInfo,
+  gemAegis, gemCapBreak, gemHasSumCap, gemHasEffect, gemLineCount, gemLineText, gemName, gemOverCap, gemProblems, gemRarities, gemRarityInfo,
   gemSockets, gemStatus, gemStatusFor, gemTypeOfItem, gemValues,
 } from '../engine/gems';
 import { classifyGemLines, gemAlternatives, gemCompareRarity, gemContribution, gemFreeReason, type GemLineKind, gemLineAlternatives, relative, setGem, snapshot, topChanges, type CompareCtx, type Snap } from '../engine/compare';
@@ -302,7 +302,7 @@ function GemAltPanel({ b, base, slot, i, cmp, t, hero, onEquip }: { b: BuildStat
       </div>
       {cmp.gemMax === 'none' && <div className="notice warn">A forja está em "sem gemas"; a lista usa gemas Míticas, só para comparar.</div>}
       <p className="faint" style={{ margin: 0 }}>
-        Configurações <b>ideais</b> {res ? `(${gemRarityInfo(res.rarity)?.nome}, ` : '('}valores no máximo da faixa, ou no menor que já chega ao teto da soma), avaliadas na build inteira. No jogo as linhas e os valores são sorteados no servidor e a chance não é publicada: não é uma combinação garantida nem fácil de obter.
+        Configurações <b>ideais</b> {res ? `(${gemRarityInfo(res.rarity)?.nome}, ` : '('}valores no máximo da faixa{gemHasSumCap() ? ', ou no menor que já chega ao teto da soma' : ''}), avaliadas na build inteira. No jogo as linhas e os valores são sorteados no servidor e a chance não é publicada: não é uma combinação garantida nem fácil de obter.
       </p>
       {!res && <div className="faint">Calculando…</div>}
       {res?.list.map((a, k) => <GemAltRow key={k} k={k} a={a} t={t} base={base} cmp={cmp} hero={hero} onEquip={onEquip} onCompare={() => setCmpWith(cmpWith === k ? null : k)} open={cmpWith === k} />)}

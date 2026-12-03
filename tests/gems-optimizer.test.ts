@@ -2,7 +2,7 @@
 // Reproduz os problemas relatados (casas vazias, peças de 2 casas com 1 gema) e confere regras do jogo,
 // cadeados, distribuição entre peças e a qualidade contra busca exaustiva em cenários reduzidos.
 import { beforeAll, describe, expect, it } from 'vitest';
-import { loadData } from './helpers';
+import { loadData, useLegacyGemCap } from './helpers';
 import { carryGems, generate, measure, objectiveTargets, score, secondaryScore, type GenOptions, type Objective } from '../src/engine/optimizer';
 import { buildSockets, layoutLines, lexGt, materialize, optimizeHeroGems, type Pair } from '../src/engine/gemOpt';
 import { classifyGemLines } from '../src/engine/compare';
@@ -117,7 +117,9 @@ describe('regras e distribuição', () => {
     expect(gemProblems({ r: 'mythic', l: [{ s: 'pvp_spd', v: 1 }] }, 'calcado', [{ r: 'mythic', l: [{ s: 'pvp_spd', v: 1 }] }]).length).toBeGreaterThan(0);
   });
 
-  it('linhas flexíveis: completam a gema sem mudar objetivo nem nota secundária (trocáveis)', () => {
+  it('linhas flexíveis: completam a gema sem mudar objetivo nem nota secundária (trocáveis) — regra do teto até 30/11/2026', () => {
+    const restore = useLegacyGemCap();
+    try {
     const { o, b } = builds['Mage|A|third|dps'];
     const ev = evaluator(o, b);
     const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: ev });
@@ -131,9 +133,12 @@ describe('regras e distribuição', () => {
     const a = ev(res.build), z = ev(x);
     expect(Math.abs(a[0] - z[0])).toBeLessThan(1e-9);
     expect(Math.abs(a[1] - z[1])).toBeLessThan(1e-9);
+    } finally { restore(); }
   });
 
-  it('Épica: o mesmo status em gemas diferentes até chegar ao teto da soma, sem passar à toa', () => {
+  it('Épica: o mesmo status em gemas diferentes até chegar ao teto da soma, sem passar à toa — regra até 30/11/2026', () => {
+    const restore = useLegacyGemCap();
+    try {
     const { o, b } = builds['Mage|A|third|dps'];
     const res = optimizeHeroGems({ build: b, rarity: 'epic', evalBoth: evaluator(o, b) });
     const sum = new Map<string, number>(), cnt = new Map<string, number>();
@@ -150,6 +155,21 @@ describe('regras e distribuição', () => {
       if (['crit', 'cdr', 'def_pierce', 'mdef_pierce', 'refletir'].includes(s)) continue;
       expect(v - st.faixa.mythic![1], s).toBeLessThan(st.faixa.epic![0] + 1e-9);
     }
+    } finally { restore(); }
+  });
+
+  it('build de 03/12/2026 (sem teto da soma): linhas úteis do mesmo status somam além de 1 linha Mítica', () => {
+    const { o, b } = builds['Mage|A|third|dps'];
+    expect(gd().gems.somaLinhas).toBeNull();
+    const res = optimizeHeroGems({ build: b, rarity: 'mythic', evalBoth: evaluator(o, b) });
+    expect(gemScale(toHero(res.build))).toBeNull();
+    const kinds = classifyGemLines(res.build, { objective: o.objective, gemMax: 'mythic' });
+    const useful = new Map<string, number>();
+    for (const [slot, p] of Object.entries(res.build.eq)) (p?.gemas ?? []).forEach((g, i) => g.l.forEach((l, j) => {
+      if (kinds.get(`${slot}:${i}:${j}`) !== 'flexivel') useful.set(l.s, (useful.get(l.s) ?? 0) + l.v);
+    }));
+    const over = [...useful].filter(([s, v]) => !['crit', 'cdr', 'def_pierce', 'mdef_pierce', 'refletir'].includes(s) && v > gemStatus(s)!.faixa.mythic![1] + 1e-9);
+    expect(over.length).toBeGreaterThan(0);
   });
 
   it('1º status no teto (travado), os outros continuam sendo escolhidos', () => {

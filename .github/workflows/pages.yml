@@ -1,26 +1,40 @@
 # Publicação no GitHub Pages: a cada envio para a main, roda os testes (tests.yml) e, se passarem,
 # gera o build de produção (base /RagnaForge/) e publica em https://neexo.github.io/RagnaForge/.
+# Também é chamado pela sincronização dos dados (sync-ragnaidle-data.yml) com o commit exato dos dados novos:
+# commits feitos com o GITHUB_TOKEN não disparam o evento push, então a chamada é explícita.
+# Um commit que já não é o mais recente da main não é publicado (a execução mais nova publica).
 name: Publicar no GitHub Pages
 on:
   push:
     branches: [main]
   workflow_dispatch:
+  workflow_call:
+    inputs:
+      ref:
+        description: 'Commit a publicar (padrão: o do evento)'
+        type: string
+        required: false
 permissions:
   contents: read
   pages: write
   id-token: write
 concurrency:
-  group: pages
+  group: pages-${{ inputs.ref || github.sha }}
   cancel-in-progress: false
 jobs:
   testes:
     uses: ./.github/workflows/tests.yml
+    with:
+      ref: ${{ inputs.ref || github.sha }}
   build:
     name: Build de produção
     needs: testes
     runs-on: ubuntu-latest
+    outputs:
+      atual: ${{ steps.atual.outputs.atual }}
     steps:
       - uses: actions/checkout@v5
+        with: { ref: '${{ inputs.ref || github.sha }}' }
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
@@ -28,10 +42,20 @@ jobs:
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with: { path: dist }
+      - id: atual
+        name: Este commit ainda é o mais recente da main?
+        run: |
+          head=$(git ls-remote origin refs/heads/main | cut -f1)
+          me=$(git rev-parse HEAD)
+          if [ "$head" = "$me" ]; then echo "atual=true" >> "$GITHUB_OUTPUT"; else echo "atual=false" >> "$GITHUB_OUTPUT"; echo "::notice::$me não é mais o último commit da main ($head): a publicação fica para a execução mais nova."; fi
   deploy:
     name: Publicar
     needs: build
+    if: needs.build.outputs.atual == 'true'
     runs-on: ubuntu-latest
+    concurrency:
+      group: pages-deploy
+      cancel-in-progress: false
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}

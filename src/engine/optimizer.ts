@@ -14,7 +14,7 @@
 // alternativas, cada uma com equipamento e atributos próprios → enxuga os
 // níveis de habilidade para caber nos pontos do jogo SEM tirar nada do loadout.
 // =============================================================================
-import { gd } from './data';
+import { gd, onDataReset } from './data';
 import {
   canEquip, cardFits, classList, equipped, foodBuffs, learnWithPrereqs, skillDef, skillTree, statCost, statCap,
   STAT_KEYS, totalSkillPoints, traitOptions, skillTotalCost, isTwoHanded, kindOfSkill, heroRamo,
@@ -96,6 +96,8 @@ export interface GenOptions {
   /** Como juntar o dano dos beneficiários: 'sum' (dano somado) ou 'geo' (média geométrica, para que
    *  TODOS ganhem; usado na Torre). Padrão: 'sum'. */
   benefMode?: 'sum' | 'geo';
+  /** identificador dos dados da página que pediu a geração (o worker confere se carregou os mesmos dados) */
+  dataId?: string;
 }
 
 export interface GenProgress {
@@ -165,7 +167,7 @@ export function objectiveTargets(o: Pick<GenOptions, 'objective' | 'alvo' | 'tar
 // ---------------------------------------------------------------------------
 // Métricas e pontuação
 // ---------------------------------------------------------------------------
-const heroCache = new WeakMap<BuildState, Map<string, ReturnType<typeof toHero>>>();
+let heroCache = new WeakMap<BuildState, Map<string, ReturnType<typeof toHero>>>();
 /** toHero com cache (aliados e beneficiário não mudam durante uma geração). */
 function cachedHero(b: BuildState, id: string) {
   let m = heroCache.get(b);
@@ -222,7 +224,8 @@ function agiMetrics(hero: ReturnType<typeof toHero>) {
  * que chegam nele e do alvo. A maioria das candidatas do suporte (atributos, peças, cartas que não mexem nos buffs
  * nem na potência) manda exatamente os mesmos buffs, então o combate do beneficiário não precisa ser refeito.
  */
-const benCache = new WeakMap<BuildState, Map<string, number>>();
+let benCache = new WeakMap<BuildState, Map<string, number>>();
+onDataReset(() => { heroCache = new WeakMap(); benCache = new WeakMap(); });
 let benCacheOn = true;
 /** testes/benchmark: liga/desliga o cache do dano do beneficiário (o resultado tem de ser idêntico) */
 export function setBeneficiaryCache(on: boolean) { benCacheOn = on; }
@@ -450,6 +453,12 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
       delete b.eq[s];
     }
   }
+  // cadeado × "Até lendários": a peça travada é mantida (o cadeado manda) e o conflito é informado
+  if (!o.allowMythicEquip)
+    for (const s of lockedSlots) {
+      const it = gd().items.equip[b.eq[s]!.aegis];
+      if (it?.rarity === 'mythic') notes.push(`${it.name} é mítico e está travado: foi mantido, embora a geração esteja em "Até lendários". Destrave a peça para gerar só com lendários ou inferiores.`);
+    }
   if (!lockedStats.size && !o.base) b.stats = null;
 
   // ---- habilidades: aprende tudo (para escolher), fixa as escolhidas -------

@@ -1,0 +1,1706 @@
+[
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "rightHand",
+  "atual": "Espada do Dragão Ancião",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 146,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Terror Violeta",
+   "rel": 1.2643,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Montante do Vazio",
+   "rel": 0.2301
+  },
+  "top1": {
+   "nome": "Terror Violeta",
+   "raridade": "mythic",
+   "rel": 1.2643
+  },
+  "msFrio": 96.6,
+  "msFiltrosComCache": 0.09
+ },
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "leftHand",
+  "atual": "Égide do Guardião",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 25,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Escudo de Bradium",
+   "rel": 0.7635
+  },
+  "top1": {
+   "nome": "Escudo de Bradium",
+   "raridade": "uncommon",
+   "rel": 0.7635
+  },
+  "msFrio": 16,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "armor",
+  "atual": "Cota de Batalha",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 51,
+  "miticos": 1,
+  "melhorMitico": {
+   "nome": "Escamas do Dragão Rúnico",
+   "rel": 3.3948,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Armadura de Apolo do 2º Aniversário",
+   "rel": 0.6311
+  },
+  "top1": {
+   "nome": "Escamas do Dragão Rúnico",
+   "raridade": "mythic",
+   "rel": 3.3948
+  },
+  "msFrio": 27.6,
+  "msFiltrosComCache": 0.02
+ },
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "garment",
+  "atual": "Manto da Paciência",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 36,
+  "miticos": 3,
+  "melhorMitico": {
+   "nome": "Manto da Fortaleza",
+   "rel": 1.2895,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Manto da Vigília",
+   "rel": 0.9642
+  },
+  "top1": {
+   "nome": "Manto da Fortaleza",
+   "raridade": "mythic",
+   "rel": 1.2895
+  },
+  "msFrio": 22.9,
+  "msFiltrosComCache": 0.02
+ },
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "shoes",
+  "atual": "Botas da Gratidão",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 33,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Botas da Prudência",
+   "rel": 1.4666,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Botas do Rumo Certo",
+   "rel": 0.9223
+  },
+  "top1": {
+   "nome": "Botas da Prudência",
+   "raridade": "mythic",
+   "rel": 1.4666
+  },
+  "msFrio": 16.9,
+  "msFiltrosComCache": 0.03
+ },
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "headTop",
+  "atual": "Elmo da Coragem",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 179,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Coroa da Constância",
+   "rel": 2.3171,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Diadema da Devoção",
+   "rel": 0.7955
+  },
+  "top1": {
+   "nome": "Coroa da Constância",
+   "raridade": "mythic",
+   "rel": 2.3171
+  },
+  "msFrio": 96,
+  "msFiltrosComCache": 0.02
+ },
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "headMid",
+  "atual": "Chifres da Têmpera",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 30,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Ídolo da Fé",
+   "rel": 2.2883,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Elmo do Lobo Errante",
+   "rel": 0.928
+  },
+  "top1": {
+   "nome": "Ídolo da Fé",
+   "raridade": "mythic",
+   "rel": 2.2883
+  },
+  "msFrio": 15.9,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "headLow",
+  "atual": "Mordaça da Humildade",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 45,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Máscara da Justiça Ardente",
+   "rel": 1.7061,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Máscara do Ânimo",
+   "rel": 0.9429
+  },
+  "top1": {
+   "nome": "Máscara da Justiça Ardente",
+   "raridade": "mythic",
+   "rel": 1.7061
+  },
+  "msFrio": 23.9,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "acc1",
+  "atual": "Pingente da Guerra",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 67,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Anel do Bravo",
+   "rel": 0.8793
+  },
+  "top1": {
+   "nome": "Anel do Bravo",
+   "raridade": "epic",
+   "rel": 0.8793
+  },
+  "msFrio": 47.5,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|A|third",
+  "objetivo": "dps",
+  "slot": "acc2",
+  "atual": "Pingente da Guerra",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 65,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Anel do Bravo",
+   "rel": 0.8793
+  },
+  "top1": {
+   "nome": "Anel do Bravo",
+   "raridade": "epic",
+   "rel": 0.8793
+  },
+  "msFrio": 39,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Mage|A|third",
+  "objetivo": "dps",
+  "slot": "rightHand",
+  "atual": "Cajado Sinistro",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 64,
+  "miticos": 1,
+  "melhorMitico": {
+   "nome": "Cajado do Orgulho",
+   "rel": 2.9414,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Cajado da Destruição",
+   "rel": 0.3944
+  },
+  "top1": {
+   "nome": "Cajado do Orgulho",
+   "raridade": "mythic",
+   "rel": 2.9414
+  },
+  "msFrio": 33.2,
+  "msFiltrosComCache": 0.02
+ },
+ {
+  "classe": "Mage|A|third",
+  "objetivo": "dps",
+  "slot": "armor",
+  "atual": "Túnica Arcana",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 43,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Robe do Mago",
+   "rel": 0.6459
+  },
+  "top1": {
+   "nome": "Robe do Mago",
+   "raridade": "epic",
+   "rel": 0.6459
+  },
+  "msFrio": 15.7,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Mage|A|third",
+  "objetivo": "dps",
+  "slot": "garment",
+  "atual": "Manto Élfico",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 38,
+  "miticos": 4,
+  "melhorMitico": {
+   "nome": "Manto do Arcano",
+   "rel": 1.9103,
+   "agiOk": true,
+   "ajustes": true
+  },
+  "melhorAteLendario": {
+   "nome": "Manteau de Chamas de Naght Sieger",
+   "rel": 0.8518
+  },
+  "top1": {
+   "nome": "Manto do Arcano",
+   "raridade": "mythic",
+   "rel": 1.9103
+  },
+  "msFrio": 14.7,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Mage|A|third",
+  "objetivo": "dps",
+  "slot": "shoes",
+  "atual": "Botas da Diligência",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 31,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Botas da Prudência",
+   "rel": 1.6587,
+   "agiOk": false,
+   "ajustes": true
+  },
+  "melhorAteLendario": {
+   "nome": "Botas da Gratidão",
+   "rel": 0.895
+  },
+  "top1": {
+   "nome": "Botas da Prudência",
+   "raridade": "mythic",
+   "rel": 1.6587
+  },
+  "msFrio": 10.3,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Mage|A|third",
+  "objetivo": "dps",
+  "slot": "headTop",
+  "atual": "Diadema da Devoção",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 172,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Tiara da Compaixão",
+   "rel": 2.0404,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Óculos de Tigre",
+   "rel": 0.8407
+  },
+  "top1": {
+   "nome": "Tiara da Compaixão",
+   "raridade": "mythic",
+   "rel": 2.0404
+  },
+  "msFrio": 61,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Mage|A|third",
+  "objetivo": "dps",
+  "slot": "headMid",
+  "atual": "Arauto da Esperança",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 28,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Ídolo da Fé",
+   "rel": 2.3904,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Chifres da Têmpera",
+   "rel": 0.9605
+  },
+  "top1": {
+   "nome": "Ídolo da Fé",
+   "raridade": "mythic",
+   "rel": 2.3904
+  },
+  "msFrio": 9.3,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Mage|A|third",
+  "objetivo": "dps",
+  "slot": "headLow",
+  "atual": "Máscara do Voto Antigo",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 43,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Coroa da Sabedoria",
+   "rel": 1.7483,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Mordaça da Humildade",
+   "rel": 0.8374
+  },
+  "top1": {
+   "nome": "Coroa da Sabedoria",
+   "raridade": "mythic",
+   "rel": 1.7483
+  },
+  "msFrio": 15.4,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Mage|A|third",
+  "objetivo": "dps",
+  "slot": "acc1",
+  "atual": "Pingente do Caos",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 68,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.7829
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.7829
+  },
+  "msFrio": 25.9,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Mage|A|third",
+  "objetivo": "dps",
+  "slot": "acc2",
+  "atual": "Pingente do Caos",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 66,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.7829
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.7829
+  },
+  "msFrio": 21.8,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Archer|A|third",
+  "objetivo": "dps",
+  "slot": "rightHand",
+  "atual": "Balestra Colossal",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 61,
+  "miticos": 1,
+  "melhorMitico": {
+   "nome": "Arco da Soberba",
+   "rel": 3.7987,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Arco Élfico",
+   "rel": 0.2171
+  },
+  "top1": {
+   "nome": "Arco da Soberba",
+   "raridade": "mythic",
+   "rel": 3.7987
+  },
+  "msFrio": 43.4,
+  "msFiltrosComCache": 0.03
+ },
+ {
+  "classe": "Archer|A|third",
+  "objetivo": "dps",
+  "slot": "armor",
+  "atual": "Traje de Caça",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 39,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Malha das Asas da Luz",
+   "rel": 0.5796
+  },
+  "top1": {
+   "nome": "Malha das Asas da Luz",
+   "raridade": "rare",
+   "rel": 0.5796
+  },
+  "msFrio": 21.7,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Archer|A|third",
+  "objetivo": "dps",
+  "slot": "garment",
+  "atual": "Manto do Sopro Sereno",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 36,
+  "miticos": 3,
+  "melhorMitico": {
+   "nome": "Manto da Fortaleza",
+   "rel": 1.6343,
+   "agiOk": false,
+   "ajustes": true
+  },
+  "melhorAteLendario": {
+   "nome": "Manto da Paciência",
+   "rel": 1
+  },
+  "top1": {
+   "nome": "Manto da Fortaleza",
+   "raridade": "mythic",
+   "rel": 1.6343
+  },
+  "msFrio": 22.7,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Archer|A|third",
+  "objetivo": "dps",
+  "slot": "shoes",
+  "atual": "Botas da Diligência",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 32,
+  "miticos": 3,
+  "melhorMitico": {
+   "nome": "Botas do Caçador",
+   "rel": 3.5125,
+   "agiOk": false,
+   "ajustes": true
+  },
+  "melhorAteLendario": {
+   "nome": "Botas da Gratidão",
+   "rel": 0.8697
+  },
+  "top1": {
+   "nome": "Botas do Caçador",
+   "raridade": "mythic",
+   "rel": 3.5125
+  },
+  "msFrio": 21.4,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Archer|A|third",
+  "objetivo": "dps",
+  "slot": "headTop",
+  "atual": "Chapéu de Kuken",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 169,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Coroa da Constância",
+   "rel": 1.5383,
+   "agiOk": false,
+   "ajustes": true
+  },
+  "melhorAteLendario": {
+   "nome": "Chapéu Virado",
+   "rel": 0.6903
+  },
+  "top1": {
+   "nome": "Coroa da Constância",
+   "raridade": "mythic",
+   "rel": 1.5383
+  },
+  "msFrio": 84.4,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Archer|A|third",
+  "objetivo": "dps",
+  "slot": "headMid",
+  "atual": "Chifres da Têmpera",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 30,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Sombra da Temperança",
+   "rel": 2.3809,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Lentes do Caçador",
+   "rel": 0.9867
+  },
+  "top1": {
+   "nome": "Sombra da Temperança",
+   "raridade": "mythic",
+   "rel": 2.3809
+  },
+  "msFrio": 13.5,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Archer|A|third",
+  "objetivo": "dps",
+  "slot": "headLow",
+  "atual": "Máscara do Voto Antigo",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 43,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Máscara da Justiça Ardente",
+   "rel": 2.3,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Mordaça da Humildade",
+   "rel": 0.9303
+  },
+  "top1": {
+   "nome": "Máscara da Justiça Ardente",
+   "raridade": "mythic",
+   "rel": 2.3
+  },
+  "msFrio": 16.5,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Archer|A|third",
+  "objetivo": "dps",
+  "slot": "acc1",
+  "atual": "Pingente do Caçador",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 70,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.8527
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.8527
+  },
+  "msFrio": 22.7,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Archer|A|third",
+  "objetivo": "dps",
+  "slot": "acc2",
+  "atual": "Pingente do Caçador",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 68,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.8527
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.8527
+  },
+  "msFrio": 23.7,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Thief|A|third",
+  "objetivo": "dps",
+  "slot": "rightHand",
+  "atual": "Katar Guilhotina",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 102,
+  "miticos": 1,
+  "melhorMitico": {
+   "nome": "Katar da Avareza",
+   "rel": 3.3572,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Katar Durga",
+   "rel": 0.8076
+  },
+  "top1": {
+   "nome": "Katar da Avareza",
+   "raridade": "mythic",
+   "rel": 3.3572
+  },
+  "msFrio": 32.1,
+  "msFiltrosComCache": 0.02
+ },
+ {
+  "classe": "Thief|A|third",
+  "objetivo": "dps",
+  "slot": "armor",
+  "atual": "Traje Assassino",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 44,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Gibão de Couro",
+   "rel": 0.6557
+  },
+  "top1": {
+   "nome": "Gibão de Couro",
+   "raridade": "epic",
+   "rel": 0.6557
+  },
+  "msFrio": 12.8,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Thief|A|third",
+  "objetivo": "dps",
+  "slot": "garment",
+  "atual": "Capa do Andarilho",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 36,
+  "miticos": 3,
+  "melhorMitico": {
+   "nome": "Manto da Fortaleza",
+   "rel": 1.1383,
+   "agiOk": true,
+   "ajustes": true
+  },
+  "melhorAteLendario": {
+   "nome": "Capuz de Couro de Lava",
+   "rel": 0.9433
+  },
+  "top1": {
+   "nome": "Manto da Fortaleza",
+   "raridade": "mythic",
+   "rel": 1.1383
+  },
+  "msFrio": 12.9,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Thief|A|third",
+  "objetivo": "dps",
+  "slot": "shoes",
+  "atual": "Botas da Diligência",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 32,
+  "miticos": 3,
+  "melhorMitico": {
+   "nome": "Botas da Justiça",
+   "rel": 2.2245,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Botas da Gratidão",
+   "rel": 0.8421
+  },
+  "top1": {
+   "nome": "Botas da Justiça",
+   "raridade": "mythic",
+   "rel": 2.2245
+  },
+  "msFrio": 9.6,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Thief|A|third",
+  "objetivo": "dps",
+  "slot": "headTop",
+  "atual": "Diadema da Devoção",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 173,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Coroa da Constância",
+   "rel": 2.0781,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Elmo da Coragem",
+   "rel": 0.8976
+  },
+  "top1": {
+   "nome": "Coroa da Constância",
+   "raridade": "mythic",
+   "rel": 2.0781
+  },
+  "msFrio": 49.9,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Thief|A|third",
+  "objetivo": "dps",
+  "slot": "headMid",
+  "atual": "Chifres da Têmpera",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 30,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Ídolo da Fé",
+   "rel": 2.3555,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Arauto da Esperança",
+   "rel": 0.8708
+  },
+  "top1": {
+   "nome": "Ídolo da Fé",
+   "raridade": "mythic",
+   "rel": 2.3555
+  },
+  "msFrio": 9.3,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Thief|A|third",
+  "objetivo": "dps",
+  "slot": "headLow",
+  "atual": "Máscara do Voto Antigo",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 44,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Máscara da Justiça Ardente",
+   "rel": 2.2425,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Mordaça da Humildade",
+   "rel": 0.9338
+  },
+  "top1": {
+   "nome": "Máscara da Justiça Ardente",
+   "raridade": "mythic",
+   "rel": 2.2425
+  },
+  "msFrio": 11.5,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Thief|A|third",
+  "objetivo": "dps",
+  "slot": "acc1",
+  "atual": "Anel do Predador",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 68,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.9275
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.9275
+  },
+  "msFrio": 19.4,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Thief|A|third",
+  "objetivo": "dps",
+  "slot": "acc2",
+  "atual": "Anel do Predador",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 66,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.9275
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.9275
+  },
+  "msFrio": 20,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "rightHand",
+  "atual": "Códice da Bênção",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 81,
+  "miticos": 1,
+  "melhorMitico": {
+   "nome": "Bíblia da Graça",
+   "rel": 1.6174,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Tábua Sagrada",
+   "rel": 0.7985
+  },
+  "top1": {
+   "nome": "Bíblia da Graça",
+   "raridade": "mythic",
+   "rel": 1.6174
+  },
+  "msFrio": 31,
+  "msFiltrosComCache": 0.02
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "leftHand",
+  "atual": "Égide do Guardião",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 22,
+  "miticos": 1,
+  "melhorMitico": {
+   "nome": "Escrituras Sagradas",
+   "rel": 1.8754,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Escudo do Guarda",
+   "rel": 0.9739
+  },
+  "top1": {
+   "nome": "Escrituras Sagradas",
+   "raridade": "mythic",
+   "rel": 1.8754
+  },
+  "msFrio": 7.7,
+  "msFiltrosComCache": 0
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "armor",
+  "atual": "Vestes Sagradas",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 41,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Manto Clerical",
+   "rel": 0.9879
+  },
+  "top1": {
+   "nome": "Manto Clerical",
+   "raridade": "epic",
+   "rel": 0.9879
+  },
+  "msFrio": 13.6,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "garment",
+  "atual": "Manto da Paciência",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 37,
+  "miticos": 3,
+  "melhorMitico": {
+   "nome": "Manto da Fortaleza",
+   "rel": 1.0828,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Manto da Vigília",
+   "rel": 0.9893
+  },
+  "top1": {
+   "nome": "Manto da Fortaleza",
+   "raridade": "mythic",
+   "rel": 1.0828
+  },
+  "msFrio": 13.8,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "shoes",
+  "atual": "Botas da Gratidão",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 31,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Botas da Prudência",
+   "rel": 1.0933,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Botas do Rumo Certo",
+   "rel": 0.9739
+  },
+  "top1": {
+   "nome": "Botas da Prudência",
+   "raridade": "mythic",
+   "rel": 1.0933
+  },
+  "msFrio": 10.5,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "headTop",
+  "atual": "Diadema da Devoção",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 175,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Tiara da Compaixão",
+   "rel": 1.09,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Coroa Sacra",
+   "rel": 0.8273
+  },
+  "top1": {
+   "nome": "Tiara da Compaixão",
+   "raridade": "mythic",
+   "rel": 1.09
+  },
+  "msFrio": 56.5,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "headMid",
+  "atual": "Chifres da Têmpera",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 28,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Ídolo da Fé",
+   "rel": 1.1643,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Arauto da Esperança",
+   "rel": 0.9653
+  },
+  "top1": {
+   "nome": "Ídolo da Fé",
+   "raridade": "mythic",
+   "rel": 1.1643
+  },
+  "msFrio": 9.7,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "headLow",
+  "atual": "Mordaça da Humildade",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 44,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Coroa da Sabedoria",
+   "rel": 1.0872,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Máscara do Voto Antigo",
+   "rel": 0.9895
+  },
+  "top1": {
+   "nome": "Coroa da Sabedoria",
+   "raridade": "mythic",
+   "rel": 1.0872
+  },
+  "msFrio": 13.8,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "acc1",
+  "atual": "Rosário Bento",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 64,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.8045
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.8045
+  },
+  "msFrio": 22,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "suporte",
+  "slot": "acc2",
+  "atual": "Rosário Bento",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 62,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.8045
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.8045
+  },
+  "msFrio": 21,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "rightHand",
+  "atual": "Códice da Bênção",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 81,
+  "miticos": 1,
+  "melhorMitico": {
+   "nome": "Bíblia da Graça",
+   "rel": 1.5702,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Tábua Sagrada",
+   "rel": 0.8919
+  },
+  "top1": {
+   "nome": "Bíblia da Graça",
+   "raridade": "mythic",
+   "rel": 1.5702
+  },
+  "msFrio": 28.2,
+  "msFiltrosComCache": 0.02
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "leftHand",
+  "atual": "Égide do Guardião",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 22,
+  "miticos": 1,
+  "melhorMitico": {
+   "nome": "Escrituras Sagradas",
+   "rel": 1.912,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Escudo da Valquíria",
+   "rel": 0.9788
+  },
+  "top1": {
+   "nome": "Escrituras Sagradas",
+   "raridade": "mythic",
+   "rel": 1.912
+  },
+  "msFrio": 7.6,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "armor",
+  "atual": "Vestes Sagradas",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 41,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Manto Clerical",
+   "rel": 0.8737
+  },
+  "top1": {
+   "nome": "Manto Clerical",
+   "raridade": "epic",
+   "rel": 0.8737
+  },
+  "msFrio": 13.7,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "garment",
+  "atual": "Manto da Paciência",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 37,
+  "miticos": 3,
+  "melhorMitico": {
+   "nome": "Xale da Caridade",
+   "rel": 1.1693,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Manto da Vigília",
+   "rel": 0.9714
+  },
+  "top1": {
+   "nome": "Xale da Caridade",
+   "raridade": "mythic",
+   "rel": 1.1693
+  },
+  "msFrio": 12.1,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "shoes",
+  "atual": "Botas da Gratidão",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 31,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Botas da Justiça",
+   "rel": 0.8694,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Botas do Rumo Certo",
+   "rel": 0.9283
+  },
+  "top1": {
+   "nome": "Botas do Rumo Certo",
+   "raridade": "legendary",
+   "rel": 0.9283
+  },
+  "msFrio": 11.2,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "headTop",
+  "atual": "Diadema da Devoção",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 175,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Tiara da Compaixão",
+   "rel": 1.0821,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Elmo da Coragem",
+   "rel": 0.8157
+  },
+  "top1": {
+   "nome": "Tiara da Compaixão",
+   "raridade": "mythic",
+   "rel": 1.0821
+  },
+  "msFrio": 55.6,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "headMid",
+  "atual": "Arauto da Esperança",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 28,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Sombra da Temperança",
+   "rel": 0.9429,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Chifres da Têmpera",
+   "rel": 0.9371
+  },
+  "top1": {
+   "nome": "Sombra da Temperança",
+   "raridade": "mythic",
+   "rel": 0.9429
+  },
+  "msFrio": 9.4,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "headLow",
+  "atual": "Mordaça da Humildade",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 44,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Coroa da Sabedoria",
+   "rel": 1.0921,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Máscara do Voto Antigo",
+   "rel": 0.9455
+  },
+  "top1": {
+   "nome": "Coroa da Sabedoria",
+   "raridade": "mythic",
+   "rel": 1.0921
+  },
+  "msFrio": 13.2,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "acc1",
+  "atual": "Rosário Bento",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 64,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.8045
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.8045
+  },
+  "msFrio": 20.3,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Acolyte|A|third",
+  "objetivo": "cura",
+  "slot": "acc2",
+  "atual": "Rosário Bento",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 62,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Amuleto do Poder",
+   "rel": 0.8045
+  },
+  "top1": {
+   "nome": "Amuleto do Poder",
+   "raridade": "legendary",
+   "rel": 0.8045
+  },
+  "msFrio": 21.8,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "rightHand",
+  "atual": "Lança Imperial",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 147,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Alabarda da Gula",
+   "rel": 1.225,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Lança do Oblívio",
+   "rel": 0.8018
+  },
+  "top1": {
+   "nome": "Alabarda da Gula",
+   "raridade": "mythic",
+   "rel": 1.225
+  },
+  "msFrio": 48.2,
+  "msFiltrosComCache": 0.02
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "leftHand",
+  "atual": "Égide do Guardião",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 29,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Escudo da Valquíria",
+   "rel": 0.9376
+  },
+  "top1": {
+   "nome": "Escudo da Valquíria",
+   "raridade": "rare",
+   "rel": 0.9376
+  },
+  "msFrio": 9,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "armor",
+  "atual": "Cota de Batalha",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 51,
+  "miticos": 1,
+  "melhorMitico": {
+   "nome": "Couraça do Guardião",
+   "rel": 1.3737,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Armadura de Apolo do 2º Aniversário",
+   "rel": 0.8784
+  },
+  "top1": {
+   "nome": "Couraça do Guardião",
+   "raridade": "mythic",
+   "rel": 1.3737
+  },
+  "msFrio": 16.7,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "garment",
+  "atual": "Manto da Paciência",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 36,
+  "miticos": 3,
+  "melhorMitico": {
+   "nome": "Xale da Caridade",
+   "rel": 1.1751,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Manto da Vigília",
+   "rel": 0.9713
+  },
+  "top1": {
+   "nome": "Xale da Caridade",
+   "raridade": "mythic",
+   "rel": 1.1751
+  },
+  "msFrio": 12.4,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "shoes",
+  "atual": "Botas da Gratidão",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 33,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Botas da Prudência",
+   "rel": 0.9646,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Botas do Rumo Certo",
+   "rel": 0.9296
+  },
+  "top1": {
+   "nome": "Botas da Prudência",
+   "raridade": "mythic",
+   "rel": 0.9646
+  },
+  "msFrio": 10.4,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "headTop",
+  "atual": "Chapéu de Kuken",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 179,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Coroa da Constância",
+   "rel": 1.1555,
+   "agiOk": false,
+   "ajustes": true
+  },
+  "melhorAteLendario": {
+   "nome": "Elmo da Coragem",
+   "rel": 0.9484
+  },
+  "top1": {
+   "nome": "Coroa da Constância",
+   "raridade": "mythic",
+   "rel": 1.1555
+  },
+  "msFrio": 52.6,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "headMid",
+  "atual": "Chifres da Têmpera",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 30,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Ídolo da Fé",
+   "rel": 1.14,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Arauto da Esperança",
+   "rel": 0.9423
+  },
+  "top1": {
+   "nome": "Ídolo da Fé",
+   "raridade": "mythic",
+   "rel": 1.14
+  },
+  "msFrio": 10,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "headLow",
+  "atual": "Mordaça da Humildade",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 45,
+  "miticos": 2,
+  "melhorMitico": {
+   "nome": "Máscara da Justiça Ardente",
+   "rel": 0.8118,
+   "agiOk": true,
+   "ajustes": false
+  },
+  "melhorAteLendario": {
+   "nome": "Máscara do Ânimo",
+   "rel": 0.9194
+  },
+  "top1": {
+   "nome": "Máscara do Ânimo",
+   "raridade": "epic",
+   "rel": 0.9194
+  },
+  "msFrio": 13,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "acc1",
+  "atual": "Pingente da Guerra",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 65,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Anel do Bravo",
+   "rel": 0.9639
+  },
+  "top1": {
+   "nome": "Anel do Bravo",
+   "raridade": "epic",
+   "rel": 0.9639
+  },
+  "msFrio": 21.2,
+  "msFiltrosComCache": 0.01
+ },
+ {
+  "classe": "Swordman|B|third",
+  "objetivo": "tanque",
+  "slot": "acc2",
+  "atual": "Pingente da Guerra",
+  "refino": 20,
+  "estrelas": 10,
+  "candidatos": 63,
+  "miticos": 0,
+  "melhorMitico": null,
+  "melhorAteLendario": {
+   "nome": "Anel do Bravo",
+   "rel": 0.9639
+  },
+  "top1": {
+   "nome": "Anel do Bravo",
+   "raridade": "epic",
+   "rel": 0.9639
+  },
+  "msFrio": 19.5,
+  "msFiltrosComCache": 0.01
+ }
+]

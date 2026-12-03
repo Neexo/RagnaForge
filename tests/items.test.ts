@@ -31,8 +31,10 @@ describe('itens: refino e despertar batem com o simulador oficial', () => {
 
   it('o pool de itens é o mesmo do simulador', () => {
     expect(Object.keys(data.items.equip).length).toBe(1070);
-    expect(Object.keys(data.items.cards).length).toBe(Object.keys(scraped.cards).length);
+    // referência capturada no oficial em 30/11/2026 (118 cartas); o build de 03/12/2026 acrescentou só as 2 cartas de Natal
     for (const a of Object.keys(scraped.cards)) expect(data.items.cards[a], a).toBeDefined();
+    const novas = Object.keys(data.items.cards).filter((a) => !scraped.cards[a]).sort();
+    expect(novas).toEqual(['Natal_Hatii_Card', 'Natal_Ktullanux_Card']);
   });
 
   it('nomes, raridade, nível e encaixes', () => {

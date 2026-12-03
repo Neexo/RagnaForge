@@ -12,7 +12,7 @@
 // O que é ESTIMATIVA do RagnaForge: a nota de cada objetivo de equipe e a sobrevivência
 // (vida efetiva do herói mais frágil + 10 s da cura da equipe). O DPS de cada herói com o grupo
 // é conferido contra o modo GRUPO do simulador oficial (tests/party-official.test.ts).
-import { gd } from './data';
+import { gd, onDataReset } from './data';
 import { toHero, type BuildState } from './build';
 import { buffPotency, combatSheet, computeSheet, defenseOnSheet, fightOnSheet, partyBuffs, supportBuffs } from './calculator';
 import { classList, findClass, foodBuffs, skillDef, skillTree, type ClassEntry } from './rules';
@@ -54,6 +54,7 @@ const ROLE_OBJECTIVE: Record<FixedRole, Objective> = { dps: 'dps', suporte: 'sup
 // Afinidade de função (lida da árvore de habilidades real da classe)
 // ---------------------------------------------------------------------------
 const affinityCache = new Map<string, { partyBuffs: number; heals: number; defensive: number }>();
+onDataReset(() => affinityCache.clear());
 export function classAffinity(c: ClassEntry) {
   const key = c.chave;
   let a = affinityCache.get(key);

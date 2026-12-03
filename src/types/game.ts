@@ -189,6 +189,9 @@ export interface GameJson {
   mobAtkMult: number;
   mobSkills: Record<string, { nuke?: { element: string; rate: number; castMs: number; cdMs: number }; summon?: unknown; buffs?: { atk?: { cdMs: number } } }>;
   mobBuffs: Record<string, { mult: number; durMs: number }>;
+  /** conjuntos fixos do código oficial (classes conjuradoras, armas/classes/habilidades à distância, crítico
+   *  pleno, combo por DEX, status de dano mágico recebido), extraídos do bundle; ausente em dados antigos */
+  conjuntos?: Record<string, string[]>;
 }
 
 export interface AscensionNode {
@@ -347,7 +350,8 @@ export interface GemsJson {
   raridades: { id: GemRarity; nome: string; cor: string | null; linhas: number | null; rolagens: number | null; obtida: boolean }[];
   casasPorRaridadeDaPeca: Partial<Record<string, number>>;
   status: GemStatus[];
-  somaLinhas: number;
+  /** teto da soma por status (× topo da linha Mítica); null = sem teto (o jogo removeu em 03/12/2026) */
+  somaLinhas: number | null;
   familias: { id: string; membros: string[]; linhas: number }[];
   tetoExtra: { cdr: number; pierce: number; reflect: number; crit: number };
   itens: Record<string, { nome: string; tipo: GemType; raridade: GemRarity; icone: string }>;

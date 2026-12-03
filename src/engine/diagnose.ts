@@ -12,7 +12,7 @@ import { combatSheet, partyBuffs } from './calculator';
 import {
   alternatives, cardAlternatives, gemAlternatives, classifyGemLines, gemContribution, gemFreeReason, gemLineAlternatives, relative, skillAlternatives, snapshot, type CompareCtx, type Snap,
 } from './compare';
-import { gemHasEffect, gemLineText, gemName, gemOverCap, gemProblems, gemSockets, gemStatus, gemTypeOfItem } from './gems';
+import { gemHasEffect, gemHasSumCap, gemLineText, gemName, gemOverCap, gemProblems, gemSockets, gemStatus, gemTypeOfItem } from './gems';
 import { coreOrders, type GenLocks } from './optimizer';
 import { FREE_REASON_TEXT } from './gemOpt';
 import {
@@ -253,7 +253,8 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
     if (slot === 'leftHand' && b.eq.rightHand && gd().items.equip[b.eq.rightHand.aegis] && isTwoHanded(b.eq.rightHand.aegis)) continue;
     const p = b.eq[slot];
     if (!lockedSlot(slot)) {
-      const alt = alternatives(b, slot, c).list[0];
+      // a análise sugere trocas DENTRO dos limites da forja (a janela de alternativas é que mostra todas)
+      const alt = alternatives(b, slot, { ...c, party: undefined, altRarity: c.eqMax === 'legendary' ? 'upToLegendary' : 'all' }).list[0];
       if (!p && alt) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]} vazio`, what: `Há peças disponíveis; a melhor encontrada é ${itemName(alt.aegis)}.`, why: 'Slot vazio não dá nenhum atributo.', impact: pctTxt(alt.rel), fix: { label: `Equipar ${itemName(alt.aegis)}`, build: alt.build }, gain: alt.rel });
       else if (p && alt && alt.rel >= 1.05) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: alternativa melhor`, what: `${itemName(alt.aegis)} no lugar de ${itemName(p.aegis)} (mesmo refino/despertar, cartas compatíveis mantidas).`, why: 'Diferença acima de 5% na eficiência para o objetivo.', impact: pctTxt(alt.rel), fix: { label: `Equipar ${itemName(alt.aegis)}`, build: alt.build }, gain: alt.rel });
     }
@@ -287,7 +288,7 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
         await yieldNow();
         gemSlotsFree += nGem - gemas.length;
         const best = gemAlternatives(b, slot, gemas.length, c, 1).list[0];
-        if (best && best.rel >= 1.01) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: casa de gema livre`, what: `${itemName(p.aegis)} tem ${nGem - gemas.length} casa(s) vazia(s). Gema ideal sugerida: ${gemName(gt, best.gem.r)} (${best.gem.l.map(gemLineText).join(', ')}).`, why: 'Casa vazia é bônus que fica de fora. A sugestão usa o máximo de cada faixa (ou o menor valor que já chega ao teto da soma): no jogo os valores são sorteados (chance não publicada).', impact: pctTxt(best.rel), fix: { label: 'Engastar a gema ideal', build: best.build }, gain: best.rel });
+        if (best && best.rel >= 1.01) out.push({ level: 'oportunidade', title: `${SLOT_PT[slot]}: casa de gema livre`, what: `${itemName(p.aegis)} tem ${nGem - gemas.length} casa(s) vazia(s). Gema ideal sugerida: ${gemName(gt, best.gem.r)} (${best.gem.l.map(gemLineText).join(', ')}).`, why: `Casa vazia é bônus que fica de fora. A sugestão usa o máximo de cada faixa${gemHasSumCap() ? ' (ou o menor valor que já chega ao teto da soma)' : ''}: no jogo os valores são sorteados (chance não publicada).`, impact: pctTxt(best.rel), fix: { label: 'Engastar a gema ideal', build: best.build }, gain: best.rel });
         else if (!best || best.rel < 1.0001) {
           await yieldNow();
           const why = gemFreeReason(b, slot, gemas.length, c);
@@ -357,9 +358,9 @@ export async function diagnose(b: BuildState, c: CompareCtx, opt: DiagnoseOpts =
     }
     each.sort((u, v) => v.rel - u.rel);
     const sum = each.reduce((a, x) => a + (x.rel - 1), 0);
-    out.push({ level: 'positivo', title: 'Contribuição das gemas', what: `Todas juntas: ${pctTxt(joint)}. Maiores individuais: ${each.slice(0, 3).map((x) => `${x.label} ${pctShort(x.rel)}`).join('; ')}.`, why: `Individual = build com a gema × sem ela, todo o resto igual. A soma das individuais (${(sum * 100).toFixed(1).replace('.', ',')}%) difere do conjunto porque as gemas dividem tetos (teto da soma, famílias, recarga) e se multiplicam no dano.` });
+    out.push({ level: 'positivo', title: 'Contribuição das gemas', what: `Todas juntas: ${pctTxt(joint)}. Maiores individuais: ${each.slice(0, 3).map((x) => `${x.label} ${pctShort(x.rel)}`).join('; ')}.`, why: `Individual = build com a gema × sem ela, todo o resto igual. A soma das individuais (${(sum * 100).toFixed(1).replace('.', ',')}%) difere do conjunto porque as gemas dividem tetos (${gemHasSumCap() ? 'teto da soma, famílias, ' : ''}recarga, crítico, penetração) e se multiplicam no dano.` });
   }
-  if (useGems && gemCount && !gemSlotsFree && !gemOver.length) out.push({ level: 'positivo', title: 'Casas de gema usadas', what: `${gemCount} gema(s), sem status passando do teto da soma.`, why: 'Nenhum bônus de gema ficando de fora ou desperdiçado.' });
+  if (useGems && gemCount && !gemSlotsFree && !gemOver.length) out.push({ level: 'positivo', title: 'Casas de gema usadas', what: gemHasSumCap() ? `${gemCount} gema(s), sem status passando do teto da soma.` : `${gemCount} gema(s) engastada(s).`, why: 'Nenhum bônus de gema ficando de fora ou desperdiçado.' });
 
   if (filled >= SL.length - (b.eq.rightHand && isTwoHanded(b.eq.rightHand.aegis) ? 1 : 0))
     out.push({ level: 'positivo', title: 'Todos os slots de equipamento preenchidos', what: `${filled} peças.`, why: 'Nenhum slot sem atributo.' });
