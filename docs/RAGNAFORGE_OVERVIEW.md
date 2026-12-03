@@ -112,19 +112,19 @@ O jogo publicou dois builds novos no mesmo dia: `gamedata-Cy6pI_GL.js` e, cerca 
 - **Build de produção:** concluído. Servido localmente em `/RagnaForge/`, passou nos roteiros `dados-atualizacao`, `publicacao` e `gerar-builds` (com Web Workers).
 
 ### S.7 Publicação (03/12/2026)
-- **Versão:** v1.2.1-beta.1, tag  no commit  (main), release de pré-lançamento: https://github.com/Neexo/RagnaForge/releases/tag/v1.2.1-beta.1
-- **Commits:**  (versão),  (aspas na expressão do YAML: o GitHub recusava o arquivo do workflow),  (nome de arquivo de origem das gemas como metadado) e  (texto do modo no relatório). Avanço direto na main, sem force push.
+- **Versão:** v1.2.1-beta.1, tag `v1.2.1-beta.1` no commit `f79c0e9` (main), release de pré-lançamento: https://github.com/Neexo/RagnaForge/releases/tag/v1.2.1-beta.1
+- **Commits:** `72e4da6` (versão), `4bd480b` (aspas na expressão do YAML: o GitHub recusava o arquivo do workflow), `5363924` (nome de arquivo de origem das gemas como metadado) e `f79c0e9` (texto do modo no relatório). Avanço direto na main, sem force push. Depois da tag, só commits de documentação.
 - **GitHub Actions:**
-  - publicação de : testes unitários, testes no navegador, build e deploy aprovados;
-  - as execuções de  e  passaram nos testes e no build, mas **não publicaram** (proteção contra deploy desatualizado, conferida na prática).
+  - publicação de `f79c0e9`: testes unitários, testes no navegador, build e deploy aprovados;
+  - as execuções de `72e4da6` e `5363924` passaram nos testes e no build, mas **não publicaram** (proteção contra deploy desatualizado, conferida na prática).
 - **Sincronização no GitHub:**
   - dry-run manual: sem alterações;
-  - 1ª execução real: um build novo do jogo (), sem mudança de conteúdo, foi classificado como A por causa do nome de arquivo em . A execução foi cancelada antes de publicar e o erro corrigido (§S.5);
+  - 1ª execução real: um build novo do jogo (`gamedata-D1v6I2GY.js`), sem mudança de conteúdo, foi classificado como A por causa do nome de arquivo em `gems.fonte`. A execução foi cancelada antes de publicar e o erro corrigido (§S.5);
   - execução real com a correção: sem alterações, sem commit e sem deploy.
-- **Agendamento:**  UTC (00h, 06h, 12h e 18h de Brasília).
+- **Agendamento:** `0 3,9,15,21 * * *` UTC (00h, 06h, 12h e 18h de Brasília).
 - **Página pública no Edge:** 8 roteiros aprovados contra https://neexo.github.io/RagnaForge/:
-  - ,  (18/18),  e ;
-  - , ,  e .
+  - `publicacao`, `dados-atualizacao` (18/18), `alternativas-raridade` e `gerar-builds`;
+  - `gemas`, `temas-e-exportacao`, `composicao-automatica` e `party`.
 - **Pendência de configuração:** "Allow GitHub Actions to create and approve pull requests" está desligado. Enquanto isso, a categoria B cria a branch e abre uma Issue com o link do PR.
 
 ---
