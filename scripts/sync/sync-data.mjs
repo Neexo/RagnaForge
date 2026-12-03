@@ -98,7 +98,7 @@ export function reportMarkdown(r) {
   if (r.motor) L.push('', '### Verificação no motor', `- ${r.motor.classes} classe(s) calculada(s) com os dados novos; ${r.motor.verificados.length} mudança(s) refletida(s) no cálculo; ${r.motor.naoRefletidos.length} sem efeito; ${r.motor.erros.length} erro(s).`);
   if (r.assets) L.push('', '### Imagens', `- Baixadas: ${r.assets.ok.length} · indisponíveis: ${r.assets.faltando.length} · obrigatórias indisponíveis: ${r.assets.obrigatoriosFaltando.length} · corrompidas: ${r.assets.corrompidos.length}`, ...r.assets.faltando.slice(0, 10).map((x) => `  - ${x}`));
   if (r.validacao?.avisos?.length) { L.push('', '### Avisos da validação'); for (const x of r.validacao.avisos.slice(0, 20)) L.push(`- ${x}`); }
-  L.push('', `_Modo: ${r.aplicado ? 'aplicado à cópia de trabalho' : 'dry-run (nada foi alterado)'}._`);
+  L.push('', `_Modo: ${r.aplicado ? 'aplicado à cópia de trabalho' : r.modo === 'aplicar' ? 'sincronizar (nada a aplicar; nada foi alterado)' : 'dry-run (nada foi alterado)'}._`);
   return L.join('\n');
 }
 
@@ -113,7 +113,7 @@ export async function runSync(opts) {
   const work = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-sync-'));
   const baseline = readJson(path.join(syncDir, 'baseline.json'), {});
   const state = readJson(path.join(stateDir, 'state.json'), {});
-  const r = { verificadoEm: new Date().toISOString(), categoria: null, razoes: [], aplicado: false };
+  const r = { verificadoEm: new Date().toISOString(), categoria: null, razoes: [], aplicado: false, modo: opts.apply ? 'aplicar' : 'dry-run' };
   const lock = path.join(stateDir, 'lock');
   if (!acquireLock(lock)) return { ...r, categoria: 'ocupado', razoes: ['outra sincronização está em andamento nesta cópia (trava em .cache/sync/lock)'] };
   const finish = (extra) => {
