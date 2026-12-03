@@ -164,7 +164,7 @@ jobs:
       CHAVE: ${{ needs.sincronizar.outputs.chave }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with: { ref: ${{ needs.sincronizar.outputs.base }} }
+        with: { ref: '${{ needs.sincronizar.outputs.base }}' }
       - uses: actions/download-artifact@018cc2cf5baa6db3ef3c5f8a56943fffe632ef53 # v6
         with: { name: relatorio-sincronizacao, path: /tmp/sync-report }
       - name: Branch com os dados candidatos
