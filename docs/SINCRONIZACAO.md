@@ -327,8 +327,9 @@ Na interface isso aparece em linguagem simples; nunca como bônus calculado.
   de combate também é conferido. Propriedade ou estrutura nova continua indo para revisão.
 - `node scripts/sync/adicionar-tabelas.mjs <gamedata.js> chave=nome …` registra uma tabela nova no mapa de referência
   e mostra o nome dela no build antigo.
-- Verificado em 04/12/2026: sincronização forçada em dry-run com o build atual do jogo deu "sem alterações nos dados"
-  (a extração com as tabelas novas reproduz os dados aplicados).
+- Verificado em 04/12/2026, localmente e no GitHub Actions (execução 47293819062): sincronização forçada em dry-run com
+  o build atual do jogo deu "sem alterações nos dados". A extração com as tabelas novas reproduz os dados publicados, e
+  nenhum commit, anúncio ou deploy foi criado.
 
 **Teste do PR automático:**
 - *Run workflow* com `cenario = teste-revisao` numa branch de teste: dados fictícios forçam a categoria B, o PR é aberto

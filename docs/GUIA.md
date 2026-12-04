@@ -334,7 +334,7 @@ recapturar `tests/fixtures/official-builds.json` abrindo os links no simulador o
 
 ## Testes de interface
 
-`npm run test:e2e` roda todos os roteiros abaixo automaticamente: usa o app em :5173 (ou inicia o Vite), abre uma instância **de teste** do navegador (nunca o seu), salva log e captura em `test-results/` quando algo falha e encerra só o que ele mesmo iniciou. `tests/e2e/desempenho.js` mede Long Tasks, tempo e memória (fora do `test:e2e`). O workflow `.github/workflows/tests.yml` roda unitários e navegador em CI, sem deploy; a captura no site oficial não roda lá.
+`npm run test:e2e` roda todos os roteiros abaixo automaticamente: usa o app em :5173 (ou inicia o Vite), abre uma instância **de teste** do navegador (nunca o seu), **nova para cada roteiro** (uma sessão única acumulava memória e travava o CI), com tempo-limite por roteiro, salva log e captura em `test-results/` quando algo falha e encerra só o que ele mesmo iniciou. `tests/e2e/desempenho.js` mede Long Tasks, tempo e memória (fora do `test:e2e`). O workflow `.github/workflows/tests.yml` roda unitários e navegador em CI, sem deploy; a captura no site oficial não roda lá.
 
 Manualmente, com o app rodando:
 
@@ -348,6 +348,8 @@ npx playwright cli --raw run-code --filename=tests/e2e/party.js                 
 npx playwright cli --raw run-code --filename=tests/e2e/temas-e-exportacao.js     # temas claro/escuro, persistência, PNG (resumida, completa, party 1–4)
 npx playwright cli --raw run-code --filename=tests/e2e/party-sim.js              # simulação ao vivo, interruptores, edição vinculada
 npx playwright cli --raw run-code --filename=tests/e2e/avancado.js               # aprimoramentos, habilidades, análise, Sobre, histórico da party
+npx playwright cli --raw run-code --filename=tests/e2e/novidades.js              # Central de Novidades: popup, lembrete, sino, abas, filtros, links, rolagem
+npx playwright cli --raw run-code --filename=tests/e2e/visual-desktop.js         # 6 resoluções desktop × 2 temas, com capturas em test-results/visual/
 ```
 
 ## Estrutura do código

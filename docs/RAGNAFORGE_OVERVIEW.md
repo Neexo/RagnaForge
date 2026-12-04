@@ -3,7 +3,7 @@
 Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
 
 **Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo e do ícone; não é servida pelo app) e `docs/` (este documento e as capturas do README).
-Última atualização: 04/12/2026. Versão em desenvolvimento: **v1.3.0-beta.1** ("Central de Novidades", §N), sobre a v1.2.1-beta.1 publicada ("Alternativas de Equipamentos e Sincronização Automática": §S e §R). A v1.2.0-beta.1 está em §E e §V, a v1.1.0-beta.1 em §G e a v1.0.0-beta.1 em §0. Resultados de etapas anteriores ficam identificados com a versão correspondente.
+Última atualização: 04/12/2026. Versão atual: **v1.3.0-beta.1** ("Central de Novidades", §N), publicada em 04/12/2026 sobre a v1.2.1-beta.1 ("Alternativas de Equipamentos e Sincronização Automática": §S e §R). A v1.2.0-beta.1 está em §E e §V, a v1.1.0-beta.1 em §G e a v1.0.0-beta.1 em §0. Resultados de etapas anteriores ficam identificados com a versão correspondente.
 
 **Estado atual (v1.2.1-beta.1):**
 - **Dados:** sincronização automática pelo GitHub Actions a cada 6 horas, com descoberta dos bundles, remapeamento dos nomes minificados, verificação no motor e classificação A/B/C (§S, detalhes em [SINCRONIZACAO.md](SINCRONIZACAO.md)). Dados publicados: id `4d0d2930209a`, bundle `gamedata-C5ZncH-F.js` (build do jogo de 03/12/2026: 2 cartas de Natal e gemas sem teto da soma; §S.5).
@@ -19,7 +19,7 @@ Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23
 
 ---
 
-## N. Central de Novidades (v1.3.0-beta.1, em desenvolvimento, não publicada)
+## N. Central de Novidades (v1.3.0-beta.1, publicada em 04/12/2026)
 
 ### N.1 O que é
 Patch Notes de jogo, para quem não programa: o que foi adicionado, o que melhorou, o que piorou e o que mudou.
@@ -166,6 +166,27 @@ O roteiro da Central de Novidades confere:
 Total consolidado: **854 verificações automatizadas distintas** (421 unitárias + 433 de navegador), além dos 4 roteiros de
 relatório, do TypeScript, do build e do dry-run. As execuções repetidas na prévia não entram de novo na conta. A interface
 mobile está fora do escopo (o app é para desktop).
+
+### N.7 Publicação (04/12/2026)
+- Merge da `dev/v1.3.0-beta.1` na `main` por avanço direto (sem reescrever histórico).
+- **GitHub Actions** ("Publicar no GitHub Pages"):
+  - testes unitários: aprovados;
+  - testes de navegador: 15 de 15 roteiros aprovados, incluindo Central de Novidades (74) e validação visual (121);
+  - build e deploy: concluídos.
+  - A primeira execução travou porque os 15 roteiros rodavam numa única sessão do navegador de teste. O executor passou a
+    abrir um navegador novo por roteiro, com tempo-limite por roteiro.
+- **Site publicado validado no Microsoft Edge:**
+  - publicação (13): logo, fontes, worker, ícones, sprites, links e persistência;
+  - dados (18): versão e janela Sobre;
+  - Central de Novidades (74);
+  - temas e exportação (21);
+  - geração de builds (10 gerações);
+  - composição automática de parties (43) e party dinâmica (19);
+  - validação visual (121).
+  - Duas imagens de itens deram erro 503 do GitHub Pages logo após o deploy; responderam 200 em seguida e a nova execução
+    passou (13 de 13).
+- **Sincronização no GitHub** (dry-run com extração forçada): "sem alterações nos dados" com as tabelas novas (pets e
+  alcance). Nenhum commit, anúncio ou deploy foi criado.
 
 **Defeitos encontrados e corrigidos nesta etapa:**
 - **Popup:** não abria porque o registro antigo guardava só a data da última novidade mostrada. A nota do aplicativo, mais
