@@ -155,7 +155,8 @@ jobs:
     # publicação) passou a calcular viram "calculadas", com a versão do RagnaForge. Grava só o histórico de novidades.
     name: Atualizar o suporte das novidades
     needs: [sincronizar, publicar]
-    if: always() && needs.sincronizar.result == 'success' && needs.publicar.result != 'failure' && (github.event_name != 'workflow_dispatch' || inputs.cenario != 'teste-revisao')
+    # dry-run não grava nada; o cenário de teste também não
+    if: always() && needs.sincronizar.result == 'success' && needs.publicar.result != 'failure' && (github.event_name != 'workflow_dispatch' || (inputs.modo != 'dry-run' && inputs.cenario != 'teste-revisao'))
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

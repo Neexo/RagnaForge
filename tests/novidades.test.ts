@@ -363,6 +363,8 @@ describe('estado de leitura, popup e endereço próprio (navegador)', () => {
   it('o popup prioriza a atualização do jogo; visitante novo recebe só a mais recente de cada origem', () => {
     const l = [
       { id: 'app2', data: '2026-12-09T10:00:00Z', tipo: 'aplicativo' as const }, { id: 'jogo2', data: '2026-12-08T00:00:00Z', tipo: 'dados' as const },
+      // outra nota do aplicativo DEPOIS da última do jogo: não pode virar pendência para o visitante novo
+      { id: 'app15', data: '2026-12-08T12:00:00Z', tipo: 'aplicativo' as const },
       { id: 'app1', data: '2026-12-02T00:00:00Z', tipo: 'aplicativo' as const }, { id: 'jogo1', data: '2026-12-01T00:00:00Z', tipo: 'dados' as const },
     ];
     store.clear();

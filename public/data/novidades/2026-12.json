@@ -2,6 +2,55 @@
  "periodo": "2026-12",
  "novidades": [
   {
+   "id": "app-1.3.0-beta.1",
+   "tipo": "aplicativo",
+   "data": "2026-12-04T06:16:48.000Z",
+   "versaoApp": "1.3.0-beta.1",
+   "titulo": "RagnaForge v1.3.0-beta.1 — Central de Novidades",
+   "resumo": "19 mudanças no aplicativo",
+   "itens": [
+    {
+     "area": "aplicativo",
+     "tipo": "novo",
+     "titulo": "Novidades",
+     "detalhes": [
+      "Central de Novidades com Patch Notes do RagnaIdle em janelas no estilo clássico do Ragnarok (temas claro e escuro): cada conteúdo novo em um cartão próprio (imagem quando o jogo tem uma, nome, raridade, encaixe, efeitos com o texto do próprio jogo e forma de obtenção), buffs e nerfs com os valores antes → depois, ajustes de mecânica em blocos compactos e reworks com detalhes expansíveis. Selos NOVO, BUFF, NERF, MISTO, REWORK e AJUSTE.",
+      "Popup ao abrir o RagnaForge com o resumo da atualização mais recente do jogo (título, data, quantidades, conteúdos novos em destaque, principais buffs e nerfs, ajustes de mecânica), uma única vez; visitante novo recebe só a mais recente, sem acumular o histórico. Fechar é \"ler depois\" (continua não lida); há \"marcar como lida\", \"ver todos os detalhes\" e a opção de não abrir automaticamente.",
+      "Novidades do jogo (RagnaIdle) e do aplicativo (RagnaForge) separadas: abas próprias na página, seções próprias no sino; o popup prioriza o jogo.",
+      "Página de novidades (?novidades) com o histórico completo por mês e ano, pesquisa (classe, habilidade, equipamento, carta, gema; sem acento nem maiúscula) e filtros por data, classe, categoria, tipo de alteração e cálculo no RagnaForge.",
+      "Cada atualização e cada item (carta, habilidade, alteração) têm endereço próprio para compartilhar (?novidades=<id>&item=<item>), sem interferir nos links de builds e parties.",
+      "Tudo é gerado automaticamente das diferenças reais (dados, descrições oficiais do jogo e código de cálculo; o aplicativo, do changelog), sem textos escritos à mão para cada atualização.",
+      "Conteúdo que o RagnaForge ainda não calcula aparece identificado (\"Ainda não calculado\"), nunca como bônus calculado. Quando o RagnaForge passa a calcular uma mecânica anunciada, o anúncio original continua igual e passa a indicar \"Agora calculado\" com a versão.",
+      "Pets: escolha do pet que cada herói carrega (os 11 pets públicos do jogo, com a descrição oficial), com os bônus de combate calculados como no jogo (SOR, crítico, dano crítico, velocidade de ataque, redução de dano, HP máximo, potência de buff, maestria de arquétipos e velocidade de movimento). Bônus de grupo e de economia (XP, drop, zeny, MVP, passe, vigor) aparecem, mas não entram no simulador. O gerador escolhe o pet que mais rende para o objetivo; travado, mantém o escolhido. Vale para parties, comparações, builds salvas, links, importação e exportação.",
+      "Alcance por habilidade: a ficha mostra o alcance da arma e da classe e o alcance com habilidades, e cada habilidade mostra o seu, com a regra do jogo. No cálculo de dano do jogo o alcance não muda o resultado: é só exibição."
+     ],
+     "suporte": "suportado",
+     "chave": "novo-1"
+    },
+    {
+     "area": "aplicativo",
+     "tipo": "melhoria",
+     "titulo": "Melhorias",
+     "detalhes": [
+      "Histórico dividido em índice compacto e um arquivo por mês: ao abrir o gerador só o índice é baixado; os meses anteriores, quando abertos.",
+      "Popup de novidades: abre sozinho na primeira visita com a atualização mais recente do jogo e, se ela continuar não lida, mais uma vez depois de 1 dia; uma atualização nova abre na hora. Não interrompe uma geração em andamento. O registro antigo que podia esconder a atualização do jogo é descartado.",
+      "Página de novidades rola normalmente (roda do mouse, barra e teclado) em qualquer resolução; janelas longas rolam por dentro.",
+      "Imagens originais do RagnaIdle nas novidades (cartas, inclusive a imagem padrão de carta do jogo, equipamentos e habilidades), pelo mesmo sistema de ícones do resto do app.",
+      "A sincronização passa a extrair a tabela de pets e as regras de alcance por habilidade; ajustes numéricos de pets são conferidos no motor como os de itens e habilidades; estrutura nova continua exigindo revisão.",
+      "A sincronização automática grava a novidade no mesmo commit (categoria A) ou no Pull Request de revisão (categoria B, como pendente). Ao publicar a main (atualização B aprovada), o suporte das novidades pendentes é medido no motor validado.",
+      "Sem anúncios duplicados: recompilação do jogo, nomes minificados novos e metadados não geram novidade; conteúdo idêntico não entra duas vezes.",
+      "O bundle de referência anterior fica no cache da sincronização para o diff de código das notas.",
+      "Cenário controlado de revisão no workflow (abre o PR numa branch de teste, nunca na main, e não publica).",
+      "Validação do otimizador de gemas sem os tetos antigos: acumula o mesmo status quando rende e nunca perde para a escolha da regra antiga."
+     ],
+     "suporte": "suportado",
+     "chave": "melhoria-2"
+    }
+   ],
+   "origem": "CHANGELOG.md",
+   "assinatura": "93b1c1b10db10b4a"
+  },
+  {
    "id": "app-1.2.1-beta.1",
    "tipo": "aplicativo",
    "data": "2026-12-03T22:56:54.000Z",

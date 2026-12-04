@@ -94,6 +94,13 @@ function desde(list: ComData[], now = Date.now()): number {
   const ultima = Math.min(...porOrigem.values());
   const d = ANTIGO_NO_INICIO ? Math.min(now - JANELA_RECENTE_MS, ultima) : ultima;
   put(DESDE, String(d));
+  if (!ANTIGO_NO_INICIO) {
+    // visitante novo: só a mais recente DE CADA origem fica pendente; as outras a partir da data de início já contam
+    // como lidas (ex.: duas notas do RagnaForge depois da última atualização do jogo)
+    const recentes = new Set([...porOrigem.keys()].map((o) => list.filter((n) => (n.tipo ?? '') === o).sort((a, b) => Date.parse(b.data) - Date.parse(a.data))[0]?.id));
+    const antigas = list.filter((n) => Date.parse(n.data) >= d && !recentes.has(n.id)).map((n) => n.id);
+    if (antigas.length) { const l = ids(LIDAS); for (const i of antigas) l.add(i); put(LIDAS, JSON.stringify([...l])); }
+  }
   return d;
 }
 export const lidas = (): Set<string> => ids(LIDAS);
@@ -115,7 +122,8 @@ export function marcarNaoLida(id: string) {
   put(NAO_LIDAS, JSON.stringify([...f]));
 }
 export function naoLidas<T extends ComData>(list: T[], now = Date.now()): T[] {
-  const l = lidas(), f = forcadas(), d = desde(list, now);
+  const d = desde(list, now); // antes: a primeira visita pode gravar lidas
+  const l = lidas(), f = forcadas();
   return list.filter((n) => f.has(n.id) || (!l.has(n.id) && Date.parse(n.data) >= d));
 }
 export const isNaoLida = (list: ComData[], id: string) => naoLidas(list).some((n) => n.id === id);
