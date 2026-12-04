@@ -1,6 +1,32 @@
 {
  "novidades": [
   {
+   "id": "dados-b5775936adbb",
+   "tipo": "dados",
+   "data": "2026-12-04T00:51:19.825Z",
+   "titulo": "Atualização do RagnaIdle de 03/12/2026",
+   "resumo": "1 rebalanceamento(s) · 1 ainda não suportado(s) pelo RagnaForge",
+   "itens": [
+    {
+     "area": "cartas",
+     "tipo": "rebalanceado",
+     "titulo": "Rebalanceamento (cartas): Carta de Alice",
+     "detalhes": [
+      "`bonusDeTeste` nenhum → 1"
+     ],
+     "suporte": "nao-suportado",
+     "motivoSuporte": "o motor não refletiu a mudança no cálculo",
+     "ids": [
+      "Alice_Card"
+     ]
+    }
+   ],
+   "dados": "b5775936adbb",
+   "dadosAnteriores": "4d0d2930209a",
+   "bundle": "",
+   "origem": "sincronização (aguardando revisão)"
+  },
+  {
    "id": "app-1.2.1-beta.1",
    "tipo": "aplicativo",
    "data": "2026-12-03T19:56:54-03:00",

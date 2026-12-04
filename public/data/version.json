@@ -4,9 +4,9 @@
     "fonte": "https://www.ragnaidle.com.br/wiki/builder",
     "bundle": "gamedata-C5ZncH-F.js",
     "extraidoEm": "2026-12-03T19:45:38.209Z",
-    "id": "4d0d2930209a",
+    "id": "b5775936adbb",
     "arquivos": {
-      "items": 572029,
+      "items": 572046,
       "skills": 169266,
       "classes": 58133,
       "game": 127136,
@@ -20,14 +20,14 @@
       "endgame": 10094
     }
   },
-  "geradoEm": "2026-12-03T19:45:55.229Z",
+  "geradoEm": "2026-12-04T00:51:20.528Z",
   "sincronizacao": {
-    "atualizadoEm": "2026-12-03T19:45:25.913Z",
+    "atualizadoEm": "2026-12-04T00:51:19.825Z",
     "origem": "sincronização com revisão manual",
     "frequencia": "a cada 6 horas (00h, 06h, 12h e 18h de Brasília; o GitHub Actions pode atrasar)",
     "resumo": [
-      "cartas: 2 adicionado(s)",
-      "regras do jogo alteradas: teto da soma por status das gemas, teto por família das gemas"
+      "cartas: 1 rebalanceado(s)/modificado(s)",
+      "1 propriedade(s) ou valor(es) desconhecido(s)"
     ]
   }
 }

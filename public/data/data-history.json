@@ -1,6 +1,42 @@
 {
  "atualizacoes": [
   {
+   "data": "2026-12-04T00:51:19.825Z",
+   "dados": "b5775936adbb",
+   "dadosAnteriores": "4d0d2930209a",
+   "bundle": null,
+   "categoria": "B",
+   "adicionados": 0,
+   "modificados": 1,
+   "removidos": 0,
+   "categorias": [
+    "cartas"
+   ],
+   "resumo": [
+    "cartas: 1 rebalanceado(s)/modificado(s)",
+    "1 propriedade(s) ou valor(es) desconhecido(s)"
+   ],
+   "rebalanceamentos": [
+    {
+     "area": "cartas",
+     "id": "Alice_Card",
+     "nome": "Carta de Alice",
+     "campos": [
+      {
+       "campo": "fx.bonusDeTeste",
+       "antes": null,
+       "depois": 1
+      }
+     ]
+    }
+   ],
+   "ids": {
+    "cartas": [
+     "Alice_Card"
+    ]
+   }
+  },
+  {
    "data": "2026-12-03T19:45:25.913Z",
    "dados": "4d0d2930209a",
    "dadosAnteriores": "e57e52368523",
