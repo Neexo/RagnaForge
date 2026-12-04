@@ -38,6 +38,9 @@ jobs:
       - uses: actions/setup-node@v5
         with: { node-version: 22, cache: npm }
       - run: npm ci
+      # novidades de uma atualização B aprovada (merge): suporte medido no motor que está sendo publicado
+      - name: Revisar novidades pendentes
+        run: npx vite-node scripts/sync/revisar-novidades.ts
       - run: npm run build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5

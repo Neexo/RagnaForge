@@ -111,7 +111,7 @@ function makeNote({ work, oldDir, dataDir, cacheDir, baseline, gamedataFile, r, 
   const bin = path.join(ROOT, 'node_modules', 'vite-node', 'vite-node.mjs');
   const oldBundle = baseline.bundles?.gamedata?.nome ? path.join(cacheDir, baseline.bundles.gamedata.nome) : null;
   const args = [bin, path.join(ROOT, 'scripts', 'sync', 'patch-notes-cli.ts'), '--', '--old', oldDir, '--new', dataDir, '--dados', dados ?? 'x',
-    '--anterior', r.dadosAntes ?? '', '--data', r.verificadoEm, '--bundle', r.bundles?.gamedata?.nome ?? '', '--out', path.join(dataDir, 'novidades.json'),
+    '--anterior', r.dadosAntes ?? '', '--data', r.verificadoEm, '--bundle', r.bundles?.gamedata?.nome ?? '', '--out', path.join(dataDir, 'novidades'),
     '--origem', categoria === 'A' ? 'sincronização automática' : 'sincronização (aguardando revisão)'];
   if (id) args.push('--id', id);
   if (categoria === 'A') args.push('--revisado');

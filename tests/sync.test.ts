@@ -24,6 +24,8 @@ import { functionHashes } from '../scripts/sync/fingerprint.mjs';
 import { bundleSignatures, contextOf, locate } from '../scripts/lib/remap.mjs';
 // @ts-expect-error módulo .mjs sem tipos
 import { parseBundle } from '../scripts/lib/static-eval.mjs';
+// @ts-expect-error módulo .mjs sem tipos
+import { readAll } from '../scripts/sync/novidades-store.mjs';
 
 const ROOT = path.resolve(__dirname, '..');
 const DATA = path.join(ROOT, 'public', 'data');
@@ -279,10 +281,11 @@ describe('sincronização completa (projeto isolado)', () => {
     expect(h.atualizacoes[0].rebalanceamentos[0].campos[0].campo).toBe('fx.atk');
     expect(fs.readFileSync(path.join(rep, 'relatorio.md'), 'utf8')).toMatch(/categoria A/);
     // Central de Novidades: a nota sai da diferença real, revisada (A) e medida no motor
-    const nv = JSON.parse(fs.readFileSync(path.join(dd, 'novidades.json'), 'utf8')).novidades;
-    expect(nv[0]).toMatchObject({ id: `dados-${v.dados.id}`, tipo: 'dados', dados: v.dados.id });
-    expect(nv[0].itens[0]).toMatchObject({ tipo: 'rebalanceado', suporte: 'suportado' });
-    expect(nv[0].itens[0].detalhes[0]).toMatch(/→/);
+    const nv = readAll(path.join(dd, 'novidades'));
+    expect(nv[0]).toMatchObject({ id: `dados-${v.dados.id}`, tipo: 'dados', dados: v.dados.id, revisao: 'revisada' });
+    expect(nv[0].itens[0]).toMatchObject({ tipo: 'alterado', mudanca: 'buff', suporte: 'suportado' });
+    expect(nv[0].itens[0].titulo).toMatch(/: ATK \+\d+ → ATK \+\d+$/);
+    expect(r.novidade).toMatch(/^novidade dados-/);
     // segunda execução com a mesma base: nada muda (data da última atualização preservada)
     const r2 = await runSync({ ...base, root, candidate: cand });
     expect(r2.categoria).toBe('sem-alteracoes');
@@ -295,6 +298,11 @@ describe('sincronização completa (projeto isolado)', () => {
     const r = await runSync({ ...base, root, candidate: cand, engine: false });
     expect(r.categoria).toBe('B');
     expect(r.aplicado).toBe(true);
+    // a novidade vai no PR como pendente: nada definitivo sem a revisão
+    const nv = readAll(path.join(root, 'public', 'data', 'novidades'));
+    expect(nv[0]).toMatchObject({ revisao: 'pendente', itens: [{ suporte: 'em-revisao' }] });
+    // a publicação da main mede o suporte das pendentes antes do build
+    expect(fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'pages.yml'), 'utf8')).toMatch(/revisar-novidades\.ts[\s\S]*npm run build/);
     // o workflow só publica categoria A (verificado no arquivo do workflow)
     const wf = fs.readFileSync(path.join(ROOT, '.github', 'workflows', 'sync-ragnaidle-data.yml'), 'utf8');
     expect(wf).toMatch(/needs\.sincronizar\.outputs\.categoria == 'A'/);

@@ -1,9 +1,10 @@
 {
+ "periodo": "2026-12",
  "novidades": [
   {
    "id": "app-1.2.1-beta.1",
    "tipo": "aplicativo",
-   "data": "2026-12-03T19:56:54-03:00",
+   "data": "2026-12-03T22:56:54.000Z",
    "versaoApp": "1.2.1-beta.1",
    "titulo": "RagnaForge v1.2.1-beta.1 — Alternativas de Equipamentos e Sincronização Automática",
    "resumo": "19 novidade(s) e melhoria(s) · limitações descritas",
@@ -23,7 +24,7 @@
     },
     {
      "area": "aplicativo",
-     "tipo": "novo",
+     "tipo": "melhoria",
      "titulo": "Melhorias",
      "detalhes": [
       "Verificação no motor: os valores novos de itens, cartas, habilidades e classes precisam mudar o cálculo; senão a atualização vai para revisão.",
@@ -40,7 +41,7 @@
     },
     {
      "area": "aplicativo",
-     "tipo": "novo",
+     "tipo": "info",
      "titulo": "Jogo e dados (build do RagnaIdle de 03/12/2026, `gamedata-C5ZncH-F.js`, dados `4d0d2930209a`)",
      "detalhes": [
       "2 cartas de Natal novas: Carta Hatii de Inverno (lendária, armadura) e Carta do Ktullanux Desperto (mítica, capa).",
@@ -53,7 +54,7 @@
     },
     {
      "area": "aplicativo",
-     "tipo": "novo",
+     "tipo": "limitacao",
      "titulo": "Limitações",
      "detalhes": [
       "Novas mecânicas, fórmulas alteradas, reworks e mudanças estruturais exigem revisão manual.",
@@ -63,34 +64,20 @@
      "suporte": "suportado"
     }
    ],
-   "origem": "CHANGELOG.md"
+   "origem": "CHANGELOG.md",
+   "assinatura": "2d0d65666525e2f5"
   },
   {
    "id": "dados-4d0d2930209a",
    "tipo": "dados",
    "data": "2026-12-03T19:45:25.913Z",
    "titulo": "Atualização do RagnaIdle de 03/12/2026",
-   "resumo": "2 novo(s) · 2 regra(s) do jogo alterada(s) · 4 mudança(s) de mecânica · 2 ainda não suportado(s) pelo RagnaForge",
+   "resumo": "2 novidades de conteúdo · 2 regras do jogo alteradas · 4 mudanças de mecânica · 2 ainda não suportado(s) pelo RagnaForge",
    "itens": [
     {
      "area": "cartas",
      "tipo": "novo",
-     "titulo": "Nova carta: Carta Hatii de Inverno",
-     "detalhes": [
-      "Lendária · encaixa em armadura",
-      "Dano vs Chefe +10%",
-      "Autoconjura Cold Bolt Nv 5 · 5% ao atacar · +5,0% no DPS (motor)",
-      "Autoconjura Frost Nova Nv 3 · 10% ao ser atingido · não entra no DPS"
-     ],
-     "suporte": "suportado",
-     "motivoSuporte": "estrutura e efeitos conhecidos pelo motor",
-     "ids": [
-      "Natal_Hatii_Card"
-     ]
-    },
-    {
-     "area": "cartas",
-     "tipo": "novo",
+     "nome": "Carta do Ktullanux Desperto",
      "titulo": "Nova carta: Carta do Ktullanux Desperto",
      "detalhes": [
       "Mítica · encaixa em capa",
@@ -100,94 +87,149 @@
       "Redução de dano +10%",
       "Autoconjura Storm Gust Nv 5 · 6% ao atacar · +6,0% no DPS (motor)"
      ],
+     "medida": {},
      "suporte": "suportado",
-     "motivoSuporte": "estrutura e efeitos conhecidos pelo motor",
+     "motivoSuporte": "valores lidos pelo motor",
      "ids": [
       "Natal_Ktullanux_Card"
      ]
     },
     {
-     "area": "regras",
-     "tipo": "regra",
-     "titulo": "Teto da soma por status das gemas: removido pelo jogo",
+     "area": "cartas",
+     "tipo": "novo",
+     "nome": "Carta Hatii de Inverno",
+     "titulo": "Nova carta: Carta Hatii de Inverno",
      "detalhes": [
-      "`gems.somaLinhas`: 1 → nenhum",
-      "confirmado no código do jogo (regra `__GEMA_SOMA_LINHAS__` removida)"
+      "Lendária · encaixa em armadura",
+      "Dano vs Chefe +10%",
+      "Autoconjura Cold Bolt Nv 5 · 5% ao atacar · +5,0% no DPS (motor)",
+      "Autoconjura Frost Nova Nv 3 · 10% ao ser atingido · não entra no DPS"
      ],
+     "medida": {},
      "suporte": "suportado",
-     "motivoSuporte": "regra lida dos dados pelo motor"
+     "motivoSuporte": "valores lidos pelo motor",
+     "ids": [
+      "Natal_Hatii_Card"
+     ]
     },
     {
      "area": "regras",
      "tipo": "regra",
+     "nome": "teto da soma por status das gemas",
+     "titulo": "Teto da soma por status das gemas: removido pelo jogo",
+     "detalhes": [
+      "1 → nenhum",
+      "confirmado no código do jogo"
+     ],
+     "medida": {
+      "campos": [
+       "somaLinhas"
+      ]
+     },
+     "suporte": "suportado",
+     "motivoSuporte": "conferido: o motor lê os valores novos"
+    },
+    {
+     "area": "regras",
+     "tipo": "regra",
+     "nome": "teto por família das gemas",
      "titulo": "Teto por família das gemas: removido pelo jogo",
      "detalhes": [
-      "`gems.familias[0]`: atributo → nenhum",
-      "`gems.familias[1]`: vida → nenhum",
-      "confirmado no código do jogo (regra `__GEMA_SOMA_FAMILIA__` removida)"
+      "[0]: atributo → nenhum",
+      "[1]: vida → nenhum",
+      "confirmado no código do jogo"
      ],
+     "medida": {
+      "campos": [
+       "familias"
+      ]
+     },
      "suporte": "suportado",
-     "motivoSuporte": "regra lida dos dados pelo motor"
+     "motivoSuporte": "conferido: o motor lê os valores novos"
     },
     {
      "area": "mecânica",
      "tipo": "mecanica",
+     "nome": "Alcance",
+     "titulo": "Alcance: mudança no cálculo do jogo",
+     "detalhes": [
+      "campo novo: alcance por habilidade"
+     ],
+     "medida": {
+      "campos": [
+       "alcance"
+      ]
+     },
+     "suporte": "nao-suportado",
+     "motivoSuporte": "o motor ainda não lê: alcance por habilidade"
+    },
+    {
+     "area": "mecânica",
+     "tipo": "mecanica",
+     "nome": "Bônus de pet",
      "titulo": "Bônus de pet: mudança no cálculo do jogo",
      "detalhes": [
-      "passa a considerar redução de dano (`dmgRed`), aplicado em: combate",
-      "campo novo HP máximo (%) (`maxHpPct`), aplicado em: ficha do personagem",
-      "campo novo `bpXp`"
+      "passa a considerar: redução de dano, aplicado em: combate",
+      "campo novo: HP máximo (%), aplicado em: ficha do personagem",
+      "campo novo: `bpXp`"
      ],
+     "medida": {
+      "fora": true
+     },
      "suporte": "nao-suportado",
      "motivoSuporte": "o RagnaForge ainda não modela este sistema"
     },
     {
      "area": "mecânica",
      "tipo": "mecanica",
+     "nome": "Core principal",
      "titulo": "Core principal: mudança no cálculo do jogo",
      "detalhes": [
-      "passa a considerar elemento (`element`)"
+      "passa a considerar: elemento"
      ],
+     "medida": {
+      "campos": [
+       "element"
+      ]
+     },
      "suporte": "suportado",
-     "motivoSuporte": "conferido e portado no motor"
+     "motivoSuporte": "conferido: o motor lê os valores novos"
     },
     {
      "area": "mecânica",
      "tipo": "mecanica",
+     "nome": "Ficha do personagem",
      "titulo": "Ficha do personagem: mudança no cálculo do jogo",
      "detalhes": [
-      "campo novo alcance da linha (com habilidades à distância) (`rangeLinha`)"
+      "campo novo: alcance da linha (com habilidades à distância)"
      ],
+     "medida": {
+      "campos": [
+       "rangeLinha"
+      ]
+     },
      "suporte": "suportado",
-     "motivoSuporte": "conferido e portado no motor"
-    },
-    {
-     "area": "mecânica",
-     "tipo": "mecanica",
-     "titulo": "Alcance: mudança no cálculo do jogo",
-     "detalhes": [
-      "campo novo alcance por habilidade (`alcance`)"
-     ],
-     "suporte": "nao-suportado",
-     "motivoSuporte": "o motor ainda não lê: alcance"
+     "motivoSuporte": "conferido: o motor lê os valores novos"
     }
    ],
    "dados": "4d0d2930209a",
    "dadosAnteriores": "e57e52368523",
    "bundle": "gamedata-C5ZncH-F.js",
-   "origem": "sincronização com revisão manual"
+   "origem": "sincronização com revisão manual",
+   "revisao": "revisada",
+   "assinatura": "102a83080c21cf0b"
   },
   {
    "id": "app-1.2.0-beta.1",
    "tipo": "aplicativo",
-   "data": "2026-12-02T17:47:09-03:00",
+   "data": "2026-12-02T20:47:09.000Z",
    "versaoApp": "1.2.0-beta.1",
    "titulo": "RagnaForge v1.2.0-beta.1 — Composições Inteligentes e Nova Interface",
    "resumo": "1 novidade(s) e melhoria(s)",
    "itens": [
     {
      "area": "aplicativo",
-     "tipo": "novo",
+     "tipo": "info",
      "titulo": "Resumo",
      "detalhes": [
       "Gerador Inteligente de Composições endgame, regra global de AGI válida ≥ 130, nova identidade visual com temas claro e escuro, exportação PNG reformulada."
@@ -195,19 +237,20 @@
      "suporte": "suportado"
     }
    ],
-   "origem": "CHANGELOG.md"
+   "origem": "CHANGELOG.md",
+   "assinatura": "18675d309cdd9c36"
   },
   {
    "id": "app-1.1.0-beta.1",
    "tipo": "aplicativo",
-   "data": "2026-12-01T02:03:59-03:00",
+   "data": "2026-12-01T05:03:59.000Z",
    "versaoApp": "1.1.0-beta.1",
    "titulo": "RagnaForge v1.1.0-beta.1 — Gemas e Party Dinâmica",
    "resumo": "1 novidade(s) e melhoria(s)",
    "itens": [
     {
      "area": "aplicativo",
-     "tipo": "novo",
+     "tipo": "info",
      "titulo": "Resumo",
      "detalhes": [
       "Sistema de gemas (casas, linhas, faixas, tetos e otimizador) e party de 1 a 4 heróis."
@@ -215,27 +258,8 @@
      "suporte": "suportado"
     }
    ],
-   "origem": "CHANGELOG.md"
-  },
-  {
-   "id": "app-1.0.0-beta.1",
-   "tipo": "aplicativo",
-   "data": "2026-11-30T15:30:00-03:00",
-   "versaoApp": "1.0.0-beta.1",
-   "titulo": "RagnaForge v1.0.0-beta.1",
-   "resumo": "1 novidade(s) e melhoria(s)",
-   "itens": [
-    {
-     "area": "aplicativo",
-     "tipo": "novo",
-     "titulo": "Resumo",
-     "detalhes": [
-      "Primeira versão pública: simulador, gerador de builds e de party, comparações e análise."
-     ],
-     "suporte": "suportado"
-    }
-   ],
-   "origem": "CHANGELOG.md"
+   "origem": "CHANGELOG.md",
+   "assinatura": "16ff506eb1d73e19"
   }
  ]
 }

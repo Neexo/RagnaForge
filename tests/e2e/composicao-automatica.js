@@ -21,7 +21,7 @@ async page => {
   };
   try {
   await page.setViewportSize({ width: 1600, height: 900 });
-  await page.goto('http://localhost:5173/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://localhost:5173/');
+  await page.goto('http://localhost:5173/'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto('http://localhost:5173/');
   await page.waitForSelector('.btn-forge');
   ok(await page.locator('text=Prioridade de movimento').count() === 0, 'Forja sem "Prioridade de movimento" (substituída pela regra global de AGI)');
   // build individual de partida (Rune Knight, busca rápida)

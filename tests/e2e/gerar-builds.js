@@ -18,7 +18,7 @@ async page => {
   const out = [];
   for (const c of cases) {
     await page.goto('http://localhost:5173/');
-    await page.evaluate(() => localStorage.clear());
+    await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); });
     await page.goto('http://localhost:5173/');
     await page.waitForSelector('.btn-forge');
     await page.selectOption('select >> nth=0', c.chave);

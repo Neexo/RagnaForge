@@ -23,7 +23,7 @@ async page => {
       window.__early = { theme: document.documentElement.dataset.theme, root: document.getElementById('root')?.childElementCount ?? -1 };
     });
   });
-  await page.goto(U); await page.evaluate(() => localStorage.clear()); await page.goto(U);
+  await page.goto(U); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto(U);
   await page.waitForSelector('.btn-forge');
   const early = await page.evaluate(() => window.__early);
   ok(early.theme === 'light' && early.root === 0, `1º acesso: tema claro aplicado antes do React montar (${JSON.stringify(early)})`);

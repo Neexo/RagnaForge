@@ -4,7 +4,7 @@ async page => {
   const log = [];
   const ok = (c, m) => log.push(`${c ? 'OK ' : 'FALHOU '} ${m}`);
   const now = () => page.locator('.sim .hl:has-text("Agora") b').innerText();
-  await page.goto('http://localhost:5173/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://localhost:5173/');
+  await page.goto('http://localhost:5173/'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto('http://localhost:5173/');
   await page.waitForSelector('.btn-forge');
   await page.selectOption('select >> nth=0', 'Swordman|A|third');
   await page.locator('label:has-text("Busca rápida") input').check().catch(() => {});

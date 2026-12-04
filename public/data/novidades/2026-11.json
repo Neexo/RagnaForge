@@ -1,0 +1,26 @@
+{
+ "periodo": "2026-11",
+ "novidades": [
+  {
+   "id": "app-1.0.0-beta.1",
+   "tipo": "aplicativo",
+   "data": "2026-11-30T18:30:00.000Z",
+   "versaoApp": "1.0.0-beta.1",
+   "titulo": "RagnaForge v1.0.0-beta.1",
+   "resumo": "1 novidade(s) e melhoria(s)",
+   "itens": [
+    {
+     "area": "aplicativo",
+     "tipo": "info",
+     "titulo": "Resumo",
+     "detalhes": [
+      "Primeira versão pública: simulador, gerador de builds e de party, comparações e análise."
+     ],
+     "suporte": "suportado"
+    }
+   ],
+   "origem": "CHANGELOG.md",
+   "assinatura": "d346e601456266cf"
+  }
+ ]
+}

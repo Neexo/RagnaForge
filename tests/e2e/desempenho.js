@@ -4,7 +4,7 @@
 // Long Task = trabalho de mais de 50 ms na thread principal (bloqueia cliques e pintura).
 async page => {
   await page.setViewportSize({ width: 1600, height: 900 });
-  await page.goto('http://localhost:5173/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://localhost:5173/');
+  await page.goto('http://localhost:5173/'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto('http://localhost:5173/');
   await page.waitForSelector('.btn-forge');
   await page.evaluate(() => {
     window.__lt = [];

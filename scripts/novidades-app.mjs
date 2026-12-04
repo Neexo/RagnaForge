@@ -2,12 +2,13 @@
 //   node scripts/novidades-app.mjs                 todas as versões do changelog que têm tag no git
 //   node scripts/novidades-app.mjs --versao 1.3.0-beta.1 --data <ISO>   inclui uma versão ainda sem tag
 // Cada "## vX — Nome" vira uma novidade; cada "### Seção" vira um item com os tópicos daquela seção. A data é a do
-// commit da tag (git); sem tag e sem --data, a versão fica de fora. Grava em public/data/novidades.json junto com
-// as novidades de dados (o histórico completo).
+// commit da tag (git); sem tag e sem --data, a versão fica de fora. Grava no histórico completo (public/data/novidades/:
+// índice + um arquivo por mês), junto com as novidades de dados.
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readAll, writeAll } from './sync/novidades-store.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 
@@ -35,12 +36,15 @@ export function parseChangelog(md) {
 }
 
 const tagDate = (versao) => {
-  try { return execSync(`git log -1 --format=%cI v${versao}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim() || null; } catch { return null; }
+  // data da tag em UTC (mesmo formato das novidades de dados: a ordenação não depende do fuso do texto)
+  try { const d = execSync(`git log -1 --format=%cI v${versao}`, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); return d ? new Date(d).toISOString() : null; } catch { return null; }
 };
 
 /** novidade do aplicativo para uma versão do changelog */
 export function appNovidade(v, data) {
-  const itens = v.secoes.map((s) => ({ area: 'aplicativo', tipo: 'novo', titulo: s.titulo, detalhes: s.topicos, suporte: 'suportado' }));
+  // tipo do item pela seção do changelog (filtro por tipo de alteração)
+  const tipo = (t) => (/novidade/i.test(t) ? 'novo' : /melhoria/i.test(t) ? 'melhoria' : /corre/i.test(t) ? 'correcao' : /limita/i.test(t) ? 'limitacao' : 'info');
+  const itens = v.secoes.map((s) => ({ area: 'aplicativo', tipo: tipo(s.titulo), titulo: s.titulo, detalhes: s.topicos, suporte: 'suportado' }));
   const novos = v.secoes.filter((s) => !/limita/i.test(s.titulo)).reduce((a, s) => a + s.topicos.length, 0);
   return {
     id: `app-${v.versao}`, tipo: 'aplicativo', data, versaoApp: v.versao,
@@ -50,18 +54,15 @@ export function appNovidade(v, data) {
   };
 }
 
-export function writeAppNovidades({ file = path.join(ROOT, 'public', 'data', 'novidades.json'), extra = null } = {}) {
+export function writeAppNovidades({ dir = path.join(ROOT, 'public', 'data', 'novidades'), extra = null } = {}) {
   const md = fs.readFileSync(path.join(ROOT, 'CHANGELOG.md'), 'utf8');
-  let h = { novidades: [] };
-  try { h = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* novo */ }
-  const keep = h.novidades.filter((n) => n.tipo !== 'aplicativo');
+  const keep = readAll(dir).filter((n) => n.tipo !== 'aplicativo');
   const apps = [];
   for (const v of parseChangelog(md)) {
-    const data = extra && extra.versao === v.versao ? extra.data : tagDate(v.versao);
+    const data = extra && extra.versao === v.versao ? new Date(extra.data).toISOString() : tagDate(v.versao);
     if (data) apps.push(appNovidade(v, data));
   }
-  h.novidades = [...keep, ...apps].sort((a, b) => b.data.localeCompare(a.data));
-  fs.writeFileSync(file, JSON.stringify(h, null, 1));
+  writeAll(dir, [...keep, ...apps]);
   return apps;
 }
 

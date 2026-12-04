@@ -16,7 +16,7 @@ async page => {
   const close = () => page.locator('.modal header button[aria-label="Fechar"]').last().click();
   try {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(U); await page.evaluate(() => localStorage.clear()); await page.goto(U);
+  await page.goto(U); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto(U);
   await page.waitForSelector('.btn-forge');
   const v = await page.evaluate(async () => (await (await fetch('data/version.json')).json()));
   ok(reqs.some((u) => /items\.json\?v=/.test(u) && u.includes(v.dados.id)), 'dados pedidos com a versão na URL (' + (reqs.find((u) => /items\.json/.test(u)) ?? '-') + ')');
@@ -27,7 +27,7 @@ async page => {
     if ((await page.evaluate(() => document.documentElement.dataset.theme)) !== theme) await page.locator('.theme-btn').last().click();
     await page.locator('.footer button:has-text("Sobre o RagnaForge")').click(); await page.waitForSelector('.modal');
     const t = await page.locator('.modal').innerText();
-    ok(t.includes('1.2.1-beta.1') && t.includes(v.dados.id), `tema ${theme}: versão da aplicação e dos dados na janela Sobre`);
+    ok(t.includes(v.ragnaforge) && t.includes(v.dados.id), `tema ${theme}: versão da aplicação e dos dados na janela Sobre`);
     ok(/Dados atualizados em\s+\d{2}\/\d{2}\/\d{4} às \d{2}h\d{2}/.test(t), `tema ${theme}: data e hora da atualização (Brasília)`);
     ok(/a cada 6 horas/.test(t) && /pode atrasar/.test(t) && !/sincronizado com o jogo/i.test(t), `tema ${theme}: frequência programada, sem prometer horário nem "sincronizado"`);
     ok(/Última atualização dos dados/.test(t), `tema ${theme}: bloco da última atualização`);

@@ -1,7 +1,7 @@
-// Gera a novidade de uma atualização de dados e grava no histórico (public/data/novidades.json).
+// Gera a novidade de uma atualização de dados e grava no histórico (public/data/novidades/: índice + meses).
 //   npx vite-node scripts/sync/patch-notes-cli.ts -- --old <pasta> --new <pasta> --dados <id> [--anterior <id>]
 //     [--data <ISO>] [--bundle <nome>] [--old-bundle <gamedata antigo.js> --new-bundle <gamedata novo.js>]
-//     [--code <code-diff.json>] [--codigo-mudou] [--motor <motor.json>] [--revisado] [--origem <texto>] [--out <arquivo>]
+//     [--code <code-diff.json>] [--codigo-mudou] [--motor <motor.json>] [--revisado] [--origem <texto>] [--out <pasta do histórico>] [--id <id>]
 import fs from 'node:fs';
 import path from 'node:path';
 import { addNovidade, buildDataNote } from './patch-notes';
@@ -24,7 +24,12 @@ const n = buildDataNote({
   code, codigoMudou: flag('codigo-mudou'), motor: opt('motor') ? JSON.parse(fs.readFileSync(opt('motor')!, 'utf8')) : null,
   revisado: flag('revisado'), engineSrc, origem: opt('origem') ?? 'sincronização automática',
 });
-if (opt('id')) n.id = opt('id')!;
-const out = opt('out') ?? path.join(newDir, 'novidades.json');
-addNovidade(out, n);
-console.log(`novidade ${n.id}: ${n.titulo} · ${n.resumo} (${n.itens.length} item(ns)) → ${out}`);
+const out = opt('out') ?? path.join(newDir, 'novidades');
+if (!n) {
+  // nada a anunciar (só metadados, recompilação sem mudança semântica): nenhuma novidade é criada
+  console.log('sem novidade: nenhuma mudança de conteúdo ou de mecânica a anunciar');
+} else {
+  if (opt('id')) n.id = opt('id')!;
+  const r = addNovidade(out, n);
+  console.log(r.gravada ? `novidade ${n.id}: ${n.titulo} · ${n.resumo} (${n.itens.length} item(ns)) → ${out}` : `sem novidade: mesmo conteúdo de ${r.duplicadaDe} (não duplicada)`);
+}

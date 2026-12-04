@@ -11,7 +11,7 @@ async page => {
   const mainLabel = () => page.locator('.dps-box .lab').innerText();
   const weapon = () => page.evaluate(() => document.querySelectorAll('.slot')[5]?.querySelector('.s-name')?.textContent ?? '');
   const gen = async () => { await page.locator('.btn-forge').first().click(); await page.waitForSelector('.progress', { timeout: 10000 }); await page.waitForSelector('.progress', { state: 'detached', timeout: 180000 }); await page.waitForTimeout(700); };
-  await page.goto('http://localhost:5173/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://localhost:5173/');
+  await page.goto('http://localhost:5173/'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto('http://localhost:5173/');
   await page.waitForSelector('.btn-forge');
   await page.selectOption('select >> nth=0', 'Acolyte|A|third');
 

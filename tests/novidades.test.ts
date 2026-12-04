@@ -9,8 +9,10 @@ import { loadData } from './helpers';
 import { codeDiff } from '../scripts/sync/code-diff.mjs';
 // @ts-expect-error módulo .mjs sem tipos
 import { parseChangelog, appNovidade } from '../scripts/novidades-app.mjs';
-import { buildDataNote, engineReads, addNovidade } from '../scripts/sync/patch-notes';
-import { naoLidas, popupCandidata, marcarLidas, dataBrasilia, type Novidade } from '../src/utils/novidades';
+import { buildDataNote, engineReads, addNovidade, revisarHistorico } from '../scripts/sync/patch-notes';
+// @ts-expect-error módulo .mjs sem tipos
+import { readAll, periodoDe } from '../scripts/sync/novidades-store.mjs';
+import { naoLidas, popupCandidata, marcarLidas, marcarNaoLida, dataBrasilia, linkNovidade, novidadeDaUrl, nomePeriodo, type Novidade, type Indice } from '../src/utils/novidades';
 
 loadData();
 const ROOT = path.resolve(__dirname, '..');
@@ -63,51 +65,126 @@ describe('notas de atualização dos dados', () => {
     expect(engineReads('const y = s.alcance;', 'alcance')).toBe(true);
   });
 
-  it('carta nova, rebalanceamento e regra removida viram itens com texto da interface e suporte', () => {
+
+  it('carta nova, buff e regra alterada viram itens com texto da interface, classe e suporte', () => {
     const cand = candidate((d) => {
       const base = Object.values(d.items.cards).find((c: any) => c.fx?.atk) as Record<string, unknown>;
       d.items.cards.Carta_Teste = { ...structuredClone(base), name: 'Carta de Teste', fx: { atk: 7 } };
-      const s = d.skills.skills.find((x: any) => x.skill_id === 'SW_BASH');
-      s.base_mod_pct += 50;
+      d.skills.skills.find((x: any) => x.skill_id === 'SW_BASH').base_mod_pct += 50;
       d.gems.somaLinhas = 2; // regra alterada (os dados atuais não têm teto)
     });
-    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-10T15:00:00Z', dados: 'novo', dadosAnteriores: 'velho', revisado: true, engineSrc, origem: 'teste' });
-    expect(n.id).toBe('dados-novo');
-    expect(n.titulo).toBe('Atualização do RagnaIdle de 10/12/2026');
+    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-10T15:00:00Z', dados: 'novo', dadosAnteriores: 'velho', revisado: true, engineSrc, origem: 'teste' })!;
+    expect(n).toMatchObject({ id: 'dados-novo', titulo: 'Atualização do RagnaIdle de 10/12/2026', revisao: 'revisada' });
     const nova = n.itens.find((i) => i.tipo === 'novo')!;
-    expect(nova.titulo).toBe('Nova carta: Carta de Teste');
+    expect(nova).toMatchObject({ titulo: 'Nova carta: Carta de Teste', suporte: 'suportado' });
     expect(nova.detalhes).toContain('ATK +7');
-    expect(nova.suporte).toBe('suportado');
-    const reb = n.itens.find((i) => i.tipo === 'rebalanceado')!;
-    expect(reb.detalhes[0]).toMatch(/multiplicador base .*→/);
+    const bash = n.itens.find((i) => i.tipo === 'alterado')!;
+    expect(bash).toMatchObject({ mudanca: 'buff', classe: 'Swordman', nome: 'Bash / Golpe Fumegante', suporte: 'suportado' });
+    expect(bash.titulo).toBe('Swordman — Bash / Golpe Fumegante: multiplicador de dano base aumentado de 130% para 180% (+50 p.p.)');
     const regra = n.itens.find((i) => i.tipo === 'regra')!;
-    expect(regra.titulo).toBe('Teto da soma por status das gemas: alterado');
-    expect(regra.detalhes[0]).toBe('`gems.somaLinhas`: nenhum → 2');
-    expect(n.resumo).toMatch(/1 novo\(s\) · 1 rebalanceamento\(s\) · 1 regra/);
-    // sem revisão (categoria B), regras e mecânicas ficam "em revisão"
-    expect(buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-10T15:00:00Z', dados: 'novo', revisado: false, engineSrc, origem: 'teste' }).itens.find((i) => i.tipo === 'regra')!.suporte).toBe('em-revisao');
+    expect(regra).toMatchObject({ titulo: 'Teto da soma por status das gemas: alterado', detalhes: ['nenhum → 2'] });
+    expect(n.resumo).toBe('1 novidade de conteúdo · 1 buff · 1 regra do jogo alterada');
+    // sem revisão (categoria B): regras ficam "em revisão" e a novidade, pendente
+    const b = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-10T15:00:00Z', dados: 'novo', revisado: false, engineSrc, origem: 'teste' })!;
+    expect(b.revisao).toBe('pendente');
+    expect(b.itens.find((i) => i.tipo === 'regra')!.suporte).toBe('em-revisao');
+  });
+
+  it('buffs, nerfs, mistos e reworks: dano, recarga, conjuração, SP, potência, duração, golpes e por nível', () => {
+    const cand = candidate((d) => {
+      const sk = (id: string) => d.skills.skills.find((x: any) => x.skill_id === id);
+      sk('WL_CHAINLIGHTNING').cooldown_s = 5; // 3 → 5 s: nerf
+      sk('WL_CHAINLIGHTNING').sp_cost = 60; // 45 → 60: nerf
+      Object.assign(sk('RK_IGNITION'), { base_mod_pct: 175, cooldown_s: 6 }); // misto
+      sk('AB_CLEMENTIA').effects[0].per_lv = 0.05; // potência do buff 4% → 5% por nível
+      sk('AB_CLEMENTIA').duration_s = 60; // duração 50 → 60 s
+      sk('MG_BOLT').hits_per_lv = [2, 3, 4, 5, 7]; // golpes por nível
+      sk('MG_BOLT').per_level_pct = 13; // multiplicador por nível 11 → 13
+      sk('SW_BASH').element = 'FIRE'; // mecânica: rework
+      d.items.equip.Erron_Hat_EXE.fx.atk = 12; // equipamento: buff
+      d.items.equip.Erron_Hat_EXE.reqLv = 60; // e nerf: misto
+    });
+    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-12T10:00:00Z', dados: 'bal', revisado: true, engineSrc, origem: 'teste' })!;
+    const it = (nome: string) => n.itens.find((i) => i.nome === nome)!;
+    expect(it('Chain Lightning')).toMatchObject({ mudanca: 'nerf', classe: 'Warlock', titulo: 'Warlock — Chain Lightning' });
+    expect(it('Chain Lightning').detalhes).toEqual(['Tempo de recarga aumentado de 3 para 5 segundos (+66,67%)', 'Consumo de SP aumentado de 45 para 60 (+33,33%)']);
+    expect(it('Ignition Break')).toMatchObject({ mudanca: 'misto', classe: 'Rune Knight' });
+    expect(it('Ignition Break').detalhes).toEqual(['Multiplicador de dano base aumentado de 145% para 175% (+30 p.p.)', 'Tempo de recarga aumentado de 4 para 6 segundos (+50%)']);
+    expect(it('Clementia')).toMatchObject({ mudanca: 'buff', classe: 'Arch Bishop' });
+    expect(it('Clementia').detalhes).toEqual(['Duração aumentada de 50 para 60 segundos (+20%)', 'Potência de ATK por nível aumentada de 4% para 5% (+1 p.p.)']);
+    expect(it('Bolt (Fire/Cold/Lightning)')).toMatchObject({ mudanca: 'buff', classe: 'Mage' });
+    expect(it('Bolt (Fire/Cold/Lightning)').detalhes).toEqual(['Multiplicador de dano por nível aumentado de 11% para 13% (+2 p.p.)', 'Golpes por nível: 2/3/4/5/6 → 2/3/4/5/7']);
+    expect(it('Bash / Golpe Fumegante')).toMatchObject({ mudanca: 'rework', titulo: 'Swordman — Bash / Golpe Fumegante: elemento: Neutro → Fogo' });
+    expect(it('Chapéu de Erron')).toMatchObject({ mudanca: 'misto', area: 'equipamentos' });
+    expect(it('Chapéu de Erron').detalhes).toEqual(['Nível exigido aumentado de 50 para 60 (+20%)', 'ATK +10 → ATK +12']);
+    // nenhum nome interno quando há descrição amigável; ordem: agrupado por classe
+    for (const i of n.itens) expect([i.titulo, ...i.detalhes].join(' ')).not.toMatch(/`/);
+    const classes = n.itens.filter((i) => i.tipo === 'alterado' && i.classe).map((i) => i.classe);
+    expect(classes).toEqual([...classes].sort((a, b) => a!.localeCompare(b!, 'pt-BR')));
+    expect(n.resumo).toBe('2 buffs · 1 nerf · 2 alterações mistas · 1 rework');
+  });
+
+  it('conjuração e todas as diferenças: nada é cortado', async () => {
+    const { classify } = await import('../scripts/sync/balance');
+    const c = classify('habilidades', [{ campo: 'cast_s', antes: 1, depois: 2 }], {}, {});
+    expect(c).toMatchObject({ mudanca: 'nerf', linhas: [{ texto: 'Tempo de conjuração aumentado de 1 para 2 segundos (+100%)', dir: -1 }] });
+    const cand = candidate((d) => {
+      const s = d.skills.skills.find((x: any) => x.skill_id === 'WL_CHAINLIGHTNING');
+      Object.assign(s, { base_mod_pct: 210, per_level_pct: 20, cooldown_s: 2, sp_cost: 40, hits: 4, max_lv: 6, cost_per_lv: [1, 1, 2, 3, 4], scaling_stat: 'DEX', archetype: 'NUKER' });
+    });
+    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-12T10:00:00Z', dados: 'tudo', revisado: true, engineSrc, origem: 'teste' })!;
+    expect(n.itens[0].detalhes).toHaveLength(9);
+    expect(n.itens[0].mudanca).toBe('rework');
   });
 
   it('propriedade desconhecida e domínio não modelado viram "ainda não suportado"', () => {
     const cand = candidate((d) => { const k = Object.keys(d.items.cards)[0]; d.items.cards.Carta_Nova2 = { ...structuredClone(d.items.cards[k]), name: 'Carta Estranha', fx: { bonusNuncaVisto: 3 } }; });
     const code = { funcoes: {}, mudancas: [{ dominio: 'pet', tipo: 'campo-novo', campo: 'novoPet', aplicadoEm: ['ficha'] }] };
-    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-11T10:00:00Z', dados: 'x', revisado: true, engineSrc, code, origem: 'teste' });
-    expect(n.itens.find((i) => i.titulo.includes('Carta Estranha'))!.suporte).toBe('nao-suportado');
+    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-11T10:00:00Z', dados: 'x', revisado: true, engineSrc, code, origem: 'teste' })!;
+    expect(n.itens.find((i) => i.titulo.includes('Carta Estranha'))).toMatchObject({ suporte: 'nao-suportado', motivoSuporte: 'o motor ainda não lê: bonusNuncaVisto' });
     const pet = n.itens.find((i) => i.tipo === 'mecanica')!;
     expect(pet).toMatchObject({ suporte: 'nao-suportado', motivoSuporte: 'o RagnaForge ainda não modela este sistema' });
-    expect(pet.detalhes[0]).toMatch(/campo novo `novoPet`, aplicado em: ficha do personagem/);
+    expect(pet.detalhes[0]).toBe('campo novo: `novoPet`, aplicado em: ficha do personagem');
   });
 
-  it('histórico completo: substitui pelo id, mais nova primeiro', () => {
-    const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'rf-nvh-')), 'novidades.json');
-    tmp.push(path.dirname(f));
-    const mk = (id: string, data: string) => ({ id, tipo: 'dados', data, titulo: id, resumo: '', itens: [], origem: 't' } as Novidade);
-    addNovidade(f, mk('a', '2026-12-01T00:00:00Z'));
-    addNovidade(f, mk('b', '2026-12-05T00:00:00Z'));
-    addNovidade(f, { ...mk('a', '2026-12-01T00:00:00Z'), titulo: 'a2' });
-    const h = JSON.parse(fs.readFileSync(f, 'utf8')).novidades;
-    expect(h.map((x: Novidade) => x.id)).toEqual(['b', 'a']);
-    expect(h[1].titulo).toBe('a2');
+  it('nada a anunciar: só metadados (nome do arquivo de origem) não geram novidade', () => {
+    const cand = candidate((d) => { d.gems.fonte = { arquivo: 'gamedata-NOVO.js' }; d.items._meta = { extraidoEm: '2030-01-01' }; });
+    expect(buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-11T10:00:00Z', dados: 'x', revisado: true, engineSrc, origem: 'teste' })).toBeNull();
+  });
+
+  it('categoria B aprovada: o suporte é medido de novo no motor validado', () => {
+    const cand = candidate((d) => { const k = Object.keys(d.items.cards)[0]; d.items.cards.Carta_B = { ...structuredClone(d.items.cards[k]), name: 'Carta B', fx: { bonusB: 3 } }; });
+    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-11T10:00:00Z', dados: 'b', revisado: false, engineSrc, origem: 'sincronização (aguardando revisão)' })!;
+    expect(n.itens[0]).toMatchObject({ suporte: 'em-revisao', medida: { desconhecidos: ['bonusB'] } });
+    const dirA = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-rev-')), dirB = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-rev-'));
+    tmp.push(dirA, dirB);
+    addNovidade(dirA, n); addNovidade(dirB, n);
+    // motor sem suporte ao campo: "ainda não suportado"; motor que passou a ler o campo: "suportado"
+    expect(revisarHistorico(dirA, engineSrc)).toEqual(['dados-b']);
+    expect(readAll(dirA)[0]).toMatchObject({ revisao: 'revisada', itens: [{ suporte: 'nao-suportado' }] });
+    revisarHistorico(dirB, `${engineSrc}\nconst v = fx.bonusB;`);
+    const r = readAll(dirB)[0];
+    expect(r).toMatchObject({ revisao: 'revisada', origem: 'sincronização · revisada e aprovada', itens: [{ suporte: 'suportado' }] });
+    expect(r.resumo).not.toMatch(/em revisão/);
+    expect(revisarHistorico(dirB, engineSrc)).toEqual([]); // revisada uma vez só
+  });
+
+  it('histórico por mês com índice compacto: substitui pelo id e não duplica conteúdo', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-nvh-')); tmp.push(dir);
+    const item = (t: string) => ({ area: 'cartas', tipo: 'novo', nome: t, titulo: `Nova carta: ${t}`, detalhes: [], suporte: 'suportado' });
+    const mk = (id: string, data: string, t = id) => ({ id, tipo: 'dados', data, titulo: id, resumo: '', itens: [item(t)], origem: 't' } as Novidade);
+    addNovidade(dir, mk('a', '2026-11-20T00:00:00Z'));
+    addNovidade(dir, mk('b', '2026-12-05T00:00:00Z'));
+    addNovidade(dir, { ...mk('a', '2026-11-20T00:00:00Z'), titulo: 'a2' });
+    // recompilação / nomes minificados novos: mesmo conteúdo com outro id não vira outra novidade
+    expect(addNovidade(dir, mk('c', '2026-12-06T00:00:00Z', 'b'))).toEqual({ gravada: false, duplicadaDe: 'b' });
+    const idx = JSON.parse(fs.readFileSync(path.join(dir, 'indice.json'), 'utf8')) as Indice;
+    expect(idx.periodos.map((p) => p.periodo)).toEqual(['2026-12', '2026-11']);
+    expect(idx.novidades.map((x) => x.id)).toEqual(['b', 'a']);
+    expect(idx.novidades[1]).toMatchObject({ titulo: 'a2', categorias: ['cartas'], mudancas: ['novo'], suportes: { suportado: 1 } });
+    expect((idx.novidades[0] as unknown as Record<string, unknown>).itens).toBe(1); // o índice não carrega os itens
+    expect(fs.readdirSync(dir).sort()).toEqual(['2026-11.json', '2026-12.json', 'indice.json']);
+    expect(periodoDe('2026-12-01T01:00:00Z')).toBe('2026-11'); // fuso de Brasília
   });
 });
 
@@ -117,38 +194,61 @@ describe('notas do aplicativo (CHANGELOG)', () => {
     expect(v.map((x: { versao: string }) => x.versao)).toEqual(['9.9.9', '9.9.8']);
     const n = appNovidade(v[0], '2026-12-20T00:00:00Z');
     expect(n).toMatchObject({ id: 'app-9.9.9', tipo: 'aplicativo', titulo: 'RagnaForge v9.9.9 — Teste', resumo: '2 novidade(s) e melhoria(s) · limitações descritas' });
+    expect(n.itens.map((i: { tipo: string }) => i.tipo)).toEqual(['novo', 'limitacao']);
     expect(n.itens[0].detalhes).toEqual(['A coisa', 'outra']);
     expect(appNovidade(v[1], '2026-01-01T00:00:00Z').itens[0].detalhes).toEqual(['Resumo curto.']);
   });
   it('o histórico publicado tem as versões do changelog e a atualização de dados de 03/12/2026', () => {
-    const h = JSON.parse(fs.readFileSync(path.join(DATA, 'novidades.json'), 'utf8')).novidades as Novidade[];
-    expect(h.some((n) => n.id === 'dados-4d0d2930209a')).toBe(true);
+    const h = readAll(path.join(DATA, 'novidades')) as Novidade[];
     expect(h.filter((n) => n.tipo === 'aplicativo').map((n) => n.versaoApp)).toEqual(expect.arrayContaining(['1.2.1-beta.1', '1.2.0-beta.1', '1.1.0-beta.1', '1.0.0-beta.1']));
     const d = h.find((n) => n.id === 'dados-4d0d2930209a')!;
-    const t = d.itens.map((i) => `${i.suporte}|${i.titulo}`);
-    expect(t).toEqual(expect.arrayContaining([
+    expect(d.revisao).toBe('revisada');
+    expect(d.itens.map((i) => `${i.suporte}|${i.titulo}`)).toEqual(expect.arrayContaining([
       'suportado|Nova carta: Carta Hatii de Inverno', 'suportado|Nova carta: Carta do Ktullanux Desperto',
       'suportado|Teto da soma por status das gemas: removido pelo jogo', 'suportado|Teto por família das gemas: removido pelo jogo',
       'nao-suportado|Bônus de pet: mudança no cálculo do jogo', 'suportado|Core principal: mudança no cálculo do jogo',
-      'suportado|Ficha do personagem: mudança no cálculo do jogo',
+      'suportado|Ficha do personagem: mudança no cálculo do jogo', 'nao-suportado|Alcance: mudança no cálculo do jogo',
     ]));
+    expect(d.itens).toHaveLength(8);
   });
 });
 
-describe('estado de leitura e popup (navegador)', () => {
-  const mk = (id: string, data: string) => ({ id, tipo: 'dados', data, titulo: id, resumo: '', itens: [], origem: 't' } as Novidade);
-  it('não lidas, popup só para a mais recente ainda não mostrada, e data em Brasília', () => {
-    const store = new Map<string, string>();
-    (globalThis as Record<string, unknown>).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v), removeItem: (k: string) => store.delete(k), key: () => null, length: 0 };
-    const now = Date.parse('2026-12-10T12:00:00Z');
+describe('estado de leitura, popup e endereço próprio (navegador)', () => {
+  const mk = (id: string, data: string) => ({ id, data });
+  const store = new Map<string, string>();
+  (globalThis as Record<string, unknown>).localStorage = { getItem: (k: string) => store.get(k) ?? null, setItem: (k: string, v: string) => store.set(k, v), removeItem: (k: string) => store.delete(k), key: () => null, get length() { return 0; } };
+  const now = Date.parse('2026-12-10T12:00:00Z');
+  const list = [mk('n2', '2026-12-09T00:00:00Z'), mk('n1', '2026-12-05T00:00:00Z'), mk('velha', '2026-10-01T00:00:00Z')];
+  it('visitante novo: só a atualização mais recente fica pendente e o popup dela aparece uma única vez', () => {
+    store.clear();
+    expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n2']);
+    const c = popupCandidata(list, now)!;
+    expect(c.id).toBe('n2');
+    store.set('ragnaforge.novidades.popupVisto.v1', c.data); // popup fechado ("ler depois")
+    expect(popupCandidata(list, now)).toBeNull();
+    expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n2']); // o histórico anterior não vira notificação
+  });
+  it('quem já usava: as dos últimos 14 dias; fechar o popup não marca como lida', () => {
+    store.clear();
     store.set('ragnaforge.novidades.desde.v1', String(now - 14 * 864e5));
-    const list = [mk('n2', '2026-12-09T00:00:00Z'), mk('n1', '2026-12-05T00:00:00Z'), mk('velha', '2026-10-01T00:00:00Z')];
     expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n2', 'n1']);
     expect(popupCandidata(list, now)?.id).toBe('n2');
-    store.set('ragnaforge.novidades.popupVisto.v1', '2026-12-09T00:00:00Z');
+    store.set('ragnaforge.novidades.popupVisto.v1', '2026-12-09T00:00:00Z'); // popup fechado ("ler depois")
+    expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n2', 'n1']); // continua não lida
+    expect(popupCandidata(list, now)).toBeNull(); // e não reabre para a mesma (nem para uma mais antiga)
     marcarLidas(['n2']);
-    expect(popupCandidata(list, now)).toBeNull(); // n1 é mais antiga que a já mostrada: fica só no sino
     expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n1']);
+    marcarNaoLida('velha'); // qualquer atualização pode voltar a "não lida", mesmo antiga
+    expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n1', 'velha']);
+    marcarLidas(['n1', 'velha']);
+    expect(naoLidas(list, now)).toEqual([]);
+  });
+  it('endereço próprio sem o # da build, e datas', () => {
+    expect(linkNovidade('dados-abc', 'https://x.io')).toBe('https://x.io/?novidades=dados-abc');
+    expect(novidadeDaUrl('?novidades=dados-abc')).toBe('dados-abc');
+    expect(novidadeDaUrl('?novidades')).toBe('');
+    expect(novidadeDaUrl('')).toBeNull();
+    expect(nomePeriodo('2026-03')).toBe('Março de 2026');
     expect(dataBrasilia('2026-12-03T19:45:25.913Z')).toBe('03/12/2026 às 16h45');
   });
 });

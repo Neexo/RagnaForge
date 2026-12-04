@@ -28,9 +28,9 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 
 ## Novidades da v1.3.0-beta.1
 
-- **Central de Novidades:** um sino no topo mostra as novidades não lidas, e um popup apresenta a mais recente uma vez (só para quem já usava o RagnaForge; dá para desligar).
-- **Página de atualizações** ([?novidades](https://neexo.github.io/RagnaForge/?novidades)) com o histórico completo do aplicativo e dos dados do RagnaIdle, filtrável por tipo e por suporte.
-- **Notas automáticas:** as notas dos dados e das mecânicas do jogo são geradas das diferenças reais entre versões (inclusive um diff semântico do código de cálculo do jogo), e as do aplicativo, do changelog. Cada item diz se o RagnaForge já suporta a mudança, com o motivo.
+- **Central de Novidades:** um sino no topo mostra as novidades não lidas, e um popup apresenta a mais recente uma única vez (visitante novo vê só essa, sem o histórico anterior como notificação). Fechar é "ler depois"; dá para marcar como lida, marcar todas e desligar a abertura automática.
+- **Página de atualizações** ([?novidades](https://neexo.github.io/RagnaForge/?novidades)): o histórico completo por mês e ano, com pesquisa (classe, habilidade, equipamento, carta, gema) e filtros por data, classe, categoria, tipo de alteração, suporte no motor e origem (jogo ou aplicativo). Cada atualização tem endereço próprio para compartilhar.
+- **Buffs e nerfs automáticos:** as notas dos dados são geradas das diferenças reais e classificam cada mudança como buff, nerf, misto, rework ou ajuste, com valores reais e descrições amigáveis, agrupadas por classe. Cada item diz se o RagnaForge já suporta a mudança, com o motivo.
 
 <details>
 <summary>Novidades da v1.2.1-beta.1</summary>

@@ -244,12 +244,23 @@ Os downloads só buscam o que ainda não existe. O que foi investigado:
 
 ## Novidades e atualizações
 
-O **sino** no topo conta as novidades não lidas e abre um painel com as últimas. Na primeira vez depois de uma novidade,
-quem já usava o RagnaForge vê um **popup** com a mais recente (uma vez; "não abrir automaticamente" desliga). A **página
-de atualizações** (`?novidades` no endereço, ou "Ver todas as atualizações") tem o histórico completo, com filtros por tipo
-(jogo e dados / aplicativo) e por suporte. Cada item indica se o RagnaForge **suporta** a mudança, se ela **ainda não é
-suportada** (com o motivo: o motor não lê o campo, ou o sistema não é modelado) ou se está **em revisão**. As notas de dados e
-de mecânica são geradas das diferenças reais entre as versões; as do aplicativo, do `CHANGELOG.md`.
+- **Sino** (no topo): conta as novidades não lidas e abre um painel com elas e as últimas. Cada uma tem "marcar como
+  lida"; "marcar todas como lidas" zera a contagem. Clicar numa novidade abre a página dela.
+- **Popup**: a novidade mais recente (dos últimos 14 dias) aparece uma única vez. "Ler depois" (ou fechar) mantém a novidade
+  como não lida no sino; "Marcar como lida"; "Ver detalhes"; "não abrir automaticamente" desliga o popup (o sino continua).
+  Quem chega agora recebe só a atualização mais recente (popup e sino): o histórico anterior não vira notificação.
+- **Página de atualizações** (`?novidades`, ou "Ver todas as atualizações"): o histórico completo por **mês e ano** (o mês
+  mais recente aberto; os anteriores abrem com "Carregar detalhes do mês"). **Pesquisa** por classe, habilidade,
+  equipamento, carta ou gema (sem acento nem maiúscula) e **filtros** por data (mês ou ano), classe, categoria, tipo de
+  alteração (novo, buff, nerf, misto, rework, ajuste, removido, regra, mecânica...), suporte no motor e origem (jogo e dados
+  ou aplicativo). Cada atualização pode ser marcada como lida ou não lida.
+- **Endereço próprio**: "Copiar link" em cada atualização gera `?novidades=<id>`, que abre só aquela atualização. O endereço
+  não leva a build (`#`): compartilhar uma novidade não mexe nos links de builds e parties.
+- **Buffs e nerfs**: habilidades e itens alterados aparecem agrupados pela classe, com a etiqueta **(BUFF)**, **(NERF)**,
+  **(MISTO)**, **(REWORK)** ou **(AJUSTE)** e os valores reais (ex.: "Warlock — Cometa: tempo de recarga aumentado de 8 para
+  10 segundos"). Listas longas abrem em "Ver todas as N diferenças".
+- **Suporte**: cada item diz se o RagnaForge **suporta** a mudança, se ela **ainda não é suportada** (com o motivo: o motor não
+  lê o campo, ou o sistema não é modelado) ou se está **em revisão**.
 
 ## Atualizar os dados do jogo
 

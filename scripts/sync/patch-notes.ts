@@ -14,32 +14,13 @@ import { bonusLines, RARITY, SLOT_LABEL } from '../../src/utils/format';
 import { autocastInfo, autocastPct } from '../../src/engine/rules';
 import type { RawData } from '../../src/types/game';
 // @ts-expect-error módulo .mjs sem tipos
-import { compareData, readDataDir, RULE_LABELS } from './compare-data.mjs';
+import { compareData, readDataDir, RULE_LABELS, COLLECTIONS, records, leafDiff } from './compare-data.mjs';
+// @ts-expect-error módulo .mjs sem tipos
+import { upsert, readAll, writeAll } from './novidades-store.mjs';
+import { classify, skillClass, itemClass } from './balance';
 
-export type Suporte = 'suportado' | 'nao-suportado' | 'em-revisao';
-export interface NotaItem {
-  area: string;
-  tipo: 'novo' | 'rebalanceado' | 'removido' | 'regra' | 'mecanica';
-  titulo: string;
-  detalhes: string[];
-  suporte: Suporte;
-  /** por que o suporte é esse (medido) */
-  motivoSuporte?: string;
-  ids?: string[];
-}
-export interface Novidade {
-  id: string;
-  tipo: 'dados' | 'aplicativo';
-  data: string;
-  titulo: string;
-  resumo: string;
-  itens: NotaItem[];
-  versaoApp?: string;
-  dados?: string;
-  dadosAnteriores?: string | null;
-  bundle?: string | null;
-  origem: string;
-}
+export type { Suporte, TipoItem, Medida, NotaItem, Novidade } from '../../src/types/novidades';
+import type { Suporte, Medida, NotaItem, Novidade } from '../../src/types/novidades';
 
 /** vocabulário de campos do jogo (genérico; campo sem nome conhecido aparece como está, entre crases) */
 export const FIELD_LABELS: Record<string, string> = {
@@ -68,8 +49,9 @@ const AREA_NOVO: Record<string, string> = {
   'habilidades de monstros': 'Nova habilidade de monstro',
 };
 const CARD_SLOT: Record<string, string> = { weapon: 'arma', armor: 'armadura', shield: 'escudo', garment: 'capa', shoes: 'botas', headgear: 'cabeça', accessory: 'acessório' };
-const label = (f: string) => (FIELD_LABELS[f] ? `${FIELD_LABELS[f]} (\`${f}\`)` : `\`${f}\``);
-const fmtVal = (v: unknown): string => {
+/** nome amigável quando conhecido; o nome interno só aparece quando não há outro */
+const label = (f: string) => FIELD_LABELS[f] ?? `\`${f}\``;
+export const fmtVal = (v: unknown): string => {
   if (v === null || v === undefined) return 'nenhum';
   if (Array.isArray(v)) return v.length ? `${v.length} item(ns)` : 'nenhum';
   if (typeof v === 'object') { const o = v as Record<string, unknown>; return typeof o.id === 'string' ? o.id : JSON.stringify(v).slice(0, 60); }
@@ -88,6 +70,7 @@ function loadDir(dir: string) {
   return buildGameData(raw);
 }
 
+
 /** linhas de um registro novo (formatação da interface) */
 function recordLines(area: string, r: Record<string, any>): string[] {
   const out: string[] = [];
@@ -99,63 +82,135 @@ function recordLines(area: string, r: Record<string, any>): string[] {
     const pct = autocastPct(a);
     out.push(`Autoconjura ${nome} Nv ${a.lv} · ${a.rate / 10}% ${a.whenHit ? 'ao ser atingido' : 'ao atacar'}${pct > 0 ? ` · +${(pct * 100).toFixed(1).replace('.', ',')}% no DPS (motor)` : ' · não entra no DPS'}`);
   }
-  if (area === 'habilidades') out.push(...['base_mod_pct', 'per_level_pct', 'cooldown_s', 'sp_cost', 'hits'].filter((k) => r[k] != null).map((k) => `${FIELD_LABELS[k]}: ${r[k]}`));
+  if (area === 'habilidades') {
+    if (r.base_mod_pct != null) out.push(`Multiplicador de dano: ${r.base_mod_pct}% + ${r.per_level_pct ?? 0}% por nível`);
+    if (r.hits != null) out.push(`Golpes: ${r.hits}`);
+    if (r.cooldown_s != null) out.push(`Recarga: ${r.cooldown_s} s`);
+    if (r.sp_cost != null) out.push(`Consumo de SP: ${r.sp_cost}`);
+    if (r.duration_s != null) out.push(`Duração: ${r.duration_s} s`);
+  }
   return out;
 }
 
 interface CodeDiff { funcoes: Record<string, number>; mudancas: { dominio: string; tipo: string; campo: string; aplicadoEm?: string[] }[] }
 interface Motor { verificados: { id: string }[]; naoRefletidos: { id: string }[] }
+type Raw = Record<string, any>;
+interface Col { file: string; path: string; key: string; area: string }
+
+/** suporte medido a partir da medida (mesma regra na geração revisada e na revisão de uma B aprovada) */
+export function medirSuporte(m: Medida, engineSrc: string): { suporte: Suporte; motivoSuporte: string } {
+  if (m.fora) return { suporte: 'nao-suportado', motivoSuporte: 'o RagnaForge ainda não modela este sistema' };
+  const faltam = [...(m.desconhecidos ?? []), ...(m.campos ?? [])].filter((c) => !engineReads(engineSrc, c));
+  if (faltam.length) return { suporte: 'nao-suportado', motivoSuporte: `o motor ainda não lê: ${[...new Set(faltam)].map((c) => FIELD_LABELS[c] ?? c).join(', ')}` };
+  if (m.naoRefletido) return { suporte: 'nao-suportado', motivoSuporte: 'o motor não refletiu a mudança no cálculo' };
+  return { suporte: 'suportado', motivoSuporte: m.campos?.length || m.desconhecidos?.length ? 'conferido: o motor lê os valores novos' : 'valores lidos pelo motor' };
+}
+
+/** "Tempo de recarga…" → "tempo de recarga…" no meio do título; siglas ("ATK", "SP") ficam como estão */
+const minusculaInicial = (t: string) => (/^\p{Lu}\p{Ll}/u.test(t) ? t.charAt(0).toLowerCase() + t.slice(1) : t);
+
+const ORDEM: Record<string, number> = { novo: 0, alterado: 1, removido: 2, regra: 3, mecanica: 4 };
+const MUD_ORDEM: Record<string, number> = { rework: 0, buff: 1, nerf: 2, misto: 3, ajuste: 4 };
+/** ordem de exibição: novos; alterações agrupadas por classe (e área); remoções; regras; mecânica */
+function ordenar(itens: NotaItem[]) {
+  return itens.sort((a, b) => (ORDEM[a.tipo] ?? 9) - (ORDEM[b.tipo] ?? 9)
+    || (a.classe ? 0 : 1) - (b.classe ? 0 : 1) || (a.classe ?? '').localeCompare(b.classe ?? '', 'pt-BR')
+    || a.area.localeCompare(b.area, 'pt-BR') || (MUD_ORDEM[a.mudanca ?? ''] ?? 9) - (MUD_ORDEM[b.mudanca ?? ''] ?? 9)
+    || (a.nome ?? a.titulo).localeCompare(b.nome ?? b.titulo, 'pt-BR'));
+}
+
+const plural = (n: number, s: string, p: string) => `${n} ${n === 1 ? s : p}`;
+/** resumo da novidade a partir dos itens */
+export function resumir(itens: NotaItem[]): string {
+  const t = (k: string) => itens.filter((i) => i.tipo === k).length;
+  const m = (k: string) => itens.filter((i) => i.mudanca === k).length;
+  const partes = [
+    t('novo') && plural(t('novo'), 'novidade de conteúdo', 'novidades de conteúdo'),
+    m('buff') && plural(m('buff'), 'buff', 'buffs'), m('nerf') && plural(m('nerf'), 'nerf', 'nerfs'),
+    m('misto') && plural(m('misto'), 'alteração mista', 'alterações mistas'), m('rework') && plural(m('rework'), 'rework', 'reworks'),
+    m('ajuste') && plural(m('ajuste'), 'ajuste', 'ajustes'), t('removido') && plural(t('removido'), 'remoção', 'remoções'),
+    t('regra') && plural(t('regra'), 'regra do jogo alterada', 'regras do jogo alteradas'), t('mecanica') && plural(t('mecanica'), 'mudança de mecânica', 'mudanças de mecânica'),
+  ].filter(Boolean);
+  const nao = itens.filter((i) => i.suporte === 'nao-suportado').length, rev = itens.filter((i) => i.suporte === 'em-revisao').length;
+  return `${partes.join(' · ') || 'sem mudanças de conteúdo'}${nao ? ` · ${nao} ainda não suportado(s) pelo RagnaForge` : ''}${rev ? ` · ${rev} em revisão` : ''}`;
+}
 
 /**
- * Gera a novidade de uma atualização de DADOS. `revisado` = a atualização já passou pela revisão (A publicada ou B
- * aprovada): o suporte das mudanças de código é medido no motor do RagnaForge; sem revisão, fica "em revisão".
+ * Gera a novidade de uma atualização de DADOS. \`revisado\` = a atualização já passou pela revisão (A publicada ou B
+ * aprovada): o suporte é medido no motor do RagnaForge; sem revisão, o que depende de conferência fica "em revisão".
+ * Devolve null quando não há nada a anunciar (ex.: só metadados ou recompilação sem mudança semântica).
  */
-export function buildDataNote(opts: { oldDir: string; newDir: string; data: string; dados: string; dadosAnteriores?: string | null; bundle?: string | null; code?: CodeDiff | null; codigoMudou?: boolean; motor?: Motor | null; revisado: boolean; engineSrc?: string; origem: string }): Novidade {
-  const cmp = compareData(readDataDir(opts.oldDir), readDataDir(opts.newDir));
+export function buildDataNote(opts: { oldDir: string; newDir: string; data: string; dados: string; dadosAnteriores?: string | null; bundle?: string | null; code?: CodeDiff | null; codigoMudou?: boolean; motor?: Motor | null; revisado: boolean; engineSrc?: string; origem: string }): Novidade | null {
+  const oldD = readDataDir(opts.oldDir) as Raw, newD = readDataDir(opts.newDir) as Raw;
+  const cmp = compareData(oldD, newD);
   setGameData(loadDir(opts.newDir));
-  const newD = readDataDir(opts.newDir);
+  const engine = opts.engineSrc ?? '';
+  const lineOf: Record<string, string> = Object.fromEntries(Object.entries((newD.classes?.lineSkillClass ?? {}) as Record<string, string>).map(([k, v]) => [v, k]));
   const itens: NotaItem[] = [];
-  const unknownIds = new Set(cmp.desconhecidas.map((u: { id: string }) => u.id));
+  const unknownBy = new Map<string, string[]>();
+  for (const u of cmp.desconhecidas as { id: string; campo: string }[]) unknownBy.set(u.id, [...(unknownBy.get(u.id) ?? []), u.campo.split('.').pop()!.replace('[]', '')]);
   const naoRefl = new Set((opts.motor?.naoRefletidos ?? []).map((x) => x.id));
-  for (const c of cmp.colecoes) {
+  /** suporte final: medido (revisado) ou "em revisão" quando depende de conferência */
+  const sup = (m: Medida, precisaRevisao: boolean, motivoRevisao: string) => (!opts.revisado && precisaRevisao
+    ? { suporte: 'em-revisao' as Suporte, motivoSuporte: motivoRevisao } : medirSuporte(m, engine));
+  const colByArea = (c: Col) => (COLLECTIONS as Col[]).find((x) => x.file === c.file && x.path === c.path)!;
+  for (const c of cmp.colecoes as (Col & { adicionados: any[]; modificados: any[]; removidos: any[] })[]) {
+    const A = records(oldD, colByArea(c)) as Map<string, Raw>, B = records(newD, colByArea(c)) as Map<string, Raw>;
+    const clsOf = (r: Raw | undefined) => (!r ? undefined : c.area === 'habilidades' ? skillClass(r, lineOf) : c.area === 'equipamentos' ? itemClass(r) : undefined);
     for (const a of c.adicionados) {
-      const rec = c.key === 'obj' ? newD[c.file][c.path][a.id] : newD[c.file][c.path].find((r: any) => String(r[c.key]) === a.id);
-      const desconhecido = unknownIds.has(a.id);
+      const rec = B.get(a.id);
+      const desc = unknownBy.get(a.id) ?? [];
+      const medida: Medida = desc.length ? { desconhecidos: desc } : {};
+      const classe = clsOf(rec);
       itens.push({
-        area: c.area, tipo: 'novo', titulo: `${AREA_NOVO[c.area] ?? `Novo registro (${c.area})`}: ${a.nome}`,
-        detalhes: rec ? recordLines(c.area, rec) : [],
-        suporte: desconhecido ? 'nao-suportado' : c.area === 'habilidades' && !opts.revisado ? 'em-revisao' : 'suportado',
-        motivoSuporte: desconhecido ? 'usa propriedade que o RagnaForge ainda não conhece' : c.area === 'habilidades' && !opts.revisado ? 'habilidade nova aguarda conferência da mecânica' : 'estrutura e efeitos conhecidos pelo motor',
+        area: c.area, tipo: 'novo', nome: a.nome, ...(classe ? { classe } : {}),
+        titulo: `${AREA_NOVO[c.area] ?? `Novo registro (${c.area})`}: ${classe && c.area === 'habilidades' ? `${classe} — ` : ''}${a.nome}`,
+        detalhes: rec ? recordLines(c.area, rec) : [], medida,
+        ...sup(medida, desc.length > 0 || c.area === 'habilidades', desc.length ? 'usa propriedade que o RagnaForge ainda não conhece: aguarda revisão' : 'habilidade nova aguarda conferência da mecânica'),
         ids: [a.id],
       });
     }
     for (const m of c.modificados) {
       if (m.texto) continue;
+      const antes = A.get(m.id) ?? {}, depois = B.get(m.id) ?? {};
+      const { mudanca, linhas } = classify(c.area, m.campos, antes, depois);
+      if (!linhas.length) continue;
+      const classe = clsOf(depois) ?? clsOf(antes);
+      const desc = unknownBy.get(m.id) ?? [];
+      const medida: Medida = { ...(desc.length ? { desconhecidos: desc } : {}), ...(naoRefl.has(m.id) ? { naoRefletido: true } : {}) };
+      const base = `${classe ? `${classe} — ` : ''}${m.nome}`;
+      const unica = linhas.length === 1;
       itens.push({
-        area: c.area, tipo: 'rebalanceado', titulo: `Rebalanceamento (${c.area}): ${m.nome}`,
-        detalhes: m.campos.slice(0, 8).map((f: { campo: string; antes: unknown; depois: unknown }) => `${label(f.campo.split('.').pop()!.replace(/\[\d+\]/g, ''))} ${fmtVal(f.antes)} → ${fmtVal(f.depois)}`),
-        suporte: unknownIds.has(m.id) ? 'nao-suportado' : naoRefl.has(m.id) ? 'em-revisao' : 'suportado',
-        motivoSuporte: naoRefl.has(m.id) ? 'o motor não refletiu a mudança no cálculo' : 'valores lidos pelo motor', ids: [m.id],
+        area: c.area, tipo: 'alterado', mudanca, nome: m.nome, ...(classe ? { classe } : {}),
+        titulo: unica ? `${base}: ${minusculaInicial(linhas[0].texto)}` : base,
+        detalhes: unica ? [] : linhas.map((l) => l.texto), medida,
+        ...sup(medida, desc.length > 0 || naoRefl.has(m.id) || mudanca === 'rework', mudanca === 'rework' ? 'mudança de mecânica aguarda conferência' : 'aguarda revisão'),
+        ids: [m.id],
       });
     }
-    for (const r of c.removidos) itens.push({ area: c.area, tipo: 'removido', titulo: `Removido(a) do jogo: ${r.nome}`, detalhes: ['builds salvas com este conteúdo abrem sem ele, com aviso'], suporte: 'suportado', ids: [r.id] });
+    for (const r of c.removidos) {
+      const classe = clsOf(A.get(r.id));
+      itens.push({ area: c.area, tipo: 'removido', nome: r.nome, ...(classe ? { classe } : {}), titulo: `Removido(a) do jogo: ${classe ? `${classe} — ` : ''}${r.nome}`, detalhes: ['builds salvas com este conteúdo abrem sem ele, com aviso'], suporte: 'suportado', motivoSuporte: 'o RagnaForge avisa e remove das builds', ids: [r.id] });
+    }
   }
   const regrasVistas = new Set<string>();
-  const engine = opts.engineSrc ?? '';
-  for (const g of cmp.regras) {
+  for (const g of cmp.regras as { arquivo: string; chave: string }[]) {
     const k = `${g.arquivo}.${g.chave}`;
     regrasVistas.add(k);
-    const removida = g.campos.every((f: { depois: unknown }) => f.depois === undefined || f.depois === null);
+    // todas as diferenças (sem o corte do relatório técnico)
+    const campos = leafDiff(oldD[g.arquivo]?.[g.chave], newD[g.arquivo]?.[g.chave], '') as { campo: string; antes: unknown; depois: unknown }[];
+    const removida = campos.every((f) => f.depois === undefined || f.depois === null);
     const marcador = Object.entries(MARKER_RULES).find(([, r]) => r === k)?.[0];
     const confirmada = marcador && opts.code?.mudancas.some((x) => x.tipo === 'regra-removida' && x.campo === marcador);
+    const nome = ruleLabel(k);
+    const medida: Medida = { campos: [g.chave] };
     itens.push({
-      area: 'regras', tipo: 'regra', titulo: `${ruleLabel(k).charAt(0).toUpperCase() + ruleLabel(k).slice(1)}: ${removida ? 'removido pelo jogo' : 'alterado'}`,
+      area: 'regras', tipo: 'regra', nome, titulo: `${nome.charAt(0).toUpperCase() + nome.slice(1)}: ${removida ? 'removido pelo jogo' : 'alterado'}`,
       detalhes: [
-        ...g.campos.slice(0, 4).map((f: { campo: string; antes: unknown; depois: unknown }) => `\`${f.campo}\`: ${fmtVal(f.antes)} → ${fmtVal(f.depois)}`),
-        ...(confirmada ? [`confirmado no código do jogo (regra \`${marcador}\` removida)`] : []),
+        ...campos.map((f) => `${f.campo ? `${f.campo.replace(/^\./, '')}: ` : ''}${fmtVal(f.antes)} → ${fmtVal(f.depois)}`),
+        ...(confirmada ? ['confirmado no código do jogo'] : []),
       ],
-      suporte: !opts.revisado ? 'em-revisao' : engineReads(engine, g.chave) ? 'suportado' : 'nao-suportado',
-      motivoSuporte: !opts.revisado ? 'regra do jogo alterada: aguarda revisão' : engineReads(engine, g.chave) ? 'regra lida dos dados pelo motor' : `o motor não lê \`${g.chave}\``,
+      medida, ...sup(medida, true, 'regra do jogo alterada: aguarda revisão'),
     });
   }
   // mudanças de código (mecânica) por domínio
@@ -168,41 +223,47 @@ export function buildDataNote(opts: { oldDir: string; newDir: string; data: stri
     const fora = DOMINIOS_FORA.has(dom);
     const det = list.map((x) => {
       const onde = x.aplicadoEm?.length ? `, aplicado em: ${x.aplicadoEm.map((d) => (DOMAIN_LABELS[d] ?? d).toLowerCase()).join(', ')}` : '';
-      if (x.tipo === 'campo-novo') return `campo novo ${label(x.campo)}${onde}`;
-      if (x.tipo === 'passa-a-usar') return `passa a considerar ${label(x.campo)}${onde}`;
-      if (x.tipo === 'campo-removido') return `campo removido ${label(x.campo)}`;
-      if (x.tipo === 'regra-removida') return `regra removida \`${x.campo}\``;
-      return `regra nova \`${x.campo}\``;
+      if (x.tipo === 'campo-novo') return `campo novo: ${label(x.campo)}${onde}`;
+      if (x.tipo === 'passa-a-usar') return `passa a considerar: ${label(x.campo)}${onde}`;
+      if (x.tipo === 'campo-removido') return `deixa de existir: ${label(x.campo)}`;
+      if (x.tipo === 'regra-removida') return `regra removida: ${label(x.campo)}`;
+      return `regra nova: ${label(x.campo)}`;
     });
-    // suporte medido: domínio fora do RagnaForge; senão, todo campo novo/usado precisa ser lido pelo motor
-    const semLeitura = list.filter((x) => (x.tipo === 'campo-novo' || x.tipo === 'passa-a-usar') && !engineReads(engine, x.campo)).map((x) => x.campo);
-    const suporte: Suporte = fora ? 'nao-suportado' : !opts.revisado ? 'em-revisao' : semLeitura.length ? 'nao-suportado' : 'suportado';
+    const medida: Medida = fora ? { fora: true } : { campos: list.filter((x) => x.tipo === 'campo-novo' || x.tipo === 'passa-a-usar').map((x) => x.campo) };
     itens.push({
-      area: 'mecânica', tipo: 'mecanica', titulo: `${DOMAIN_LABELS[dom] ?? dom}: mudança no cálculo do jogo`, detalhes: det, suporte,
-      motivoSuporte: fora ? 'o RagnaForge ainda não modela este sistema' : !opts.revisado ? 'mudança de fórmula aguarda revisão' : semLeitura.length ? `o motor ainda não lê: ${semLeitura.join(', ')}` : 'conferido e portado no motor',
+      area: 'mecânica', tipo: 'mecanica', nome: DOMAIN_LABELS[dom] ?? dom, titulo: `${DOMAIN_LABELS[dom] ?? dom}: mudança no cálculo do jogo`, detalhes: det,
+      medida, ...sup(medida, !fora, 'mudança de fórmula aguarda revisão'),
     });
   }
-  if (opts.codigoMudou && !opts.code) itens.push({ area: 'mecânica', tipo: 'mecanica', titulo: 'Código de cálculo do jogo alterado', detalhes: ['detalhes indisponíveis (bundle anterior não guardado)'], suporte: 'em-revisao' });
-
-  const conta = (t: NotaItem['tipo']) => itens.filter((i) => i.tipo === t).length;
-  const partes = [
-    conta('novo') && `${conta('novo')} novo(s)`, conta('rebalanceado') && `${conta('rebalanceado')} rebalanceamento(s)`, conta('removido') && `${conta('removido')} remoção(ões)`,
-    conta('regra') && `${conta('regra')} regra(s) do jogo alterada(s)`, conta('mecanica') && `${conta('mecanica')} mudança(s) de mecânica`,
-  ].filter(Boolean);
-  const naoSup = itens.filter((i) => i.suporte === 'nao-suportado').length;
+  if (opts.codigoMudou && !opts.code) itens.push({ area: 'mecânica', tipo: 'mecanica', titulo: 'Código de cálculo do jogo alterado', detalhes: ['detalhes indisponíveis (bundle anterior não guardado)'], suporte: 'em-revisao', motivoSuporte: 'aguarda revisão', medida: {} });
+  if (!itens.length) return null;
+  ordenar(itens);
   const dia = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(opts.data));
   return {
-    id: `dados-${opts.dados}`, tipo: 'dados', data: opts.data, titulo: `Atualização do RagnaIdle de ${dia}`,
-    resumo: `${partes.join(' · ') || 'sem mudanças de conteúdo'}${naoSup ? ` · ${naoSup} ainda não suportado(s) pelo RagnaForge` : ''}`,
+    id: `dados-${opts.dados}`, tipo: 'dados', data: opts.data, titulo: `Atualização do RagnaIdle de ${dia}`, resumo: resumir(itens),
     itens, dados: opts.dados, dadosAnteriores: opts.dadosAnteriores ?? null, bundle: opts.bundle ?? null, origem: opts.origem,
+    revisao: opts.revisado ? 'revisada' : 'pendente',
   };
 }
 
-/** acrescenta (ou substitui pelo id) a novidade no arquivo do histórico completo, mais nova primeiro */
-export function addNovidade(file: string, n: Novidade) {
-  let h: { novidades: Novidade[] } = { novidades: [] };
-  try { h = JSON.parse(fs.readFileSync(file, 'utf8')); } catch { /* arquivo novo */ }
-  h.novidades = [n, ...h.novidades.filter((x) => x.id !== n.id)].sort((a, b) => b.data.localeCompare(a.data));
-  fs.writeFileSync(file, JSON.stringify(h, null, 1));
-  return h;
+/**
+ * Revisão de uma atualização B APROVADA (merge na main): mede de novo o suporte de cada item no motor atual (o que
+ * foi validado e publicado). Só itens "em revisão"; o resto já foi medido. Devolve a novidade revisada.
+ */
+export function revisarNovidade(n: Novidade, engineSrc: string): Novidade {
+  if (n.revisao !== 'pendente') return n;
+  const itens = n.itens.map((i) => (i.suporte === 'em-revisao' ? { ...i, ...medirSuporte(i.medida ?? {}, engineSrc) } : i));
+  return { ...n, itens, resumo: resumir(itens), revisao: 'revisada', origem: `${n.origem.replace(/ \(aguardando revisão\)$/, '')} · revisada e aprovada` };
+}
+
+/** acrescenta (ou substitui pelo id) a novidade no histórico; conteúdo repetido não entra */
+export function addNovidade(dir: string, n: Novidade): { gravada: boolean; duplicadaDe?: string } {
+  return upsert(dir, n);
+}
+/** revisa todas as novidades pendentes do histórico (usado na publicação da main) */
+export function revisarHistorico(dir: string, engineSrc: string): string[] {
+  const all = readAll(dir) as Novidade[];
+  const ids = all.filter((n) => n.revisao === 'pendente').map((n) => n.id);
+  if (ids.length) writeAll(dir, all.map((n) => revisarNovidade(n, engineSrc)));
+  return ids;
 }

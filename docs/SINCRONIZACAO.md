@@ -244,22 +244,51 @@ Os manifestos (`public/assets/manifest.json`, `public/assets/sprites/manifest.js
 
 ## Notas de atualização (Central de Novidades)
 
-Cada atualização aplicada gera uma novidade em `public/data/novidades.json` (histórico completo), no mesmo commit (A) ou no
-PR de revisão (B), sem frases escritas à mão:
+Cada atualização aplicada gera uma novidade no histórico completo, no mesmo commit (A) ou no PR de revisão (B), sem frases
+escritas à mão.
 
+**Onde fica:** `public/data/novidades/indice.json` (índice compacto: resumo e facetas de cada novidade, sem os itens) e
+`public/data/novidades/AAAA-MM.json` (as novidades completas de cada mês, no fuso de Brasília). O app baixa só o índice ao
+abrir; um mês é baixado quando a pessoa o abre (popup, endereço próprio, página de atualizações).
+
+**Como o texto é gerado:**
 - **Dados:** comparação registro a registro entre a versão anterior e a nova. Registros novos usam a mesma formatação da
-  interface (bônus, autoconjurações com o efeito no DPS); rebalanceamentos, valor anterior → novo; regras, com o nome legível.
+  interface (bônus, autoconjurações com o efeito no DPS).
+- **Buffs e nerfs** (`scripts/sync/balance.ts`): cada campo alterado vira uma frase com nome amigável, valor anterior,
+  valor novo e unidade ("tempo de recarga aumentado de 8 para 10 segundos (+25%)"). O vocabulário diz se "maior" é melhor
+  (dano, golpes, duração, potência, chance) ou pior (recarga, conjuração, consumo de SP, custo, nível exigido). O registro é
+  classificado como **buff** (só melhorias), **nerf** (só pioras), **misto**, **rework** (mecânica: elemento, tipo de dano,
+  atributo de escala, efeito trocado, campos novos sem vocabulário) ou **ajuste** (sem direção conhecida; monstros e chefes).
+  Habilidades levam a classe (3ª classe, transcendental ou a linha base) e são agrupadas por ela. Todas as diferenças entram:
+  nada é cortado (listas longas abrem em "Ver todas as N diferenças"). O nome interno do campo só aparece quando não há nome
+  amigável conhecido.
 - **Código de cálculo do jogo** (`scripts/sync/code-diff.mjs`): as funções que mudaram são pareadas pela fração de
-  instruções idênticas (identificadores mascarados); das instruções novas saem os **nomes de propriedades** (estáveis entre
-  builds) que passaram a ser usados ou são novos, e dos marcadores `globalThis.__X__` as regras novas/removidas. Cada função
-  recebe um domínio (ficha, combate, Core, pet, gemas, alcance); código de interface (sprites, trajes, eventos) é ignorado.
-  Campos novos de pet usados em outros domínios são atribuídos ao pet. O bundle anterior fica no cache para isso.
-- **Suporte medido:** registro com propriedade desconhecida, campo que o motor do RagnaForge não lê (no código, sem contar
-  comentários) ou sistema não modelado (pets) = "ainda não suportado"; sem revisão (B) = "em revisão".
-- **Aplicativo:** `node scripts/novidades-app.mjs` gera uma novidade por versão do `CHANGELOG.md` (data da tag).
+  instruções idênticas (identificadores mascarados). Das instruções novas saem os **nomes de propriedades** (estáveis entre
+  builds) que passaram a ser usados ou são novos, e dos marcadores `globalThis.__X__` as regras novas ou removidas. Cada
+  função recebe um domínio (ficha, combate, Core, pet, gemas, alcance); código de interface (sprites, trajes, eventos) é
+  ignorado. Campos novos de pet usados em outros domínios são atribuídos ao pet. O bundle anterior fica no cache para isso.
+- **Aplicativo:** `node scripts/novidades-app.mjs` gera uma novidade por versão do `CHANGELOG.md` (data da tag, em UTC);
+  cada seção vira um item (novidade, melhoria, correção, limitação).
 
-Teste do PR automático: *Run workflow* com `cenario = teste-revisao` numa branch de teste. Os dados são fictícios (uma
-propriedade desconhecida força a categoria B), o PR é aberto contra a própria branch de teste e nada é publicado.
+**Suporte medido:** cada item guarda o que decide o suporte (propriedades desconhecidas, campos que o motor precisa ler,
+sistema não modelado). Propriedade ou campo que o motor do RagnaForge não lê (no código, sem contar comentários) ou sistema
+não modelado (pets) dá "ainda não suportado".
+
+**Categoria B (revisão):** a novidade vai no PR como **pendente**, e o que depende de conferência fica "em revisão". Nada
+definitivo é publicado sem revisão. Uma atualização B só chega à main pelo merge do PR, então o merge é a aprovação. Na
+publicação da main, antes do build, `scripts/sync/revisar-novidades.ts` mede de novo o suporte de cada item pendente no motor
+que está sendo publicado (o que foi validado pelos testes). A novidade passa a "revisada", uma vez só.
+
+**Sem duplicatas:**
+- recompilação do jogo sem mudança de conteúdo não muda os dados nem o código semântico, e não gera novidade;
+- nomes minificados novos não contam: o diff de código usa identificadores mascarados e nomes de propriedades;
+- metadados (`_meta`, nomes dos arquivos de origem) são ignorados;
+- uma novidade com o mesmo conteúdo de outra já registrada (assinatura dos itens) não entra de novo.
+
+**Teste do PR automático:** *Run workflow* com `cenario = teste-revisao` numa branch de teste. Os dados são fictícios (uma
+propriedade desconhecida força a categoria B), o PR é aberto contra a própria branch de teste e nada é publicado. O teste
+foi executado em 04/12/2026: o PR #1 foi aberto pelo GitHub Actions contra a branch de teste, depois fechado sem merge, e as
+duas branches temporárias foram apagadas.
 
 ## Execução manual
 

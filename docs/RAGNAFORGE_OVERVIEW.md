@@ -19,30 +19,39 @@ Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23
 
 ---
 
-## N. Central de Novidades (v1.3.0-beta.1, em desenvolvimento)
+## N. Central de Novidades (v1.3.0-beta.1, em desenvolvimento, não publicada)
 
 ### N.1 O que é
-- **Sino** no topo, com a contagem de não lidas e um painel com as últimas 5.
-- **Popup automático** da novidade mais recente.
-  - Aparece só para quem já usava o RagnaForge: visitante novo começa sem pendências.
-  - Depois de fechado, só volta para uma novidade mais recente; "não abrir automaticamente" desliga.
-- **Página de atualizações** (`?novidades`, mantendo o `#` da build) com o histórico completo e filtros por tipo e por suporte.
-- **Estado:** fica no `localStorage` (lidas, data de início, popup), com `try/catch`.
-- **Código:** `src/components/News.tsx` e `src/utils/novidades.ts`.
+- **Sino** no topo: contagem de não lidas e painel com as não lidas e as últimas; "marcar como lida" em cada uma e "marcar todas".
+- **Popup automático** da novidade mais recente (dos últimos 14 dias), uma única vez:
+  - "Ler depois" (ou fechar) **não** marca como lida; "Marcar como lida"; "Ver detalhes"; "não abrir automaticamente";
+  - visitante novo recebe só a atualização mais recente (popup e sino), sem o histórico anterior como notificação;
+  - quem já usava o RagnaForge vê como não lidas as dos últimos 14 dias.
+- **Página de atualizações** (`?novidades`): histórico completo por mês e ano, pesquisa (classe, habilidade, equipamento,
+  carta, gema; sem acento nem maiúscula) e filtros por data (mês ou ano), classe, categoria, tipo de alteração, suporte no
+  motor e origem (jogo e dados / aplicativo). Qualquer atualização pode ser marcada como lida ou não lida.
+- **Endereço próprio** de cada atualização (`?novidades=<id>`, "Copiar link"), sem o `#` da build: não interfere nos links de
+  builds e parties. Sem acesso à área de transferência, o endereço aparece num campo para copiar (sem diálogo do navegador).
+- **Estado:** `localStorage` (lidas, marcadas como não lidas, data de início, popup), com `try/catch`.
+- **Código:** `src/components/News.tsx`, `src/utils/novidades.ts`, tipos em `src/types/novidades.ts`.
 
 ### N.2 Notas geradas das diferenças reais
-- **Histórico:** `public/data/novidades.json`, completo e mais novo primeiro. Não entra no hash dos dados.
-- **Dados** (`scripts/sync/patch-notes.ts`): comparação registro a registro, com o texto da formatação da interface (bônus, autoconjurações com o efeito no DPS) e dos vocabulários de campos e regras.
-- **Código de cálculo do jogo** (`scripts/sync/code-diff.mjs`):
-  - pareamento de funções por fração de instruções idênticas;
-  - diff por instrução com identificadores mascarados;
-  - nomes de propriedades e marcadores `globalThis` como sinal semântico;
-  - domínio por propriedades usadas, com o código de interface ignorado.
-- **Aplicativo** (`scripts/novidades-app.mjs`): seções do `CHANGELOG.md`, com a data da tag.
-- **Suporte medido, não declarado:**
-  - registro com propriedade desconhecida, campo que o motor não lê (sem contar comentários) ou sistema não modelado (pets) dão "ainda não suportado";
-  - sem revisão (B) dá "em revisão".
-- **Na sincronização:** a novidade é gravada no commit (A) ou no PR (B). O bundle de referência anterior fica no cache para o diff de código.
+- **Histórico:** `public/data/novidades/indice.json` (índice compacto, ~3 KB hoje) e `AAAA-MM.json` por mês (fuso de Brasília),
+  gravados por `scripts/sync/novidades-store.mjs`. Ao abrir o gerador só o índice é baixado (mais o mês da novidade do popup,
+  quando há popup); os meses anteriores, quando abertos ou quando um filtro os pede. Não entra no hash dos dados.
+- **Dados** (`scripts/sync/patch-notes.ts`): comparação registro a registro, com o texto da formatação da interface.
+- **Buffs e nerfs** (`scripts/sync/balance.ts`): frases com nome amigável, valores reais e unidade; classificação buff, nerf,
+  misto, rework (mecânica) ou ajuste (sem direção conhecida; monstros e chefes); habilidades com a classe e agrupadas por ela;
+  todas as diferenças (nada cortado).
+- **Código de cálculo do jogo** (`scripts/sync/code-diff.mjs`): pareamento de funções por fração de instruções idênticas,
+  identificadores mascarados, nomes de propriedades e marcadores `globalThis` como sinal semântico, domínio por
+  propriedades usadas, interface ignorada.
+- **Aplicativo** (`scripts/novidades-app.mjs`): seções do `CHANGELOG.md` (data da tag, em UTC).
+- **Suporte medido, não declarado:** propriedade desconhecida, campo que o motor não lê (sem contar comentários) ou sistema
+  não modelado (pets) = "ainda não suportado"; sem revisão (B) = "em revisão".
+- **Na sincronização:** a novidade vai no commit (A) ou no PR (B, pendente). Ao publicar a main, `revisar-novidades.ts` mede o
+  suporte das pendentes no motor validado (B aprovada = merge). Sem duplicatas: metadados e recompilação não geram novidade;
+  conteúdo idêntico (assinatura) não entra de novo.
 
 ### N.3 Primeira publicação do histórico (gerada, não escrita)
 A atualização de 03/12/2026 (dados `e57e52368523` → `4d0d2930209a`; código `gamedata-31piAdbb.js` → build atual), com 8 itens:
@@ -66,6 +75,25 @@ As 4 versões do aplicativo (v1.0.0 a v1.2.1) entram pelo `CHANGELOG.md`.
 - o que rende de um status passa de 1 linha Mítica (acumulação), o que nunca acontecia na regra antiga;
 - a escolha nova é sempre pelo menos tão boa quanto as gemas escolhidas sob a regra antiga, avaliadas nas condições novas;
 - o gerador completo com gemas Míticas também acumula.
+
+### N.5 Validação (04/12/2026, máquina local, Microsoft Edge)
+Cada teste contado uma vez (o que foi executado mais de uma vez conta pela última execução).
+
+| Etapa | Resultado |
+|---|---|
+| TypeScript (`tsc --noEmit`) | sem erros |
+| Suíte unitária (37 arquivos, 1 processo, 15 lotes sequenciais) | **401 testes aprovados**, 0 falhas |
+| Roteiros no Edge (17 roteiros) | 17 aprovados: **379 verificações** (13 roteiros com OK) + 4 roteiros de relatório (travas e persistência, gerar builds, desempenho, desempenho das gemas) sem falha |
+| Central de Novidades no Edge | 56 verificações (dados reais e histórico de teste servido só ao navegador de teste) |
+| Validação visual | 85 verificações e 48 capturas: 1366×768, 1440×900, 1920×1080, 2560×1080, 2560×1440 e 3840×2160, temas claro e escuro |
+| Build de produção | concluído (aviso já existente de pacote acima de 500 kB) |
+| Prévia em `/RagnaForge/` | app, índice e endereço próprio respondem 200; publicação (13), novidades (56) e dados (18) aprovados na prévia |
+| Sincronização em dry-run | jogo sem mudança desde a última verificação; nada alterado |
+| PR automático (categoria B, cenário controlado) | PR #1 aberto pelo GitHub Actions contra a branch de teste, fechado sem merge; branches temporárias apagadas |
+
+Total consolidado: **780 verificações automatizadas distintas** (401 unitárias + 379 de navegador), além dos 4 roteiros de
+relatório, do TypeScript, do build e do dry-run. As execuções repetidas na prévia não entram de novo na conta.
+Interface mobile fora do escopo (o app é para desktop).
 
 ---
 

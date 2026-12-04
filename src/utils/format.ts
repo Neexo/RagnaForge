@@ -90,7 +90,7 @@ export function bonusLines(b: Bonus | null | undefined): string[] {
   return out;
 }
 
-const EFFECT: Record<string, [string, boolean]> = {
+export const EFFECT: Record<string, [string, boolean]> = {
   atk_pct: ['ATK', true], matk_pct: ['MATK', true], flat_atk: ['ATK', false], flat_matk: ['MATK', false], aspd: ['ASPD', false],
   aspd_pct: ['Vel. de ataque', true], crit: ['Crítico', false], crit_dmg: ['Dano crítico', true], def: ['DEF', false],
   def_pct: ['DEF', true], mdef: ['MDEF', false], mdef_pct: ['MDEF', true], dmg_red: ['Redução de dano', true],

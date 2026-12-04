@@ -15,7 +15,7 @@ import { ResultPanel } from './components/ResultPanel';
 import { IconCtx, Modal, ThemeToggle, UiIcon, type IconManifest } from './components/common';
 import type { Evaluation } from './engine/build';
 import { dataChangeNotice, type DataHistory } from './utils/dataNotice';
-import { fetchNovidades, popupCandidata, type Novidade } from './utils/novidades';
+import { fetchIndice, fetchNovidade, novidadeDaUrl, popupCandidata, type Indice, type Novidade } from './utils/novidades';
 import { NewsBell, NewsPage, NewsPopup } from './components/News';
 
 const LAST = 'ragnaforge.last.v1';
@@ -108,24 +108,25 @@ export default function App() {
   /** aviso de build gravada com dados anteriores do RagnaIdle */
   const [dataNotice, setDataNotice] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
-  // Central de Novidades: histórico, versão da contagem de não lidas, popup e página (?novidades)
-  const [novidades, setNovidades] = useState<Novidade[]>([]);
+  // Central de Novidades: índice compacto (só ele é carregado ao abrir), versão da contagem de não lidas, popup e
+  // página (?novidades; ?novidades=<id> = endereço próprio de uma atualização). O # da build fica intacto.
+  const [newsIdx, setNewsIdx] = useState<Indice | null>(null);
   const [newsVer, setNewsVer] = useState(0);
   const [newsPopup, setNewsPopup] = useState<Novidade | null>(null);
-  const [page, setPage] = useState<'app' | 'novidades'>(() => (new URLSearchParams(location.search).has('novidades') ? 'novidades' : 'app'));
+  const [newsId, setNewsId] = useState<string | null>(() => novidadeDaUrl());
   useEffect(() => {
-    const f = () => setPage(new URLSearchParams(location.search).has('novidades') ? 'novidades' : 'app');
+    const f = () => setNewsId(novidadeDaUrl());
     window.addEventListener('popstate', f);
     return () => window.removeEventListener('popstate', f);
   }, []);
-  const openNews = useCallback(() => {
-    history.pushState(null, '', `${location.pathname}?novidades${location.hash}`);
-    setPage('novidades');
+  const openNews = useCallback((id?: string | null) => {
+    history.pushState(null, '', `${location.pathname}?novidades${id ? `=${encodeURIComponent(id)}` : ''}${location.hash}`);
+    setNewsId(id ?? '');
     window.scrollTo(0, 0);
   }, []);
   const closeNews = useCallback(() => {
     history.pushState(null, '', `${location.pathname}${location.hash}`);
-    setPage('app');
+    setNewsId(null);
     setNewsVer((v) => v + 1);
   }, []);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -183,7 +184,12 @@ export default function App() {
         });
         else if (ui?.slots?.length && ui.slots.length <= 4) partyU.set((u) => ({ ...u, slots: ui.slots!, main: ui.main ?? null }), false);
         setReady(true);
-        fetchNovidades().then((list) => { setNovidades(list); if (!new URLSearchParams(location.search).has('novidades')) setNewsPopup(popupCandidata(list)); });
+        fetchIndice().then(async (idx) => {
+          setNewsIdx(idx);
+          // popup: baixa só o mês da novidade candidata
+          const c = idx && novidadeDaUrl() === null ? popupCandidata(idx.novidades) : null;
+          if (c && idx) { const n = await fetchNovidade(idx, c.id); if (n && novidadeDaUrl() === null) setNewsPopup(n); }
+        });
       } catch (e) {
         setLoadError(e instanceof Error ? e.message : String(e));
       }
@@ -364,10 +370,10 @@ export default function App() {
   const meta = gd().items as unknown as { _meta?: { extraidoEm?: string } };
 
   // página de atualizações (?novidades): o histórico completo; o # da build é mantido para voltar ao simulador
-  if (page === 'novidades')
+  if (newsId !== null)
     return (
       <IconCtx.Provider value={icons}>
-        <NewsPage list={novidades} onBack={closeNews} header={(
+        <NewsPage indice={newsIdx} focusId={newsId} onBack={closeNews} onFocus={(id) => openNews(id)} onRead={() => setNewsVer((v) => v + 1)} version={newsVer} header={(
           <header className="topbar">
             <div className="brand">
               <h1 className="brand-title">
@@ -422,7 +428,7 @@ export default function App() {
           >
             <UiIcon name="vassoura" /> {confirmClear ? 'Confirmar limpeza' : 'Limpar'}
           </button>
-          <NewsBell list={novidades} version={newsVer} onOpenPage={openNews} onRead={() => setNewsVer((v) => v + 1)} />
+          <NewsBell indice={newsIdx} version={newsVer} onOpen={(id) => openNews(id)} onRead={() => setNewsVer((v) => v + 1)} />
           <ThemeToggle />
         </div>
       </header>
@@ -482,7 +488,7 @@ export default function App() {
       {modal === 'import' && <ImportModal onClose={() => setModal(null)} onLoad={(r) => { setPartyEdit(null); setB(r.build); setReport(r); setModal(null); flash('Build importada'); }} />}
       {modal === 'export' && <ExportModal b={b} ev={ev} objective={gen.objective} onClose={() => setModal(null)} />}
       {modal === 'about' && <AboutModal onClose={() => setModal(null)} />}
-      {newsPopup && !modal && <NewsPopup n={newsPopup} onClose={() => { setNewsPopup(null); setNewsVer((v) => v + 1); }} onOpenPage={openNews} />}
+      {newsPopup && !modal && <NewsPopup n={newsPopup} onClose={() => { setNewsPopup(null); setNewsVer((v) => v + 1); }} onOpen={(id) => openNews(id)} onRead={() => setNewsVer((v) => v + 1)} />}
       {modal === 'compare' && (
         <CompareModal current={b} reference={reference} setReference={setReference} objective={gen.objective}
           onApply={(nb) => { setPartyEdit(null); setB(nb); flash('Build aplicada (Ctrl+Z desfaz)'); }} onClose={() => setModal(null)} />

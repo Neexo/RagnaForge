@@ -12,7 +12,7 @@ async page => {
   page.on('pageerror', (e) => errors.push(String(e)));
   const close = () => page.locator('.modal header button[aria-label="Fechar"]').last().click();
   const sig = () => page.evaluate(() => [...document.querySelectorAll('.slot')].map((s) => s.textContent).join('|') + [...document.querySelectorAll('.stat .v')].map((s) => s.textContent).join(','));
-  await page.goto('http://localhost:5173/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://localhost:5173/');
+  await page.goto('http://localhost:5173/'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto('http://localhost:5173/');
   await page.waitForSelector('.btn-forge');
   await page.selectOption('select >> nth=0', 'Swordman|A|third');
   await page.getByRole('radio', { name: 'Até lendários' }).click();

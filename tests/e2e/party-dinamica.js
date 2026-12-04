@@ -14,7 +14,7 @@ async page => {
   const wait = async () => { await page.waitForSelector('.modal .progress', { timeout: 10000 }); await page.waitForSelector('.modal .progress', { state: 'detached', timeout: 900000 }); await page.waitForTimeout(500); };
   try {
   await page.setViewportSize({ width: 1600, height: 900 });
-  await page.goto('http://localhost:5173/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://localhost:5173/');
+  await page.goto('http://localhost:5173/'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto('http://localhost:5173/');
   await page.waitForSelector('.btn-forge');
   await page.selectOption('select >> nth=0', 'Swordman|A|third');
   await page.locator('label:has-text("Busca rápida") input').check().catch(() => {});

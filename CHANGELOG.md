@@ -5,13 +5,17 @@ Versões do RagnaForge (aplicação). Atualizações dos **dados** do RagnaIdle 
 ## v1.3.0-beta.1 — Central de Novidades
 
 ### Novidades
-- Central de Novidades: sino no topo com as novidades não lidas, painel com as últimas e popup automático da mais recente (uma vez, só para quem já usava o RagnaForge; pode ser desligado).
-- Página de atualizações (endereço ?novidades) com o histórico completo do aplicativo e dos dados do RagnaIdle, filtros por tipo e por suporte no RagnaForge.
-- Notas de atualização automáticas: geradas das diferenças reais entre as versões dos dados, do código de cálculo do jogo (diff semântico) e deste changelog, sem textos escritos à mão para cada atualização.
+- Central de Novidades: sino no topo com as novidades não lidas (cada uma pode ser marcada como lida, ou todas de uma vez) e popup automático da mais recente, uma única vez (visitante novo recebe só a atualização mais recente, sem acumular o histórico anterior). Fechar o popup é "ler depois": a novidade continua não lida. A abertura automática pode ser desligada.
+- Página de atualizações (?novidades) com o histórico completo organizado por mês e ano, pesquisa por classe, habilidade, equipamento, carta ou gema (sem acento nem maiúscula), e filtros por data, classe, categoria, tipo de alteração, suporte no motor e origem (jogo ou aplicativo).
+- Cada atualização tem endereço próprio (?novidades=<id>) para compartilhar, sem interferir nos links de builds e parties; qualquer atualização pode ser consultada de novo e marcada como lida ou não lida.
+- Notas de atualização automáticas, geradas das diferenças reais entre as versões dos dados, do código de cálculo do jogo (diff semântico) e deste changelog, sem textos escritos à mão para cada atualização.
+- Buffs e nerfs automáticos: cada habilidade ou item alterado é classificado como buff, nerf, misto, rework ou ajuste, com descrição amigável e valores reais (dano, recarga, conjuração, consumo de SP, potência de buffs, duração, golpes, multiplicadores por nível), agrupado pela classe. Todas as diferenças podem ser consultadas.
 - Cada item mostra se é suportado, ainda não suportado ou em revisão, com o motivo medido (o motor lê o campo? o sistema é modelado?).
 
 ### Melhorias
-- A sincronização automática grava a novidade no mesmo commit (categoria A) ou no Pull Request de revisão (categoria B).
+- Histórico dividido em índice compacto e um arquivo por mês: ao abrir o gerador só o índice é baixado; os meses anteriores, quando abertos.
+- A sincronização automática grava a novidade no mesmo commit (categoria A) ou no Pull Request de revisão (categoria B, como pendente). Ao publicar a main (atualização B aprovada), o suporte das novidades pendentes é medido no motor validado.
+- Sem anúncios duplicados: recompilação do jogo, nomes minificados novos e metadados não geram novidade; conteúdo idêntico não entra duas vezes.
 - O bundle de referência anterior fica no cache da sincronização para o diff de código das notas.
 - Cenário controlado de revisão no workflow (abre o PR numa branch de teste, nunca na main, e não publica).
 - Validação do otimizador de gemas sem os tetos antigos: acumula o mesmo status quando rende e nunca perde para a escolha da regra antiga.
@@ -19,6 +23,8 @@ Versões do RagnaForge (aplicação). Atualizações dos **dados** do RagnaIdle 
 ### Limitações
 - O diff de código depende do bundle anterior estar no cache; sem ele, a nota diz que o código mudou sem detalhar.
 - O suporte é medido pelo uso do campo no motor do RagnaForge; mudanças de fórmula ainda exigem revisão manual.
+- A direção de um buff ou nerf vem de um vocabulário de campos; campo sem significado conhecido vira "ajuste" e aparece com o nome interno.
+- Monstros e chefes não recebem buff ou nerf (mudanças neles aparecem como ajuste).
 
 ## v1.2.1-beta.1 — Alternativas de Equipamentos e Sincronização Automática
 

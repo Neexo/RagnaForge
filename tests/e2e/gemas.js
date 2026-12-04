@@ -12,7 +12,7 @@ async page => {
   const close = () => page.locator('.modal header button[aria-label="Fechar"]').last().click();
   const dps = async () => (await page.locator('.result-main .num, .hero-value, .big').first().innerText().catch(() => '')) || (await page.evaluate(() => document.querySelector('.frame-body .num')?.textContent ?? ''));
   await page.setViewportSize({ width: 1600, height: 900 });
-  await page.goto('http://localhost:5173/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://localhost:5173/');
+  await page.goto('http://localhost:5173/'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto('http://localhost:5173/');
   await page.waitForSelector('.btn-forge');
 
   // 1) forja: Gemas (raridade máxima) logo abaixo de Cartas, padrão "Sem"

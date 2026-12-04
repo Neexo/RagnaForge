@@ -25,7 +25,7 @@ async page => {
   const rowRarities = () => page.locator('.modal .alt-row .alt-main > .spread .faint').allInnerTexts();
   try {
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(U); await page.evaluate(() => localStorage.clear()); await page.goto(U);
+  await page.goto(U); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto(U);
   await page.waitForSelector('.btn-forge');
   await page.selectOption('select >> nth=0', 'Swordman|A|third');
   await page.getByRole('radio', { name: 'Até lendários' }).click();

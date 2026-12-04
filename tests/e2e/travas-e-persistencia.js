@@ -22,7 +22,7 @@ async page => {
     locks: document.querySelectorAll('.lock.on').length,
   }));
   const gen = async (btn = '.btn-forge') => { await page.locator(btn).first().click(); await page.waitForSelector('.progress', { timeout: 10000 }); await page.waitForSelector('.progress', { state: 'detached', timeout: 180000 }); await page.waitForTimeout(400); };
-  await page.goto('http://localhost:5173/'); await page.evaluate(() => localStorage.clear()); await page.goto('http://localhost:5173/');
+  await page.goto('http://localhost:5173/'); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto('http://localhost:5173/');
   await page.waitForSelector('.btn-forge');
   await page.selectOption('select >> nth=0', 'Swordman|A|third'); await page.selectOption('select >> nth=1', 'dps');
   await gen(); const a = await snap(); log.push('1 gerar RK DPS: ' + JSON.stringify(a));

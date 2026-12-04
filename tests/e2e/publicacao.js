@@ -13,7 +13,7 @@ async page => {
   page.on('pageerror', (e) => errs.push(String(e)));
   page.on('worker', (w) => workers.push(w.url()));
   await page.setViewportSize({ width: 1600, height: 900 });
-  await page.goto(URL); await page.evaluate(() => localStorage.clear()); await page.goto(URL);
+  await page.goto(URL); await page.evaluate(() => { localStorage.clear(); localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'); }); await page.goto(URL);
   await page.waitForSelector('.btn-forge');
   // a logo pode terminar de baixar depois de a interface montar (rede do GitHub Pages): espera até 15 s
   const logoOk = await page.waitForFunction(() => { const i = document.querySelector('img.brand-logo'); return !!i && i.complete && i.naturalWidth > 0; }, null, { timeout: 15000 }).then(() => true, () => false);
