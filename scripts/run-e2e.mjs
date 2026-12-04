@@ -55,9 +55,15 @@ const results = [];
 try {
   await ensureServer();
   const browser = process.env.RF_BROWSER ? ` --browser=${process.env.RF_BROWSER}` : '';
-  sh(`${PW} open${browser} about:blank`, { stdio: 'ignore' });
-  sh(`${PW} resize 1600 900`, { stdio: 'ignore' });
+  // um navegador de teste NOVO para cada roteiro: uma sessão longa (todos os roteiros na mesma aba) acumula memória
+  // e pode derrubar o navegador no meio da lista; assim cada roteiro começa limpo e uma falha não contamina os outros
+  const abrir = () => {
+    try { sh(`${PW} close`, { stdio: 'ignore' }); } catch { /* nenhum aberto */ }
+    sh(`${PW} open${browser} about:blank`, { stdio: 'ignore' });
+    sh(`${PW} resize 1600 900`, { stdio: 'ignore' });
+  };
   for (const name of scripts) {
+    abrir();
     let file = path.join('tests', 'e2e', `${name}.js`);
     if (URL !== LOCAL) {
       // mesma lógica, outro endereço: cópia temporária com o URL trocado
@@ -68,7 +74,8 @@ try {
     const t0 = Date.now();
     let out = '';
     try {
-      out = sh(`${PW} --raw run-code "--filename=${file}"`);
+      // tempo-limite por roteiro: um roteiro travado não segura o job inteiro
+      out = sh(`${PW} --raw run-code "--filename=${file}"`, { timeout: 12 * 60 * 1000 });
     } catch (e) {
       out = String(e.stdout ?? '') + String(e.stderr ?? e.message);
     }
