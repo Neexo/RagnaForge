@@ -1,5 +1,5 @@
 {
-  "ragnaforge": "1.2.1-beta.1",
+  "ragnaforge": "1.3.0-beta.1",
   "dados": {
     "fonte": "https://www.ragnaidle.com.br/wiki/builder",
     "bundle": "gamedata-C5ZncH-F.js",
@@ -20,7 +20,7 @@
       "endgame": 10094
     }
   },
-  "geradoEm": "2026-12-03T19:45:55.229Z",
+  "geradoEm": "2026-12-04T00:55:39.831Z",
   "sincronizacao": {
     "atualizadoEm": "2026-12-03T19:45:25.913Z",
     "origem": "sincronização com revisão manual",

@@ -3,7 +3,7 @@
 Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e dos testes executados.
 
 **Organização do repositório:** `src/` (aplicação), `public/` (dados, ícones, sprites e marca servidos pelo app), `scripts/` (extração, versão dos dados, captura no oficial, testes de navegador, benchmark), `tests/` (unitários; `fixtures/` com as referências do oficial e os itens raspados em `fixtures/ragnaidle-itens/`; `e2e/` com os roteiros de navegador; `perf/` com o benchmark), `assets/originais/` (arte original da logo e do ícone; não é servida pelo app) e `docs/` (este documento e as capturas do README).
-Última atualização: 03/12/2026. Versão atual: **v1.2.1-beta.1** ("Alternativas de Equipamentos e Sincronização Automática"): a sincronização automática dos dados do RagnaIdle (§S) e a separação entre a raridade da geração e o filtro das alternativas de equipamento (§R). A v1.2.0-beta.1 ("Composições Inteligentes e Nova Interface") está em §E e §V, a v1.1.0-beta.1 em §G e a v1.0.0-beta.1 em §0. Resultados de etapas anteriores ficam identificados com a versão correspondente.
+Última atualização: 04/12/2026. Versão em desenvolvimento: **v1.3.0-beta.1** ("Central de Novidades", §N), sobre a v1.2.1-beta.1 publicada ("Alternativas de Equipamentos e Sincronização Automática": §S e §R). A v1.2.0-beta.1 está em §E e §V, a v1.1.0-beta.1 em §G e a v1.0.0-beta.1 em §0. Resultados de etapas anteriores ficam identificados com a versão correspondente.
 
 **Estado atual (v1.2.1-beta.1):**
 - **Dados:** sincronização automática pelo GitHub Actions a cada 6 horas, com descoberta dos bundles, remapeamento dos nomes minificados, verificação no motor e classificação A/B/C (§S, detalhes em [SINCRONIZACAO.md](SINCRONIZACAO.md)). Dados publicados: id `4d0d2930209a`, bundle `gamedata-C5ZncH-F.js` (build do jogo de 03/12/2026: 2 cartas de Natal e gemas sem teto da soma; §S.5).
@@ -16,6 +16,56 @@ Documento escrito a partir do código-fonte em `src/`, `scripts/` e `tests/` e d
 
 Legenda: **✅ completo** · **◐ parcial** (funciona, com lacunas descritas) · **✗ não implementado**.
 Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23 dizem o que foi e o que não foi.
+
+---
+
+## N. Central de Novidades (v1.3.0-beta.1, em desenvolvimento)
+
+### N.1 O que é
+- **Sino** no topo, com a contagem de não lidas e um painel com as últimas 5.
+- **Popup automático** da novidade mais recente.
+  - Aparece só para quem já usava o RagnaForge: visitante novo começa sem pendências.
+  - Depois de fechado, só volta para uma novidade mais recente; "não abrir automaticamente" desliga.
+- **Página de atualizações** (`?novidades`, mantendo o `#` da build) com o histórico completo e filtros por tipo e por suporte.
+- **Estado:** fica no `localStorage` (lidas, data de início, popup), com `try/catch`.
+- **Código:** `src/components/News.tsx` e `src/utils/novidades.ts`.
+
+### N.2 Notas geradas das diferenças reais
+- **Histórico:** `public/data/novidades.json`, completo e mais novo primeiro. Não entra no hash dos dados.
+- **Dados** (`scripts/sync/patch-notes.ts`): comparação registro a registro, com o texto da formatação da interface (bônus, autoconjurações com o efeito no DPS) e dos vocabulários de campos e regras.
+- **Código de cálculo do jogo** (`scripts/sync/code-diff.mjs`):
+  - pareamento de funções por fração de instruções idênticas;
+  - diff por instrução com identificadores mascarados;
+  - nomes de propriedades e marcadores `globalThis` como sinal semântico;
+  - domínio por propriedades usadas, com o código de interface ignorado.
+- **Aplicativo** (`scripts/novidades-app.mjs`): seções do `CHANGELOG.md`, com a data da tag.
+- **Suporte medido, não declarado:**
+  - registro com propriedade desconhecida, campo que o motor não lê (sem contar comentários) ou sistema não modelado (pets) dão "ainda não suportado";
+  - sem revisão (B) dá "em revisão".
+- **Na sincronização:** a novidade é gravada no commit (A) ou no PR (B). O bundle de referência anterior fica no cache para o diff de código.
+
+### N.3 Primeira publicação do histórico (gerada, não escrita)
+A atualização de 03/12/2026 (dados `e57e52368523` → `4d0d2930209a`; código `gamedata-31piAdbb.js` → build atual), com 8 itens:
+
+| Item | Suporte |
+|---|---|
+| Nova carta: Carta Hatii de Inverno | suportado |
+| Nova carta: Carta do Ktullanux Desperto | suportado |
+| Teto da soma por status das gemas: removido pelo jogo (confirmado no código: `__GEMA_SOMA_LINHAS__`) | suportado |
+| Teto por família das gemas: removido pelo jogo (`__GEMA_SOMA_FAMILIA__`) | suportado |
+| Bônus de pet: `dmgRed` (aplicado no combate), `maxHpPct` (novo, aplicado na ficha), `bpXp` (novo) | ainda não suportado (pets não modelados) |
+| Core principal: passa a considerar `element` | suportado |
+| Ficha do personagem: campo novo `rangeLinha` | suportado |
+| Alcance: campo novo `alcance` por habilidade | ainda não suportado (o motor não lê o campo) |
+
+As 4 versões do aplicativo (v1.0.0 a v1.2.1) entram pelo `CHANGELOG.md`.
+
+### N.4 Otimizador de gemas sem os tetos antigos
+`tests/gems-nocap.test.ts`, em Mage DPS, Swordman DPS e Acolyte Cura:
+- nenhum fator de redução e todas as linhas no máximo da faixa;
+- o que rende de um status passa de 1 linha Mítica (acumulação), o que nunca acontecia na regra antiga;
+- a escolha nova é sempre pelo menos tão boa quanto as gemas escolhidas sob a regra antiga, avaliadas nas condições novas;
+- o gerador completo com gemas Míticas também acumula.
 
 ---
 

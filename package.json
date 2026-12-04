@@ -1,6 +1,6 @@
 {
   "name": "ragnaforge",
-  "version": "1.2.1-beta.1",
+  "version": "1.3.0-beta.1",
   "private": true,
   "description": "Simulador e gerador de builds e parties para RagnaIdle (ferramenta não oficial, feita pela comunidade).",
   "license": "MIT",

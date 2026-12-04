@@ -242,6 +242,25 @@ Os manifestos (`public/assets/manifest.json`, `public/assets/sprites/manifest.js
 - Os commits automáticos só podem conter `public/data/`, `public/assets/` e `data-sync/`; outro arquivo interrompe o job. Não há execução a partir de Pull Requests externos: o workflow só roda por agendamento ou execução manual.
 - **Integração com o Pages:** commits feitos com o `GITHUB_TOKEN` não disparam `push`, então a publicação chama `pages.yml` explicitamente com o commit exato (`workflow_call` com `ref`). Antes do deploy, o build confere se o commit ainda é o mais recente da `main`; uma execução antiga não publica por cima de uma mais nova.
 
+## Notas de atualização (Central de Novidades)
+
+Cada atualização aplicada gera uma novidade em `public/data/novidades.json` (histórico completo), no mesmo commit (A) ou no
+PR de revisão (B), sem frases escritas à mão:
+
+- **Dados:** comparação registro a registro entre a versão anterior e a nova. Registros novos usam a mesma formatação da
+  interface (bônus, autoconjurações com o efeito no DPS); rebalanceamentos, valor anterior → novo; regras, com o nome legível.
+- **Código de cálculo do jogo** (`scripts/sync/code-diff.mjs`): as funções que mudaram são pareadas pela fração de
+  instruções idênticas (identificadores mascarados); das instruções novas saem os **nomes de propriedades** (estáveis entre
+  builds) que passaram a ser usados ou são novos, e dos marcadores `globalThis.__X__` as regras novas/removidas. Cada função
+  recebe um domínio (ficha, combate, Core, pet, gemas, alcance); código de interface (sprites, trajes, eventos) é ignorado.
+  Campos novos de pet usados em outros domínios são atribuídos ao pet. O bundle anterior fica no cache para isso.
+- **Suporte medido:** registro com propriedade desconhecida, campo que o motor do RagnaForge não lê (no código, sem contar
+  comentários) ou sistema não modelado (pets) = "ainda não suportado"; sem revisão (B) = "em revisão".
+- **Aplicativo:** `node scripts/novidades-app.mjs` gera uma novidade por versão do `CHANGELOG.md` (data da tag).
+
+Teste do PR automático: *Run workflow* com `cenario = teste-revisao` numa branch de teste. Os dados são fictícios (uma
+propriedade desconhecida força a categoria B), o PR é aberto contra a própria branch de teste e nada é publicado.
+
 ## Execução manual
 
 **Pelo GitHub:** *Actions → Sincronizar dados do RagnaIdle → Run workflow*.

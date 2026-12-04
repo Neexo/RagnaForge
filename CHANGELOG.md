@@ -2,6 +2,24 @@
 
 Versões do RagnaForge (aplicação). Atualizações dos **dados** do RagnaIdle não mudam a versão da aplicação: elas ficam no histórico da janela *Sobre* (`public/data/data-history.json`) e nos commits "Dados do RagnaIdle: …".
 
+## v1.3.0-beta.1 — Central de Novidades
+
+### Novidades
+- Central de Novidades: sino no topo com as novidades não lidas, painel com as últimas e popup automático da mais recente (uma vez, só para quem já usava o RagnaForge; pode ser desligado).
+- Página de atualizações (endereço ?novidades) com o histórico completo do aplicativo e dos dados do RagnaIdle, filtros por tipo e por suporte no RagnaForge.
+- Notas de atualização automáticas: geradas das diferenças reais entre as versões dos dados, do código de cálculo do jogo (diff semântico) e deste changelog, sem textos escritos à mão para cada atualização.
+- Cada item mostra se é suportado, ainda não suportado ou em revisão, com o motivo medido (o motor lê o campo? o sistema é modelado?).
+
+### Melhorias
+- A sincronização automática grava a novidade no mesmo commit (categoria A) ou no Pull Request de revisão (categoria B).
+- O bundle de referência anterior fica no cache da sincronização para o diff de código das notas.
+- Cenário controlado de revisão no workflow (abre o PR numa branch de teste, nunca na main, e não publica).
+- Validação do otimizador de gemas sem os tetos antigos: acumula o mesmo status quando rende e nunca perde para a escolha da regra antiga.
+
+### Limitações
+- O diff de código depende do bundle anterior estar no cache; sem ele, a nota diz que o código mudou sem detalhar.
+- O suporte é medido pelo uso do campo no motor do RagnaForge; mudanças de fórmula ainda exigem revisão manual.
+
 ## v1.2.1-beta.1 — Alternativas de Equipamentos e Sincronização Automática
 
 ### Novidades

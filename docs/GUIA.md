@@ -242,6 +242,15 @@ Os downloads só buscam o que ainda não existe. O que foi investigado:
 | Chefes (World Boss e Guild Boss) | **6 de 6** retratos (`public/assets/bosses/`): 1º quadro da ação parada da folha original do jogo (`/sprites/mob/`), com todas as camadas compostas como o jogo desenha, PNG com transparência e tamanho original; o ícone da Torre é o do jogo (`/icons/tower.png`). `npm run extract -- --icons` (ou `node scripts/endgame-content.mjs --sprites`) baixa de novo |
 | Cenários | o jogo só tem chão de mapa visto de cima (`/ground`, `/minimaps`) e ilustrações de NPC (`/cutins`) — nenhum cenário de fundo; o fundo do RagnaForge é uma silhueta de montanhas e castelo desenhada em SVG |
 
+## Novidades e atualizações
+
+O **sino** no topo conta as novidades não lidas e abre um painel com as últimas. Na primeira vez depois de uma novidade,
+quem já usava o RagnaForge vê um **popup** com a mais recente (uma vez; "não abrir automaticamente" desliga). A **página
+de atualizações** (`?novidades` no endereço, ou "Ver todas as atualizações") tem o histórico completo, com filtros por tipo
+(jogo e dados / aplicativo) e por suporte. Cada item indica se o RagnaForge **suporta** a mudança, se ela **ainda não é
+suportada** (com o motivo: o motor não lê o campo, ou o sistema não é modelado) ou se está **em revisão**. As notas de dados e
+de mecânica são geradas das diferenças reais entre as versões; as do aplicativo, do `CHANGELOG.md`.
+
 ## Atualizar os dados do jogo
 
 Os dados se atualizam sozinhos: o GitHub Actions verifica o RagnaIdle a cada 6 horas (00h, 06h, 12h e 18h de Brasília), publica as atualizações seguras depois dos testes e encaminha mudanças de fórmula, mecânica ou estrutura para revisão manual. A janela **Sobre** mostra a versão dos dados, a data da última atualização (Brasília) e o histórico das últimas 20 atualizações, com os valores anteriores e novos dos rebalanceamentos. Uma build salva com dados anteriores abre recalculada, com um aviso do que mudou nela. Detalhes, execução manual, dry-run e recuperação: [`SINCRONIZACAO.md`](SINCRONIZACAO.md).

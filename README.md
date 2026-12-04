@@ -4,7 +4,7 @@
 
 <p align="center"><b>Simulador e gerador de builds e parties para RagnaIdle</b></p>
 
-<p align="center">Versão <b>v1.2.1-beta.1</b> · beta · <i>Alternativas de Equipamentos e Sincronização Automática</i></p>
+<p align="center">Versão <b>v1.3.0-beta.1</b> · beta · <i>Central de Novidades</i></p>
 
 <p align="center">
   <a href="https://neexo.github.io/RagnaForge/"><b>Abrir o RagnaForge</b></a>
@@ -26,12 +26,22 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 |---|---|
 | ![Build gerada para Warlock, com gemas Míticas, no tema claro](docs/screenshots/build.png) | ![A mesma build no tema escuro](docs/screenshots/build-escuro.png) |
 
-## Novidades da v1.2.1-beta.1
+## Novidades da v1.3.0-beta.1
+
+- **Central de Novidades:** um sino no topo mostra as novidades não lidas, e um popup apresenta a mais recente uma vez (só para quem já usava o RagnaForge; dá para desligar).
+- **Página de atualizações** ([?novidades](https://neexo.github.io/RagnaForge/?novidades)) com o histórico completo do aplicativo e dos dados do RagnaIdle, filtrável por tipo e por suporte.
+- **Notas automáticas:** as notas dos dados e das mecânicas do jogo são geradas das diferenças reais entre versões (inclusive um diff semântico do código de cálculo do jogo), e as do aplicativo, do changelog. Cada item diz se o RagnaForge já suporta a mudança, com o motivo.
+
+<details>
+<summary>Novidades da v1.2.1-beta.1</summary>
+
 
 - **Sincronização automática dos dados do RagnaIdle:** o GitHub Actions verifica os arquivos públicos do jogo a cada 6 horas (00h, 06h, 12h e 18h de Brasília) e também pode ser disparado à mão. Ele descobre sozinho os bundles novos do jogo, compara os dados registro a registro e confere no motor que os valores novos entram no cálculo. Atualizações seguras (itens, cartas e gemas novos com estrutura conhecida, balanceamentos numéricos de itens, cartas e habilidades) são publicadas automaticamente depois dos testes. Mudanças de fórmula, mecânica ou estrutura vão para **revisão manual** e não são publicadas sozinhas.
 - **Histórico das atualizações dos dados** na janela *Sobre*: data (Brasília), versão dos dados e o que mudou, com os valores anteriores e novos dos rebalanceamentos (as últimas 20).
 - **Builds salvas protegidas:** uma build gravada com uma versão anterior dos dados abre normalmente, recalculada com os dados atuais, com um aviso do que mudou nela. Conteúdo removido do jogo é listado, nunca trocado sem aviso.
 - **Alternativas de equipamentos:** a raridade da forja ("Até lendários / Até míticos") limita só a geração automática. A janela de alternativas tem filtro próprio (**Todas**, **Até lendários**, **Míticos**), mostra míticos numa build lendária e ordena pelo benefício real (um lendário pode ficar acima de um mítico), com aviso de AGI válida abaixo de 130. Num herói aberto da party, a avaliação usa a função dele na equipe.
+
+</details>
 
 <details>
 <summary>Novidades da v1.2.0-beta.1</summary>
