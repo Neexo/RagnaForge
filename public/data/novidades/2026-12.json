@@ -7,7 +7,7 @@
    "data": "2026-12-03T22:56:54.000Z",
    "versaoApp": "1.2.1-beta.1",
    "titulo": "RagnaForge v1.2.1-beta.1 — Alternativas de Equipamentos e Sincronização Automática",
-   "resumo": "19 novidade(s) e melhoria(s) · limitações descritas",
+   "resumo": "14 mudanças no aplicativo",
    "itens": [
     {
      "area": "aplicativo",
@@ -20,7 +20,8 @@
       "Histórico das atualizações dos dados na janela *Sobre*, com versão dos dados, data em Brasília e valores anteriores e novos dos rebalanceamentos.",
       "Alternativas de equipamentos com filtro próprio (Todas, Até lendários, Míticos), independente da raridade da geração: míticos consultáveis e equipáveis numa build lendária."
      ],
-     "suporte": "suportado"
+     "suporte": "suportado",
+     "chave": "novo-1"
     },
     {
      "area": "aplicativo",
@@ -37,35 +38,12 @@
       "Publicação no GitHub Pages protegida contra uma execução antiga publicar por cima de uma mais nova.",
       "Extração reproduzível (os retratos dos chefes mantêm os metadados) e correção da localização do chunk `Game-*.js`."
      ],
-     "suporte": "suportado"
-    },
-    {
-     "area": "aplicativo",
-     "tipo": "info",
-     "titulo": "Jogo e dados (build do RagnaIdle de 03/12/2026, `gamedata-C5ZncH-F.js`, dados `4d0d2930209a`)",
-     "detalhes": [
-      "2 cartas de Natal novas: Carta Hatii de Inverno (lendária, armadura) e Carta do Ktullanux Desperto (mítica, capa).",
-      "Gemas: o jogo removeu o teto da soma por status e por família; as linhas valem o valor inteiro (continuam os tetos de recarga, crítico, perfuração e reflexão).",
-      "A Core principal recebe o elemento escolhido (brisa, talismã, espírito do Ventus), conferido no simulador oficial.",
-      "O alcance da ficha separa arma/classe do alcance com habilidades (só exibição).",
-      "Nenhum buff ou nerf de habilidades, classes ou itens neste build. Os novos bônus de pet não entram (o RagnaForge não modela pets)."
-     ],
-     "suporte": "suportado"
-    },
-    {
-     "area": "aplicativo",
-     "tipo": "limitacao",
-     "titulo": "Limitações",
-     "detalhes": [
-      "Novas mecânicas, fórmulas alteradas, reworks e mudanças estruturais exigem revisão manual.",
-      "Só dados públicos e reconhecidos pelos extratores são sincronizados.",
-      "Os horários programados do GitHub Actions podem atrasar."
-     ],
-     "suporte": "suportado"
+     "suporte": "suportado",
+     "chave": "melhoria-2"
     }
    ],
    "origem": "CHANGELOG.md",
-   "assinatura": "2d0d65666525e2f5"
+   "assinatura": "7fb5e5ceb93a225d"
   },
   {
    "id": "dados-4d0d2930209a",
@@ -88,11 +66,30 @@
       "Autoconjura Storm Gust Nv 5 · 6% ao atacar · +6,0% no DPS (motor)"
      ],
      "medida": {},
+     "conteudo": {
+      "tipo": "carta",
+      "raridade": "mythic",
+      "slot": "Capa",
+      "imagem": null,
+      "efeitos": [
+       "Dano contra chefes +30%",
+       "ATQ +15%",
+       "ATQM +15%",
+       "Dano recebido −10%",
+       "6% de chance de lançar Nevasca nível 5 ao atacar"
+      ],
+      "obtencao": "Carta do Natal: 1 por domingo do Ktullanux Desperto, sorteada entre todos que lutaram",
+      "calculo": [
+       "Nevasca (ao atacar) entra no DPS calculado pelo RagnaForge: +6,0%"
+      ],
+      "fonteEfeitos": "descricao-do-jogo"
+     },
      "suporte": "suportado",
      "motivoSuporte": "valores lidos pelo motor",
      "ids": [
       "Natal_Ktullanux_Card"
-     ]
+     ],
+     "chave": "novo-Natal-Ktullanux-Card"
     },
     {
      "area": "cartas",
@@ -106,17 +103,36 @@
       "Autoconjura Frost Nova Nv 3 · 10% ao ser atingido · não entra no DPS"
      ],
      "medida": {},
+     "conteudo": {
+      "tipo": "carta",
+      "raridade": "legendary",
+      "slot": "Armadura",
+      "imagem": null,
+      "efeitos": [
+       "Dano contra chefes +10%",
+       "5% de chance de lançar Lanças de Gelo nível 5 ao atacar",
+       "10% de chance de lançar Nova de Gelo nível 3 ao ser atingido"
+      ],
+      "obtencao": "Carta do Natal: sorteada em cada sala que derruba o Hatii",
+      "calculo": [
+       "Lanças de Gelo (ao atacar) entra no DPS calculado pelo RagnaForge: +5,0%",
+       "Nova de Gelo (ao ser atingido) não entra no DPS calculado pelo RagnaForge"
+      ],
+      "fonteEfeitos": "descricao-do-jogo"
+     },
      "suporte": "suportado",
      "motivoSuporte": "valores lidos pelo motor",
      "ids": [
       "Natal_Hatii_Card"
-     ]
+     ],
+     "chave": "novo-Natal-Hatii-Card"
     },
     {
      "area": "regras",
      "tipo": "regra",
      "nome": "teto da soma por status das gemas",
      "titulo": "Teto da soma por status das gemas: removido pelo jogo",
+     "explicacao": "O jogo removeu o teto da soma por status das gemas.",
      "detalhes": [
       "1 → nenhum",
       "confirmado no código do jogo"
@@ -127,13 +143,15 @@
       ]
      },
      "suporte": "suportado",
-     "motivoSuporte": "conferido: o motor lê os valores novos"
+     "motivoSuporte": "conferido: o motor lê os valores novos",
+     "chave": "regra-teto-da-soma-por-status-das-gemas"
     },
     {
      "area": "regras",
      "tipo": "regra",
      "nome": "teto por família das gemas",
      "titulo": "Teto por família das gemas: removido pelo jogo",
+     "explicacao": "O jogo removeu o teto por família das gemas.",
      "detalhes": [
       "[0]: atributo → nenhum",
       "[1]: vida → nenhum",
@@ -145,7 +163,8 @@
       ]
      },
      "suporte": "suportado",
-     "motivoSuporte": "conferido: o motor lê os valores novos"
+     "motivoSuporte": "conferido: o motor lê os valores novos",
+     "chave": "regra-teto-por-familia-das-gemas"
     },
     {
      "area": "mecânica",
@@ -155,13 +174,15 @@
      "detalhes": [
       "campo novo: alcance por habilidade"
      ],
+     "explicacao": "O cálculo do jogo ganhou alcance por habilidade.",
      "medida": {
       "campos": [
        "alcance"
       ]
      },
      "suporte": "nao-suportado",
-     "motivoSuporte": "o motor ainda não lê: alcance por habilidade"
+     "motivoSuporte": "o motor ainda não lê: alcance por habilidade",
+     "chave": "mecanica-Alcance"
     },
     {
      "area": "mecânica",
@@ -173,11 +194,13 @@
       "campo novo: HP máximo (%), aplicado em: ficha do personagem",
       "campo novo: `bpXp`"
      ],
+     "explicacao": "O cálculo do jogo passou a considerar redução de dano; ganhou HP máximo (%) e um valor ainda sem descrição (bpXp).",
      "medida": {
       "fora": true
      },
      "suporte": "nao-suportado",
-     "motivoSuporte": "o RagnaForge ainda não modela este sistema"
+     "motivoSuporte": "o RagnaForge ainda não modela este sistema",
+     "chave": "mecanica-Bonus-de-pet"
     },
     {
      "area": "mecânica",
@@ -187,13 +210,15 @@
      "detalhes": [
       "passa a considerar: elemento"
      ],
+     "explicacao": "O cálculo do jogo passou a considerar elemento.",
      "medida": {
       "campos": [
        "element"
       ]
      },
      "suporte": "suportado",
-     "motivoSuporte": "conferido: o motor lê os valores novos"
+     "motivoSuporte": "conferido: o motor lê os valores novos",
+     "chave": "mecanica-Core-principal"
     },
     {
      "area": "mecânica",
@@ -203,13 +228,15 @@
      "detalhes": [
       "campo novo: alcance da linha (com habilidades à distância)"
      ],
+     "explicacao": "O cálculo do jogo ganhou alcance da linha (com habilidades à distância).",
      "medida": {
       "campos": [
        "rangeLinha"
       ]
      },
      "suporte": "suportado",
-     "motivoSuporte": "conferido: o motor lê os valores novos"
+     "motivoSuporte": "conferido: o motor lê os valores novos",
+     "chave": "mecanica-Ficha-do-personagem"
     }
    ],
    "dados": "4d0d2930209a",
@@ -225,7 +252,7 @@
    "data": "2026-12-02T20:47:09.000Z",
    "versaoApp": "1.2.0-beta.1",
    "titulo": "RagnaForge v1.2.0-beta.1 — Composições Inteligentes e Nova Interface",
-   "resumo": "1 novidade(s) e melhoria(s)",
+   "resumo": "1 mudança no aplicativo",
    "itens": [
     {
      "area": "aplicativo",
@@ -234,7 +261,8 @@
      "detalhes": [
       "Gerador Inteligente de Composições endgame, regra global de AGI válida ≥ 130, nova identidade visual com temas claro e escuro, exportação PNG reformulada."
      ],
-     "suporte": "suportado"
+     "suporte": "suportado",
+     "chave": "info-1"
     }
    ],
    "origem": "CHANGELOG.md",
@@ -246,7 +274,7 @@
    "data": "2026-12-01T05:03:59.000Z",
    "versaoApp": "1.1.0-beta.1",
    "titulo": "RagnaForge v1.1.0-beta.1 — Gemas e Party Dinâmica",
-   "resumo": "1 novidade(s) e melhoria(s)",
+   "resumo": "1 mudança no aplicativo",
    "itens": [
     {
      "area": "aplicativo",
@@ -255,7 +283,8 @@
      "detalhes": [
       "Sistema de gemas (casas, linhas, faixas, tetos e otimizador) e party de 1 a 4 heróis."
      ],
-     "suporte": "suportado"
+     "suporte": "suportado",
+     "chave": "info-1"
     }
    ],
    "origem": "CHANGELOG.md",

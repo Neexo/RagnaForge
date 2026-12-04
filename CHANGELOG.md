@@ -5,12 +5,13 @@ Versões do RagnaForge (aplicação). Atualizações dos **dados** do RagnaIdle 
 ## v1.3.0-beta.1 — Central de Novidades
 
 ### Novidades
-- Central de Novidades: sino no topo com as novidades não lidas (cada uma pode ser marcada como lida, ou todas de uma vez) e popup automático da mais recente, uma única vez (visitante novo recebe só a atualização mais recente, sem acumular o histórico anterior). Fechar o popup é "ler depois": a novidade continua não lida. A abertura automática pode ser desligada.
-- Página de atualizações (?novidades) com o histórico completo organizado por mês e ano, pesquisa por classe, habilidade, equipamento, carta ou gema (sem acento nem maiúscula), e filtros por data, classe, categoria, tipo de alteração, suporte no motor e origem (jogo ou aplicativo).
-- Cada atualização tem endereço próprio (?novidades=<id>) para compartilhar, sem interferir nos links de builds e parties; qualquer atualização pode ser consultada de novo e marcada como lida ou não lida.
-- Notas de atualização automáticas, geradas das diferenças reais entre as versões dos dados, do código de cálculo do jogo (diff semântico) e deste changelog, sem textos escritos à mão para cada atualização.
-- Buffs e nerfs automáticos: cada habilidade ou item alterado é classificado como buff, nerf, misto, rework ou ajuste, com descrição amigável e valores reais (dano, recarga, conjuração, consumo de SP, potência de buffs, duração, golpes, multiplicadores por nível), agrupado pela classe. Todas as diferenças podem ser consultadas.
-- Cada item mostra se é suportado, ainda não suportado ou em revisão, com o motivo medido (o motor lê o campo? o sistema é modelado?).
+- Central de Novidades com Patch Notes do RagnaIdle em janelas no estilo clássico do Ragnarok (temas claro e escuro): cada conteúdo novo em um cartão próprio (imagem quando o jogo tem uma, nome, raridade, encaixe, efeitos com o texto do próprio jogo e forma de obtenção), buffs e nerfs com os valores antes → depois, ajustes de mecânica em blocos compactos e reworks com detalhes expansíveis. Selos NOVO, BUFF, NERF, MISTO, REWORK e AJUSTE.
+- Popup ao abrir o RagnaForge com o resumo da atualização mais recente do jogo (título, data, quantidades, conteúdos novos em destaque, principais buffs e nerfs, ajustes de mecânica), uma única vez; visitante novo recebe só a mais recente, sem acumular o histórico. Fechar é "ler depois" (continua não lida); há "marcar como lida", "ver todos os detalhes" e a opção de não abrir automaticamente.
+- Novidades do jogo (RagnaIdle) e do aplicativo (RagnaForge) separadas: abas próprias na página, seções próprias no sino; o popup prioriza o jogo.
+- Página de novidades (?novidades) com o histórico completo por mês e ano, pesquisa (classe, habilidade, equipamento, carta, gema; sem acento nem maiúscula) e filtros por data, classe, categoria, tipo de alteração e cálculo no RagnaForge.
+- Cada atualização e cada item (carta, habilidade, alteração) têm endereço próprio para compartilhar (?novidades=<id>&item=<item>), sem interferir nos links de builds e parties.
+- Tudo é gerado automaticamente das diferenças reais (dados, descrições oficiais do jogo e código de cálculo; o aplicativo, do changelog), sem textos escritos à mão para cada atualização.
+- Conteúdo que o RagnaForge ainda não calcula aparece identificado ("Ainda não calculado"), nunca como bônus calculado.
 
 ### Melhorias
 - Histórico dividido em índice compacto e um arquivo por mês: ao abrir o gerador só o índice é baixado; os meses anteriores, quando abertos.
@@ -25,6 +26,8 @@ Versões do RagnaForge (aplicação). Atualizações dos **dados** do RagnaIdle 
 - O suporte é medido pelo uso do campo no motor do RagnaForge; mudanças de fórmula ainda exigem revisão manual.
 - A direção de um buff ou nerf vem de um vocabulário de campos; campo sem significado conhecido vira "ajuste" e aparece com o nome interno.
 - Monstros e chefes não recebem buff ou nerf (mudanças neles aparecem como ajuste).
+- O RagnaForge só tem imagem genérica de carta: cartas sem imagem própria aparecem com um marcador visual (nenhuma imagem é inventada).
+- Os efeitos e a forma de obtenção vêm da descrição oficial quando ela existe no bundle de dados do jogo; sem ela, os efeitos saem dos dados e a obtenção não aparece.
 
 ## v1.2.1-beta.1 — Alternativas de Equipamentos e Sincronização Automática
 

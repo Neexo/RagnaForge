@@ -44,12 +44,15 @@ const tagDate = (versao) => {
 export function appNovidade(v, data) {
   // tipo do item pela seção do changelog (filtro por tipo de alteração)
   const tipo = (t) => (/novidade/i.test(t) ? 'novo' : /melhoria/i.test(t) ? 'melhoria' : /corre/i.test(t) ? 'correcao' : /limita/i.test(t) ? 'limitacao' : 'info');
-  const itens = v.secoes.map((s) => ({ area: 'aplicativo', tipo: tipo(s.titulo), titulo: s.titulo, detalhes: s.topicos, suporte: 'suportado' }));
-  const novos = v.secoes.filter((s) => !/limita/i.test(s.titulo)).reduce((a, s) => a + s.topicos.length, 0);
+  // o anúncio do RagnaForge é só do aplicativo: a seção sobre o jogo ("Jogo e dados") fica nas novidades do RagnaIdle
+  // e as limitações, no CHANGELOG (não são mudanças)
+  const secoes = v.secoes.filter((s) => !/jogo|ragnaidle|limita/i.test(s.titulo));
+  const itens = secoes.map((s, i) => ({ area: 'aplicativo', tipo: tipo(s.titulo), titulo: s.titulo, detalhes: s.topicos, suporte: 'suportado', chave: `${tipo(s.titulo)}-${i + 1}` }));
+  const novos = secoes.reduce((a, s) => a + s.topicos.length, 0);
   return {
     id: `app-${v.versao}`, tipo: 'aplicativo', data, versaoApp: v.versao,
     titulo: `RagnaForge v${v.versao}${v.nome ? ` — ${v.nome}` : ''}`,
-    resumo: `${novos} novidade(s) e melhoria(s)${v.secoes.some((s) => /limita/i.test(s.titulo)) ? ' · limitações descritas' : ''}`,
+    resumo: `${novos} ${novos === 1 ? 'mudança' : 'mudanças'} no aplicativo`,
     itens, origem: 'CHANGELOG.md',
   };
 }

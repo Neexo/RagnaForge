@@ -20,7 +20,33 @@ export interface NotaItem {
   motivoSuporte?: string;
   medida?: Medida;
   ids?: string[];
+  /** identificador do item dentro da novidade (endereço próprio: ?novidades=<id>&item=<chave>) */
+  chave?: string;
+  /** conteúdo novo: o que a interface mostra como cartão (imagem, raridade, encaixe, efeitos, obtenção) */
+  conteudo?: Conteudo;
+  /** alteração: cada valor com antes e depois (melhora = 1, piora = -1) */
+  valores?: Valor[];
+  /** frase curta para leigos (mecânicas e regras) */
+  explicacao?: string;
 }
+export interface Conteudo {
+  /** carta, equipamento, habilidade, gema... (área) */
+  tipo: string;
+  raridade?: string;
+  /** onde encaixa / se equipa */
+  slot?: string;
+  /** imagem própria do conteúdo (caminho em assets); null = sem imagem própria (marcador visual) */
+  imagem?: string | null;
+  /** efeitos com o texto do jogo (descrição oficial) ou, sem ela, a formatação do RagnaForge */
+  efeitos: string[];
+  /** forma de obtenção, quando o jogo informa */
+  obtencao?: string;
+  /** como o RagnaForge calcula (ex.: autoconjuração que entra ou não no DPS) */
+  calculo?: string[];
+  /** de onde vieram os efeitos */
+  fonteEfeitos: 'descricao-do-jogo' | 'dados';
+}
+export interface Valor { nome: string; de?: string; para?: string; texto: string; dir: 1 | -1 | 0 }
 export interface Novidade {
   id: string;
   tipo: 'dados' | 'aplicativo';

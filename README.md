@@ -28,9 +28,18 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
 
 ## Novidades da v1.3.0-beta.1
 
-- **Central de Novidades:** um sino no topo mostra as novidades não lidas, e um popup apresenta a mais recente uma única vez (visitante novo vê só essa, sem o histórico anterior como notificação). Fechar é "ler depois"; dá para marcar como lida, marcar todas e desligar a abertura automática.
-- **Página de atualizações** ([?novidades](https://neexo.github.io/RagnaForge/?novidades)): o histórico completo por mês e ano, com pesquisa (classe, habilidade, equipamento, carta, gema) e filtros por data, classe, categoria, tipo de alteração, suporte no motor e origem (jogo ou aplicativo). Cada atualização tem endereço próprio para compartilhar.
-- **Buffs e nerfs automáticos:** as notas dos dados são geradas das diferenças reais e classificam cada mudança como buff, nerf, misto, rework ou ajuste, com valores reais e descrições amigáveis, agrupadas por classe. Cada item diz se o RagnaForge já suporta a mudança, com o motivo.
+- **Patch Notes do RagnaIdle:** cada atualização do jogo aparece numa janela no estilo do Ragnarok:
+  - conteúdos novos em cartões (nome, raridade, encaixe, efeitos com o texto do jogo e como obter);
+  - buffs e nerfs com os valores antes → depois;
+  - ajustes de mecânica em blocos curtos;
+  - selos NOVO, BUFF, NERF, MISTO, REWORK e AJUSTE.
+- **Popup e sino:** ao abrir, um resumo da atualização mais recente do jogo, uma única vez. Fechar é "ler depois". O sino separa RagnaIdle e RagnaForge.
+- **Página de novidades** ([?novidades](https://neexo.github.io/RagnaForge/?novidades)):
+  - abas do jogo e do aplicativo;
+  - histórico por mês e ano;
+  - pesquisa e filtros (data, classe, categoria, tipo de alteração, cálculo no RagnaForge);
+  - endereço próprio para cada atualização e cada item.
+- **Tudo automático:** gerado das diferenças reais entre versões. O que o RagnaForge ainda não calcula aparece marcado.
 
 <details>
 <summary>Novidades da v1.2.1-beta.1</summary>

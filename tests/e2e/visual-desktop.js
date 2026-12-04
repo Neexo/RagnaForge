@@ -1,6 +1,7 @@
 // Validação visual em resoluções desktop, temas claro e escuro (app em http://localhost:5173):
 //   npx playwright cli --raw run-code --filename=tests/e2e/visual-desktop.js
-// Para cada resolução e tema: simulador (com o sino), painel do sino, popup de novidades e página de atualizações.
+// Para cada resolução e tema: simulador (com o sino), painel do sino, popup de novidades, página de atualizações
+// (abas RagnaIdle e RagnaForge) e o detalhe de um item.
 // Verifica sem rolagem lateral, controles do topo sem sobreposição, filtros sem transbordar e textos sem corte;
 // salva as capturas em test-results/visual/ para inspeção.
 async page => {
@@ -43,10 +44,11 @@ async page => {
         await page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('ragnaforge.novidades.')) localStorage.removeItem(k); });
         await page.goto(U); await page.waitForSelector('.btn-forge'); await page.waitForTimeout(700);
         if (!(await tema(t))) { ok(false, `${tag}: tema não aplicado`); continue; }
-        const pop = page.locator('.modal[aria-label="Novidades do RagnaForge"]');
+        const pop = page.locator('.ro-modal[aria-label="Novidades do RagnaIdle"]');
         if (await pop.count()) {
           await page.screenshot({ path: `${dir}/popup-${tag}.png` });
-          const tb = await transbordando('.modal .news-entry h3, .modal .news-item-t, .modal .btn');
+          ok(await dentro('.ro-modal'), `${tag}: popup dentro da tela`);
+          const tb = await transbordando('.ro-modal .pn-head h3, .ro-modal .pn-name, .ro-modal .ro-foot .btn, .ro-modal .pn-selo');
           ok(tb.length === 0, `${tag}: popup sem texto cortado${tb.length ? ' — ' + tb.join(' | ') : ''}`);
           await pop.locator('button:has-text("Ler depois")').click(); await page.waitForTimeout(200);
         } else ok(false, `${tag}: popup não apareceu`);
@@ -62,9 +64,18 @@ async page => {
         await page.goto(U + '?novidades'); await page.waitForSelector('.news-month'); await page.waitForTimeout(500);
         ok(await semRolagem(), `${tag}: página de atualizações sem rolagem lateral`);
         ok(await dentro('.news-filters .input, .news-filters .seg'), `${tag}: filtros dentro da tela`);
-        const tb = await transbordando('.news-filters .seg button, .news-filters .input, .news-entry h3, .news-month-h h3, .news-top .btn');
+        const tb = await transbordando('.news-filters .seg button, .news-filters .input, .pn-head h3, .pn-name, .pn-selo, .news-tab, .news-month-h h3, .news-top .btn');
         ok(tb.length === 0, `${tag}: filtros e títulos sem texto cortado${tb.length ? ' — ' + tb.join(' | ') : ''}`);
         await page.screenshot({ path: `${dir}/novidades-${tag}.png` });
+        // detalhe de um item
+        await page.locator('.news-page .pn-open').first().click(); await page.waitForSelector('.ro-modal'); await page.waitForTimeout(200);
+        ok(await dentro('.ro-modal') && (await transbordando('.ro-modal .pn-name, .ro-modal .ro-foot .btn')).length === 0, `${tag}: detalhe do item dentro da tela, sem texto cortado`);
+        await page.screenshot({ path: `${dir}/item-${tag}.png` });
+        await page.keyboard.press('Escape'); await page.waitForTimeout(200);
+        // aba RagnaForge
+        await page.locator('.news-tab', { hasText: 'RagnaForge' }).click(); await page.waitForTimeout(500);
+        ok(await semRolagem() && (await transbordando('.pn-head h3, .news-tab, .news-filters .input')).length === 0, `${tag}: aba RagnaForge sem rolagem lateral nem texto cortado`);
+        await page.screenshot({ path: `${dir}/ragnaforge-${tag}.png` });
       }
     }
     ok(errs.length === 0, 'sem erros no console' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));

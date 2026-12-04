@@ -15,7 +15,7 @@ import { ResultPanel } from './components/ResultPanel';
 import { IconCtx, Modal, ThemeToggle, UiIcon, type IconManifest } from './components/common';
 import type { Evaluation } from './engine/build';
 import { dataChangeNotice, type DataHistory } from './utils/dataNotice';
-import { fetchIndice, fetchNovidade, novidadeDaUrl, popupCandidata, type Indice, type Novidade } from './utils/novidades';
+import { fetchIndice, fetchNovidade, itemDaUrl, novidadeDaUrl, popupCandidata, type Indice, type Novidade } from './utils/novidades';
 import { NewsBell, NewsPage, NewsPopup } from './components/News';
 
 const LAST = 'ragnaforge.last.v1';
@@ -114,19 +114,22 @@ export default function App() {
   const [newsVer, setNewsVer] = useState(0);
   const [newsPopup, setNewsPopup] = useState<Novidade | null>(null);
   const [newsId, setNewsId] = useState<string | null>(() => novidadeDaUrl());
+  const [newsItem, setNewsItem] = useState<string | null>(() => itemDaUrl());
   useEffect(() => {
-    const f = () => setNewsId(novidadeDaUrl());
+    const f = () => { setNewsId(novidadeDaUrl()); setNewsItem(itemDaUrl()); };
     window.addEventListener('popstate', f);
     return () => window.removeEventListener('popstate', f);
   }, []);
-  const openNews = useCallback((id?: string | null) => {
-    history.pushState(null, '', `${location.pathname}?novidades${id ? `=${encodeURIComponent(id)}` : ''}${location.hash}`);
+  const openNews = useCallback((id?: string | null, item?: string | null) => {
+    history.pushState(null, '', `${location.pathname}?novidades${id ? `=${encodeURIComponent(id)}` : ''}${id && item ? `&item=${encodeURIComponent(item)}` : ''}${location.hash}`);
     setNewsId(id ?? '');
+    setNewsItem(id && item ? item : null);
     window.scrollTo(0, 0);
   }, []);
   const closeNews = useCallback(() => {
     history.pushState(null, '', `${location.pathname}${location.hash}`);
     setNewsId(null);
+    setNewsItem(null);
     setNewsVer((v) => v + 1);
   }, []);
   const [confirmClear, setConfirmClear] = useState(false);
@@ -373,7 +376,7 @@ export default function App() {
   if (newsId !== null)
     return (
       <IconCtx.Provider value={icons}>
-        <NewsPage indice={newsIdx} focusId={newsId} onBack={closeNews} onFocus={(id) => openNews(id)} onRead={() => setNewsVer((v) => v + 1)} version={newsVer} header={(
+        <NewsPage indice={newsIdx} focusId={newsId} focusItem={newsItem} onBack={closeNews} onFocus={(id, item) => openNews(id, item)} onRead={() => setNewsVer((v) => v + 1)} version={newsVer} header={(
           <header className="topbar">
             <div className="brand">
               <h1 className="brand-title">
@@ -488,7 +491,7 @@ export default function App() {
       {modal === 'import' && <ImportModal onClose={() => setModal(null)} onLoad={(r) => { setPartyEdit(null); setB(r.build); setReport(r); setModal(null); flash('Build importada'); }} />}
       {modal === 'export' && <ExportModal b={b} ev={ev} objective={gen.objective} onClose={() => setModal(null)} />}
       {modal === 'about' && <AboutModal onClose={() => setModal(null)} />}
-      {newsPopup && !modal && <NewsPopup n={newsPopup} onClose={() => { setNewsPopup(null); setNewsVer((v) => v + 1); }} onOpen={(id) => openNews(id)} onRead={() => setNewsVer((v) => v + 1)} />}
+      {newsPopup && !modal && <NewsPopup n={newsPopup} onClose={() => { setNewsPopup(null); setNewsVer((v) => v + 1); }} onOpen={(id, item) => openNews(id, item)} onRead={() => setNewsVer((v) => v + 1)} />}
       {modal === 'compare' && (
         <CompareModal current={b} reference={reference} setReference={setReference} objective={gen.objective}
           onApply={(nb) => { setPartyEdit(null); setB(nb); flash('Build aplicada (Ctrl+Z desfaz)'); }} onClose={() => setModal(null)} />

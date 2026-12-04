@@ -12,7 +12,9 @@ import { parseChangelog, appNovidade } from '../scripts/novidades-app.mjs';
 import { buildDataNote, engineReads, addNovidade, revisarHistorico } from '../scripts/sync/patch-notes';
 // @ts-expect-error módulo .mjs sem tipos
 import { readAll, periodoDe } from '../scripts/sync/novidades-store.mjs';
-import { naoLidas, popupCandidata, marcarLidas, marcarNaoLida, dataBrasilia, linkNovidade, novidadeDaUrl, nomePeriodo, type Novidade, type Indice } from '../src/utils/novidades';
+// @ts-expect-error módulo .mjs sem tipos
+import { lerDescricao, descricoesDoBundle } from '../scripts/sync/descricoes.mjs';
+import { naoLidas, popupCandidata, marcarLidas, marcarNaoLida, dataBrasilia, linkNovidade, itemDaUrl, novidadeDaUrl, nomePeriodo, type Novidade, type Indice } from '../src/utils/novidades';
 
 loadData();
 const ROOT = path.resolve(__dirname, '..');
@@ -188,13 +190,76 @@ describe('notas de atualização dos dados', () => {
   });
 });
 
+describe('Patch Notes: conteúdo em cartões, valores e endereço de cada item', () => {
+  it('descrição oficial do jogo: efeitos (nomes em português) e forma de obtenção, sem o rodapé técnico', () => {
+    const d = lerDescricao('Dano contra chefes +30%. ATQ +15% e ATQM +15%. Dano recebido -10%. Ao atacar: 6% de chance de lançar Nevasca nível 5. Carta do Natal: 1 por domingo do Ktullanux Desperto, sorteada entre todos que lutaram. Tipo: Carta Equipa em: Capa Peso: 1');
+    expect(d).toEqual({
+      efeitos: ['Dano contra chefes +30%', 'ATQ +15%', 'ATQM +15%', 'Dano recebido −10%', '6% de chance de lançar Nevasca nível 5 ao atacar'],
+      obtencao: 'Carta do Natal: 1 por domingo do Ktullanux Desperto, sorteada entre todos que lutaram',
+    });
+    const m = descricoesDoBundle('const a={X:{name:"Carta X",desc:`Dano +1%. Tipo: Carta`}},b={name:"Y",desc:"y"};');
+    expect([...m.keys()]).toEqual(expect.arrayContaining(['Carta X', 'Y']));
+  });
+
+  it('carta nova vira cartão: raridade, encaixe, efeitos do jogo, obtenção, sem imagem genérica e com o nome oficial no cálculo', () => {
+    const cand = candidate((d) => {
+      d.items.cards.Carta_Nova_T = { name: 'Carta Nova T', rarity: 'legendary', cardSlot: 'armor', fx: { bossDmg: 10 }, proc: { autocast: [{ skill: 'MG_COLDBOLT', lv: 5, rate: 50, whenHit: false }] }, icon: 'Poring_Card' };
+    });
+    const descricoes = new Map([['Carta Nova T', 'Dano contra chefes +10%. Ao atacar: 5% de chance de lançar Lanças de Gelo nível 5. Evento: sorteada entre os participantes. Tipo: Carta Equipa em: Armadura Peso: 1']]);
+    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-10T15:00:00Z', dados: 'c', revisado: true, engineSrc, origem: 't', descricoes, assetsDir: path.join(ROOT, 'public', 'assets') })!;
+    const it = n.itens.find((i) => i.nome === 'Carta Nova T')!;
+    expect(it.chave).toBe('novo-Carta-Nova-T');
+    expect(it.conteudo).toEqual({
+      tipo: 'carta', raridade: 'legendary', slot: 'Armadura', imagem: null, fonteEfeitos: 'descricao-do-jogo',
+      efeitos: ['Dano contra chefes +10%', '5% de chance de lançar Lanças de Gelo nível 5 ao atacar'],
+      obtencao: 'Evento: sorteada entre os participantes',
+      calculo: ['Lanças de Gelo (ao atacar) entra no DPS calculado pelo RagnaForge: +5,0%'],
+    });
+    // sem descrição oficial: os efeitos saem dos dados (formatação do RagnaForge)
+    const semDesc = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-10T15:00:00Z', dados: 'c', revisado: true, engineSrc, origem: 't' })!;
+    expect(semDesc.itens.find((i) => i.nome === 'Carta Nova T')!.conteudo).toMatchObject({ fonteEfeitos: 'dados', efeitos: expect.arrayContaining(['Dano vs Chefe +10%']) });
+  });
+
+  it('alteração guarda cada valor com antes e depois; regras e mecânicas têm explicação simples; chaves únicas', () => {
+    const cand = candidate((d) => {
+      Object.assign(d.skills.skills.find((x: any) => x.skill_id === 'WL_CHAINLIGHTNING'), { cooldown_s: 5, base_mod_pct: 230 });
+      d.gems.somaLinhas = 2;
+    });
+    const code = { funcoes: {}, mudancas: [{ dominio: 'core', tipo: 'passa-a-usar', campo: 'element' }] };
+    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-10T15:00:00Z', dados: 'v', revisado: true, engineSrc, origem: 't', code })!;
+    const cl = n.itens.find((i) => i.nome === 'Chain Lightning')!;
+    expect(cl.valores).toEqual([
+      { nome: 'Multiplicador de dano base', de: '200%', para: '230%', texto: 'Multiplicador de dano base aumentado de 200% para 230% (+30 p.p.)', dir: 1 },
+      { nome: 'Tempo de recarga', de: '3 segundos', para: '5 segundos', texto: 'Tempo de recarga aumentado de 3 para 5 segundos (+66,67%)', dir: -1 },
+    ]);
+    expect(n.itens.find((i) => i.tipo === 'regra')!.explicacao).toBe('O jogo alterou o teto da soma por status das gemas.');
+    expect(n.itens.find((i) => i.tipo === 'mecanica')!.explicacao).toBe('O cálculo do jogo passou a considerar elemento.');
+    const chaves = n.itens.map((i) => i.chave);
+    expect(new Set(chaves).size).toBe(chaves.length);
+  });
+
+  it('a atualização de 03/12/2026 publicada: duas cartas em cartões próprios, ajustes de mecânica e pets não calculados', () => {
+    const d = (readAll(path.join(DATA, 'novidades')) as Novidade[]).find((n) => n.id === 'dados-4d0d2930209a')!;
+    const cartas = d.itens.filter((i) => i.tipo === 'novo');
+    expect(cartas.map((c) => [c.nome, c.conteudo?.raridade, c.conteudo?.slot, c.conteudo?.imagem])).toEqual(expect.arrayContaining([
+      ['Carta Hatii de Inverno', 'legendary', 'Armadura', null], ['Carta do Ktullanux Desperto', 'mythic', 'Capa', null],
+    ]));
+    expect(cartas.find((c) => c.nome === 'Carta Hatii de Inverno')!.conteudo!.efeitos).toEqual(['Dano contra chefes +10%', '5% de chance de lançar Lanças de Gelo nível 5 ao atacar', '10% de chance de lançar Nova de Gelo nível 3 ao ser atingido']);
+    expect(cartas.every((c) => c.conteudo?.obtencao?.startsWith('Carta do Natal:'))).toBe(true);
+    const pet = d.itens.find((i) => i.nome === 'Bônus de pet')!;
+    expect(pet).toMatchObject({ tipo: 'mecanica', suporte: 'nao-suportado', medida: { fora: true } });
+    expect(d.itens.filter((i) => i.tipo === 'regra' || i.tipo === 'mecanica').map((i) => i.nome)).toEqual(expect.arrayContaining(['teto da soma por status das gemas', 'teto por família das gemas', 'Core principal']));
+  });
+});
+
 describe('notas do aplicativo (CHANGELOG)', () => {
   it('cada versão vira uma novidade com as seções do changelog', () => {
-    const v = parseChangelog('# Changelog\n\n## v9.9.9 — Teste\n\n### Novidades\n- **A** coisa\n- outra\n\n### Limitações\n- x\n\n## v9.9.8\nResumo curto.\n');
+    const v = parseChangelog('# Changelog\n\n## v9.9.9 — Teste\n\n### Novidades\n- **A** coisa\n- outra\n\n### Jogo e dados (build X)\n- carta nova\n\n### Limitações\n- x\n\n## v9.9.8\nResumo curto.\n');
     expect(v.map((x: { versao: string }) => x.versao)).toEqual(['9.9.9', '9.9.8']);
     const n = appNovidade(v[0], '2026-12-20T00:00:00Z');
-    expect(n).toMatchObject({ id: 'app-9.9.9', tipo: 'aplicativo', titulo: 'RagnaForge v9.9.9 — Teste', resumo: '2 novidade(s) e melhoria(s) · limitações descritas' });
-    expect(n.itens.map((i: { tipo: string }) => i.tipo)).toEqual(['novo', 'limitacao']);
+    expect(n).toMatchObject({ id: 'app-9.9.9', tipo: 'aplicativo', titulo: 'RagnaForge v9.9.9 — Teste', resumo: '2 mudanças no aplicativo' });
+    // o anúncio do RagnaForge não leva a seção sobre o jogo nem as limitações
+    expect(n.itens.map((i: { tipo: string; titulo: string }) => `${i.tipo}|${i.titulo}`)).toEqual(['novo|Novidades']);
     expect(n.itens[0].detalhes).toEqual(['A coisa', 'outra']);
     expect(appNovidade(v[1], '2026-01-01T00:00:00Z').itens[0].detalhes).toEqual(['Resumo curto.']);
   });
@@ -243,8 +308,19 @@ describe('estado de leitura, popup e endereço próprio (navegador)', () => {
     marcarLidas(['n1', 'velha']);
     expect(naoLidas(list, now)).toEqual([]);
   });
+  it('o popup prioriza a atualização do jogo; visitante novo recebe só a mais recente de cada origem', () => {
+    const l = [
+      { id: 'app2', data: '2026-12-09T10:00:00Z', tipo: 'aplicativo' as const }, { id: 'jogo2', data: '2026-12-08T00:00:00Z', tipo: 'dados' as const },
+      { id: 'app1', data: '2026-12-02T00:00:00Z', tipo: 'aplicativo' as const }, { id: 'jogo1', data: '2026-12-01T00:00:00Z', tipo: 'dados' as const },
+    ];
+    store.clear();
+    expect(naoLidas(l, now).map((n) => n.id)).toEqual(['app2', 'jogo2']);
+    expect(popupCandidata(l, now)?.id).toBe('jogo2'); // não a do aplicativo, mesmo mais nova
+  });
   it('endereço próprio sem o # da build, e datas', () => {
-    expect(linkNovidade('dados-abc', 'https://x.io')).toBe('https://x.io/?novidades=dados-abc');
+    expect(linkNovidade('dados-abc', null, 'https://x.io')).toBe('https://x.io/?novidades=dados-abc');
+    expect(linkNovidade('dados-abc', 'novo-Carta-X', 'https://x.io')).toBe('https://x.io/?novidades=dados-abc&item=novo-Carta-X');
+    expect(itemDaUrl('?novidades=dados-abc&item=novo-Carta-X')).toBe('novo-Carta-X');
     expect(novidadeDaUrl('?novidades=dados-abc')).toBe('dados-abc');
     expect(novidadeDaUrl('?novidades')).toBe('');
     expect(novidadeDaUrl('')).toBeNull();

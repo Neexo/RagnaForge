@@ -245,50 +245,73 @@ Os manifestos (`public/assets/manifest.json`, `public/assets/sprites/manifest.js
 ## Notas de atualização (Central de Novidades)
 
 Cada atualização aplicada gera uma novidade no histórico completo, no mesmo commit (A) ou no PR de revisão (B), sem frases
-escritas à mão.
+escritas à mão. A interface (Patch Notes) é desenhada a partir de campos estruturados, sem componente específico para uma
+carta ou habilidade.
 
-**Onde fica:** `public/data/novidades/indice.json` (índice compacto: resumo e facetas de cada novidade, sem os itens) e
-`public/data/novidades/AAAA-MM.json` (as novidades completas de cada mês, no fuso de Brasília). O app baixa só o índice ao
-abrir; um mês é baixado quando a pessoa o abre (popup, endereço próprio, página de atualizações).
+**Onde fica:**
+- `public/data/novidades/indice.json`: índice compacto, com o resumo e as facetas de cada novidade, sem os itens.
+- `public/data/novidades/AAAA-MM.json`: as novidades completas de cada mês, no fuso de Brasília.
 
-**Como o texto é gerado:**
-- **Dados:** comparação registro a registro entre a versão anterior e a nova. Registros novos usam a mesma formatação da
-  interface (bônus, autoconjurações com o efeito no DPS).
-- **Buffs e nerfs** (`scripts/sync/balance.ts`): cada campo alterado vira uma frase com nome amigável, valor anterior,
-  valor novo e unidade ("tempo de recarga aumentado de 8 para 10 segundos (+25%)"). O vocabulário diz se "maior" é melhor
-  (dano, golpes, duração, potência, chance) ou pior (recarga, conjuração, consumo de SP, custo, nível exigido). O registro é
-  classificado como **buff** (só melhorias), **nerf** (só pioras), **misto**, **rework** (mecânica: elemento, tipo de dano,
-  atributo de escala, efeito trocado, campos novos sem vocabulário) ou **ajuste** (sem direção conhecida; monstros e chefes).
-  Habilidades levam a classe (3ª classe, transcendental ou a linha base) e são agrupadas por ela. Todas as diferenças entram:
-  nada é cortado (listas longas abrem em "Ver todas as N diferenças"). O nome interno do campo só aparece quando não há nome
-  amigável conhecido.
-- **Código de cálculo do jogo** (`scripts/sync/code-diff.mjs`): as funções que mudaram são pareadas pela fração de
-  instruções idênticas (identificadores mascarados). Das instruções novas saem os **nomes de propriedades** (estáveis entre
-  builds) que passaram a ser usados ou são novos, e dos marcadores `globalThis.__X__` as regras novas ou removidas. Cada
-  função recebe um domínio (ficha, combate, Core, pet, gemas, alcance); código de interface (sprites, trajes, eventos) é
-  ignorado. Campos novos de pet usados em outros domínios são atribuídos ao pet. O bundle anterior fica no cache para isso.
-- **Aplicativo:** `node scripts/novidades-app.mjs` gera uma novidade por versão do `CHANGELOG.md` (data da tag, em UTC);
-  cada seção vira um item (novidade, melhoria, correção, limitação).
+O app baixa só o índice ao abrir. Um mês é baixado quando a pessoa o abre: popup, endereço próprio ou página de novidades.
 
-**Suporte medido:** cada item guarda o que decide o suporte (propriedades desconhecidas, campos que o motor precisa ler,
-sistema não modelado). Propriedade ou campo que o motor do RagnaForge não lê (no código, sem contar comentários) ou sistema
-não modelado (pets) dá "ainda não suportado".
+**Origens separadas:**
+- **RagnaIdle** (`tipo: dados`): gerada pela sincronização.
+- **RagnaForge** (`tipo: aplicativo`): gerada do `CHANGELOG.md` por `node scripts/novidades-app.mjs`, com a data da tag em
+  UTC. O anúncio do aplicativo não leva a seção do changelog sobre o jogo ("Jogo e dados") nem as limitações.
+- O popup só mostra novidades do jogo.
 
-**Categoria B (revisão):** a novidade vai no PR como **pendente**, e o que depende de conferência fica "em revisão". Nada
-definitivo é publicado sem revisão. Uma atualização B só chega à main pelo merge do PR, então o merge é a aprovação. Na
-publicação da main, antes do build, `scripts/sync/revisar-novidades.ts` mede de novo o suporte de cada item pendente no motor
-que está sendo publicado (o que foi validado pelos testes). A novidade passa a "revisada", uma vez só.
+**Campos de cada item:**
+- `chave`: identifica o item na novidade e forma o endereço `?novidades=<id>&item=<chave>`.
+- `conteudo` (conteúdos novos): raridade, encaixe, `imagem` só quando é **própria**, `efeitos`, `obtencao` e `calculo`.
+  - Um ícone usado por muitos registros, como a carta de Poring que serve a todas as cartas, não conta como imagem
+    própria: a interface mostra um marcador visual.
+  - `efeitos` e `obtencao` vêm da **descrição oficial do jogo**. `scripts/sync/descricoes.mjs` lê os objetos
+    `{ name, desc }` do bundle de dados por análise estática (acorn), sem executar código do jogo. Os gatilhos são
+    reordenados ("5% de chance de lançar Lanças de Gelo nível 5 ao atacar"), a frase de obtenção é separada e o rodapé
+    técnico (tipo, peso) sai. Sem descrição, os efeitos vêm dos dados, formatados como na interface.
+  - `calculo`: como o RagnaForge calcula cada autoconjuração (entra ou não no DPS), com o nome oficial em português.
+- `valores` (alterações): cada mudança com nome, antes, depois e direção (melhora/piora).
+- `explicacao` (regras e mecânicas): uma frase simples ("O jogo removeu o teto da soma por status das gemas.").
+
+**Buffs e nerfs** (`scripts/sync/balance.ts`):
+- Cada campo alterado vira nome amigável, valor anterior, valor novo e unidade.
+- Um vocabulário diz se "maior" é melhor (dano, golpes, duração, potência, chance) ou pior (recarga, conjuração, consumo
+  de SP, custo, nível exigido).
+- Classificação do registro:
+  - **buff**: só melhorias;
+  - **nerf**: só pioras;
+  - **misto**: melhorias e pioras;
+  - **rework**: muda a mecânica (elemento, tipo de dano, atributo de escala, efeito trocado, campo novo sem vocabulário);
+  - **ajuste**: sem direção conhecida (monstros, chefes).
+- Habilidades levam a classe. Todas as diferenças entram; nada é cortado.
+
+**Código de cálculo do jogo** (`scripts/sync/code-diff.mjs`):
+- As funções alteradas são pareadas pela fração de instruções idênticas, com os identificadores mascarados.
+- Os nomes de propriedades e os marcadores `globalThis.__X__` dizem o que passou a ser usado ou foi removido.
+- Cada mudança recebe um domínio (ficha, combate, Core, pet, gemas, alcance). Código de interface é ignorado.
+
+**Suporte medido:** fica "ainda não calculado" o item com:
+- propriedade que o motor não lê (no código, sem contar comentários);
+- sistema não modelado (pets).
+
+Na interface isso aparece em linguagem simples; nunca como bônus calculado.
+
+**Categoria B:**
+- A novidade vai no PR como **pendente**, com o que depende de conferência "em análise".
+- O merge é a aprovação. Antes do build da main, `scripts/sync/revisar-novidades.ts` mede o suporte de cada item pendente
+  no motor publicado.
 
 **Sem duplicatas:**
-- recompilação do jogo sem mudança de conteúdo não muda os dados nem o código semântico, e não gera novidade;
-- nomes minificados novos não contam: o diff de código usa identificadores mascarados e nomes de propriedades;
-- metadados (`_meta`, nomes dos arquivos de origem) são ignorados;
-- uma novidade com o mesmo conteúdo de outra já registrada (assinatura dos itens) não entra de novo.
+- recompilação sem mudança de conteúdo não gera novidade;
+- nomes minificados novos não contam;
+- metadados são ignorados;
+- conteúdo idêntico (assinatura dos itens) não entra duas vezes.
 
-**Teste do PR automático:** *Run workflow* com `cenario = teste-revisao` numa branch de teste. Os dados são fictícios (uma
-propriedade desconhecida força a categoria B), o PR é aberto contra a própria branch de teste e nada é publicado. O teste
-foi executado em 04/12/2026: o PR #1 foi aberto pelo GitHub Actions contra a branch de teste, depois fechado sem merge, e as
-duas branches temporárias foram apagadas.
+**Teste do PR automático:**
+- *Run workflow* com `cenario = teste-revisao` numa branch de teste: dados fictícios forçam a categoria B, o PR é aberto
+  contra a própria branch de teste e nada é publicado.
+- Executado em 04/12/2026: o PR #1 foi aberto pelo GitHub Actions contra a branch de teste, depois fechado sem merge, e as
+  duas branches temporárias foram apagadas.
 
 ## Execução manual
 

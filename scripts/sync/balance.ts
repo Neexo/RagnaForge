@@ -10,7 +10,8 @@ import { EFFECT, ELEMENT, bonusLines } from '../../src/utils/format';
 import type { Mudanca } from '../../src/types/novidades';
 export type { Mudanca };
 export interface Campo { campo: string; antes: unknown; depois: unknown }
-export interface Linha { texto: string; dir: 1 | -1 | 0; estrutura?: boolean }
+/** texto da frase; nome/de/para = o mesmo valor em partes (a interface mostra "antes → depois") */
+export interface Linha { texto: string; dir: 1 | -1 | 0; estrutura?: boolean; nome?: string; de?: string; para?: string }
 
 type Gen = 'm' | 'f' | 'mp' | 'fp';
 interface Spec { nome: string; dir: 1 | -1 | 0; un?: 's' | '%' | 'x100%'; g?: Gen }
@@ -115,6 +116,8 @@ export function frase(spec: Spec, a: number, b: number): string {
   else if (a !== 0) extra = ` (${up ? '+' : '−'}${fmtN(Math.abs((b - a) / a) * 100)}%)`;
   return `${spec.nome} ${verbo(up, spec.g)} de ${de} para ${withUnit(b, spec.un)}${extra}`;
 }
+/** partes de um valor (nome, antes, depois) com a unidade */
+const partes = (spec: Spec, a: number, b: number) => ({ nome: cap(spec.nome), de: withUnit(a, spec.un), para: withUnit(b, spec.un) });
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const show = (k: string, v: unknown): string => {
   if (v === undefined || v === null) return 'nenhum';
@@ -129,7 +132,7 @@ function arrayLine(spec: Spec, a: number[], b: number[]): Linha {
   const sa = a.reduce((x, y) => x + y, 0), sb = b.reduce((x, y) => x + y, 0);
   const all = a.length === b.length && a.every((x, i) => (b[i] - x) * Math.sign(sb - sa) >= 0);
   const d = (sb === sa || !all) ? 0 : ((sb > sa ? 1 : -1) * spec.dir) as Linha['dir'];
-  return { texto: `${spec.nome}: ${a.map(fmtN).join('/')} → ${b.map(fmtN).join('/')}`, dir: d };
+  return { texto: `${spec.nome}: ${a.map(fmtN).join('/')} → ${b.map(fmtN).join('/')}`, dir: d, nome: spec.nome, de: a.map(fmtN).join('/'), para: b.map(fmtN).join('/') };
 }
 /** genérico: campo numérico sem vocabulário, nome interno só quando não há nome amigável */
 function generic(area: string, campo: string, a: unknown, b: unknown, nome?: string): Linha {
@@ -138,7 +141,7 @@ function generic(area: string, campo: string, a: unknown, b: unknown, nome?: str
   if (num(a) && num(b)) {
     const dir = AREAS_SEM_DIRECAO.has(area) ? 0 : MENOR_MELHOR.test(leaf) ? -1 : 1;
     const up = b > a;
-    return { texto: `${n}: ${fmtN(a)} → ${fmtN(b)}`, dir: (dir * (up ? 1 : -1)) as Linha['dir'] };
+    return { texto: `${n}: ${fmtN(a)} → ${fmtN(b)}`, dir: (dir * (up ? 1 : -1)) as Linha['dir'], nome: n, de: fmtN(a), para: fmtN(b) };
   }
   if (Array.isArray(a) && Array.isArray(b) && [...a, ...b].every(num)) return arrayLine({ nome: n, dir: AREAS_SEM_DIRECAO.has(area) ? 0 : 1 }, a as number[], b as number[]);
   return { texto: `${n}: ${show(leaf, a)} → ${show(leaf, b)}`, dir: 0 };
@@ -156,7 +159,7 @@ function skillLine(campo: string, a: unknown, b: unknown, depois: Record<string,
     if (ef[2] === 'per_lv' && num(a) && num(b)) {
       const spec: Spec = { nome: `potência de ${lab}${alvo} por nível`, dir: 1, un: pct ? 'x100%' : undefined, g: 'f' };
       // efeito negativo (penalidade): mais negativo = pior
-      return { texto: frase(spec, a, b), dir: b > a ? 1 : -1 };
+      return { texto: frase(spec, a, b), dir: b > a ? 1 : -1, ...partes(spec, a, b) };
     }
     if (ef[2] === 'stat') return { texto: `efeito trocado: ${EFFECT[a as string]?.[0] ?? a} → ${EFFECT[b as string]?.[0] ?? b}`, dir: 0, estrutura: true };
     return { texto: `${lab}: ${show(ef[2], a)} → ${show(ef[2], b)}`, dir: 0, estrutura: true };
@@ -170,7 +173,7 @@ function skillLine(campo: string, a: unknown, b: unknown, depois: Record<string,
   }
   const spec = SKILL_FIELDS[campo];
   if (spec) {
-    if (num(a) && num(b)) return { texto: frase(spec, a, b), dir: ((b > a ? 1 : -1) * spec.dir) as Linha['dir'] };
+    if (num(a) && num(b)) return { texto: frase(spec, a, b), dir: ((b > a ? 1 : -1) * spec.dir) as Linha['dir'], ...partes(spec, a, b) };
     if (Array.isArray(a) && Array.isArray(b)) return arrayLine(spec, a as number[], b as number[]);
     if (a === undefined && num(b)) return { texto: `${spec.nome}: passa a ser ${withUnit(b, spec.un)}`, dir: spec.dir, estrutura: false };
     if (b === undefined && num(a)) return { texto: `${spec.nome}: deixa de existir (era ${withUnit(a, spec.un)})`, dir: (-spec.dir) as Linha['dir'] };
@@ -193,7 +196,10 @@ function itemLine(area: string, campo: string, a: unknown, b: unknown): Linha | 
       const dir = (num(a) ? a : 0) < (num(b) ? b : 0) ? 1 : -1;
       if (!la) return { texto: `bônus novo: ${lb}`, dir: 1 };
       if (!lb) return { texto: `bônus removido: ${la}`, dir: -1 };
-      return { texto: `${la} → ${lb}`, dir: (MENOR_MELHOR.test(k) ? -dir : dir) as Linha['dir'] };
+      // "ATK +10" → nome "ATK", valor "+10"
+      const corta = (l: string) => { const i = l.lastIndexOf(' '); return i > 0 ? [l.slice(0, i), l.slice(i + 1)] : [l, '']; };
+      const [na, va] = corta(la), [nb, vb] = corta(lb);
+      return { texto: `${la} → ${lb}`, dir: (MENOR_MELHOR.test(k) ? -dir : dir) as Linha['dir'], ...(na === nb ? { nome: na, de: va, para: vb } : {}) };
     }
   }
   if (/^refine/.test(campo)) {
@@ -207,7 +213,7 @@ function itemLine(area: string, campo: string, a: unknown, b: unknown): Linha | 
     return { texto: `${nome}: ${show(leaf, a)} → ${show(leaf, b)}`, dir: 0, estrutura: true };
   }
   const spec = ITEM_FIELDS[campo];
-  if (spec && num(a) && num(b)) return { texto: frase(spec, a, b), dir: ((b > a ? 1 : -1) * spec.dir) as Linha['dir'] };
+  if (spec && num(a) && num(b)) return { texto: frase(spec, a, b), dir: ((b > a ? 1 : -1) * spec.dir) as Linha['dir'], ...partes(spec, a, b) };
   if (ITEM_NEUTRO[campo]) return campo === 'icon' || campo === 'view' ? null : { texto: `${ITEM_NEUTRO[campo]}: ${show(campo, a)} → ${show(campo, b)}`, dir: 0 };
   if (campo === 'name' || campo === 'desc') return null;
   return generic(area, campo, a, b);

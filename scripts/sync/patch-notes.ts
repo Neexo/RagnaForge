@@ -20,7 +20,9 @@ import { upsert, readAll, writeAll } from './novidades-store.mjs';
 import { classify, skillClass, itemClass } from './balance';
 
 export type { Suporte, TipoItem, Medida, NotaItem, Novidade } from '../../src/types/novidades';
-import type { Suporte, Medida, NotaItem, Novidade } from '../../src/types/novidades';
+import type { Suporte, Medida, NotaItem, Novidade, Conteudo } from '../../src/types/novidades';
+// @ts-expect-error módulo .mjs sem tipos
+import { lerDescricao } from './descricoes.mjs';
 
 /** vocabulário de campos do jogo (genérico; campo sem nome conhecido aparece como está, entre crases) */
 export const FIELD_LABELS: Record<string, string> = {
@@ -135,12 +137,69 @@ export function resumir(itens: NotaItem[]): string {
   return `${partes.join(' · ') || 'sem mudanças de conteúdo'}${nao ? ` · ${nao} ainda não suportado(s) pelo RagnaForge` : ''}${rev ? ` · ${rev} em revisão` : ''}`;
 }
 
+const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'item';
+/** pasta de imagens por área (só as que o app tem) */
+const IMG_DIR: Record<string, string> = { cartas: 'cards', equipamentos: 'items', gemas: 'gems' };
+const AREA_TIPO: Record<string, string> = { cartas: 'carta', equipamentos: 'equipamento', habilidades: 'habilidade', gemas: 'gema', consumíveis: 'consumível' };
+/**
+ * Cartão de um conteúdo novo, a partir dos dados reais: raridade, encaixe, efeitos (texto oficial do jogo quando a
+ * descrição existe; senão a formatação do RagnaForge), forma de obtenção e imagem PRÓPRIA. Ícone genérico (o mesmo
+ * de muitos registros da coleção, como a carta de Poring usada por todas as cartas) não conta como imagem própria.
+ */
+function conteudoDe(area: string, r: Raw, col: Map<string, Raw>, descricoes?: Map<string, string> | null, assetsDir?: string | null): Conteudo {
+  const desc = descricoes?.get(r.name ?? r.nome) ?? null;
+  const lida = lerDescricao(desc) as { efeitos: string[]; obtencao?: string } | null;
+  let imagem: string | null = null;
+  const dir = IMG_DIR[area];
+  if (dir && r.icon && assetsDir) {
+    const usos = [...col.values()].filter((x) => x.icon === r.icon).length;
+    const arq = path.join(assetsDir, dir, `${r.icon}.png`);
+    if (usos <= 3 && fs.existsSync(arq)) imagem = `assets/${dir}/${r.icon}.png`;
+  }
+  const slot = area === 'cartas' ? CARD_SLOT[r.cardSlot] ?? r.cardSlot : area === 'equipamentos' ? (r.builderSlots ?? []).map((s: string) => SLOT_LABEL[s] ?? s).join(' / ') : undefined;
+  const dadosLinhas = recordLines(area, r).filter((l) => !/ · encaixa em | · Nv \d/.test(l));
+  const calculo: string[] = [];
+  for (const a of r.proc?.autocast ?? []) {
+    // nome oficial em português: o efeito da descrição com a mesma chance e o mesmo nível
+    const chance = String(a.rate / 10).replace('.', ',');
+    const oficial = lida?.efeitos.map((e) => new RegExp(`^${chance}% de chance de lançar (.+?) nível ${a.lv}\\b`).exec(e)?.[1]).find(Boolean);
+    const nome = oficial ?? autocastInfo(a.skill).nome ?? a.skill;
+    const pct = autocastPct(a);
+    const quando = a.whenHit ? 'ao ser atingido' : 'ao atacar';
+    calculo.push(pct > 0 ? `${nome} (${quando}) entra no DPS calculado pelo RagnaForge: +${(pct * 100).toFixed(1).replace('.', ',')}%` : `${nome} (${quando}) não entra no DPS calculado pelo RagnaForge`);
+  }
+  return {
+    tipo: AREA_TIPO[area] ?? area,
+    ...(r.rarity ? { raridade: r.rarity } : {}),
+    ...(slot ? { slot: slot.charAt(0).toUpperCase() + slot.slice(1) } : {}),
+    imagem,
+    efeitos: lida?.efeitos.length ? lida.efeitos : dadosLinhas,
+    ...(lida?.obtencao ? { obtencao: lida.obtencao } : {}),
+    ...(calculo.length ? { calculo } : {}),
+    fonteEfeitos: lida?.efeitos.length ? 'descricao-do-jogo' : 'dados',
+  };
+}
+/** frase para leigos de uma mudança de mecânica ("passou a considerar o elemento; ganhou alcance da linha") */
+function explicarMecanica(dom: string, list: CodeDiff['mudancas']): string {
+  const nome = (c: string) => FIELD_LABELS[c] ?? `um valor ainda sem descrição (${c})`;
+  const usa = list.filter((x) => x.tipo === 'passa-a-usar').map((x) => nome(x.campo));
+  const novo = list.filter((x) => x.tipo === 'campo-novo').map((x) => nome(x.campo));
+  const sai = list.filter((x) => x.tipo === 'campo-removido' || x.tipo === 'regra-removida').map((x) => nome(x.campo));
+  const e = (a: string[]) => (a.length > 1 ? `${a.slice(0, -1).join(', ')} e ${a.at(-1)}` : a[0]);
+  const partes = [usa.length && `passou a considerar ${e(usa)}`, novo.length && `ganhou ${e(novo)}`, sai.length && `deixou de usar ${e(sai)}`].filter(Boolean);
+  return `O cálculo do jogo ${partes.join('; ') || 'mudou'}.`;
+}
+
 /**
  * Gera a novidade de uma atualização de DADOS. \`revisado\` = a atualização já passou pela revisão (A publicada ou B
  * aprovada): o suporte é medido no motor do RagnaForge; sem revisão, o que depende de conferência fica "em revisão".
  * Devolve null quando não há nada a anunciar (ex.: só metadados ou recompilação sem mudança semântica).
  */
-export function buildDataNote(opts: { oldDir: string; newDir: string; data: string; dados: string; dadosAnteriores?: string | null; bundle?: string | null; code?: CodeDiff | null; codigoMudou?: boolean; motor?: Motor | null; revisado: boolean; engineSrc?: string; origem: string }): Novidade | null {
+export function buildDataNote(opts: { oldDir: string; newDir: string; data: string; dados: string; dadosAnteriores?: string | null; bundle?: string | null; code?: CodeDiff | null; codigoMudou?: boolean; motor?: Motor | null; revisado: boolean; engineSrc?: string; origem: string;
+  /** descrições oficiais (nome → texto do jogo), lidas do bundle de dados novo */
+  descricoes?: Map<string, string> | null;
+  /** pasta public/assets (para saber se o conteúdo tem imagem própria) */
+  assetsDir?: string | null }): Novidade | null {
   const oldD = readDataDir(opts.oldDir) as Raw, newD = readDataDir(opts.newDir) as Raw;
   const cmp = compareData(oldD, newD);
   setGameData(loadDir(opts.newDir));
@@ -166,6 +225,7 @@ export function buildDataNote(opts: { oldDir: string; newDir: string; data: stri
         area: c.area, tipo: 'novo', nome: a.nome, ...(classe ? { classe } : {}),
         titulo: `${AREA_NOVO[c.area] ?? `Novo registro (${c.area})`}: ${classe && c.area === 'habilidades' ? `${classe} — ` : ''}${a.nome}`,
         detalhes: rec ? recordLines(c.area, rec) : [], medida,
+        ...(rec ? { conteudo: conteudoDe(c.area, rec, B, opts.descricoes, opts.assetsDir) } : {}),
         ...sup(medida, desc.length > 0 || c.area === 'habilidades', desc.length ? 'usa propriedade que o RagnaForge ainda não conhece: aguarda revisão' : 'habilidade nova aguarda conferência da mecânica'),
         ids: [a.id],
       });
@@ -184,6 +244,7 @@ export function buildDataNote(opts: { oldDir: string; newDir: string; data: stri
         area: c.area, tipo: 'alterado', mudanca, nome: m.nome, ...(classe ? { classe } : {}),
         titulo: unica ? `${base}: ${minusculaInicial(linhas[0].texto)}` : base,
         detalhes: unica ? [] : linhas.map((l) => l.texto), medida,
+        valores: linhas.map((l) => ({ nome: l.nome ? l.nome.charAt(0).toUpperCase() + l.nome.slice(1) : l.texto, ...(l.de !== undefined ? { de: l.de, para: l.para } : {}), texto: l.texto, dir: l.dir })),
         ...sup(medida, desc.length > 0 || naoRefl.has(m.id) || mudanca === 'rework', mudanca === 'rework' ? 'mudança de mecânica aguarda conferência' : 'aguarda revisão'),
         ids: [m.id],
       });
@@ -206,6 +267,7 @@ export function buildDataNote(opts: { oldDir: string; newDir: string; data: stri
     const medida: Medida = { campos: [g.chave] };
     itens.push({
       area: 'regras', tipo: 'regra', nome, titulo: `${nome.charAt(0).toUpperCase() + nome.slice(1)}: ${removida ? 'removido pelo jogo' : 'alterado'}`,
+      explicacao: removida ? `O jogo removeu o ${nome}.` : `O jogo alterou o ${nome}.`,
       detalhes: [
         ...campos.map((f) => `${f.campo ? `${f.campo.replace(/^\./, '')}: ` : ''}${fmtVal(f.antes)} → ${fmtVal(f.depois)}`),
         ...(confirmada ? ['confirmado no código do jogo'] : []),
@@ -232,12 +294,22 @@ export function buildDataNote(opts: { oldDir: string; newDir: string; data: stri
     const medida: Medida = fora ? { fora: true } : { campos: list.filter((x) => x.tipo === 'campo-novo' || x.tipo === 'passa-a-usar').map((x) => x.campo) };
     itens.push({
       area: 'mecânica', tipo: 'mecanica', nome: DOMAIN_LABELS[dom] ?? dom, titulo: `${DOMAIN_LABELS[dom] ?? dom}: mudança no cálculo do jogo`, detalhes: det,
+      explicacao: explicarMecanica(dom, list),
       medida, ...sup(medida, !fora, 'mudança de fórmula aguarda revisão'),
     });
   }
   if (opts.codigoMudou && !opts.code) itens.push({ area: 'mecânica', tipo: 'mecanica', titulo: 'Código de cálculo do jogo alterado', detalhes: ['detalhes indisponíveis (bundle anterior não guardado)'], suporte: 'em-revisao', motivoSuporte: 'aguarda revisão', medida: {} });
   if (!itens.length) return null;
   ordenar(itens);
+  // chave única de cada item (endereço próprio do item)
+  const usadas = new Set<string>();
+  for (const it of itens) {
+    const base = `${it.tipo}-${slug(it.ids?.[0] ?? it.nome ?? it.titulo)}`;
+    let k = base, n = 2;
+    while (usadas.has(k)) k = `${base}-${n++}`;
+    usadas.add(k);
+    it.chave = k;
+  }
   const dia = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: '2-digit', month: '2-digit', year: 'numeric' }).format(new Date(opts.data));
   return {
     id: `dados-${opts.dados}`, tipo: 'dados', data: opts.data, titulo: `Atualização do RagnaIdle de ${dia}`, resumo: resumir(itens),

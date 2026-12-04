@@ -74,7 +74,7 @@ function usuarioAntigo(): boolean {
 }
 /** avaliado ao carregar o módulo, antes de o app gravar qualquer coisa (a última build é gravada logo ao abrir) */
 const ANTIGO_NO_INICIO = usuarioAntigo();
-type ComData = Pick<Novidade, 'id' | 'data'>;
+type ComData = Pick<Novidade, 'id' | 'data'> & { tipo?: Novidade['tipo'] };
 /**
  * A partir de quando contam as não lidas (fixado na 1ª vez com a Central de Novidades):
  *  - quem já usava o app: as dos últimos 14 dias;
@@ -85,7 +85,10 @@ function desde(list: ComData[], now = Date.now()): number {
   const v = Number(get(DESDE));
   if (Number.isFinite(v) && v > 0) return v;
   if (!list.length) return now;
-  const ultima = Math.max(...list.map((n) => Date.parse(n.data)));
+  // a mais recente de CADA origem (RagnaIdle e RagnaForge): nada do histórico anterior vira notificação
+  const porOrigem = new Map<string, number>();
+  for (const n of list) porOrigem.set(n.tipo ?? '', Math.max(porOrigem.get(n.tipo ?? '') ?? 0, Date.parse(n.data)));
+  const ultima = Math.min(...porOrigem.values());
   const d = ANTIGO_NO_INICIO ? Math.min(now - JANELA_RECENTE_MS, ultima) : ultima;
   put(DESDE, String(d));
   return d;
@@ -115,10 +118,13 @@ export function naoLidas<T extends ComData>(list: T[], now = Date.now()): T[] {
 export const isNaoLida = (list: ComData[], id: string) => naoLidas(list).some((n) => n.id === id);
 export const popupDesligado = () => get(POPUP_OFF) === '1';
 export const setPopupDesligado = (off: boolean) => put(POPUP_OFF, off ? '1' : '0');
-/** novidade a mostrar no popup automático (a mais recente não lida, dos últimos 14 dias, mais nova que a última mostrada) */
+/**
+ * Novidade a mostrar no popup automático: a atualização DO JOGO mais recente não lida, dos últimos 14 dias, mais nova
+ * que a última mostrada (as do RagnaForge ficam no sino e na aba própria).
+ */
 export function popupCandidata<T extends ComData>(list: T[], now = Date.now()): T | null {
   if (popupDesligado()) return null;
-  const n = naoLidas(list, now)[0];
+  const n = naoLidas(list, now).filter((x) => (x.tipo ?? 'dados') === 'dados')[0];
   if (!n || now - Date.parse(n.data) > JANELA_RECENTE_MS) return null;
   // depois de fechado, o popup só volta para uma novidade MAIS RECENTE que a já mostrada (as outras ficam no sino)
   const visto = Date.parse(get(POPUP_VISTO) ?? '');
@@ -129,9 +135,11 @@ export function popupCandidata<T extends ComData>(list: T[], now = Date.now()): 
 export const popupMostrado = (n: Pick<Novidade, 'data'>) => put(POPUP_VISTO, n.data);
 
 /** endereço próprio de uma atualização (sem o # da build: não interfere nos links de builds e parties) */
-export function linkNovidade(id: string, origin = typeof location !== 'undefined' ? location.origin : ''): string {
-  return `${origin}${import.meta.env?.BASE_URL ?? '/'}?novidades=${encodeURIComponent(id)}`;
+export function linkNovidade(id: string, item?: string | null, origin = typeof location !== 'undefined' ? location.origin : ''): string {
+  return `${origin}${import.meta.env?.BASE_URL ?? '/'}?novidades=${encodeURIComponent(id)}${item ? `&item=${encodeURIComponent(item)}` : ''}`;
 }
+/** item pedido no endereço (?novidades=<id>&item=<chave>) */
+export const itemDaUrl = (search = typeof location !== 'undefined' ? location.search : ''): string | null => new URLSearchParams(search).get('item');
 /** id pedido no endereço (?novidades=<id>); '' = página de atualizações; null = fora dela */
 export function novidadeDaUrl(search = typeof location !== 'undefined' ? location.search : ''): string | null {
   const p = new URLSearchParams(search);
@@ -153,11 +161,11 @@ export const nomePeriodo = (p: string) => { const [a, m] = p.split('-'); const n
 /** texto normalizado para busca (sem acentos, minúsculo) */
 export const norm = (s: string) => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
 
-export const SUPORTE_LABEL: Record<Suporte, string> = { suportado: 'Suportado', 'nao-suportado': 'Ainda não suportado', 'em-revisao': 'Em revisão' };
+export const SUPORTE_LABEL: Record<Suporte, string> = { suportado: 'Calculado', 'nao-suportado': 'Ainda não calculado', 'em-revisao': 'Em análise' };
 /** rótulos do filtro "tipo de alteração" (mudanca dos itens alterados ou tipo dos demais) */
 export const MUDANCA_LABEL: Record<string, string> = {
-  novo: 'Novo', buff: 'Buff', nerf: 'Nerf', misto: 'Misto', rework: 'Rework', ajuste: 'Ajuste', removido: 'Removido', regra: 'Regra do jogo',
-  mecanica: 'Mecânica', melhoria: 'Melhoria', correcao: 'Correção', limitacao: 'Limitação', info: 'Informação',
+  novo: 'Novo', buff: 'Buff', nerf: 'Nerf', misto: 'Misto', rework: 'Rework', ajuste: 'Ajuste de valores', removido: 'Removido', regra: 'Ajuste de regra',
+  mecanica: 'Ajuste de mecânica', melhoria: 'Melhoria', correcao: 'Correção', limitacao: 'Limitação', info: 'Informação',
 };
 /** rótulos das categorias (área do item) */
 export const CATEGORIA_LABEL: Record<string, string> = {

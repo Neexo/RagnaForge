@@ -116,7 +116,8 @@ function makeNote({ work, oldDir, dataDir, cacheDir, baseline, gamedataFile, r, 
   if (id) args.push('--id', id);
   if (categoria === 'A') args.push('--revisado');
   if (r.impressao && !r.impressao.iguais) args.push('--codigo-mudou');
-  if (oldBundle && gamedataFile && oldBundle !== gamedataFile && fs.existsSync(oldBundle)) args.push('--old-bundle', oldBundle, '--new-bundle', gamedataFile);
+  if (oldBundle && gamedataFile && oldBundle !== gamedataFile && fs.existsSync(oldBundle)) args.push('--old-bundle', oldBundle);
+  if (gamedataFile && fs.existsSync(gamedataFile)) args.push('--new-bundle', gamedataFile); // descrições oficiais (e o diff de código, com o anterior)
   if (r.motor) { fs.writeFileSync(path.join(work, 'motor-nota.json'), JSON.stringify(r.motor)); args.push('--motor', path.join(work, 'motor-nota.json')); }
   const p = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', timeout: 5 * 60 * 1000, maxBuffer: 16 << 20 });
   const last = (t) => (t || '').trim().split(/\r?\n/).filter(Boolean).pop() ?? '';

@@ -1,11 +1,11 @@
 // Central de Novidades no navegador real (app em http://localhost:5173):
 //   npx playwright cli --raw run-code --filename=tests/e2e/novidades.js
-// Parte 1 (histórico publicado): ao abrir o gerador só o índice compacto é baixado; visitante novo vê só a atualização
-// mais recente, com o popup dela uma única vez; quem já usava vê a contagem e o popup uma vez; "ler depois" (fechar) não marca como lida;
-// "marcar como lida" (popup, sino e página), "marcar todas"; "não abrir automaticamente"; endereço próprio
-// (?novidades=<id>) sem mexer no # da build; meses anteriores carregados sob demanda.
+// Parte 1 (histórico publicado, atualização real de 03/12/2026): popup com o resumo da atualização DO JOGO (cartas em
+// cartões próprios, ajustes de mecânica, pets não calculados), sem termos técnicos; visitante novo recebe só a mais
+// recente de cada origem, popup uma única vez; "ler depois" não marca como lida; sino por origem; abas RagnaIdle e
+// RagnaForge (o aplicativo separado do jogo); detalhe de cada item com endereço próprio; meses sob demanda.
 // Parte 2 (histórico de TESTE servido só a este navegador por interceptação de rede; nada é gravado no projeto):
-// três meses com buffs, nerfs, mistos, rework, classes e itens com muitas diferenças, para os filtros e a busca.
+// buffs, nerfs, misto, rework, classes, valores antes → depois e todos os filtros.
 async page => {
   const log = [];
   const ok = (c, m) => log.push(`${c ? 'OK ' : 'FALHOU '} ${m}`);
@@ -17,57 +17,72 @@ async page => {
   page.on('request', (r) => { const m = /\/data\/novidades\/([^?]+)/.exec(r.url()); if (m) reqs.push(m[1]); });
   const count = async () => Number((await page.locator('.news-count').innerText().catch(() => '0')) || 0);
   const settle = async () => { await page.waitForSelector('.btn-forge'); await page.waitForTimeout(900); };
-  const popup = '.modal[aria-label="Novidades do RagnaForge"]';
+  const popup = '.ro-modal[aria-label="Novidades do RagnaIdle"]';
   const limpaNovidades = () => page.evaluate(() => { for (const k of Object.keys(localStorage)) if (k.startsWith('ragnaforge.novidades.')) localStorage.removeItem(k); });
   try {
   await page.setViewportSize({ width: 1440, height: 900 });
   const idx = await (await page.request.get(U + 'data/novidades/indice.json')).json();
   const total = idx.novidades.length;
-  const recente = idx.novidades[0];
+  const jogo = idx.novidades.filter((n) => n.tipo === 'dados');
+  const recenteJogo = jogo[0];
   const ha14 = Date.now() - 14 * 864e5;
   const recentes = idx.novidades.filter((n) => Date.parse(n.data) >= ha14).length;
-  ok(total >= 2 && idx.periodos.length >= 1 && idx.novidades.every((n) => typeof n.itens === 'number'), `índice compacto: ${total} novidade(s) em ${idx.periodos.length} mês(es), sem os itens`);
+  ok(total >= 2 && jogo.length >= 1 && idx.novidades.every((n) => typeof n.itens === 'number'), `índice compacto: ${total} novidade(s), sem os itens`);
 
   // ---------- Parte 1: histórico publicado ----------
-  // 1) visitante novo: só a mais recente pendente; popup dela uma única vez; só o índice e o mês dela baixados
+  // 1) visitante novo: só a mais recente de cada origem pendente; popup da atualização do jogo uma única vez
   await page.goto(U); await page.evaluate(() => localStorage.clear());
   reqs.length = 0;
   await page.goto(U); await settle();
-  ok((await count()) === 1, 'visitante novo: só a atualização mais recente aparece como não lida');
-  ok((await page.locator(popup).count()) === 1 && (await page.locator(`${popup} .news-entry h3`).innerText()) === recente.titulo, 'visitante novo: popup da atualização mais recente');
-  ok(reqs.filter((r) => r !== 'indice.json').length === 1, `ao abrir o gerador: só o índice e o mês da novidade do popup (${reqs.join(', ')})`);
+  const origens = new Set(idx.novidades.map((n) => n.tipo)).size;
+  ok((await count()) === origens, `visitante novo: só a atualização mais recente de cada origem (${origens}) como não lida`);
+  ok((await page.locator(popup).count()) === 1 && (await page.locator(`${popup} .pn-head h3`).innerText()) === recenteJogo.titulo, 'popup mostra a atualização mais recente DO JOGO: ' + recenteJogo.titulo);
+  ok(reqs.filter((r) => r !== 'indice.json').length === 1, `ao abrir: só o índice e o mês da novidade do popup (${reqs.join(', ')})`);
+  const txtPopup = await page.locator(popup).innerText();
+  ok(!/bundle|gamedata|hash|extrator|workflow|cache|\.js\b|4d0d2930209a|e57e52368523/i.test(txtPopup), 'popup sem informações técnicas (bundles, hashes, arquivos, extratores, workflows, caches)');
+  ok(!/RagnaForge v\d/.test(txtPopup), 'popup não mistura o changelog do aplicativo com a atualização do jogo');
+  // conferência da atualização real de 03/12/2026
+  const cards = page.locator(`${popup} .pn-card`);
+  ok((await cards.count()) === 2, 'as duas cartas aparecem em cartões separados');
+  const hatii = page.locator(`${popup} .pn-card`, { hasText: 'Carta Hatii de Inverno' });
+  const ktu = page.locator(`${popup} .pn-card`, { hasText: 'Carta do Ktullanux Desperto' });
+  const th = await hatii.innerText(), tk = await ktu.innerText();
+  ok(/Lendária/.test(th) && /Encaixe: Armadura/.test(th) && /Dano contra chefes \+10%/.test(th) && /5% de chance de lançar Lanças de Gelo nível 5 ao atacar/.test(th) && /10% de chance de lançar Nova de Gelo nível 3 ao ser atingido/.test(th), 'Carta Hatii de Inverno: lendária, armadura, efeitos do jogo');
+  ok(/Mítica/.test(tk) && /Encaixe: Capa/.test(tk) && /Dano contra chefes \+30%/.test(tk) && /ATQ \+15%/.test(tk) && /ATQM \+15%/.test(tk) && /Dano recebido −10%/.test(tk) && /6% de chance de lançar Nevasca nível 5 ao atacar/.test(tk), 'Carta do Ktullanux Desperto: mítica, capa, efeitos do jogo');
+  ok(/Como obter:/.test(th) && /Como obter:/.test(tk), 'forma de obtenção informada pelo jogo nas duas cartas');
+  ok((await hatii.locator('.pn-noimg').count()) === 1 && (await ktu.locator('.pn-noimg').count()) === 1, 'sem imagem própria no jogo: marcador visual (nenhuma imagem inventada)');
+  ok((await page.locator(`${popup} .pn-card .selo-novo`).count()) === 2, 'selo NOVO nas duas cartas');
+  const mec = page.locator(`${popup} section[aria-label="Mecânicas e ajustes"]`);
+  const tm = await mec.innerText();
+  ok(/Teto da soma por status das gemas/.test(tm) && /Teto por família das gemas/.test(tm) && /Core principal/.test(tm), 'regras das gemas e Core principal como ajustes de mecânica');
+  ok((await mec.locator('.selo-ajuste').count()) >= 3, 'selo AJUSTE nas mecânicas');
+  const pet = mec.locator('.pn-row', { hasText: 'Bônus de pet' });
+  ok(/Ainda não calculado/.test(await pet.innerText()) && /ainda não simula este sistema/.test(await pet.innerText()), 'bônus de pets identificados, mas não calculados pelo RagnaForge');
   await page.locator(`${popup} button:has-text("Ler depois")`).click(); await page.waitForTimeout(300);
   await page.reload(); await settle();
-  ok((await page.locator(popup).count()) === 0 && (await count()) === 1, 'visitante novo: o popup não volta; continua 1 não lida (sem acumular o histórico)');
+  ok((await page.locator(popup).count()) === 0 && (await count()) === origens, 'o popup não volta; continua não lida (sem acumular o histórico)');
   await page.evaluate(() => localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'));
   reqs.length = 0;
   await page.reload(); await settle();
   ok(reqs.length === 1 && reqs[0] === 'indice.json', `sem popup, ao abrir o gerador só o índice é baixado (${reqs.join(', ')})`);
 
-  // 2) quem já usava: contagem e popup da mais recente (baixa só o mês dela)
+  // 2) quem já usava: contagem, popup, "ler depois" e "marcar como lida"
   await limpaNovidades(); await page.evaluate(() => localStorage.setItem('ragnaforge.prefs.v2', '{}'));
-  reqs.length = 0;
   await page.goto(U); await settle();
   const c1 = await count();
-  ok(c1 === recentes, `quem já usava: ${c1} não lida(s) no sino (últimos 14 dias: ${recentes})`);
-  ok((await page.locator(popup).count()) === 1, 'popup automático da novidade mais recente');
-  ok((await page.locator(`${popup} .news-entry h3`).innerText()) === recente.titulo, 'popup mostra: ' + recente.titulo);
-  ok(reqs.filter((r) => r !== 'indice.json').length === 1, `popup baixa só o mês da novidade (${reqs.join(', ')})`);
+  ok(c1 === recentes, `quem já usava: ${c1} não lida(s) (últimos 14 dias: ${recentes})`);
+  ok((await page.locator(popup).count()) === 1, 'popup automático para quem já usava');
   await page.locator(`${popup} button:has-text("Ler depois")`).click(); await page.waitForTimeout(300);
-  ok((await count()) === c1, '"ler depois" (fechar o popup) não marca como lida');
-  await page.reload(); await settle();
-  ok((await page.locator(popup).count()) === 0 && (await count()) === c1, 'o popup não reaparece para a mesma novidade; continua não lida');
-
-  // 3) popup "marcar como lida"
+  ok((await count()) === c1, '"ler depois" não marca como lida');
   await page.evaluate(() => localStorage.removeItem('ragnaforge.novidades.popupVisto.v1'));
   await page.reload(); await page.waitForSelector(popup);
   await page.locator(`${popup} button:has-text("Marcar como lida")`).click(); await page.waitForTimeout(300);
   ok((await count()) === c1 - 1 && (await page.locator(popup).count()) === 0, 'popup: "marcar como lida" fecha e desconta');
 
-  // 4) sino: marcar uma, abrir uma (endereço próprio), marcar todas
+  // 3) sino por origem
   await page.locator('.news-bell .icon-btn').click();
-  const rows = await page.locator('.news-pop .news-list li').count();
-  ok(rows >= Math.min(5, total), `painel do sino: ${rows} novidade(s), as não lidas primeiro`);
+  const secs = await page.locator('.news-pop .news-pop-h').allInnerTexts();
+  ok(secs.map((s) => s.toLowerCase()).join('|') === 'ragnaidle|ragnaforge', 'sino separa RagnaIdle e RagnaForge: ' + secs.join(', '));
   if (c1 > 2) {
     await page.locator('.news-pop .news-mark').first().click(); await page.waitForTimeout(200);
     ok((await count()) === c1 - 2, 'sino: "marcar como lida" numa novidade');
@@ -75,27 +90,26 @@ async page => {
   await page.keyboard.press('Escape');
   await page.selectOption('select >> nth=0', 'Mage|A|third'); await page.waitForTimeout(800);
   const hash = await page.evaluate(() => location.hash);
-  const antes = await count();
   await page.locator('.news-bell .icon-btn').click();
-  const alvoT = await page.locator('.news-pop li.unread .news-t').first().innerText();
-  const alvo = idx.novidades.find((n) => n.titulo === alvoT);
-  await page.locator('.news-pop li.unread .news-link').first().click();
-  await page.waitForSelector('.news-focus'); await page.waitForTimeout(400);
-  ok(await page.evaluate((id) => location.search === `?novidades=${id}`, alvo.id), 'abrir uma novidade do sino usa o endereço próprio ?novidades=' + alvo.id);
-  ok(await page.evaluate((h) => location.hash === h, hash), 'o # da build fica intacto no endereço');
-  ok((await page.locator('.news-page .news-entry').count()) === 1, 'endereço próprio mostra só aquela atualização');
+  await page.locator('.news-pop .news-pop-sec').first().locator('.news-link').first().click();
+  await page.waitForSelector('.news-focus'); await page.waitForTimeout(500);
+  ok(await page.evaluate((id) => location.search === `?novidades=${id}`, recenteJogo.id) && await page.evaluate((h) => location.hash === h, hash), 'abrir do sino: endereço próprio, # da build intacto');
+  // detalhe de um item com endereço próprio
+  await page.locator('.news-page .pn-card', { hasText: 'Carta Hatii de Inverno' }).locator('.pn-open').click(); await page.waitForTimeout(400);
+  const det = page.locator('.ro-modal[aria-label="Carta Hatii de Inverno"]');
+  ok((await det.count()) === 1 && /item=novo-Natal-Hatii-Card/.test(await page.evaluate(() => location.search)), 'detalhe do item abre com endereço próprio (&item=)');
+  const td = await det.innerText();
+  ok(/No simulador/i.test(td) && /Lanças de Gelo \(ao atacar\) entra no DPS calculado/.test(td) && /Nova de Gelo \(ao ser atingido\) não entra no DPS/.test(td), 'detalhe mostra o que o RagnaForge calcula, com os nomes do jogo');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(300);
+  ok((await det.count()) === 0 && await page.evaluate((id) => location.search === `?novidades=${id}`, recenteJogo.id), 'fechar o detalhe volta à atualização');
+  await page.goto(U + `?novidades=${recenteJogo.id}&item=mecanica-Bonus-de-pet`); await page.waitForSelector('.ro-modal[aria-label="Bônus de pet"]'); await page.waitForTimeout(300);
+  ok(/Ainda não calculado/.test(await page.locator('.ro-modal').innerText()), 'endereço direto de um item abre o detalhe dele');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(200);
   await page.locator('.news-page button:has-text("Voltar ao simulador")').click(); await page.waitForTimeout(500);
-  ok(await page.evaluate((h) => location.search === '' && location.hash === h, hash) && (await page.locator('.btn-forge').count()) === 1, 'voltar ao simulador mantém a build (#)');
-  ok((await count()) <= Math.max(0, antes - 1), 'abrir a atualização conta como lida');
-  await page.locator('.news-bell .icon-btn').click();
-  const todas = page.locator('.news-pop button:has-text("marcar todas como lidas")');
-  if (await todas.count()) await todas.click();
-  await page.waitForTimeout(200);
-  ok((await page.locator('.news-count').count()) === 0, '"marcar todas como lidas" zera a contagem');
-  await page.keyboard.press('Escape');
+  ok((await page.locator('.btn-forge').count()) === 1, 'voltar ao simulador');
 
-  // 5) "não abrir automaticamente" é preservado
-  await limpaNovidades();
+  // 4) "não abrir automaticamente"
+  await limpaNovidades(); await page.evaluate(() => localStorage.setItem('ragnaforge.prefs.v2', '{}'));
   await page.reload(); await page.waitForSelector(popup);
   await page.locator(`${popup} label:has-text("não abrir automaticamente") input`).check();
   await page.locator(`${popup} button:has-text("Ler depois")`).click();
@@ -103,47 +117,52 @@ async page => {
   await page.reload(); await settle();
   ok((await page.locator(popup).count()) === 0 && (await count()) > 0, '"não abrir automaticamente" respeitado (o sino continua contando)');
 
-  // 6) página: meses, carregamento sob demanda, busca e marcar como não lida
-  reqs.length = 0;
+  // 5) página: abas por origem, meses sob demanda, pesquisa, lida/não lida
   await page.goto(U + '?novidades'); await page.waitForSelector('.news-month'); await page.waitForTimeout(500);
-  const meses = await page.locator('.news-month-h h3').allInnerTexts();
-  ok(meses.length === idx.periodos.length, `página organizada por mês: ${meses.join(', ')}`);
-  ok(reqs.filter((r) => /^\d{4}-\d{2}\.json$/.test(r)).length === 1, `só o mês mais recente é baixado ao abrir (${reqs.join(', ')})`);
-  if (idx.periodos.length > 1) {
-    const btn = page.locator('.news-month').last().locator('button:has-text("Carregar detalhes do mês")');
-    ok((await btn.count()) === 1, 'meses anteriores aparecem resumidos, com "Carregar detalhes do mês"');
-    await btn.click(); await page.waitForTimeout(500);
-    ok(reqs.includes(`${idx.periodos.at(-1).periodo}.json`) && (await page.locator('.news-month').last().locator('.news-entry').count()) > 0, 'mês anterior carregado sob demanda');
-  }
-  await page.fill('.news-filters input[type="search"]', 'hatii');
-  await page.waitForTimeout(500);
-  const achados = await page.locator('.news-page .news-item').allInnerTexts();
-  ok(achados.length === 1 && /Carta Hatii de Inverno/.test(achados[0]), 'pesquisa por carta (sem acento/maiúscula): ' + achados.length + ' item');
+  ok((await page.locator('.news-tab[aria-selected="true"]').innerText()).startsWith('RagnaIdle'), 'página abre na aba RagnaIdle');
+  ok((await page.locator('.news-page .ro-app').count()) === 0 && (await page.locator('.news-page .pn-head h3').allInnerTexts()).every((t) => !/^RagnaForge v/.test(t)), 'aba RagnaIdle sem as notas do aplicativo');
+  await page.fill('.news-filters input[type="search"]', 'hatii'); await page.waitForTimeout(500);
+  const achados = await page.locator('.news-page .pn-card, .news-page .pn-row').allInnerTexts();
+  ok(achados.length === 1 && /Carta Hatii de Inverno/.test(achados[0]), 'pesquisa por carta (sem acento/maiúscula): ' + achados.length + ' resultado');
   await page.locator('.news-page button:has-text("Limpar filtros")').click(); await page.waitForTimeout(300);
-  const primeira = page.locator('.news-page .news-entry').first();
-  const estava = (await primeira.locator('.news-unread').count()) === 1;
-  await primeira.locator('.news-actions button').first().click(); await page.waitForTimeout(200);
-  ok((await primeira.locator('.news-unread').count()) === (estava ? 0 : 1), `página: "${estava ? 'marcar como lida' : 'marcar como não lida'}" numa atualização`);
-  await primeira.locator('.news-actions button').first().click(); await page.waitForTimeout(200);
-  ok((await primeira.locator('.news-unread').count()) === (estava ? 1 : 0), 'e o inverso: qualquer atualização volta a "não lida" ou "lida"');
+  const ac = page.locator('.news-page .pn-actions').first();
+  const estava = (await ac.locator('.news-unread').count()) === 1;
+  await ac.locator('button').first().click(); await page.waitForTimeout(200);
+  ok((await ac.locator('.news-unread').count()) === (estava ? 0 : 1), `página: "${estava ? 'marcar como lida' : 'marcar como não lida'}"`);
+  await ac.locator('button').first().click(); await page.waitForTimeout(200);
+  ok((await ac.locator('.news-unread').count()) === (estava ? 1 : 0), 'e o inverso');
+  await page.locator('.news-tab', { hasText: 'RagnaForge' }).click(); await page.waitForTimeout(600);
+  const apps = await page.locator('.news-page .ro-app .pn-head h3').allInnerTexts();
+  ok(apps.length >= 1 && apps.every((t) => /^RagnaForge v/.test(t)) && (await page.locator('.news-page .pn-card').count()) === 0, `aba RagnaForge: só as notas do aplicativo (${apps.length})`);
+  ok(!/Jogo e dados|Limitações/i.test(await page.locator('.news-page .news-main').innerText()), 'notas do aplicativo sem a seção do jogo e sem limitações');
+  const mesesApp = idx.novidades.filter((n) => n.tipo === 'aplicativo').map((n) => n.periodo);
+  if (new Set(mesesApp).size > 1) {
+    const btn = page.locator('.news-month').last().locator('button:has-text("Carregar detalhes do mês")');
+    ok((await btn.count()) === 1, 'meses anteriores resumidos, com "Carregar detalhes do mês"');
+    await btn.click(); await page.waitForTimeout(500);
+    ok((await page.locator('.news-month').last().locator('.ro-win').count()) > 0, 'mês anterior carregado sob demanda');
+  }
 
   // ---------- Parte 2: histórico de TESTE (só neste navegador) ----------
   const per = (iso) => { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit' }).formatToParts(new Date(iso)); return `${p.find((x) => x.type === 'year').value}-${p.find((x) => x.type === 'month').value}`; };
   const it = (o) => ({ detalhes: [], suporte: 'suportado', ...o });
-  const muitas = ['Multiplicador de dano base aumentado de 200% para 210% (+10 p.p.)', 'Multiplicador de dano por nível aumentado de 19% para 20% (+1 p.p.)', 'Tempo de recarga reduzido de 3 para 2 segundos (−33,33%)', 'Consumo de SP aumentado de 45 para 60 (+33,33%)', 'Quantidade de golpes aumentada de 3 para 4 (+33,33%)', 'Nível máximo aumentado de 5 para 6 (+20%)', 'Duração aumentada de 10 para 12 segundos (+20%)', 'Custo em pontos por nível: 1/2/3/4/5 → 1/1/2/3/4'];
+  const v = (nome, de, para, dir) => ({ nome, de, para, dir, texto: `${nome}: ${de} → ${para}` });
+  const oito = [v('Multiplicador de dano base', '200%', '210%', 1), v('Multiplicador de dano por nível', '19%', '20%', 1), v('Tempo de recarga', '3 segundos', '2 segundos', 1), v('Consumo de SP', '45', '60', -1),
+    v('Quantidade de golpes', '3', '4', 1), v('Nível máximo', '5', '6', 1), v('Duração', '10 segundos', '12 segundos', 1), v('Custo em pontos por nível', '1/2/3/4/5', '1/1/2/3/4', 1)];
   const fx = [
     { id: 'teste-dez', tipo: 'dados', data: '2026-12-02T15:00:00.000Z', titulo: '[TESTE] Atualização de dezembro', resumo: 'teste', revisao: 'revisada', origem: 'teste', itens: [
-      it({ area: 'cartas', tipo: 'novo', nome: 'Carta de Teste', titulo: 'Nova carta: Carta de Teste', detalhes: ['ATK +7'] }),
-      it({ area: 'habilidades', tipo: 'alterado', mudanca: 'buff', classe: 'Rune Knight', nome: 'Sopro do Dragão', titulo: 'Rune Knight — Sopro do Dragão: multiplicador de dano base aumentado de 200% para 230% (+30 p.p.)' }),
-      it({ area: 'habilidades', tipo: 'alterado', mudanca: 'nerf', classe: 'Warlock', nome: 'Cometa', titulo: 'Warlock — Cometa: tempo de recarga aumentado de 8 para 10 segundos (+25%)' }),
-      it({ area: 'habilidades', tipo: 'alterado', mudanca: 'misto', classe: 'Warlock', nome: 'Chain Lightning', titulo: 'Warlock — Chain Lightning', detalhes: muitas }),
-      it({ area: 'mecânica', tipo: 'mecanica', nome: 'Bônus de pet', titulo: 'Bônus de pet: mudança no cálculo do jogo', detalhes: ['campo novo: HP máximo (%)'], suporte: 'nao-suportado', motivoSuporte: 'o RagnaForge ainda não modela este sistema' }),
+      it({ area: 'cartas', tipo: 'novo', chave: 'novo-Carta-Teste', nome: 'Carta de Teste', titulo: 'Nova carta: Carta de Teste', conteudo: { tipo: 'carta', raridade: 'epic', slot: 'Arma', imagem: null, efeitos: ['ATQ +7'], fonteEfeitos: 'dados' } }),
+      it({ area: 'habilidades', tipo: 'alterado', mudanca: 'buff', classe: 'Rune Knight', chave: 'alterado-Sopro', nome: 'Sopro do Dragão', titulo: 'Rune Knight — Sopro do Dragão', valores: [v('Multiplicador de dano base', '200%', '230%', 1)] }),
+      it({ area: 'habilidades', tipo: 'alterado', mudanca: 'nerf', classe: 'Warlock', chave: 'alterado-Cometa', nome: 'Cometa', titulo: 'Warlock — Cometa', valores: [v('Tempo de recarga', '8 segundos', '10 segundos', -1)] }),
+      it({ area: 'habilidades', tipo: 'alterado', mudanca: 'misto', classe: 'Warlock', chave: 'alterado-Chain', nome: 'Chain Lightning', titulo: 'Warlock — Chain Lightning', valores: oito }),
+      it({ area: 'mecânica', tipo: 'mecanica', chave: 'mecanica-pet', nome: 'Bônus de pet', titulo: 'Bônus de pet: mudança no cálculo do jogo', explicacao: 'O cálculo do jogo ganhou HP máximo (%).', detalhes: ['campo novo: HP máximo (%)'], suporte: 'nao-suportado', medida: { fora: true } }),
     ] },
     { id: 'teste-nov', tipo: 'dados', data: '2026-11-15T15:00:00.000Z', titulo: '[TESTE] Atualização de novembro', resumo: 'teste', revisao: 'pendente', origem: 'teste', itens: [
-      it({ area: 'habilidades', tipo: 'alterado', mudanca: 'rework', classe: 'Arch Bishop', nome: 'Clementia', titulo: 'Arch Bishop — Clementia', detalhes: ['Efeito trocado: ATK → MATK', 'Duração aumentada de 50 para 60 segundos (+20%)'], suporte: 'em-revisao', motivoSuporte: 'mudança de mecânica aguarda conferência' }),
+      it({ area: 'habilidades', tipo: 'alterado', mudanca: 'rework', classe: 'Arch Bishop', chave: 'alterado-Clementia', nome: 'Clementia', titulo: 'Arch Bishop — Clementia', valores: [v('Efeito', 'ATK', 'MATK', 0), v('Duração', '50 segundos', '60 segundos', 1), v('Recarga', '62 segundos', '60 segundos', 1)], suporte: 'em-revisao' }),
     ] },
     { id: 'teste-out', tipo: 'aplicativo', data: '2026-10-10T15:00:00.000Z', titulo: 'RagnaForge v9.9.9 — Teste', resumo: 'teste', versaoApp: '9.9.9', origem: 'teste', itens: [
-      it({ area: 'aplicativo', tipo: 'novo', titulo: 'Novidades', detalhes: ['coisa nova de teste'] }),
+      it({ area: 'aplicativo', tipo: 'novo', chave: 'novo-1', titulo: 'Novidades', detalhes: ['coisa nova de teste'] }),
+      it({ area: 'aplicativo', tipo: 'correcao', chave: 'correcao-2', titulo: 'Correções', detalhes: ['correção de teste'] }),
     ] },
   ];
   const uniq = (a) => [...new Set(a.filter(Boolean))].sort();
@@ -162,70 +181,69 @@ async page => {
   });
   reqs.length = 0;
   await page.goto(U + '?novidades'); await page.waitForSelector('.news-month'); await page.waitForTimeout(500);
-  ok((await page.locator('.news-month-h h3').allInnerTexts()).join('|') === 'Dezembro de 2026|Novembro de 2026|Outubro de 2026', 'teste: três meses, do mais recente ao mais antigo');
+  ok((await page.locator('.news-month-h h3').allInnerTexts()).join('|') === 'Dezembro de 2026|Novembro de 2026', 'teste: meses do jogo, do mais recente ao mais antigo');
   const ent = page.locator('.news-entry', { hasText: '[TESTE] Atualização de dezembro' });
-  ok((await ent.locator('.news-group-h').allInnerTexts()).join('|') === 'CARTAS|RUNE KNIGHT|WARLOCK|MECÂNICAS', 'itens agrupados por classe: ' + (await ent.locator('.news-group-h').allInnerTexts()).join(', '));
-  ok((await ent.locator('.chg-buff').innerText()) === '(BUFF)' && (await ent.locator('.chg-nerf').innerText()) === '(NERF)' && (await ent.locator('.chg-misto').count()) === 1, 'etiquetas (BUFF), (NERF) e (MISTO)');
-  ok(/\(BUFF\)\s*Rune Knight — Sopro do Dragão: multiplicador de dano base aumentado de 200% para 230%/.test(await ent.locator('.news-item', { hasText: 'Sopro do Dragão' }).innerText()), 'buff com descrição amigável e valores reais');
-  const cl = ent.locator('.news-item', { hasText: 'Chain Lightning' });
-  ok((await cl.locator('details summary').innerText()) === 'Ver todas as 8 diferenças', 'lista longa: "Ver todas as 8 diferenças" (nada cortado em silêncio)');
+  ok((await ent.locator('.selo-buff').innerText()) === 'BUFF' && (await ent.locator('.selo-nerf').innerText()) === 'NERF' && (await ent.locator('.selo-misto').count()) === 1 && (await ent.locator('.selo-novo').count()) === 1, 'selos NOVO, BUFF, NERF e MISTO');
+  const sopro = await ent.locator('.pn-bal', { hasText: 'Sopro do Dragão' }).innerText();
+  ok(/Rune Knight/i.test(sopro) && /Multiplicador de dano base\s*200%\s*→\s*(para\s*)?230%/.test(sopro), 'buff com classe, nome e valores antes → depois');
+  ok((await ent.locator('.pn-bal', { hasText: 'Cometa' }).locator('li.down').count()) === 1, 'nerf destacado como piora');
+  const cl = ent.locator('.pn-bal', { hasText: 'Chain Lightning' });
+  ok((await cl.locator('details summary').innerText()) === 'Ver todas as 8 mudanças', 'alteração longa: "Ver todas as 8 mudanças"');
   await cl.locator('details summary').click();
-  ok((await cl.locator('.news-det li').count()) === 8, 'todas as 8 diferenças consultáveis');
-  const sel = (label, v) => page.selectOption(`.news-filters select[aria-label="${label}"]`, v);
-  const itens = () => page.locator('.news-page .news-item').allInnerTexts();
+  ok((await cl.locator('.pn-vals li').count()) === 8, 'todas as 8 mudanças consultáveis');
+  const sel = (label, val) => page.selectOption(`.news-filters select[aria-label="${label}"]`, val);
+  const linhas = () => page.locator('.news-page .pn-card, .news-page .pn-row').allInnerTexts();
   await sel('Filtrar por classe', 'Warlock'); await page.waitForTimeout(300);
-  let v = await itens();
-  ok(v.length === 2 && v.every((t) => /Warlock/.test(t)), 'filtro por classe (Warlock): ' + v.length + ' itens');
+  let r = await linhas();
+  ok(r.length === 2 && r.every((t) => /Warlock/i.test(t)), 'filtro por classe (Warlock): ' + r.length);
   await sel('Filtrar por classe', '');
   await sel('Filtrar por tipo de alteração', 'nerf'); await page.waitForTimeout(300);
-  v = await itens();
-  ok(v.length === 1 && /Cometa/.test(v[0]), 'filtro por tipo de alteração (Nerf)');
+  r = await linhas();
+  ok(r.length === 1 && /Cometa/.test(r[0]), 'filtro por tipo de alteração (Nerf)');
   await sel('Filtrar por tipo de alteração', 'rework'); await page.waitForTimeout(600);
-  v = await itens();
-  ok(v.length === 1 && /Clementia/.test(v[0]) && reqs.includes('2026-11.json'), 'filtro (Rework) carrega o mês anterior necessário');
+  r = await linhas();
+  ok(r.length === 1 && /Clementia/.test(r[0]) && reqs.includes('2026-11.json'), 'filtro (Rework) carrega o mês anterior necessário');
+  ok((await page.locator('.news-page .pn-bal', { hasText: 'Clementia' }).locator('details summary').count()) === 1, 'rework com detalhes expansíveis');
   await sel('Filtrar por tipo de alteração', '');
   await sel('Filtrar por categoria', 'cartas'); await page.waitForTimeout(300);
-  v = await itens();
-  ok(v.length === 1 && /Carta de Teste/.test(v[0]), 'filtro por categoria (Cartas)');
+  r = await linhas();
+  ok(r.length === 1 && /Carta de Teste/.test(r[0]), 'filtro por categoria (Cartas)');
   await sel('Filtrar por categoria', '');
-  await sel('Filtrar por data', '2026-10'); await page.waitForTimeout(600);
-  ok((await page.locator('.news-page .news-entry h3').allInnerTexts()).join('|') === 'RagnaForge v9.9.9 — Teste', 'filtro por data (outubro de 2026)');
-  await sel('Filtrar por data', '2026'); await page.waitForTimeout(300);
-  ok((await page.locator('.news-month').count()) === 3, 'filtro por ano (2026)');
+  await sel('Filtrar por data', '2026-11'); await page.waitForTimeout(500);
+  ok((await page.locator('.news-page .pn-head h3').allInnerTexts()).join('|') === '[TESTE] Atualização de novembro', 'filtro por data (novembro de 2026)');
   await sel('Filtrar por data', '');
-  await page.locator('.news-page [aria-label="suporte no RagnaForge"] button', { hasText: 'Ainda não suportado' }).click(); await page.waitForTimeout(300);
-  v = await itens();
-  ok(v.length === 1 && /Bônus de pet/.test(v[0]), 'filtro por suporte do motor (ainda não suportado)');
-  await page.locator('.news-page [aria-label="suporte no RagnaForge"] button', { hasText: 'Em revisão' }).click(); await page.waitForTimeout(300);
-  ok((await page.locator('.news-page .news-entry', { hasText: 'Aguardando revisão' }).count()) === 1, 'filtro "em revisão" e novidade pendente identificada');
+  await page.locator('.news-page [aria-label="suporte no RagnaForge"] button', { hasText: 'Ainda não calculado' }).click(); await page.waitForTimeout(300);
+  r = await linhas();
+  ok(r.length === 1 && /Bônus de pet/.test(r[0]), 'filtro por suporte do motor (ainda não calculado)');
+  await page.locator('.news-page [aria-label="suporte no RagnaForge"] button', { hasText: 'Em análise' }).click(); await page.waitForTimeout(300);
+  ok((await page.locator('.news-page .news-entry', { hasText: '[TESTE] Atualização de novembro' }).locator('.pn-head .em-revisao').count()) === 1, 'filtro "em análise" e atualização pendente identificada');
   await page.locator('.news-page [aria-label="suporte no RagnaForge"] button', { hasText: 'Todos' }).click();
-  await page.locator('.news-page [aria-label="tipo de novidade"] button:has-text("Aplicativo")').click(); await page.waitForTimeout(300);
-  ok((await page.locator('.news-page .kind-dados').count()) === 0 && (await page.locator('.news-page .kind-aplicativo').count()) >= 1, 'filtro jogo × aplicativo (Aplicativo)');
-  await page.locator('.news-page [aria-label="tipo de novidade"] button:has-text("Jogo e dados")').click(); await page.waitForTimeout(300);
-  ok((await page.locator('.news-page .kind-aplicativo').count()) === 0, 'filtro jogo × aplicativo (Jogo e dados)');
-  await page.locator('.news-page [aria-label="tipo de novidade"] button:has-text("Todas")').click();
-  for (const [q, re, n] of [['sopro do dragao', /Sopro do Dragão/, 1], ['warlock', /Warlock/, 2], ['CLEMENTIA', /Clementia/, 1], ['carta de teste', /Carta de Teste/, 1]]) {
+  for (const [q, re, n] of [['sopro do dragao', /Sopro do Dragão/, 1], ['warlock', /Warlock/i, 2], ['CLEMENTIA', /Clementia/, 1], ['carta de teste', /Carta de Teste/, 1]]) {
     await page.fill('.news-filters input[type="search"]', q); await page.waitForTimeout(400);
-    v = await itens();
-    ok(v.length === n && v.every((t) => re.test(t)), `pesquisa "${q}": ${v.length} item(ns)`);
+    r = await linhas();
+    ok(r.length === n && r.every((t) => re.test(t)), `pesquisa "${q}": ${r.length}`);
   }
   await page.fill('.news-filters input[type="search"]', 'nada-disso-existe'); await page.waitForTimeout(300);
   ok((await page.locator('.news-page').innerText()).includes('Nada com esses filtros'), 'pesquisa sem resultado avisa');
   await page.locator('.news-page button:has-text("Limpar filtros")').click(); await page.waitForTimeout(300);
-  // compartilhar: endereço próprio (área de transferência ou campo para copiar)
+  await page.locator('.news-tab', { hasText: 'RagnaForge' }).click(); await page.waitForTimeout(500);
+  await page.selectOption('.news-filters select[aria-label="Filtrar por tipo de alteração"]', 'correcao'); await page.waitForTimeout(500);
+  const tApp = await page.locator('.news-page .news-main').innerText();
+  ok(/correção de teste/.test(tApp) && !/coisa nova de teste/.test(tApp), 'aba RagnaForge: filtro por tipo (Correção)');
+  await page.locator('.news-tab', { hasText: 'RagnaIdle' }).click(); await page.waitForTimeout(400);
+  // compartilhar: endereço próprio da atualização e do item
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
-  await ent.locator('button:has-text("Copiar link")').click(); await page.waitForTimeout(300);
-  const copiado = (await ent.locator('button:has-text("Link copiado")').count()) === 1;
-  const link = copiado ? await page.evaluate(() => navigator.clipboard.readText()).catch(() => '') : await ent.locator('.news-link-box input').inputValue();
-  ok(link === U + '?novidades=teste-dez', `compartilhar: endereço próprio ${link} (${copiado ? 'copiado' : 'campo para copiar'}), sem # de build`);
-  await page.goto(link); await page.waitForSelector('.news-focus'); await page.waitForTimeout(400);
-  ok((await page.locator('.news-page .news-entry h3').allInnerTexts()).join('|') === '[TESTE] Atualização de dezembro', 'o endereço abre exatamente aquela atualização');
-  await page.locator('.news-focus button:has-text("Ver todas as atualizações")').click(); await page.waitForTimeout(400);
-  ok(await page.evaluate(() => location.search === '?novidades') && (await page.locator('.news-month').count()) === 3, '"Ver todas as atualizações" volta ao histórico');
-  await page.goBack(); await page.waitForTimeout(400);
-  ok(await page.evaluate(() => location.search === '?novidades=teste-dez') && (await page.locator('.news-focus').count()) === 1, 'botão voltar do navegador volta à atualização');
+  const ent2 = page.locator('.news-entry', { hasText: '[TESTE] Atualização de dezembro' });
+  await ent2.locator('button:has-text("Copiar link")').click(); await page.waitForTimeout(300);
+  const copiado = (await ent2.locator('button:has-text("Link copiado")').count()) === 1;
+  const link = copiado ? await page.evaluate(() => navigator.clipboard.readText()).catch(() => '') : await ent2.locator('.news-link-box input').inputValue();
+  ok(link === U + '?novidades=teste-dez', `compartilhar: ${link} (sem # de build)`);
+  await page.goto(U + '?novidades=teste-dez&item=alterado-Cometa'); await page.waitForSelector('.ro-modal[aria-label="Cometa"]'); await page.waitForTimeout(300);
+  const tc = await page.locator('.ro-modal').innerText();
+  ok(/8 segundos/.test(tc) && /10 segundos/.test(tc), 'endereço de um item abre o detalhe com os valores');
+  await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   await page.goto(U + '?novidades=nao-existe'); await page.waitForSelector('.news-page'); await page.waitForTimeout(300);
-  ok((await page.locator('.news-page').innerText()).includes('Atualização não encontrada'), 'endereço de atualização inexistente avisa');
+  ok((await page.locator('.news-page').innerText()).includes('Atualização não encontrada'), 'endereço inexistente avisa');
   await page.unroute('**/data/novidades/*.json');
   ok(errs.length === 0, 'sem erros no console' + (errs.length ? ': ' + errs.slice(0, 3).join(' | ') : ''));
   } catch (e) {

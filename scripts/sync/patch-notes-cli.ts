@@ -7,6 +7,8 @@ import path from 'node:path';
 import { addNovidade, buildDataNote } from './patch-notes';
 // @ts-expect-error módulo .mjs sem tipos
 import { codeDiff } from './code-diff.mjs';
+// @ts-expect-error módulo .mjs sem tipos
+import { descricoesDoBundle } from './descricoes.mjs';
 
 const argv = process.argv.slice(2).filter((x) => x !== '--');
 const opt = (k: string) => { const i = argv.indexOf(`--${k}`); return i >= 0 ? argv[i + 1] : undefined; };
@@ -23,6 +25,9 @@ const n = buildDataNote({
   oldDir, newDir, dados: opt('dados')!, dadosAnteriores: opt('anterior') ?? null, data: opt('data') ?? new Date().toISOString(), bundle: opt('bundle') ?? null,
   code, codigoMudou: flag('codigo-mudou'), motor: opt('motor') ? JSON.parse(fs.readFileSync(opt('motor')!, 'utf8')) : null,
   revisado: flag('revisado'), engineSrc, origem: opt('origem') ?? 'sincronização automática',
+  // texto oficial do jogo (efeitos e obtenção) lido do bundle de dados novo, quando disponível
+  descricoes: opt('new-bundle') && fs.existsSync(opt('new-bundle')!) ? descricoesDoBundle(fs.readFileSync(opt('new-bundle')!, 'utf8')) : null,
+  assetsDir: opt('assets') ?? path.join(ROOT, 'public', 'assets'),
 });
 const out = opt('out') ?? path.join(newDir, 'novidades');
 if (!n) {

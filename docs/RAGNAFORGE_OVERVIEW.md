@@ -22,52 +22,78 @@ Nada aqui está marcado como testado sem ter sido executado; as seções 22 e 23
 ## N. Central de Novidades (v1.3.0-beta.1, em desenvolvimento, não publicada)
 
 ### N.1 O que é
-- **Sino** no topo: contagem de não lidas e painel com as não lidas e as últimas; "marcar como lida" em cada uma e "marcar todas".
-- **Popup automático** da novidade mais recente (dos últimos 14 dias), uma única vez:
-  - "Ler depois" (ou fechar) **não** marca como lida; "Marcar como lida"; "Ver detalhes"; "não abrir automaticamente";
-  - visitante novo recebe só a atualização mais recente (popup e sino), sem o histórico anterior como notificação;
-  - quem já usava o RagnaForge vê como não lidas as dos últimos 14 dias.
-- **Página de atualizações** (`?novidades`): histórico completo por mês e ano, pesquisa (classe, habilidade, equipamento,
-  carta, gema; sem acento nem maiúscula) e filtros por data (mês ou ano), classe, categoria, tipo de alteração, suporte no
-  motor e origem (jogo e dados / aplicativo). Qualquer atualização pode ser marcada como lida ou não lida.
-- **Endereço próprio** de cada atualização (`?novidades=<id>`, "Copiar link"), sem o `#` da build: não interfere nos links de
-  builds e parties. Sem acesso à área de transferência, o endereço aparece num campo para copiar (sem diálogo do navegador).
-- **Estado:** `localStorage` (lidas, marcadas como não lidas, data de início, popup), com `try/catch`.
-- **Código:** `src/components/News.tsx`, `src/utils/novidades.ts`, tipos em `src/types/novidades.ts`.
+Patch Notes de jogo, para quem não programa: o que foi adicionado, o que melhorou, o que piorou e o que mudou.
 
-### N.2 Notas geradas das diferenças reais
-- **Histórico:** `public/data/novidades/indice.json` (índice compacto, ~3 KB hoje) e `AAAA-MM.json` por mês (fuso de Brasília),
-  gravados por `scripts/sync/novidades-store.mjs`. Ao abrir o gerador só o índice é baixado (mais o mês da novidade do popup,
-  quando há popup); os meses anteriores, quando abertos ou quando um filtro os pede. Não entra no hash dos dados.
-- **Dados** (`scripts/sync/patch-notes.ts`): comparação registro a registro, com o texto da formatação da interface.
-- **Buffs e nerfs** (`scripts/sync/balance.ts`): frases com nome amigável, valores reais e unidade; classificação buff, nerf,
-  misto, rework (mecânica) ou ajuste (sem direção conhecida; monstros e chefes); habilidades com a classe e agrupadas por ela;
-  todas as diferenças (nada cortado).
-- **Código de cálculo do jogo** (`scripts/sync/code-diff.mjs`): pareamento de funções por fração de instruções idênticas,
-  identificadores mascarados, nomes de propriedades e marcadores `globalThis` como sinal semântico, domínio por
-  propriedades usadas, interface ignorada.
-- **Aplicativo** (`scripts/novidades-app.mjs`): seções do `CHANGELOG.md` (data da tag, em UTC).
-- **Suporte medido, não declarado:** propriedade desconhecida, campo que o motor não lê (sem contar comentários) ou sistema
-  não modelado (pets) = "ainda não suportado"; sem revisão (B) = "em revisão".
-- **Na sincronização:** a novidade vai no commit (A) ou no PR (B, pendente). Ao publicar a main, `revisar-novidades.ts` mede o
-  suporte das pendentes no motor validado (B aprovada = merge). Sem duplicatas: metadados e recompilação não geram novidade;
-  conteúdo idêntico (assinatura) não entra de novo.
+**Duas origens separadas:**
+- **RagnaIdle** (jogo): Patch Notes de cada atualização.
+- **RagnaForge** (aplicativo): funcionalidades, correções e melhorias.
 
-### N.3 Primeira publicação do histórico (gerada, não escrita)
-A atualização de 03/12/2026 (dados `e57e52368523` → `4d0d2930209a`; código `gamedata-31piAdbb.js` → build atual), com 8 itens:
+Cada origem tem aba própria na página e seção própria no sino; o popup só mostra o jogo.
 
-| Item | Suporte |
-|---|---|
-| Nova carta: Carta Hatii de Inverno | suportado |
-| Nova carta: Carta do Ktullanux Desperto | suportado |
-| Teto da soma por status das gemas: removido pelo jogo (confirmado no código: `__GEMA_SOMA_LINHAS__`) | suportado |
-| Teto por família das gemas: removido pelo jogo (`__GEMA_SOMA_FAMILIA__`) | suportado |
-| Bônus de pet: `dmgRed` (aplicado no combate), `maxHpPct` (novo, aplicado na ficha), `bpXp` (novo) | ainda não suportado (pets não modelados) |
-| Core principal: passa a considerar `element` | suportado |
-| Ficha do personagem: campo novo `rangeLinha` | suportado |
-| Alcance: campo novo `alcance` por habilidade | ainda não suportado (o motor não lê o campo) |
+**Janela no estilo do Ragnarok** (barra de título em degradê, azul para o jogo e dourado para o aplicativo; temas claro e
+escuro), com:
+- conteúdos novos em cartões: imagem própria ou marcador, nome, raridade com a cor da raridade, encaixe, efeitos com o
+  texto do jogo e "Como obter";
+- buffs e nerfs com antes → depois em verde ou vermelho;
+- mecânicas e ajustes em blocos compactos;
+- reworks e listas longas expansíveis;
+- selos NOVO, BUFF, NERF, MISTO, REWORK e AJUSTE;
+- "Ainda não calculado" ou "Em análise" quando o RagnaForge não calcula a mudança.
 
-As 4 versões do aplicativo (v1.0.0 a v1.2.1) entram pelo `CHANGELOG.md`.
+Nenhuma informação técnica (bundles, hashes, arquivos, extratores, workflows, caches) aparece nas notas.
+
+**Popup:** resumo da atualização mais recente do jogo (título, data, quantidades, conteúdos novos, até 5 buffs e nerfs,
+até 6 ajustes, "Ver todos os detalhes"), uma única vez:
+- "Ler depois" não marca como lida;
+- há "Marcar como lida" e "não abrir automaticamente";
+- visitante novo recebe só a mais recente de cada origem.
+
+**Página** (`?novidades`):
+- histórico completo por mês e ano;
+- pesquisa e filtros (data, classe, categoria, tipo de alteração, cálculo no RagnaForge);
+- lida e não lida por atualização;
+- endereço próprio por atualização (`?novidades=<id>`) e por item (`&item=<chave>`), que abre a janela de detalhes com tudo
+  o que mudou e o que o simulador calcula.
+
+**Código:** `src/components/News.tsx`, `src/utils/novidades.ts`, tipos em `src/types/novidades.ts`.
+
+### N.2 Geração a partir das diferenças reais
+- **Histórico:**
+  - `public/data/novidades/indice.json` (índice compacto) e `AAAA-MM.json` por mês, gravados por
+    `scripts/sync/novidades-store.mjs`.
+  - Ao abrir o gerador, só o índice é baixado, mais o mês da novidade do popup quando há popup.
+  - Deduplicação pela assinatura do conteúdo.
+- **Conteúdo novo:** cartão gerado dos dados.
+  - Efeitos e obtenção vêm da descrição oficial do jogo (`scripts/sync/descricoes.mjs`, análise estática do bundle de
+    dados).
+  - Ícone genérico não conta como imagem própria.
+  - O cálculo das autoconjurações usa o nome oficial.
+- **Buffs e nerfs** (`scripts/sync/balance.ts`): valores antes e depois, direção por vocabulário de campos e classificação
+  buff, nerf, misto, rework ou ajuste.
+- **Mecânicas** (`scripts/sync/code-diff.mjs`): diff semântico do código de cálculo do jogo, com uma frase simples por
+  domínio.
+- **Aplicativo** (`scripts/novidades-app.mjs`): seções do `CHANGELOG.md`, sem a seção do jogo nem as limitações.
+- **Suporte medido:** o motor lê o campo? o sistema é modelado? Na categoria B a novidade fica pendente e é medida no motor
+  publicado depois do merge.
+
+### N.3 Exemplo real: a atualização de 03/12/2026 (gerada, não escrita)
+
+| Bloco | Item | Apresentação |
+|---|---|---|
+| Conteúdos novos | Carta Hatii de Inverno | NOVO · Lendária · Encaixe: Armadura · Dano contra chefes +10% · 5% de chance de lançar Lanças de Gelo nível 5 ao atacar · 10% de chance de lançar Nova de Gelo nível 3 ao ser atingido · Como obter: Carta do Natal, sorteada em cada sala que derruba o Hatii |
+| Conteúdos novos | Carta do Ktullanux Desperto | NOVO · Mítica · Encaixe: Capa · Dano contra chefes +30% · ATQ +15% · ATQM +15% · Dano recebido −10% · 6% de chance de lançar Nevasca nível 5 ao atacar · Como obter: Carta do Natal, 1 por domingo do Ktullanux Desperto |
+| Mecânicas e ajustes | Teto da soma por status das gemas | AJUSTE · "O jogo removeu o teto da soma por status das gemas." |
+| Mecânicas e ajustes | Teto por família das gemas | AJUSTE · "O jogo removeu o teto por família das gemas." |
+| Mecânicas e ajustes | Core principal | AJUSTE · "O cálculo do jogo passou a considerar elemento." |
+| Mecânicas e ajustes | Ficha do personagem | AJUSTE · alcance da linha |
+| Mecânicas e ajustes | Alcance | AJUSTE · Ainda não calculado (o motor não lê o alcance por habilidade) |
+| Mecânicas e ajustes | Bônus de pet | AJUSTE · Ainda não calculado (o RagnaForge ainda não simula pets) |
+
+Sobre as cartas:
+- Nenhuma das duas tem imagem própria no jogo (o ícone é o genérico de todas as cartas), então aparece o marcador visual.
+- No detalhe, o simulador informa que Lanças de Gelo (+5,0%) e Nevasca (+6,0%) entram no DPS e Nova de Gelo não.
+
+A v1.2.1-beta.1 do RagnaForge aparece só na aba RagnaForge.
 
 ### N.4 Otimizador de gemas sem os tetos antigos
 `tests/gems-nocap.test.ts`, em Mage DPS, Swordman DPS e Acolyte Cura:
@@ -77,23 +103,22 @@ As 4 versões do aplicativo (v1.0.0 a v1.2.1) entram pelo `CHANGELOG.md`.
 - o gerador completo com gemas Míticas também acumula.
 
 ### N.5 Validação (04/12/2026, máquina local, Microsoft Edge)
-Cada teste contado uma vez (o que foi executado mais de uma vez conta pela última execução).
+Cada teste é contado uma vez, pela última execução.
 
 | Etapa | Resultado |
 |---|---|
 | TypeScript (`tsc --noEmit`) | sem erros |
-| Suíte unitária (37 arquivos, 1 processo, 15 lotes sequenciais) | **401 testes aprovados**, 0 falhas |
-| Roteiros no Edge (17 roteiros) | 17 aprovados: **379 verificações** (13 roteiros com OK) + 4 roteiros de relatório (travas e persistência, gerar builds, desempenho, desempenho das gemas) sem falha |
-| Central de Novidades no Edge | 56 verificações (dados reais e histórico de teste servido só ao navegador de teste) |
-| Validação visual | 85 verificações e 48 capturas: 1366×768, 1440×900, 1920×1080, 2560×1080, 2560×1440 e 3840×2160, temas claro e escuro |
+| Suíte unitária (37 arquivos, 1 processo, lotes de 2 a 3 arquivos) | **406 testes aprovados**, 0 falhas |
+| Roteiros no Edge (17 roteiros) | 17 aprovados: **422 verificações** (13 roteiros com OK) + 4 roteiros de relatório (travas e persistência, gerar builds, desempenho, desempenho das gemas) sem falha |
+| Central de Novidades no Edge | 63 verificações, com a conferência da atualização real de 03/12/2026 e um histórico de teste servido só ao navegador |
+| Validação visual | 121 verificações e 72 capturas (simulador, sino, popup, página, aba RagnaForge e detalhe de item) em 1366×768, 1440×900, 1920×1080, 2560×1080, 2560×1440 e 3840×2160, temas claro e escuro |
 | Build de produção | concluído (aviso já existente de pacote acima de 500 kB) |
-| Prévia em `/RagnaForge/` | app, índice e endereço próprio respondem 200; publicação (13), novidades (56) e dados (18) aprovados na prévia |
-| Sincronização em dry-run | jogo sem mudança desde a última verificação; nada alterado |
+| Prévia em `/RagnaForge/` | app, índice, meses e endereço de item respondem 200; publicação (13), novidades (63) e dados (18) aprovados na prévia |
 | PR automático (categoria B, cenário controlado) | PR #1 aberto pelo GitHub Actions contra a branch de teste, fechado sem merge; branches temporárias apagadas |
 
-Total consolidado: **780 verificações automatizadas distintas** (401 unitárias + 379 de navegador), além dos 4 roteiros de
-relatório, do TypeScript, do build e do dry-run. As execuções repetidas na prévia não entram de novo na conta.
-Interface mobile fora do escopo (o app é para desktop).
+Total consolidado: **828 verificações automatizadas distintas** (406 unitárias + 422 de navegador), além dos 4 roteiros de
+relatório, do TypeScript e do build. As execuções repetidas na prévia não entram de novo na conta. A interface mobile está
+fora do escopo (o app é para desktop).
 
 ---
 
