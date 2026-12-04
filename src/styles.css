@@ -746,8 +746,9 @@ details.more.inline[open] { display: block; margin-top: 0.35rem; }
 .ro-x { width: 1.6rem; height: 1.6rem; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.12); color: var(--ro-title); cursor: pointer; font-size: 0.8rem; }
 .ro-x:hover { background: rgba(255, 255, 255, 0.25); }
 .ro-x:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
-.ro-body { padding: 0.9rem 1rem; display: grid; gap: 0.9rem; overflow: auto; overscroll-behavior: contain; }
-.ro-modal .ro-body { flex: 1 1 auto; min-height: 0; }
+/* o corpo só rola por dentro nas janelas flutuantes (popup, detalhe); na página, a rolagem é a do documento */
+.ro-body { padding: 0.9rem 1rem; display: grid; gap: 0.9rem; }
+.ro-modal .ro-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; }
 .ro-modal .ro-title, .ro-modal .ro-foot { flex: none; }
 .ro-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.6rem 1rem; border-top: 1px solid var(--border); background: var(--surface-2); }
 

@@ -32,7 +32,7 @@ Cada origem tem aba própria na página e seção própria no sino; o popup só 
 
 **Janela no estilo do Ragnarok** (barra de título em degradê, azul para o jogo e dourado para o aplicativo; temas claro e
 escuro), com:
-- conteúdos novos em cartões: imagem própria ou marcador, nome, raridade com a cor da raridade, encaixe, efeitos com o
+- conteúdos novos em cartões: imagem original do jogo (pelo sistema de ícones do app, inclusive a imagem padrão de carta), nome, raridade com a cor da raridade, encaixe, efeitos com o
   texto do jogo e "Como obter";
 - buffs e nerfs com antes → depois em verde ou vermelho;
 - mecânicas e ajustes em blocos compactos;
@@ -43,7 +43,8 @@ escuro), com:
 Nenhuma informação técnica (bundles, hashes, arquivos, extratores, workflows, caches) aparece nas notas.
 
 **Popup:** resumo da atualização mais recente do jogo (título, data, quantidades, conteúdos novos, até 5 buffs e nerfs,
-até 6 ajustes, "Ver todos os detalhes"), uma única vez:
+até 6 ajustes, "Ver todos os detalhes"). Abre sozinho na primeira visita e, se continuar não lida, mais uma vez depois de
+1 dia; uma atualização nova do jogo abre na hora; espera uma geração em andamento terminar:
 - "Ler depois" não marca como lida;
 - há "Marcar como lida" e "não abrir automaticamente";
 - visitante novo recebe só a mais recente de cada origem.
@@ -66,7 +67,7 @@ até 6 ajustes, "Ver todos os detalhes"), uma única vez:
 - **Conteúdo novo:** cartão gerado dos dados.
   - Efeitos e obtenção vêm da descrição oficial do jogo (`scripts/sync/descricoes.mjs`, análise estática do bundle de
     dados).
-  - Ícone genérico não conta como imagem própria.
+  - A interface usa a imagem original pelo identificador (ItemIcon/SkillIcon e manifestos).
   - O cálculo das autoconjurações usa o nome oficial.
 - **Buffs e nerfs** (`scripts/sync/balance.ts`): valores antes e depois, direção por vocabulário de campos e classificação
   buff, nerf, misto, rework ou ajuste.
@@ -86,11 +87,11 @@ até 6 ajustes, "Ver todos os detalhes"), uma única vez:
 | Mecânicas e ajustes | Teto por família das gemas | AJUSTE · "O jogo removeu o teto por família das gemas." |
 | Mecânicas e ajustes | Core principal | AJUSTE · "O cálculo do jogo passou a considerar elemento." |
 | Mecânicas e ajustes | Ficha do personagem | AJUSTE · alcance da linha |
-| Mecânicas e ajustes | Alcance | AJUSTE · Ainda não calculado (o motor não lê o alcance por habilidade) |
-| Mecânicas e ajustes | Bônus de pet | AJUSTE · Ainda não calculado (o RagnaForge ainda não simula pets) |
+| Mecânicas e ajustes | Alcance | AJUSTE · anunciado como não calculado; agora calculado desde a v1.3.0-beta.1 (§N.5) |
+| Mecânicas e ajustes | Bônus de pet | AJUSTE · anunciado como não calculado; agora calculado desde a v1.3.0-beta.1 (§N.5) |
 
 Sobre as cartas:
-- Nenhuma das duas tem imagem própria no jogo (o ícone é o genérico de todas as cartas), então aparece o marcador visual.
+- As duas usam a imagem padrão de carta do próprio jogo (o mesmo ícone das demais cartas).
 - No detalhe, o simulador informa que Lanças de Gelo (+5,0%) e Nevasca (+6,0%) entram no DPS e Nova de Gelo não.
 
 A v1.2.1-beta.1 do RagnaForge aparece só na aba RagnaForge.
@@ -102,23 +103,76 @@ A v1.2.1-beta.1 do RagnaForge aparece só na aba RagnaForge.
 - a escolha nova é sempre pelo menos tão boa quanto as gemas escolhidas sob a regra antiga, avaliadas nas condições novas;
 - o gerador completo com gemas Míticas também acumula.
 
-### N.5 Validação (04/12/2026, máquina local, Microsoft Edge)
+### N.5 Pets e alcance por habilidade (antes "ainda não calculados")
+**Pets.** A tabela pública do jogo tem 11 pets, cada um com nome, `mobId`, bônus e descrição oficial. Ela é extraída para
+`companions.json` → `pets`, por análise estática. Um pet não é companheiro de classe. No jogo, o pet é um item do inventário
+e cada herói carrega no máximo um.
+
+O motor soma os bônus de quem carrega nos mesmos pontos da fórmula oficial:
+- SOR nos atributos;
+- crítico, inteiro nas classes de crítico e pela metade nas outras, como nos itens;
+- dano crítico;
+- velocidade de ataque (%) na ficha e no combate;
+- redução de dano, antes do teto;
+- HP máximo (%) nos dois ramos da fórmula de HP, inclusive a tabela de HP por classe;
+- potência de buff;
+- maestria em todos os arquétipos (`archetype.ref`);
+- velocidade de movimento.
+
+Bônus de grupo e de economia (XP, drop, zeny, MVP, passe, vigor) e a regeneração fora de combate aparecem, mas ficam fora do
+simulador.
+
+O pet passa a fazer parte da build: seleção manual com trava, gerador (escolhe o melhor pet de combate para o objetivo),
+parties, comparações, builds salvas, links (`pt`), importação e exportação. Um pet removido do jogo vira aviso.
+
+O simulador oficial não inclui pets ("O que não entra é o pet"). Por isso a validação é pela fórmula oficial reproduzida em
+`tests/pets-alcance.test.ts`.
+
+**Alcance por habilidade.** Regra do jogo (`H6l`):
+- alcance próprio da habilidade, se existir;
+- aliado ou si mesmo: sem limite;
+- Basílica: alcance da ficha;
+- mágicas e de longo alcance (`rangedSkills` + `skillRangeLong`, extraídos): no mínimo 190;
+- as demais: alcance da ficha.
+
+No cálculo de dano oficial, o bônus de curto ou longo alcance segue o atributo de escala, então o alcance não muda o DPS. O
+RagnaForge o exibe na ficha (arma e classe; com habilidades) e no detalhe de cada habilidade.
+
+**Estado de suporte.** Os dois anúncios de 03/12/2026 passaram de "ainda não calculado" para "Agora calculado desde a
+v1.3.0-beta.1". A data e o texto do anúncio ficaram iguais, e nenhum anúncio novo do jogo foi criado.
+
+### N.6 Validação (04/12/2026, máquina local, Microsoft Edge)
 Cada teste é contado uma vez, pela última execução.
 
 | Etapa | Resultado |
 |---|---|
 | TypeScript (`tsc --noEmit`) | sem erros |
-| Suíte unitária (37 arquivos, 1 processo, lotes de 2 a 3 arquivos) | **406 testes aprovados**, 0 falhas |
-| Roteiros no Edge (17 roteiros) | 17 aprovados: **422 verificações** (13 roteiros com OK) + 4 roteiros de relatório (travas e persistência, gerar builds, desempenho, desempenho das gemas) sem falha |
-| Central de Novidades no Edge | 63 verificações, com a conferência da atualização real de 03/12/2026 e um histórico de teste servido só ao navegador |
-| Validação visual | 121 verificações e 72 capturas (simulador, sino, popup, página, aba RagnaForge e detalhe de item) em 1366×768, 1440×900, 1920×1080, 2560×1080, 2560×1440 e 3840×2160, temas claro e escuro |
+| Suíte unitária (38 arquivos, 1 processo, lotes de 1 a 3 arquivos) | **421 testes aprovados**, 0 falhas (inclui os 13 de pets e alcance) |
+| Roteiros no Edge (17 roteiros) | 17 aprovados: **433 verificações** (13 roteiros com OK) + 4 roteiros de relatório (travas e persistência, gerar builds, desempenho, desempenho das gemas) sem falha |
+| Central de Novidades no Edge | 74 verificações (detalhadas abaixo da tabela) |
+| Validação visual | 121 verificações e 72 capturas em 1366×768, 1440×900, 1920×1080, 2560×1080, 2560×1440 e 3840×2160, temas claro e escuro |
 | Build de produção | concluído (aviso já existente de pacote acima de 500 kB) |
-| Prévia em `/RagnaForge/` | app, índice, meses e endereço de item respondem 200; publicação (13), novidades (63) e dados (18) aprovados na prévia |
+| Prévia em `/RagnaForge/` | publicação (13), novidades (74) e dados (18) aprovados; pets e estado de suporte publicados |
+| Sincronização forçada (dry-run, build atual do jogo) | "sem alterações nos dados": a extração com as tabelas novas reproduz os dados aplicados |
 | PR automático (categoria B, cenário controlado) | PR #1 aberto pelo GitHub Actions contra a branch de teste, fechado sem merge; branches temporárias apagadas |
 
-Total consolidado: **828 verificações automatizadas distintas** (406 unitárias + 422 de navegador), além dos 4 roteiros de
-relatório, do TypeScript e do build. As execuções repetidas na prévia não entram de novo na conta. A interface mobile está
-fora do escopo (o app é para desktop).
+O roteiro da Central de Novidades confere:
+- popup na primeira visita, um lembrete depois de 1 dia e nenhum outro depois;
+- "ler depois", não lidas e "não abrir automaticamente";
+- imagens originais das duas cartas;
+- rolagem com a roda do mouse, teclado e após expandir detalhes;
+- histórico de teste com 60+ anúncios em 12 meses.
+
+Total consolidado: **854 verificações automatizadas distintas** (421 unitárias + 433 de navegador), além dos 4 roteiros de
+relatório, do TypeScript, do build e do dry-run. As execuções repetidas na prévia não entram de novo na conta. A interface
+mobile está fora do escopo (o app é para desktop).
+
+**Defeitos encontrados e corrigidos nesta etapa:**
+- **Popup:** não abria porque o registro antigo guardava só a data da última novidade mostrada. A nota do aplicativo, mais
+  nova, escondia a atualização do jogo. O registro antigo é descartado.
+- **Rolagem:** o layout do gerador trava a rolagem do documento no desktop. Além disso, o corpo das janelas da página
+  segurava a roda do mouse.
+- **HP do pet:** o bônus de HP máximo também precisa entrar no ramo da tabela de HP por classe, como no jogo.
 
 ---
 
@@ -171,7 +225,7 @@ O jogo publicou dois builds novos no mesmo dia: `gamedata-Cy6pI_GL.js` e, cerca 
 | **Gemas:** a função de soma por status (`f1`) e o teto por família saíram; as linhas entram com o valor inteiro (`K5(L, f1(e))` → `Q5(E)` no combate, na ficha e no bônus do equipamento) | **Sim** | Extrator aceita a forma nova só com prova no código (`somaLinhas: null`, `familias: []`); o motor já tratava "sem teto"; textos da interface dependem dos dados |
 | **Elemento da Core principal:** a Core recebe o elemento escolhido (brisa, talismã, espírito do Ventus) — `y9s` chama `i2` | **Sim** | Portado em `anchor` (`calculator.ts`); **validado no simulador oficial**: 4 builds de Sorcerer contra o Ifrit, DPS idêntico ao oficial (sem o ajuste, 3 das 4 davam outro número) — `tests/official-elemento.test.ts` |
 | **Alcance:** a ficha separa `range` (arma/classe) de `rangeLinha` (com habilidades à distância) | Sim, só exibição | Portado na ficha; nenhum cálculo de dano usa o alcance |
-| **Pets:** novos bônus de pet `dmgRed` e `maxHpPct` (pet de Natal "Anjo de Helheim") | Sim | O RagnaForge não modela pets (limitação já existente); fica de fora |
+| **Pets:** novos bônus de pet `dmgRed` e `maxHpPct` (pet de Natal "Anjo de Helheim") | Sim | O RagnaForge não modelava pets na v1.2.1-beta.1; modelados na v1.3.0-beta.1 (§N.5) |
 | **Janela de ruína dos chefes** | **Não**: mesma lógica, nomes minificados trocados (`wt`→`Ft`, `le`→`me`...) | Regex do extrator sem nomes fixos; arena, Torre e chefes idênticos aos anteriores |
 | **2 cartas de Natal:** Carta Hatii de Inverno (lendária, armadura: dano em chefe +10%, Lanças de Gelo Nv 5 a 5% ao atacar, Nova de Gelo Nv 3 a 10% ao ser atingido) e Carta do Ktullanux Desperto (mítica, capa: dano em chefe +30%, ATQ/ATQM +15%, dano recebido −10%, Nevasca Nv 5 a 6% ao atacar) | Sim | Efeitos já suportados; verificadas no motor e no gerador (`tests/natal-cards.test.ts`). Não há ícone próprio no servidor; o jogo e o RagnaForge usam o ícone padrão de carta. Os IDs são herdados das cartas de origem (4324 e 4419) |
 | Habilidades, classes, buffs, nerfs, itens, monstros e regras | **Nenhuma mudança** | Comparação registro a registro |

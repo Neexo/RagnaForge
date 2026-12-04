@@ -95,6 +95,31 @@ com × sem a gema) e marca cada linha como **essencial** (tirar reduz o objetivo
 cura ou buffs) ou **flexível** (pode ser trocada por outro atributo válido sem mudar o resultado atual). O simulador oficial não
 tem gemas: o link copiado avisa isso.
 
+### Pets
+
+Em **Opções avançadas**, "Pet (mascote que o herói carrega)" escolhe um dos pets públicos do jogo. O pet não é o
+companheiro de classe (homúnculo, elemental, torreta). Abaixo do seletor aparecem os bônus:
+- **No cálculo**, só para quem carrega, como no jogo: SOR, crítico (inteiro nas classes de crítico, metade nas outras),
+  dano crítico, velocidade de ataque, redução de dano, HP máximo, potência dos buffs que ele lança, maestria em todos os
+  arquétipos e velocidade de movimento (na ficha).
+- **Fora do simulador**: bônus de grupo e de economia (XP, drop, zeny, MVP, passe de batalha, vigor) e a regeneração fora
+  de combate.
+
+O gerador escolhe o pet que mais rende para o objetivo. Com o cadeado do pet fechado, ele mantém o escolhido. O pet vai junto
+nas builds salvas, links, importação, exportação, parties e comparações. Um pet que deixou de existir no jogo vira aviso.
+
+### Alcance
+
+A ficha mostra o **alcance da arma e da classe** e o **alcance com habilidades**. O detalhe de cada habilidade mostra o
+alcance dela, com a regra do jogo:
+- habilidades em aliados ou em si mesmo: sem limite;
+- mágicas e de longo alcance: no mínimo o longo alcance (190);
+- as demais (e a Basílica): o alcance da arma e da classe;
+- uma habilidade com alcance próprio nos dados usa esse valor.
+
+No cálculo de dano do jogo, o alcance não muda o resultado (curto ou longo alcance segue o atributo de escala da
+habilidade), então ele é só exibição.
+
 ### Party
 
 **Party** monta de 1 a 4 heróis, sem repetir classe (regra do RagnaIdle; no jogo o 4º exige o nó "Legião" da Ascensão). Começa com 3 vagas; "+ Adicionar personagem" e o "×" de cada vaga mudam a quantidade (o contador mostra, por exemplo, 3/4), e o "★ principal" escolhe o DPS principal (sem escolher, é o de maior DPS). O objetivo da party é sempre o DPS da equipe (sem escolha). Cada vaga pode ser automática ou ter classe, função
@@ -255,15 +280,17 @@ As novidades têm duas origens, sempre separadas:
   - O que o RagnaForge ainda não calcula aparece marcado como **"Ainda não calculado"**.
 - **RagnaForge** (o simulador): funcionalidades novas, correções e melhorias do próprio aplicativo.
 
-**Popup:** ao abrir o RagnaForge, aparece o resumo da atualização mais recente **do jogo**, uma única vez e só se for dos
-últimos 14 dias. O resumo mostra:
+**Popup:** ao abrir o RagnaForge, aparece sozinho o resumo da atualização mais recente **do jogo** (nunca o changelog do
+RagnaForge). Na primeira visita ele abre; se a atualização continuar não lida, abre **mais uma vez depois de 1 dia**; depois
+disso fica só no sino e na página. Uma atualização nova do jogo abre na hora. Se uma geração de build ou party estiver em
+andamento, o popup espera ela terminar. O resumo mostra:
 - título, data e quantidades;
 - conteúdos novos;
 - principais buffs e nerfs;
 - ajustes de mecânica.
 
 Os botões são:
-- **"Ler depois"** (ou fechar): a novidade continua não lida e o popup não volta para ela.
+- **"Ler depois"** (ou fechar): a novidade continua não lida (no sino e na página).
 - **"Marcar como lida"**.
 - **"Ver todos os detalhes"**.
 - **"não abrir automaticamente"**: desliga o popup (o sino continua funcionando).

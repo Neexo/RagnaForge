@@ -307,6 +307,29 @@ Na interface isso aparece em linguagem simples; nunca como bônus calculado.
 - metadados são ignorados;
 - conteúdo idêntico (assinatura dos itens) não entra duas vezes.
 
+**Mecânica que o RagnaForge passou a calcular:**
+- `atualizarSuporte` mede de novo cada item "ainda não calculado".
+- Um sistema inteiro (pets) só conta quando o motor o declara em `SISTEMAS_MODELADOS` (`src/engine/calculator.ts`),
+  declaração coberta pelos testes do motor. Campos isolados contam quando o motor lê o campo.
+- O item passa a "calculado" com `suportadoDesde` (versão do RagnaForge e data). Data, título e textos do anúncio ficam
+  como estavam, e nenhum anúncio novo do jogo é criado: a implementação entra no changelog do RagnaForge.
+- Isso roda antes do build da publicação (`revisar-novidades.ts`, com o motor validado pelos testes) e no job
+  "Atualizar o suporte das novidades" do workflow. Esse job faz commit só de `public/data/novidades/` na main, para o
+  estado ficar gravado.
+
+**Pets e alcance por habilidade na sincronização:**
+- O extrator lê a tabela de pets (`petTable` → `companions.json` → `pets`) e os dois conjuntos do alcance por habilidade
+  (`skillRangeLong` e `skillRangeBase` → `game.json` → `conjuntos`), pelo mesmo remapeamento de nomes por contexto. Os
+  nomes e o contexto estão em `data-sync/names.json`.
+- Os conjuntos de alcance não existiam no build antigo de referência: lá ficam ausentes, e o motor usa a regra sem eles.
+- Pets são uma coleção comparada registro a registro. Ajuste numérico em bônus de combate é conferido no motor com uma
+  build que carrega o pet (como itens e habilidades); bônus de grupo ou economia não mudam o cálculo. Pet novo com bônus
+  de combate também é conferido. Propriedade ou estrutura nova continua indo para revisão.
+- `node scripts/sync/adicionar-tabelas.mjs <gamedata.js> chave=nome …` registra uma tabela nova no mapa de referência
+  e mostra o nome dela no build antigo.
+- Verificado em 04/12/2026: sincronização forçada em dry-run com o build atual do jogo deu "sem alterações nos dados"
+  (a extração com as tabelas novas reproduz os dados aplicados).
+
 **Teste do PR automático:**
 - *Run workflow* com `cenario = teste-revisao` numa branch de teste: dados fictícios forçam a categoria B, o PR é aberto
   contra a própria branch de teste e nada é publicado.

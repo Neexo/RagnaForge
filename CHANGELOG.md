@@ -11,10 +11,16 @@ Versões do RagnaForge (aplicação). Atualizações dos **dados** do RagnaIdle 
 - Página de novidades (?novidades) com o histórico completo por mês e ano, pesquisa (classe, habilidade, equipamento, carta, gema; sem acento nem maiúscula) e filtros por data, classe, categoria, tipo de alteração e cálculo no RagnaForge.
 - Cada atualização e cada item (carta, habilidade, alteração) têm endereço próprio para compartilhar (?novidades=<id>&item=<item>), sem interferir nos links de builds e parties.
 - Tudo é gerado automaticamente das diferenças reais (dados, descrições oficiais do jogo e código de cálculo; o aplicativo, do changelog), sem textos escritos à mão para cada atualização.
-- Conteúdo que o RagnaForge ainda não calcula aparece identificado ("Ainda não calculado"), nunca como bônus calculado.
+- Conteúdo que o RagnaForge ainda não calcula aparece identificado ("Ainda não calculado"), nunca como bônus calculado. Quando o RagnaForge passa a calcular uma mecânica anunciada, o anúncio original continua igual e passa a indicar "Agora calculado" com a versão.
+- Pets: escolha do pet que cada herói carrega (os 11 pets públicos do jogo, com a descrição oficial), com os bônus de combate calculados como no jogo (SOR, crítico, dano crítico, velocidade de ataque, redução de dano, HP máximo, potência de buff, maestria de arquétipos e velocidade de movimento). Bônus de grupo e de economia (XP, drop, zeny, MVP, passe, vigor) aparecem, mas não entram no simulador. O gerador escolhe o pet que mais rende para o objetivo; travado, mantém o escolhido. Vale para parties, comparações, builds salvas, links, importação e exportação.
+- Alcance por habilidade: a ficha mostra o alcance da arma e da classe e o alcance com habilidades, e cada habilidade mostra o seu, com a regra do jogo. No cálculo de dano do jogo o alcance não muda o resultado: é só exibição.
 
 ### Melhorias
 - Histórico dividido em índice compacto e um arquivo por mês: ao abrir o gerador só o índice é baixado; os meses anteriores, quando abertos.
+- Popup de novidades: abre sozinho na primeira visita com a atualização mais recente do jogo e, se ela continuar não lida, mais uma vez depois de 1 dia; uma atualização nova abre na hora. Não interrompe uma geração em andamento. O registro antigo que podia esconder a atualização do jogo é descartado.
+- Página de novidades rola normalmente (roda do mouse, barra e teclado) em qualquer resolução; janelas longas rolam por dentro.
+- Imagens originais do RagnaIdle nas novidades (cartas, inclusive a imagem padrão de carta do jogo, equipamentos e habilidades), pelo mesmo sistema de ícones do resto do app.
+- A sincronização passa a extrair a tabela de pets e as regras de alcance por habilidade; ajustes numéricos de pets são conferidos no motor como os de itens e habilidades; estrutura nova continua exigindo revisão.
 - A sincronização automática grava a novidade no mesmo commit (categoria A) ou no Pull Request de revisão (categoria B, como pendente). Ao publicar a main (atualização B aprovada), o suporte das novidades pendentes é medido no motor validado.
 - Sem anúncios duplicados: recompilação do jogo, nomes minificados novos e metadados não geram novidade; conteúdo idêntico não entra duas vezes.
 - O bundle de referência anterior fica no cache da sincronização para o diff de código das notas.

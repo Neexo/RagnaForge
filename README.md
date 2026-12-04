@@ -40,6 +40,8 @@ O RagnaForge monta e analisa builds do RagnaIdle direto no navegador. Você esco
   - pesquisa e filtros (data, classe, categoria, tipo de alteração, cálculo no RagnaForge);
   - endereço próprio para cada atualização e cada item.
 - **Tudo automático:** gerado das diferenças reais entre versões. O que o RagnaForge ainda não calcula aparece marcado.
+- **Pets:** cada herói pode carregar um dos pets do jogo, com os bônus de combate calculados como no jogo. O gerador escolhe o melhor para o objetivo, ou mantém o pet travado.
+- **Alcance por habilidade:** a ficha mostra o alcance da arma e da classe e o alcance com habilidades; cada habilidade mostra o seu (só exibição, como no cálculo do jogo).
 
 <details>
 <summary>Novidades da v1.2.1-beta.1</summary>
@@ -122,7 +124,7 @@ Detalhes em [docs/GUIA.md](docs/GUIA.md) e [docs/RAGNAFORGE_OVERVIEW.md](docs/RA
 
 - **Gemas:** as probabilidades de sorteio de linhas e valores não são publicadas pelo jogo, e o simulador oficial não tem gemas. O efeito delas segue o código do próprio jogo.
 - **Atributos sem efeito no motor de combate:** alguns atributos de gema não mudam os números do motor e aparecem como flexíveis. Exemplos: redução de dano por raça, resistências, acerto, regeneração, cura causada e recebida, Velocidade no PvP e "Dano de veneno e sangramento" (`dotDmg`, que nenhuma parte do motor oficial lê).
-- **Pets:** os bônus de pet (inclusive os novos de dano recebido e HP máximo) não são modelados.
+- **Pets:** o simulador oficial não inclui pets, então os bônus de combate dos pets seguem a fórmula do jogo (conferida em testes), sem comparação direta com o simulador. Bônus de grupo e de economia (XP, drop, zeny, MVP, passe, vigor) não entram no simulador.
 - **Gerador:** faz uma busca local e não garante o melhor resultado possível.
 - **Estimativas:** as notas dos objetivos, a cura por segundo e a sobrevivência da party são estimativas do RagnaForge.
 - **Sincronização dos dados:** só sincroniza o que os extratores reconhecem nos arquivos públicos. Mecânicas novas, fórmulas alteradas, reworks e mudanças de estrutura exigem revisão manual (o motor do RagnaForge é atualizado por uma pessoa). Os horários programados do GitHub Actions podem atrasar.

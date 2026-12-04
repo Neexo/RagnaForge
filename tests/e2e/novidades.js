@@ -50,17 +50,25 @@ async page => {
   ok(/Lendária/.test(th) && /Encaixe: Armadura/.test(th) && /Dano contra chefes \+10%/.test(th) && /5% de chance de lançar Lanças de Gelo nível 5 ao atacar/.test(th) && /10% de chance de lançar Nova de Gelo nível 3 ao ser atingido/.test(th), 'Carta Hatii de Inverno: lendária, armadura, efeitos do jogo');
   ok(/Mítica/.test(tk) && /Encaixe: Capa/.test(tk) && /Dano contra chefes \+30%/.test(tk) && /ATQ \+15%/.test(tk) && /ATQM \+15%/.test(tk) && /Dano recebido −10%/.test(tk) && /6% de chance de lançar Nevasca nível 5 ao atacar/.test(tk), 'Carta do Ktullanux Desperto: mítica, capa, efeitos do jogo');
   ok(/Como obter:/.test(th) && /Como obter:/.test(tk), 'forma de obtenção informada pelo jogo nas duas cartas');
-  ok((await hatii.locator('.pn-noimg').count()) === 1 && (await ktu.locator('.pn-noimg').count()) === 1, 'sem imagem própria no jogo: marcador visual (nenhuma imagem inventada)');
+  ok((await hatii.locator('.pn-art img[src*="/assets/cards/"]').count()) === 1 && (await ktu.locator('.pn-art img[src*="/assets/cards/"]').count()) === 1 && (await page.locator(`${popup} .pn-noimg`).count()) === 0, 'imagem original do jogo nas duas cartas (imagem padrão de carta, sem ícone criado)');
   ok((await page.locator(`${popup} .pn-card .selo-novo`).count()) === 2, 'selo NOVO nas duas cartas');
   const mec = page.locator(`${popup} section[aria-label="Mecânicas e ajustes"]`);
   const tm = await mec.innerText();
   ok(/Teto da soma por status das gemas/.test(tm) && /Teto por família das gemas/.test(tm) && /Core principal/.test(tm), 'regras das gemas e Core principal como ajustes de mecânica');
   ok((await mec.locator('.selo-ajuste').count()) >= 3, 'selo AJUSTE nas mecânicas');
   const pet = mec.locator('.pn-row', { hasText: 'Bônus de pet' });
-  ok(/Ainda não calculado/.test(await pet.innerText()) && /ainda não simula este sistema/.test(await pet.innerText()), 'bônus de pets identificados, mas não calculados pelo RagnaForge');
+  ok(/Agora calculado/.test(await pet.innerText()) && /desde a v1\.3\.0-beta\.1/.test(await pet.innerText()) && /mudança no cálculo|Bônus de pet/.test(await pet.innerText()), 'bônus de pets: anunciados como não calculados e agora calculados pelo RagnaForge (anúncio preservado)');
+  ok(/Agora calculado/.test(await mec.locator('.pn-row').filter({ has: page.getByText('Alcance', { exact: true }) }).innerText()), 'alcance por habilidade agora calculado (exibição)');
   await page.locator(`${popup} button:has-text("Ler depois")`).click(); await page.waitForTimeout(300);
   await page.reload(); await settle();
   ok((await page.locator(popup).count()) === 0 && (await count()) === origens, 'o popup não volta; continua não lida (sem acumular o histórico)');
+  // continua não lida: um único lembrete depois de 1 dia; depois disso só no sino
+  const voltaUmDia = () => page.evaluate((id) => { const a = JSON.parse(localStorage.getItem('ragnaforge.novidades.popup.v2') || '{}'); if (a[id]) a[id].t -= 25 * 3600 * 1000; localStorage.setItem('ragnaforge.novidades.popup.v2', JSON.stringify(a)); }, recenteJogo.id);
+  await voltaUmDia(); await page.reload(); await settle();
+  ok((await page.locator(popup).count()) === 1, 'depois de 1 dia, ainda não lida: o popup abre mais uma vez');
+  await page.locator(`${popup} button:has-text("Ler depois")`).click(); await page.waitForTimeout(200);
+  await voltaUmDia(); await page.reload(); await settle();
+  ok((await page.locator(popup).count()) === 0 && (await count()) === origens, 'depois do lembrete, não abre mais sozinho (fica no sino)');
   await page.evaluate(() => localStorage.setItem('ragnaforge.novidades.semPopup.v1', '1'));
   reqs.length = 0;
   await page.reload(); await settle();
@@ -74,7 +82,7 @@ async page => {
   ok((await page.locator(popup).count()) === 1, 'popup automático para quem já usava');
   await page.locator(`${popup} button:has-text("Ler depois")`).click(); await page.waitForTimeout(300);
   ok((await count()) === c1, '"ler depois" não marca como lida');
-  await page.evaluate(() => localStorage.removeItem('ragnaforge.novidades.popupVisto.v1'));
+  await page.evaluate(() => localStorage.removeItem('ragnaforge.novidades.popup.v2'));
   await page.reload(); await page.waitForSelector(popup);
   await page.locator(`${popup} button:has-text("Marcar como lida")`).click(); await page.waitForTimeout(300);
   ok((await count()) === c1 - 1 && (await page.locator(popup).count()) === 0, 'popup: "marcar como lida" fecha e desconta');
@@ -103,7 +111,7 @@ async page => {
   await page.keyboard.press('Escape'); await page.waitForTimeout(300);
   ok((await det.count()) === 0 && await page.evaluate((id) => location.search === `?novidades=${id}`, recenteJogo.id), 'fechar o detalhe volta à atualização');
   await page.goto(U + `?novidades=${recenteJogo.id}&item=mecanica-Bonus-de-pet`); await page.waitForSelector('.ro-modal[aria-label="Bônus de pet"]'); await page.waitForTimeout(300);
-  ok(/Ainda não calculado/.test(await page.locator('.ro-modal').innerText()), 'endereço direto de um item abre o detalhe dele');
+  ok(/Agora calculado/.test(await page.locator('.ro-modal').innerText()), 'endereço direto de um item abre o detalhe dele');
   await page.keyboard.press('Escape'); await page.waitForTimeout(200);
   await page.locator('.news-page button:has-text("Voltar ao simulador")').click(); await page.waitForTimeout(500);
   ok((await page.locator('.btn-forge').count()) === 1, 'voltar ao simulador');
@@ -113,7 +121,7 @@ async page => {
   await page.reload(); await page.waitForSelector(popup);
   await page.locator(`${popup} label:has-text("não abrir automaticamente") input`).check();
   await page.locator(`${popup} button:has-text("Ler depois")`).click();
-  await page.evaluate(() => localStorage.removeItem('ragnaforge.novidades.popupVisto.v1'));
+  await page.evaluate(() => localStorage.removeItem('ragnaforge.novidades.popup.v2'));
   await page.reload(); await settle();
   ok((await page.locator(popup).count()) === 0 && (await count()) > 0, '"não abrir automaticamente" respeitado (o sino continua contando)');
 
@@ -143,6 +151,37 @@ async page => {
     ok((await page.locator('.news-month').last().locator('.ro-win').count()) > 0, 'mês anterior carregado sob demanda');
   }
 
+  // 6) rolagem da página de novidades (o gerador trava a rolagem do documento no desktop; aqui ela é liberada)
+  await page.setViewportSize({ width: 1366, height: 768 });
+  await page.goto(U + '?novidades'); await page.waitForSelector('.news-month'); await page.waitForTimeout(500);
+  const rolagem = () => page.evaluate(() => ({ h: document.documentElement.scrollHeight, v: innerHeight, y: scrollY, w: document.documentElement.scrollWidth > innerWidth }));
+  let rl = await rolagem();
+  ok(rl.h > rl.v, `página mais alta que a tela (${rl.h} > ${rl.v}): há o que rolar`);
+  await page.mouse.move(683, 400);
+  for (let i = 0; i < 30; i++) { await page.mouse.wheel(0, 1500); await page.waitForTimeout(60); }
+  await page.waitForTimeout(800);
+  rl = await rolagem();
+  ok(rl.y + rl.v >= rl.h - 2 && !rl.w, `rolagem com a roda do mouse chega ao fim, sem rolagem lateral (${rl.y + rl.v}/${rl.h})`);
+  await page.keyboard.press('Home'); await page.waitForTimeout(300);
+  ok((await rolagem()).y === 0, 'tecla Home volta ao topo');
+  await page.keyboard.press('End'); await page.waitForTimeout(400);
+  rl = await rolagem();
+  ok(rl.y + rl.v >= rl.h - 2, 'tecla End chega ao fim');
+  await page.locator('.news-tab', { hasText: 'RagnaForge' }).click(); await page.waitForTimeout(400);
+  const mais = page.locator('.news-month').last().locator('button:has-text("Carregar detalhes do mês")');
+  if (await mais.count()) { await mais.click(); await page.waitForTimeout(400); }
+  for (const d of await page.locator('.news-page details').all()) await d.evaluate((el) => { el.open = true; });
+  await page.keyboard.press('End'); await page.waitForTimeout(400);
+  rl = await rolagem();
+  const ultimo = await page.locator('.news-page .ro-win').last().evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight + 1);
+  ok(rl.y + rl.v >= rl.h - 2 && ultimo, 'depois de expandir detalhes e carregar mês anterior, o último anúncio fica acessível');
+  await page.goto(U + `?novidades=${recenteJogo.id}&item=novo-Natal-Hatii-Card`); await page.waitForSelector('.ro-modal'); await page.waitForTimeout(300);
+  ok(await page.locator('.ro-modal .ro-body').evaluate((el) => getComputedStyle(el).overflowY === 'auto'), 'janela de detalhes rola por dentro quando o conteúdo é longo');
+  await page.keyboard.press('Escape');
+  await page.goto(U); await settle();
+  ok(await page.evaluate(() => !document.documentElement.classList.contains('pagina-novidades') && getComputedStyle(document.body).overflow === 'hidden'), 'de volta ao gerador: a rolagem dele continua como era (por painéis)');
+  await page.setViewportSize({ width: 1440, height: 900 });
+
   // ---------- Parte 2: histórico de TESTE (só neste navegador) ----------
   const per = (iso) => { const p = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo', year: 'numeric', month: '2-digit' }).formatToParts(new Date(iso)); return `${p.find((x) => x.type === 'year').value}-${p.find((x) => x.type === 'month').value}`; };
   const it = (o) => ({ detalhes: [], suporte: 'suportado', ...o });
@@ -165,6 +204,13 @@ async page => {
       it({ area: 'aplicativo', tipo: 'correcao', chave: 'correcao-2', titulo: 'Correções', detalhes: ['correção de teste'] }),
     ] },
   ];
+  // histórico grande: 60 anúncios do jogo espalhados de jan a out de 2026
+  for (let i = 0; i < 60; i++) {
+    const mes = String(1 + (i % 10)).padStart(2, '0'), dia = String(1 + Math.floor(i / 10) * 4).padStart(2, '0');
+    fx.push({ id: `teste-massa-${i}`, tipo: 'dados', data: `2026-${mes}-${dia}T15:00:00.000Z`, titulo: `[TESTE] Atualização em massa ${i}`, resumo: 'teste', revisao: 'revisada', origem: 'teste', itens: [
+      it({ area: 'equipamentos', tipo: 'novo', chave: `novo-massa-${i}`, nome: `Equipamento em massa ${i}`, titulo: `Novo equipamento: Equipamento em massa ${i}`, conteudo: { tipo: 'equipamento', raridade: 'rare', slot: 'Arma', imagem: null, efeitos: ['ATQ +1'], fonteEfeitos: 'dados' } }),
+    ] });
+  }
   const uniq = (a) => [...new Set(a.filter(Boolean))].sort();
   const fIdx = {
     versao: 1, total: fx.length,
@@ -181,7 +227,7 @@ async page => {
   });
   reqs.length = 0;
   await page.goto(U + '?novidades'); await page.waitForSelector('.news-month'); await page.waitForTimeout(500);
-  ok((await page.locator('.news-month-h h3').allInnerTexts()).join('|') === 'Dezembro de 2026|Novembro de 2026', 'teste: meses do jogo, do mais recente ao mais antigo');
+  ok((await page.locator('.news-month-h h3').allInnerTexts()).slice(0, 2).join('|') === 'Dezembro de 2026|Novembro de 2026', 'teste: meses do jogo, do mais recente ao mais antigo');
   const ent = page.locator('.news-entry', { hasText: '[TESTE] Atualização de dezembro' });
   ok((await ent.locator('.selo-buff').innerText()) === 'BUFF' && (await ent.locator('.selo-nerf').innerText()) === 'NERF' && (await ent.locator('.selo-misto').count()) === 1 && (await ent.locator('.selo-novo').count()) === 1, 'selos NOVO, BUFF, NERF e MISTO');
   const sopro = await ent.locator('.pn-bal', { hasText: 'Sopro do Dragão' }).innerText();
@@ -231,6 +277,13 @@ async page => {
   const tApp = await page.locator('.news-page .news-main').innerText();
   ok(/correção de teste/.test(tApp) && !/coisa nova de teste/.test(tApp), 'aba RagnaForge: filtro por tipo (Correção)');
   await page.locator('.news-tab', { hasText: 'RagnaIdle' }).click(); await page.waitForTimeout(400);
+  await sel('Filtrar por data', '2026'); await page.waitForTimeout(1500);
+  const nMeses = await page.locator('.news-month').count();
+  await page.keyboard.press('End'); await page.waitForTimeout(500);
+  const fim = await page.evaluate(() => ({ h: document.documentElement.scrollHeight, v: innerHeight, y: scrollY }));
+  const ultimoAnuncio = await page.locator('.news-page .ro-win').last().evaluate((el) => el.getBoundingClientRect().bottom <= innerHeight + 1);
+  ok(nMeses >= 11 && fim.y + fim.v >= fim.h - 2 && ultimoAnuncio, `histórico grande (${nMeses} meses, 60+ anúncios): rolagem até o último`);
+  await sel('Filtrar por data', ''); await page.keyboard.press('Home');
   // compartilhar: endereço próprio da atualização e do item
   await page.context().grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
   const ent2 = page.locator('.news-entry', { hasText: '[TESTE] Atualização de dezembro' });
