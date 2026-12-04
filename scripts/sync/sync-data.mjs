@@ -80,6 +80,7 @@ export function reportMarkdown(r) {
   if (r.dadosAntes) L.push(`- Dados: \`${r.dadosAntes}\`${r.dadosDepois && r.dadosDepois !== r.dadosAntes && r.cmp?.mudou ? ` → \`${r.dadosDepois}\`` : ''}`);
   if (r.nomes) L.push(`- Nomes minificados: ${r.nomes.remapeados} de ${r.nomes.total} remapeados pelo contexto (build novo)`);
   for (const f of r.extracao?.falhas ?? []) L.push(`- Extrator de ${f.parte}: não reconheceu o código novo (${f.erro}); ${f.arquivo} mantido como estava`);
+  if (r.novidade) L.push(`- Central de Novidades: ${r.novidade}`);
   if (r.impressao) L.push(`- Código de cálculo: ${r.impressao.iguais ? 'igual à referência' : `mudou (${r.impressao.novas} função(ões) nova(s)/alterada(s), ${r.impressao.removidas} removida(s))`}`);
   if (r.razoes?.length) { L.push('', '### Motivos'); for (const x of r.razoes) L.push(`- ${x}`); }
   if (r.resumo?.length) { L.push('', '### Resumo'); for (const x of r.resumo) L.push(`- ${x}`); }
@@ -100,6 +101,26 @@ export function reportMarkdown(r) {
   if (r.validacao?.avisos?.length) { L.push('', '### Avisos da validação'); for (const x of r.validacao.avisos.slice(0, 20)) L.push(`- ${x}`); }
   L.push('', `_Modo: ${r.aplicado ? 'aplicado à cópia de trabalho' : r.modo === 'aplicar' ? 'sincronizar (nada a aplicar; nada foi alterado)' : 'dry-run (nada foi alterado)'}._`);
   return L.join('\n');
+}
+
+/**
+ * Gera a novidade (Central de Novidades) da atualização aplicada, pelas diferenças reais: dados anteriores × atuais
+ * e, quando os dois bundles estão no cache, o diff semântico do código de cálculo. Revisada só na categoria A.
+ */
+function makeNote({ work, oldDir, dataDir, cacheDir, baseline, gamedataFile, r, categoria, dados, id }) {
+  const bin = path.join(ROOT, 'node_modules', 'vite-node', 'vite-node.mjs');
+  const oldBundle = baseline.bundles?.gamedata?.nome ? path.join(cacheDir, baseline.bundles.gamedata.nome) : null;
+  const args = [bin, path.join(ROOT, 'scripts', 'sync', 'patch-notes-cli.ts'), '--', '--old', oldDir, '--new', dataDir, '--dados', dados ?? 'x',
+    '--anterior', r.dadosAntes ?? '', '--data', r.verificadoEm, '--bundle', r.bundles?.gamedata?.nome ?? '', '--out', path.join(dataDir, 'novidades.json'),
+    '--origem', categoria === 'A' ? 'sincronização automática' : 'sincronização (aguardando revisão)'];
+  if (id) args.push('--id', id);
+  if (categoria === 'A') args.push('--revisado');
+  if (r.impressao && !r.impressao.iguais) args.push('--codigo-mudou');
+  if (oldBundle && gamedataFile && oldBundle !== gamedataFile && fs.existsSync(oldBundle)) args.push('--old-bundle', oldBundle, '--new-bundle', gamedataFile);
+  if (r.motor) { fs.writeFileSync(path.join(work, 'motor-nota.json'), JSON.stringify(r.motor)); args.push('--motor', path.join(work, 'motor-nota.json')); }
+  const p = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', timeout: 5 * 60 * 1000, maxBuffer: 16 << 20 });
+  const last = (t) => (t || '').trim().split(/\r?\n/).filter(Boolean).pop() ?? '';
+  return p.status === 0 ? last(p.stdout) : `nota não gerada: ${last(p.stderr)}`;
 }
 
 /** Executa a sincronização. Devolve o resultado (também gravado no relatório). Nunca lança: falha vira C. */
@@ -149,7 +170,7 @@ export async function runSync(opts) {
         disc = { entry: man.entry, gamedata: man.gamedata, game: man.game, bundles: { entry: { nome: man.entry }, gamedata: { nome: man.gamedata }, ...(man.game ? { game: { nome: man.game } } : {}) } };
       } else {
         try {
-          disc = await discoverBundles(cacheDir, { quickEntry: opts.force ? null : state.entradaVerificada ?? null, ...(opts.get ? { get: opts.get } : {}) });
+          disc = await discoverBundles(cacheDir, { quickEntry: opts.force ? null : state.entradaVerificada ?? null, keep: [baseline.bundles?.gamedata?.nome].filter(Boolean), ...(opts.get ? { get: opts.get } : {}) });
         } catch (e) {
           return finish({ categoria: 'C', razoes: [`descoberta dos bundles: ${e.message}`] });
         }
@@ -225,6 +246,10 @@ export async function runSync(opts) {
       if (cmp.mudou) {
         const now = r.verificadoEm;
         const hist = readJson(path.join(dataDir, 'data-history.json'), { atualizacoes: [] });
+        // dados anteriores guardados para as notas de atualização (comparação com os novos)
+        const oldSnap = path.join(work, 'old-data');
+        fs.mkdirSync(oldSnap, { recursive: true });
+        for (const f of DATA_FILES) fs.copyFileSync(path.join(dataDir, `${f}.json`), path.join(oldSnap, `${f}.json`));
         // integral: tudo é copiado para nomes temporários primeiro e só então trocado (uma falha no meio da
         // cópia não deixa uma mistura de versões; os temporários são apagados)
         const tmpNames = DATA_FILES.map((f) => [path.join(candDir, `${f}.json`), path.join(dataDir, `.${f}.json.sync-tmp`), path.join(dataDir, `${f}.json`)]);
@@ -252,6 +277,10 @@ export async function runSync(opts) {
         entry.dados = v.dados.id;
         hist.atualizacoes = [entry, ...(hist.atualizacoes ?? [])].slice(0, HISTORY_MAX);
         fs.writeFileSync(path.join(dataDir, 'data-history.json'), JSON.stringify(hist, null, 1));
+        r.novidade = makeNote({ work, oldDir: oldSnap, dataDir, cacheDir, baseline, gamedataFile, r, categoria: c.categoria, dados: v.dados.id, id: null });
+      } else if (r.impressao && !r.impressao.iguais) {
+        // só o código de cálculo mudou: a nota (em revisão) acompanha o PR
+        r.novidade = makeNote({ work, oldDir: dataDir, dataDir, cacheDir, baseline, gamedataFile, r, categoria: c.categoria, dados: r.dadosAntes, id: `codigo-${r.impressaoNova?.hash ?? 'x'}` });
       }
       fs.mkdirSync(syncDir, { recursive: true });
       // referência de nomes para o próximo build (só quando houve extração de um bundle real)

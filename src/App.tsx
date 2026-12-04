@@ -15,6 +15,8 @@ import { ResultPanel } from './components/ResultPanel';
 import { IconCtx, Modal, ThemeToggle, UiIcon, type IconManifest } from './components/common';
 import type { Evaluation } from './engine/build';
 import { dataChangeNotice, type DataHistory } from './utils/dataNotice';
+import { fetchNovidades, popupCandidata, type Novidade } from './utils/novidades';
+import { NewsBell, NewsPage, NewsPopup } from './components/News';
 
 const LAST = 'ragnaforge.last.v1';
 /** identificador dos dados do RagnaIdle com que a última build foi gravada (aviso quando os dados mudam) */
@@ -106,6 +108,26 @@ export default function App() {
   /** aviso de build gravada com dados anteriores do RagnaIdle */
   const [dataNotice, setDataNotice] = useState<string | null>(null);
   const [toast, setToast] = useState<string | null>(null);
+  // Central de Novidades: histórico, versão da contagem de não lidas, popup e página (?novidades)
+  const [novidades, setNovidades] = useState<Novidade[]>([]);
+  const [newsVer, setNewsVer] = useState(0);
+  const [newsPopup, setNewsPopup] = useState<Novidade | null>(null);
+  const [page, setPage] = useState<'app' | 'novidades'>(() => (new URLSearchParams(location.search).has('novidades') ? 'novidades' : 'app'));
+  useEffect(() => {
+    const f = () => setPage(new URLSearchParams(location.search).has('novidades') ? 'novidades' : 'app');
+    window.addEventListener('popstate', f);
+    return () => window.removeEventListener('popstate', f);
+  }, []);
+  const openNews = useCallback(() => {
+    history.pushState(null, '', `${location.pathname}?novidades${location.hash}`);
+    setPage('novidades');
+    window.scrollTo(0, 0);
+  }, []);
+  const closeNews = useCallback(() => {
+    history.pushState(null, '', `${location.pathname}${location.hash}`);
+    setPage('app');
+    setNewsVer((v) => v + 1);
+  }, []);
   const [confirmClear, setConfirmClear] = useState(false);
   const lastHash = useRef('');
 
@@ -161,6 +183,7 @@ export default function App() {
         });
         else if (ui?.slots?.length && ui.slots.length <= 4) partyU.set((u) => ({ ...u, slots: ui.slots!, main: ui.main ?? null }), false);
         setReady(true);
+        fetchNovidades().then((list) => { setNovidades(list); if (!new URLSearchParams(location.search).has('novidades')) setNewsPopup(popupCandidata(list)); });
       } catch (e) {
         setLoadError(e instanceof Error ? e.message : String(e));
       }
@@ -340,6 +363,25 @@ export default function App() {
   };
   const meta = gd().items as unknown as { _meta?: { extraidoEm?: string } };
 
+  // página de atualizações (?novidades): o histórico completo; o # da build é mantido para voltar ao simulador
+  if (page === 'novidades')
+    return (
+      <IconCtx.Provider value={icons}>
+        <NewsPage list={novidades} onBack={closeNews} header={(
+          <header className="topbar">
+            <div className="brand">
+              <h1 className="brand-title">
+                <button className="news-home" onClick={closeNews} aria-label="Voltar ao simulador">
+                  <img className="brand-logo" src={`${import.meta.env.BASE_URL}brand/logo-header.png`} alt="RagnaForge" width={660} height={220} />
+                </button>
+              </h1>
+            </div>
+            <div className="actions"><ThemeToggle /></div>
+          </header>
+        )} />
+      </IconCtx.Provider>
+    );
+
   return (
     <IconCtx.Provider value={icons}>
       <header className="topbar">
@@ -380,6 +422,7 @@ export default function App() {
           >
             <UiIcon name="vassoura" /> {confirmClear ? 'Confirmar limpeza' : 'Limpar'}
           </button>
+          <NewsBell list={novidades} version={newsVer} onOpenPage={openNews} onRead={() => setNewsVer((v) => v + 1)} />
           <ThemeToggle />
         </div>
       </header>
@@ -439,6 +482,7 @@ export default function App() {
       {modal === 'import' && <ImportModal onClose={() => setModal(null)} onLoad={(r) => { setPartyEdit(null); setB(r.build); setReport(r); setModal(null); flash('Build importada'); }} />}
       {modal === 'export' && <ExportModal b={b} ev={ev} objective={gen.objective} onClose={() => setModal(null)} />}
       {modal === 'about' && <AboutModal onClose={() => setModal(null)} />}
+      {newsPopup && !modal && <NewsPopup n={newsPopup} onClose={() => { setNewsPopup(null); setNewsVer((v) => v + 1); }} onOpenPage={openNews} />}
       {modal === 'compare' && (
         <CompareModal current={b} reference={reference} setReference={setReference} objective={gen.objective}
           onApply={(nb) => { setPartyEdit(null); setB(nb); flash('Build aplicada (Ctrl+Z desfaz)'); }} onClose={() => setModal(null)} />

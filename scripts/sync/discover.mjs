@@ -30,7 +30,7 @@ export const findChunk = (src, prefix) => src.match(new RegExp(`\\b${prefix}-[\\
  * Descobre e baixa (para `cacheDir`) os bundles atuais. `known` = { nome → sha256 } já presentes e válidos no
  * cache. Devolve { entry, gamedata, game, baixados, bundles: { papel: { nome, sha256 } } }.
  */
-export async function discoverBundles(cacheDir, { get = safeGet, quickEntry = null } = {}) {
+export async function discoverBundles(cacheDir, { get = safeGet, quickEntry = null, keep = [] } = {}) {
   fs.mkdirSync(cacheDir, { recursive: true });
   const html = (await get(BUILDER_URL, { maxBytes: 2 << 20, timeoutMs: 30_000 })).toString('utf8');
   if (!/<html/i.test(html)) throw new Error('a página do simulador oficial não veio em HTML');
@@ -73,6 +73,7 @@ export async function discoverBundles(cacheDir, { get = safeGet, quickEntry = nu
   // manifesto no formato do extrator (npm run extract -- --offline)
   fs.writeFileSync(path.join(cacheDir, 'manifest.json'), JSON.stringify({ gamedata, entry, game, downloadedAt: new Date().toISOString() }, null, 2));
   // o extrador de autoconjurações lê todos os jogo-*.js do cache: só o atual fica
-  for (const f of fs.readdirSync(cacheDir)) if (/\.js$/.test(f) && ![entry, gamedata, game].includes(f)) fs.rmSync(path.join(cacheDir, f), { force: true });
+  // o bundle de referência anterior (keep) fica no cache: as notas de atualização comparam o código dos dois
+  for (const f of fs.readdirSync(cacheDir)) if (/\.js$/.test(f) && ![entry, gamedata, game, ...keep].includes(f)) fs.rmSync(path.join(cacheDir, f), { force: true });
   return { inalterado: false, entry, gamedata, game, baixados, bundles };
 }

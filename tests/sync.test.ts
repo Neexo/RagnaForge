@@ -278,6 +278,11 @@ describe('sincronização completa (projeto isolado)', () => {
     expect(h.atualizacoes[0]).toMatchObject({ dados: v.dados.id, modificados: 1, adicionados: 0, removidos: 0, categoria: 'A' });
     expect(h.atualizacoes[0].rebalanceamentos[0].campos[0].campo).toBe('fx.atk');
     expect(fs.readFileSync(path.join(rep, 'relatorio.md'), 'utf8')).toMatch(/categoria A/);
+    // Central de Novidades: a nota sai da diferença real, revisada (A) e medida no motor
+    const nv = JSON.parse(fs.readFileSync(path.join(dd, 'novidades.json'), 'utf8')).novidades;
+    expect(nv[0]).toMatchObject({ id: `dados-${v.dados.id}`, tipo: 'dados', dados: v.dados.id });
+    expect(nv[0].itens[0]).toMatchObject({ tipo: 'rebalanceado', suporte: 'suportado' });
+    expect(nv[0].itens[0].detalhes[0]).toMatch(/→/);
     // segunda execução com a mesma base: nada muda (data da última atualização preservada)
     const r2 = await runSync({ ...base, root, candidate: cand });
     expect(r2.categoria).toBe('sem-alteracoes');

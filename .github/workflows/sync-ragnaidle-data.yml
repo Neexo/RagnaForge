@@ -26,6 +26,11 @@ on:
         description: 'Verificar de novo mesmo que a página use o mesmo script da última verificação'
         type: boolean
         default: false
+      cenario:
+        description: 'teste-revisao = cenário CONTROLADO de categoria B (dados fictícios com propriedade desconhecida): abre o PR contra a branch de onde foi disparado, nunca contra a main, e nunca publica'
+        type: choice
+        options: [nenhum, teste-revisao]
+        default: nenhum
 permissions:
   contents: read
 concurrency:
@@ -36,6 +41,7 @@ defaults:
     shell: bash
 env:
   MODO: ${{ github.event_name == 'workflow_dispatch' && inputs.modo || 'sincronizar' }}
+  CENARIO: ${{ github.event_name == 'workflow_dispatch' && inputs.cenario || 'nenhum' }}
 jobs:
   sincronizar:
     name: Verificar e extrair
@@ -52,7 +58,7 @@ jobs:
       base: ${{ steps.base.outputs.sha }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
-        with: { ref: main, persist-credentials: false }
+        with: { ref: "${{ env.CENARIO == 'teste-revisao' && github.ref_name || 'main' }}", persist-credentials: false }
       - id: base
         run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
       - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
@@ -71,6 +77,12 @@ jobs:
           flags="--report sync-report"
           if [ "$MODO" = "dry-run" ]; then flags="$flags --dry-run"; else flags="$flags --apply"; fi
           if [ "${{ github.event_name == 'workflow_dispatch' && inputs.forcar }}" = "true" ]; then flags="$flags --force"; fi
+          if [ "$CENARIO" = "teste-revisao" ]; then
+            # cenário controlado: cópia dos dados atuais com uma propriedade que o RagnaForge não conhece (força B)
+            mkdir -p /tmp/cenario-b && cp public/data/*.json /tmp/cenario-b/
+            node -e "const f='/tmp/cenario-b/items.json',fs=require('fs'),d=JSON.parse(fs.readFileSync(f));const k=Object.keys(d.cards)[0];d.cards[k].fx={...(d.cards[k].fx||{}),bonusDeTeste:1};fs.writeFileSync(f,JSON.stringify(d))"
+            flags="--report sync-report --apply --candidate /tmp/cenario-b --no-assets"
+          fi
           node scripts/sync/sync-data.mjs $flags
           echo "codigo=$?" >> "$GITHUB_OUTPUT"
           exit 0
@@ -110,7 +122,7 @@ jobs:
   publicar:
     name: Publicar dados (categoria A)
     needs: sincronizar
-    if: needs.sincronizar.outputs.categoria == 'A' && needs.sincronizar.outputs.aplicado == 'true'
+    if: needs.sincronizar.outputs.categoria == 'A' && needs.sincronizar.outputs.aplicado == 'true' && (github.event_name != 'workflow_dispatch' || inputs.cenario != 'teste-revisao')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -171,6 +183,7 @@ jobs:
         id: branch
         run: |
           branch="sync/dados-$CHAVE"
+          if [ "$CENARIO" = "teste-revisao" ]; then branch="sync/teste-$GITHUB_RUN_ID"; fi
           echo "branch=$branch" >> "$GITHUB_OUTPUT"
           if git ls-remote --exit-code --heads origin "$branch" >/dev/null; then
             echo "existe=true" >> "$GITHUB_OUTPUT"; echo "A branch $branch já existe: não duplica."; exit 0
@@ -189,7 +202,9 @@ jobs:
           body=$(printf '%s\n\n---\nRevise os motivos acima antes de aprovar: mudanças de fórmula, mecânica ou estrutura podem exigir ajuste no motor (src/engine) além dos dados. Aprovar = fazer o merge deste PR na main (o push dispara testes e publicação).\n\nExecução: %s' "$(cat /tmp/sync-report/relatorio.md)" "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID")
           body="${body:0:60000}"
           if [ -n "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then echo "PR já aberto para $branch"; exit 0; fi
-          if gh pr create --base main --head "$branch" --title "Dados do RagnaIdle para revisão manual ($CHAVE)" --body "$body"; then exit 0; fi
+          base=main; titulo="Dados do RagnaIdle para revisão manual ($CHAVE)"
+          if [ "$CENARIO" = "teste-revisao" ]; then base="${{ github.ref_name }}"; titulo="[TESTE] Cenário controlado de revisão ($CHAVE)"; fi
+          if gh pr create --base "$base" --head "$branch" --title "$titulo" --body "$body"; then exit 0; fi
           echo "::warning::O Actions não pôde abrir o Pull Request (Settings → Actions → General → 'Allow GitHub Actions to create and approve pull requests'). Abrindo/atualizando uma Issue."
           gh label create sincronizacao-revisao --color FBCA04 --description "Dados do RagnaIdle aguardando revisão manual" 2>/dev/null || true
           link="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$branch?expand=1"

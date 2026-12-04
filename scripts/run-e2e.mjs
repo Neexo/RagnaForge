@@ -14,7 +14,7 @@ import path from 'node:path';
 const LOCAL = 'http://localhost:5173/';
 const URL = (process.env.RF_URL ?? LOCAL).replace(/\/?$/, '/');
 const PW = 'npx --yes playwright@1.65.1 cli';
-const ALL = ['novas-funcoes', 'avancado', 'party', 'party-sim', 'travas-e-persistencia', 'gerar-builds', 'gemas', 'party-dinamica', 'composicao-automatica', 'temas-e-exportacao', 'alternativas-raridade', 'dados-atualizacao', 'publicacao'];
+const ALL = ['novas-funcoes', 'avancado', 'party', 'party-sim', 'travas-e-persistencia', 'gerar-builds', 'gemas', 'party-dinamica', 'composicao-automatica', 'temas-e-exportacao', 'alternativas-raridade', 'dados-atualizacao', 'novidades', 'publicacao'];
 const pick = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const scripts = pick.length ? pick : ALL;
 const outDir = 'test-results';
