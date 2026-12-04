@@ -27,6 +27,9 @@ const CODE_SETS: Record<string, string[]> = {
   critFullJobs: ['Thief', 'High Thief', 'Assassin', 'Assassin Cross', 'Guillotine Cross', 'Rogue', 'Stalker', 'Shadow Chaser', 'Rune Knight', 'Warlock', 'Ranger', 'Mechanic'],
   dexComboLines: ['Gunslinger'],
   magicReceivedStats: ['dano_magico_recebido'],
+  // alcance por habilidade (builds a partir de 03/12/2026; dados antigos sem esses conjuntos = regra ausente)
+  skillRangeLong: [],
+  skillRangeBase: [],
 };
 let codeSetCache: Record<string, Set<string>> | null = null;
 onDataReset(() => (codeSetCache = null));
@@ -36,6 +39,24 @@ function codeSet(k: string): Set<string> {
     codeSetCache = Object.fromEntries(Object.entries(CODE_SETS).map(([n, fb]) => [n, new Set(Array.isArray(c[n]) ? c[n] : fb)]));
   }
   return codeSetCache[k];
+}
+/** alcance corpo a corpo e longo alcance (constantes do jogo, mesmos valores da ficha) */
+export const ALCANCE_CORPO = 46;
+export const ALCANCE_LONGO = 190;
+/**
+ * Alcance de uma habilidade, como no jogo (alcance próprio > aliado/própria = ilimitado > as que usam o alcance da
+ * ficha > mágicas e de longo alcance = no mínimo o longo alcance > o alcance da ficha). No jogo ele decide se a
+ * habilidade alcança o alvo no combate em tempo real; o dano (curto × longo alcance) segue o atributo de escala, como
+ * no cálculo oficial: por isso o alcance é exibido, sem efeito no DPS.
+ */
+export function skillRange(skillId: string, fichaRange: number): number {
+  const s = gd().skillById[skillId];
+  if (!s) return fichaRange;
+  if (typeof s.alcance === 'number') return s.alcance;
+  if (s.target === 'ally' || s.target === 'self') return Infinity;
+  if (codeSet('skillRangeBase').has(skillId)) return fichaRange;
+  if (s.dmg_type === 'MAGIC' || codeSet('rangedSkills').has(skillId) || codeSet('skillRangeLong').has(skillId)) return Math.max(fichaRange, ALCANCE_LONGO);
+  return fichaRange;
 }
 const VENTUS = 'SO_SUMMON_VENTUS'; // hr
 const DECOY = 'ME_MAGICDECOY'; // _9s
@@ -198,8 +219,21 @@ function gearStat(e: Hero, key: string): number {
 }
 
 /** fr: potência de buff do herói. */
+/**
+ * Bônus de COMBATE do pet que o herói carrega (como no jogo: só valem para quem carrega). Os de grupo (XP, drop,
+ * zeny, MVP, passe de batalha) e o vigor não entram no simulador. Sem pet (ou pet desconhecido) = zero.
+ */
+/** sistemas do jogo que o motor modela por inteiro (a Central de Novidades mede o suporte por esta declaração) */
+export const SISTEMAS_MODELADOS = ['pet'] as const;
+export function petBuffs(aegis?: string | null) {
+  const b = (aegis ? gd().companions.pets?.[aegis]?.buffs : undefined) ?? {};
+  return {
+    regenHpS: b.regenHpS ?? 0, moveSpeed: b.moveSpeed ?? 0, archetype: b.archetype ?? 0, crit: b.crit ?? 0, critDmg: b.critDmg ?? 0,
+    buffPotency: b.buffPotency ?? 0, aspdPct: b.aspdPct ?? 0, luk: b.luk ?? 0, dmgRed: b.dmgRed ?? 0, maxHpPct: b.maxHpPct ?? 0,
+  };
+}
 export function buffPotency(e: Hero): number {
-  return 1 + passiveStat(e, 'buff_potency') + gearStat(e, 'buffPotency');
+  return 1 + passiveStat(e, 'buff_potency') + gearStat(e, 'buffPotency') + petBuffs(e.pet).buffPotency;
 }
 
 export interface SupportBuff {
@@ -382,22 +416,23 @@ export function computeSheet(e: Hero, opts: { noSkills?: boolean; buffFrom?: Her
   const l = gearBase(e);
   const i = gearTotals(e);
   const p = opts.noSkills ? emptyMods() : sheetMods(e, opts.buffFrom);
-  const c = { str: n.str + i.str, agi: n.agi + i.agi, vit: n.vit + i.vit, int: n.int + i.int, dex: n.dex + i.dex, luk: n.luk + i.luk };
+  const pet = petBuffs(e.pet);
+  const c = { str: n.str + i.str, agi: n.agi + i.agi, vit: n.vit + i.vit, int: n.int + i.int, dex: n.dex + i.dex, luk: n.luk + i.luk + pet.luk };
   const u = c.str + c.int * p.intToStr;
   const d = c.int + c.str * p.strToInt;
   const y = u + Math.floor(c.dex / 5) + Math.floor(c.luk / 5) + l.wAtk + i.atk + p.atk + t;
   const f = d + Math.floor((d * d) / 100) + Math.floor(c.dex / 5) + l.wAtk + l.matk + i.matk + p.matk + t;
   const v = hpFromTable(e.job, t); // x0() = true no jogo atual
-  const h = Math.max(1, Math.floor((40 + t * 12 + c.vit * 12) * classHpMult(e) * (1 + c.vit * S.vitHpCoef + i.hpPct / 100 + p.hpPct + (s ? 0 : 0.1)) + i.hpFlat));
-  const g = v != null ? Math.max(1, Math.floor(v * (1 + c.vit * 0.01) * (e.reborn ? 1.25 : 1) * (1 + i.hpPct / 100 + p.hpPct) + i.hpFlat)) : h;
+  const h = Math.max(1, Math.floor((40 + t * 12 + c.vit * 12) * classHpMult(e) * (1 + c.vit * S.vitHpCoef + i.hpPct / 100 + p.hpPct + pet.maxHpPct + (s ? 0 : 0.1)) + i.hpFlat));
+  const g = v != null ? Math.max(1, Math.floor(v * (1 + c.vit * 0.01) * (e.reborn ? 1.25 : 1) * (1 + i.hpPct / 100 + p.hpPct + pet.maxHpPct) + i.hpFlat)) : h; // o pet entra nos dois ramos, como no jogo
   const A = Math.max(1, Math.floor(((11 + t * 3 + c.int * 4) * (1 + p.spPct + (s ? 0.15 : 0)) + i.spFlat) * (1 + i.spPct / 100)));
   const C = Math.floor((c.vit * 0.7 + l.def + i.def + p.def + t * 0.3) * (1 + p.defPct));
   const R = Math.floor(mdefBase(t) + c.int * S.intMdefCoef + i.mdef + p.mdef);
   const N = t + c.dex + 80 + p.hit;
   const k = 100 + t + c.agi + Math.floor(c.luk / 5) + i.flee + p.flee;
-  const B = c.luk * 0.34 + i.crit + p.crit;
+  const B = c.luk * 0.34 + i.crit + p.crit + pet.crit;
   const M = aspdBase(t) + c.agi * S.agiAspdCoef + c.dex * S.dexAspdCoef + i.aspd;
-  const T = Math.max(120, Math.round(((aspdInterval(M, t >= 100) * 1e3) / (1 + Math.max(S.aspdPctFloor, i.aspdPct / 100))) * buffAspdFactor(p.aspdFlat, p.aspdPct)));
+  const T = Math.max(120, Math.round(((aspdInterval(M, t >= 100) * 1e3) / (1 + Math.max(S.aspdPctFloor, i.aspdPct / 100 + pet.aspdPct))) * buffAspdFactor(p.aspdFlat, p.aspdPct)));
   const Q = Math.floor(y * (1 + i.atkPct / 100 + p.atkPct));
   const X = Math.floor(f * (1 + i.matkPct / 100 + p.matkPct));
   const E = e.equip.rightHand ? equipItem(e.equip.rightHand.aegis)?.subType : null;
@@ -407,7 +442,7 @@ export function computeSheet(e: Hero, opts: { noSkills?: boolean; buffFrom?: Her
   const rangedBase = E ? codeSet('rangedWeapons').has(E) : codeSet('rangedJobs').has(e.job);
   const range = rangedBase ? 190 : 46;
   const rangeLinha = rangedBase || V.some((x) => codeSet('rangedSkills').has(x)) ? 190 : 46;
-  const speed = (60 + c.agi * 1.5) * (1 + p.moveSpd);
+  const speed = (60 + c.agi * 1.5) * (1 + p.moveSpd + pet.moveSpeed);
   return {
     maxHp: g, maxSp: A, atk: Q, matk: X, def: C, mdef: R, hit: N, flee: k, crit: B, interval: T, range, rangeLinha, speed,
     element: l.element, caster: s,
@@ -1012,6 +1047,8 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
     g.pierce += A.pierce;
     for (const x in A.skillAtk) g.skillAtk[x] = (g.skillAtk[x] ?? 0) + A.skillAtk[x];
   }
+  const pet = petBuffs(e.pet);
+  if (pet.luk) h.luk += pet.luk; // SOR do pet (como no jogo, depois do acessório)
   {
     const x = g.pierce + (r.dmg_type === 'MAGIC' ? g.mpierce : 0);
     if (x > 0) r = { ...r, def_pierce: Math.min(u, (r.def_pierce ?? 0) + Math.min(r.dmg_type === 'MAGIC' ? y : d, x) / 100) };
@@ -1025,6 +1062,11 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
   const st = e.stats;
   m.crit += (st.luk + h.luk) * S.lukCritCoef;
   m.crit_dmg += (st.luk + h.luk) * S.lukCritDmgCoef;
+  // bônus de combate do pet (só de quem carrega)
+  m.crit += pet.crit;
+  m.crit_dmg += pet.critDmg;
+  if (pet.aspdPct) m.aspd_pct = (m.aspd_pct ?? 0) + pet.aspdPct;
+  m.dmg_red += pet.dmgRed;
   m.crit_full = critFull(e);
   m.cdr += Math.min(S.intCdrCap, (st.int + h.int) * S.intCdrCoef);
   m.def += (st.vit + h.vit) * S.vitDefCoef;
@@ -1057,6 +1099,8 @@ export function combatSheet(e: Hero, buffs?: AppliedBuff[], opts?: { forceMagic?
   const rawCdr = m.cdr + (m.cdr_lost ?? 0), rawDmgRed = m.dmg_red + (m.dmg_red_lost ?? 0);
   m.dmg_red = Math.min(H.DMG_RED_MAX, m.dmg_red);
   m.cdr = Math.min(H.CDR_MAX + c.cdr, m.cdr);
+  // pet com bônus de arquétipo: maestria em TODOS os arquétipos
+  if (pet.archetype > 0) for (const k of Object.keys(gd().game.archetype.ref)) g.mestria[k] = (g.mestria[k] ?? 0) + pet.archetype;
   // ---- Arquétipos ---------------------------------------------------------
   {
     const ar = gd().game.archetype;

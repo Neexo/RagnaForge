@@ -3,7 +3,7 @@ export type Suporte = 'suportado' | 'nao-suportado' | 'em-revisao';
 export type Mudanca = 'buff' | 'nerf' | 'misto' | 'rework' | 'ajuste';
 export type TipoItem = 'novo' | 'alterado' | 'removido' | 'regra' | 'mecanica' | 'melhoria' | 'correcao' | 'limitacao' | 'info';
 /** o que decide o suporte (guardado para medir de novo depois da revisão de uma atualização B) */
-export interface Medida { fora?: boolean; desconhecidos?: string[]; campos?: string[]; naoRefletido?: boolean }
+export interface Medida { fora?: boolean; dominio?: string; desconhecidos?: string[]; campos?: string[]; naoRefletido?: boolean }
 export interface NotaItem {
   area: string;
   tipo: TipoItem;
@@ -28,6 +28,8 @@ export interface NotaItem {
   valores?: Valor[];
   /** frase curta para leigos (mecânicas e regras) */
   explicacao?: string;
+  /** passou a ser calculado pelo RagnaForge depois do anúncio (o anúncio original fica como estava) */
+  suportadoDesde?: { versao: string; data: string };
 }
 export interface Conteudo {
   /** carta, equipamento, habilidade, gema... (área) */

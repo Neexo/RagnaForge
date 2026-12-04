@@ -55,7 +55,7 @@ const writeStored = (key: string, v: string | null) => {
   }
 };
 type Locks = Required<GenLocks>;
-const NO_LOCKS: Locks = { slots: [], cards: [], skills: [], stats: [], archetype: false, gems: [] };
+const NO_LOCKS: Locks = { slots: [], cards: [], skills: [], stats: [], archetype: false, gems: [], pet: false };
 
 function readPrefs(): { gen: GenSettings; locks: Locks } {
   try {
@@ -120,6 +120,11 @@ export default function App() {
     window.addEventListener('popstate', f);
     return () => window.removeEventListener('popstate', f);
   }, []);
+  // na página de novidades o documento rola normalmente (o layout do gerador trava a rolagem da página no desktop)
+  useEffect(() => {
+    document.documentElement.classList.toggle('pagina-novidades', newsId !== null);
+    return () => document.documentElement.classList.remove('pagina-novidades');
+  }, [newsId]);
   const openNews = useCallback((id?: string | null, item?: string | null) => {
     history.pushState(null, '', `${location.pathname}?novidades${id ? `=${encodeURIComponent(id)}` : ''}${id && item ? `&item=${encodeURIComponent(item)}` : ''}${location.hash}`);
     setNewsId(id ?? '');
@@ -191,7 +196,13 @@ export default function App() {
           setNewsIdx(idx);
           // popup: baixa só o mês da novidade candidata
           const c = idx && novidadeDaUrl() === null ? popupCandidata(idx.novidades) : null;
-          if (c && idx) { const n = await fetchNovidade(idx, c.id); if (n && novidadeDaUrl() === null) setNewsPopup(n); }
+          if (c && idx) {
+            const n = await fetchNovidade(idx, c.id);
+            // não interrompe uma geração de build ou party em andamento: espera a barra de progresso sumir
+            const livre = () => !document.querySelector('[role="progressbar"]');
+            while (n && !livre()) await new Promise((r) => setTimeout(r, 1000));
+            if (n && novidadeDaUrl() === null) setNewsPopup(n);
+          }
         });
       } catch (e) {
         setLoadError(e instanceof Error ? e.message : String(e));
@@ -467,7 +478,7 @@ export default function App() {
       <main className="layout">
         <div className="col">
           <ForgePanel
-            b={b} ev={ev} set={set} gen={gen} setGen={setGenCb} locks={locks} result={result}
+            b={b} ev={ev} set={set} gen={gen} setGen={setGenCb} locks={locks} setLocks={setLocksCb} result={result}
             onResult={(r) => {
               setB({ ...r.build, look: b.look });
               setResult(r);

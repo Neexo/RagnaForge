@@ -50,7 +50,7 @@
    "tipo": "dados",
    "data": "2026-12-03T19:45:25.913Z",
    "titulo": "Atualização do RagnaIdle de 03/12/2026",
-   "resumo": "2 novidades de conteúdo · 2 regras do jogo alteradas · 4 mudanças de mecânica · 2 ainda não suportado(s) pelo RagnaForge",
+   "resumo": "2 novidades de conteúdo · 2 regras do jogo alteradas · 4 mudanças de mecânica",
    "itens": [
     {
      "area": "cartas",
@@ -180,9 +180,13 @@
        "alcance"
       ]
      },
-     "suporte": "nao-suportado",
-     "motivoSuporte": "o motor ainda não lê: alcance por habilidade",
-     "chave": "mecanica-Alcance"
+     "suporte": "suportado",
+     "motivoSuporte": "agora calculado pelo RagnaForge (v1.3.0-beta.1)",
+     "chave": "mecanica-Alcance",
+     "suportadoDesde": {
+      "versao": "1.3.0-beta.1",
+      "data": "2026-12-04T05:20:04.173Z"
+     }
     },
     {
      "area": "mecânica",
@@ -198,9 +202,13 @@
      "medida": {
       "fora": true
      },
-     "suporte": "nao-suportado",
-     "motivoSuporte": "o RagnaForge ainda não modela este sistema",
-     "chave": "mecanica-Bonus-de-pet"
+     "suporte": "suportado",
+     "motivoSuporte": "agora calculado pelo RagnaForge (v1.3.0-beta.1)",
+     "chave": "mecanica-Bonus-de-pet",
+     "suportadoDesde": {
+      "versao": "1.3.0-beta.1",
+      "data": "2026-12-04T05:20:04.173Z"
+     }
     },
     {
      "area": "mecânica",

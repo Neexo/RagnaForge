@@ -46,6 +46,8 @@ export interface GenLocks {
   archetype?: boolean;
   /** gemas travadas: "slot:casa" (gema inteira) ou "slot:casa:linha" (só aquela linha) */
   gems?: string[];
+  /** pet travado: o gerador mantém o pet da build (ou a ausência dele) */
+  pet?: boolean;
 }
 
 export interface GenOptions {
@@ -600,6 +602,22 @@ export async function generate(o: GenOptions, onProgress: (p: GenProgress) => vo
   const spUsed = Object.entries(b.skillLv).reduce((s, [id, lv]) => s + skillTotalCost(id, lv), 0);
   if (spUsed > spGame) notes.push(`Mesmo com tudo no mínimo, o loadout usa ${spUsed} pontos de habilidade e o herói tem ${spGame} no jogo.`);
 
+  // ---- pet: o que mais rende para o objetivo (só bônus de combate de quem carrega); travado = mantido
+  if (!locks.pet) {
+    const COMBATE = ['luk', 'crit', 'critDmg', 'aspdPct', 'dmgRed', 'maxHpPct', 'buffPotency', 'archetype'] as const;
+    const pets = Object.entries(gd().companions.pets ?? {}).filter(([, p]) => COMBATE.some((k) => (p.buffs[k] ?? 0) !== 0)).map(([k]) => k);
+    if (pets.length) {
+      await progress('Escolhendo o pet', 98);
+      let best = b, bs = ctx.evalBoth(b);
+      for (const pid of [null, ...pets]) {
+        const x = clone(b);
+        if (pid) x.pet = pid; else delete x.pet;
+        const s = ctx.evalBoth(x);
+        if (lexBetter(s, bs)) { bs = s; best = x; }
+      }
+      b = best;
+    }
+  }
   // ---- conferência final ----------------------------------------------------
   const final = toHero(b);
   let complete = true;

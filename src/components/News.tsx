@@ -11,7 +11,7 @@ import {
   CATEGORIA_LABEL, dataBrasilia, fetchPeriodo, linkNovidade, marcarLidas, marcarNaoLida, MUDANCA_LABEL, naoLidas, nomePeriodo, norm,
   popupDesligado, popupMostrado, setPopupDesligado, SUPORTE_LABEL, type Indice, type IndiceEntrada, type NotaItem, type Novidade,
 } from '../utils/novidades';
-import { ThemeToggle } from './common';
+import { ItemIcon, SkillIcon, ThemeToggle } from './common';
 import type { Valor } from '../types/novidades';
 
 const BASE = import.meta.env.BASE_URL;
@@ -66,29 +66,29 @@ function contagens(itens: NotaItem[]): string[] {
 /** suporte em linguagem simples: só aparece quando o RagnaForge ainda não calcula (ou está em análise) */
 function Suporte({ it, full }: { it: NotaItem; full?: boolean }) {
   if (it.area === 'aplicativo') return null;
+  // passou a ser calculado depois do anúncio: aparece sempre (o anúncio original fica como estava)
+  if (it.suporte === 'suportado' && it.suportadoDesde) return <p className="pn-sup ok"><span className="pn-sup-chip suportado">Agora calculado</span> Calculado pelo RagnaForge desde a v{it.suportadoDesde.versao}.</p>;
   if (it.suporte === 'suportado') return full ? <p className="pn-sup ok">Calculado pelo RagnaForge.</p> : null;
   const txt = it.suporte === 'em-revisao' ? 'Em análise: ainda não entra nos cálculos do RagnaForge.'
     : it.medida?.fora ? 'O RagnaForge ainda não simula este sistema: não entra nos cálculos.' : 'Ainda não entra nos cálculos do RagnaForge.';
   return <p className={`pn-sup ${it.suporte}`}><span className={`pn-sup-chip ${it.suporte}`}>{SUPORTE_LABEL[it.suporte]}</span> {txt}</p>;
 }
 
-/** marcador de carta/item sem imagem própria no jogo (nada é inventado) */
-function SemImagem({ tipo }: { tipo: string }) {
-  return (
-    <div className="pn-noimg" role="img" aria-label={`${tipo} sem imagem própria no jogo`}>
-      <svg viewBox="0 0 40 52" width="40" height="52" aria-hidden="true">
-        <rect x="2" y="2" width="36" height="48" rx="4" fill="none" stroke="currentColor" strokeWidth="2.5" />
-        <rect x="8" y="8" width="24" height="24" rx="2" fill="none" stroke="currentColor" strokeWidth="1.5" opacity="0.7" />
-        <path d="M20 13l2.6 5.3 5.8.8-4.2 4.1 1 5.8-5.2-2.7-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z" fill="currentColor" opacity="0.85" />
-        <rect x="8" y="37" width="24" height="3" rx="1.5" fill="currentColor" opacity="0.5" />
-        <rect x="8" y="43" width="16" height="3" rx="1.5" fill="currentColor" opacity="0.35" />
-      </svg>
-    </div>
-  );
+/**
+ * Imagem ORIGINAL do RagnaIdle pelo sistema de ícones do app (manifestos): cartas (com a imagem padrão de carta do
+ * jogo), equipamentos e consumíveis (ItemIcon), habilidades (SkillIcon); sem recurso no jogo, as iniciais do nome,
+ * como no resto do app. Nenhuma imagem é criada para a Central.
+ */
+function ArteOriginal({ it, sm }: { it: NotaItem; sm?: boolean }) {
+  const id = it.ids?.[0];
+  if (id && it.area === 'habilidades') return <SkillIcon id={id} cls={`sk-icon pn-sk${sm ? ' sm' : ''}`} />;
+  if (id && (it.area === 'cartas' || it.area === 'equipamentos' || it.area === 'consumíveis')) return <ItemIcon aegis={id} sm={sm} />;
+  if (it.conteudo?.imagem) return <img className="pn-img" src={`${BASE}${it.conteudo.imagem}`} alt="" width={sm ? 28 : 48} height={sm ? 28 : 48} />;
+  return <ItemIcon aegis={id ?? it.nome ?? it.titulo} sm={sm} />;
 }
 
 // ---------- itens ----------
-const TIPO_NOME: Record<string, string> = { carta: 'Carta', equipamento: 'Equipamento', habilidade: 'Habilidade', gema: 'Gema', consumível: 'Consumível' };
+const TIPO_NOME: Record<string, string> = { carta: 'Carta', equipamento: 'Equipamento', habilidade: 'Habilidade', gema: 'Gema', consumível: 'Consumível', pet: 'Pet' };
 /** cartão de um conteúdo novo (carta, equipamento, habilidade, gema...) */
 function ConteudoCard({ it, compact, onOpen }: { it: NotaItem; compact?: boolean; onOpen?: () => void }) {
   const c = it.conteudo;
@@ -97,7 +97,7 @@ function ConteudoCard({ it, compact, onOpen }: { it: NotaItem; compact?: boolean
   const tipo = c ? TIPO_NOME[c.tipo] ?? c.tipo : CATEGORIA_LABEL[it.area] ?? it.area;
   return (
     <article className={`pn-card${c?.raridade ? ` r-${c.raridade}` : ''}`}>
-      <div className="pn-art">{c?.imagem ? <img src={`${BASE}${c.imagem}`} alt="" width={48} height={48} /> : <SemImagem tipo={tipo} />}</div>
+      <div className="pn-art"><ArteOriginal it={it} /></div>
       <div className="pn-card-body">
         <div className="pn-card-top"><Selo k="novo" /><span className="pn-kind">{tipo}{it.classe ? ` · ${it.classe}` : ''}</span></div>
         <h4 className="pn-name">{it.nome ?? it.titulo}</h4>
@@ -144,7 +144,7 @@ function BalancoRow({ it, onOpen, max = 4 }: { it: NotaItem; onOpen?: () => void
     <li className={`pn-row pn-bal bal-${k}`}>
       <Selo k={k} />
       <div className="pn-row-body">
-        <div className="pn-row-t">{it.classe && <span className="pn-class">{it.classe}</span>}<b>{it.nome ?? it.titulo}</b>{onOpen && <button className="linkish pn-open" onClick={onOpen}>Ver detalhes</button>}</div>
+        <div className="pn-row-t">{(it.area === 'habilidades' || it.area === 'cartas' || it.area === 'equipamentos') && <span className="pn-row-ico"><ArteOriginal it={it} sm /></span>}{it.classe && <span className="pn-class">{it.classe}</span>}<b>{it.nome ?? it.titulo}</b>{onOpen && <button className="linkish pn-open" onClick={onOpen}>Ver detalhes</button>}</div>
         {k === 'rework' && valores && valores.length > 2
           ? <details className="pn-more"><summary>Mudanças na mecânica ({valores.length})</summary><Valores it={it} /></details>
           : valores ? <Valores it={it} max={max} /> : <p className="pn-expl"><Txt t={it.titulo} /></p>}
@@ -335,23 +335,27 @@ export function NewsBell({ indice, version, onOpen, onRead }: { indice: Indice |
 }
 
 // ---------- popup ----------
+/** aberturas já registradas nesta sessão (o React monta duas vezes em desenvolvimento) */
+const registradas = new Set<string>();
 /** popup automático da atualização mais recente do jogo (uma vez). Fechar = ler depois (continua não lida). */
 export function NewsPopup({ n, onClose, onOpen, onRead }: { n: Novidade; onClose: () => void; onOpen: (id: string, item?: string) => void; onRead: () => void }) {
   const [off, setOff] = useState(popupDesligado());
-  const later = () => { popupMostrado(n); onClose(); };
+  // a abertura conta quando o popup APARECE (recarregar sem fechar não reabre além da regra); uma vez por sessão
+  useEffect(() => { if (!registradas.has(n.id)) { registradas.add(n.id); popupMostrado(n); } }, [n]);
+  const later = () => onClose();
   return (
     <RoJanela label="Novidades do RagnaIdle" titulo="Novidades do RagnaIdle" onClose={later} rodape={(
       <>
         <label className="check"><input type="checkbox" checked={off} onChange={(e) => { setOff(e.target.checked); setPopupDesligado(e.target.checked); }} /> não abrir automaticamente</label>
         <span className="row news-popup-actions">
-          <button className="btn" onClick={() => { popupMostrado(n); marcarLidas([n.id]); onRead(); onClose(); }}>Marcar como lida</button>
+          <button className="btn" onClick={() => { marcarLidas([n.id]); onRead(); onClose(); }}>Marcar como lida</button>
           <button className="btn" onClick={later}>Ler depois</button>
-          <button className="btn on" onClick={() => { popupMostrado(n); onClose(); onOpen(n.id); }}>Ver todos os detalhes</button>
+          <button className="btn on" onClick={() => { onClose(); onOpen(n.id); }}>Ver todos os detalhes</button>
         </span>
       </>
     )}>
       <Cabecalho n={n} />
-      <PatchNote n={n} modo="popup" onOpenItem={(it) => { popupMostrado(n); onClose(); onOpen(n.id, it.chave); }} />
+      <PatchNote n={n} modo="popup" onOpenItem={(it) => { onClose(); onOpen(n.id, it.chave); }} />
     </RoJanela>
   );
 }

@@ -40,6 +40,8 @@ export interface BuildState {
   alvo?: string;
   /** Aparência (cabelo, cor, montaria) — não muda número nenhum. */
   look?: { hair: number; hairColor: number; mounted?: boolean };
+  /** Extensão do RagnaForge: pet que o herói carrega (aegis de companions.pets). Não é companheiro de classe. */
+  pet?: string;
 }
 
 export const DEFAULT_CLASS = 'Swordman|A|third';
@@ -74,6 +76,7 @@ export function toHero(b: BuildState, id = 'h0'): Hero {
   h.loadout = makeLoadout(b.skillLv, b.arq, b.lo, b.cia, entry.line === 'Ninja' ? (b.ramo ?? 'TAI') : undefined);
   h.skillPoints = Number.MAX_SAFE_INTEGER;
   h.accFx = ascensionFx(b.asc) ?? undefined;
+  h.pet = b.pet && gd().companions.pets?.[b.pet] ? b.pet : null;
   return h;
 }
 

@@ -81,6 +81,15 @@ function skillBuild(id: string): BuildState | null {
   return null;
 }
 /** build com a carta num equipamento que a aceita */
+/** bônus de combate de um pet (os de grupo e economia não mudam o cálculo) */
+const PET_COMBATE = /^buffs\.(luk|crit|critDmg|aspdPct|dmgRed|maxHpPct|buffPotency|archetype|moveSpeed)$/;
+/** build de referência carregando o pet (classe de crítico, para o crítico do pet contar inteiro) */
+function petBuild(id: string): BuildState | null {
+  const b = emptyBuild('Swordman|A|third', 'm');
+  b.stats = { str: 90, agi: 60, vit: 60, int: 1, dex: 60, luk: 30 };
+  b.pet = id;
+  return b;
+}
 function cardBuild(card: string): BuildState | null {
   const c = gd().items.cards[card];
   if (!c) return null;
@@ -144,6 +153,7 @@ export function checkEngine(oldDir: string, newDir: string, diff: Diff, limit = 
       if (c.area === 'equipamentos' && campos.some((f) => ITEM_FIELDS.test(f))) run(c.area, m.id, m.nome, campos, () => itemBuild(m.id), false);
       else if (c.area === 'cartas' && campos.some((f) => /^(fx|proc)/.test(f))) run(c.area, m.id, m.nome, campos, () => cardBuild(m.id), false);
       else if (c.area === 'habilidades' && campos.some((f) => SKILL_FIELDS.test(f))) run(c.area, m.id, m.nome, campos, () => skillBuild(m.id), false);
+      else if (c.area === 'pets' && campos.some((f) => PET_COMBATE.test(f))) run(c.area, m.id, m.nome, campos.filter((f) => PET_COMBATE.test(f)), () => petBuild(m.id), false);
       else if (c.area === 'classes' && !m.id.startsWith('HP de')) {
         const chave = withData(ctx.neu, () => classList('m').find((x) => x.line === m.id)?.chave);
         if (chave) run(c.area, m.id, m.nome, campos, () => emptyBuild(chave, 'm'), false);
@@ -152,6 +162,8 @@ export function checkEngine(oldDir: string, newDir: string, diff: Diff, limit = 
     for (const a of c.adicionados) {
       if (c.area === 'equipamentos') run(c.area, a.id, a.nome, ['(novo)'], () => itemBuild(a.id), true);
       else if (c.area === 'cartas') run(c.area, a.id, a.nome, ['(nova)'], () => cardBuild(a.id), true);
+      // pet novo: só os que têm bônus de combate mudam o cálculo (os de grupo/economia não são verificados no motor)
+      else if (c.area === 'pets' && withData(ctx.neu, () => Object.keys(gd().companions.pets?.[a.id]?.buffs ?? {}).some((k) => PET_COMBATE.test(`buffs.${k}`)))) run(c.area, a.id, a.nome, ['(novo)'], () => petBuild(a.id), true);
     }
   }
   return { erros, naoRefletidos, verificados, classes: chaves.length };

@@ -34,6 +34,8 @@ export const COLLECTIONS = [
   { file: 'companions', path: 'homunculi', key: 'id', area: 'companheiros', nome: (r, k) => r.nome ?? k },
   { file: 'companions', path: 'turrets', key: 'tipo', area: 'companheiros', nome: (r, k) => r.nome ?? k },
   { file: 'companions', path: 'elementals', key: 'el', area: 'companheiros', nome: (r, k) => r.nome ?? k },
+  // pets (mascotes que o herói carrega; não são os companheiros de classe)
+  { file: 'companions', path: 'pets', key: 'obj', area: 'pets', nome: (r, k) => r.name ?? k },
 ];
 
 /**

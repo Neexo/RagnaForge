@@ -92,6 +92,17 @@ const ITEM_NEUTRO: Record<string, string> = {
   rarity: 'raridade', type: 'tipo', subType: 'subtipo', loc: 'posição', builderSlots: 'espaços', jobs: 'classes permitidas', onlyClass: 'classe exclusiva',
   onlyLine: 'linha exclusiva', cardSlot: 'encaixe da carta', view: 'visual', icon: 'ícone',
 };
+/** bônus de pet (frações em %, exceto SOR, crítico e regeneração) */
+const PET_FIELDS: Record<string, Spec> = {
+  'buffs.luk': { nome: 'SOR', dir: 1, g: 'f' }, 'buffs.crit': { nome: 'crítico', dir: 1 }, 'buffs.critDmg': { nome: 'dano crítico', dir: 1, un: 'x100%' },
+  'buffs.aspdPct': { nome: 'velocidade de ataque', dir: 1, un: 'x100%', g: 'f' }, 'buffs.dmgRed': { nome: 'redução de dano recebido', dir: 1, un: 'x100%', g: 'f' },
+  'buffs.maxHpPct': { nome: 'HP máximo', dir: 1, un: 'x100%' }, 'buffs.buffPotency': { nome: 'potência dos buffs', dir: 1, un: 'x100%', g: 'f' },
+  'buffs.archetype': { nome: 'maestria em todos os arquétipos', dir: 1, un: 'x100%', g: 'f' }, 'buffs.moveSpeed': { nome: 'velocidade de movimento', dir: 1, un: 'x100%', g: 'f' },
+  'buffs.regenHpS': { nome: 'regeneração fora de combate (HP/s)', dir: 1, g: 'f' }, 'buffs.xp': { nome: 'XP do grupo', dir: 1, un: 'x100%' },
+  'buffs.drop': { nome: 'chance de drop do grupo', dir: 1, un: 'x100%', g: 'f' }, 'buffs.zeny': { nome: 'zeny do grupo', dir: 1, un: 'x100%' },
+  'buffs.mvpSpawn': { nome: 'chance de MVP do grupo', dir: 1, un: 'x100%', g: 'f' }, 'buffs.bpXp': { nome: 'XP do Passe de Batalha', dir: 1, un: 'x100%' },
+  'buffs.vigorS': { nome: 'vigor (segundos)', dir: 1 },
+};
 /** áreas em que "maior" não é bom nem ruim para o jogador (monstros e chefes): mudanças viram "ajuste" */
 const AREAS_SEM_DIRECAO = new Set(['monstros e alvos', 'chefes mundiais', 'chefes de guilda', 'habilidades de monstros']);
 /** nomes que indicam "quanto menor, melhor" em campos sem vocabulário */
@@ -227,6 +238,8 @@ export function classify(area: string, campos: Campo[], antes: Record<string, an
     if (area === 'habilidades' && c.campo === 'cooldown_s_engine' && temCd) continue; // mesma recarga, duplicada para o motor
     const l = area === 'habilidades' ? skillLine(c.campo, c.antes, c.depois, depois, antes)
       : area === 'equipamentos' || area === 'cartas' ? itemLine(area, c.campo, c.antes, c.depois)
+        : area === 'pets' && PET_FIELDS[c.campo] && num(c.antes) && num(c.depois) ? { texto: frase(PET_FIELDS[c.campo], c.antes, c.depois), dir: ((c.depois > c.antes ? 1 : -1) * PET_FIELDS[c.campo].dir) as Linha['dir'], ...partes(PET_FIELDS[c.campo], c.antes, c.depois) }
+        : area === 'pets' && (c.campo === 'desc' || c.campo.startsWith('desc[')) ? null
         : generic(area, c.campo, c.antes, c.depois, undefined);
     if (l) linhas.push({ ...l, texto: cap(l.texto) });
   }

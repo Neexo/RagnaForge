@@ -38,6 +38,9 @@ export const NAMES = {
   ascension: 'ne', foods: 'bgo', maxFoods: 'ygo', homunculi: 'G4s', homunRoles: 'c8s',
   homunRoleDefault: 'd8s', petVitals: 'i8s', petVitalsDefault: 'p8s', turrets: 'm9s',
   elementals: 'p9s', mobSkills: 'b8s', mobBuffs: 'dt',
+  // pets (mascotes que o herói carrega; NÃO são os companheiros de classe) e alcance por habilidade (os dois conjuntos
+  // não existiam neste build: null = ausentes; o mapa da sincronização traz os nomes dos builds que os têm)
+  petTable: 'd1', skillRangeLong: null, skillRangeBase: null,
   // monstros e mapas
   mobs: 'js', mobHpFix: 'h3s', maps: 'R10', mapsRaw: 'T10', mapNames: 'MYr', mvpOverrides: 'E3s',
   starterMap: '_0', starterMobs: 'L3s', extraMapMobs: 'M3s', worldBosses: 'Ms',

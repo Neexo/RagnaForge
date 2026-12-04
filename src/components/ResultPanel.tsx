@@ -112,6 +112,9 @@ export function ResultPanel({ b, ev, set, objective }: Props) {
     ['SP máximo', fmt(L.total.maxSp), objective === 'cura' || objective === 'suporte'],
     ['Acerto / Esquiva', `${fmt(L.total.hit)} / ${fmt(L.total.flee)}`],
     ['Intervalo de ataque', `${fmt(ev.sheet.interval)} ms`],
+    // alcance (exibição, como no jogo): arma/classe e com as habilidades à distância
+    ['Alcance (arma e classe)', fmt(ev.sheet.range)],
+    ['Alcance com habilidades', fmt(ev.sheet.rangeLinha)],
     ['Recarga (CDR)', pct(ev.ind.com.cdr), objective === 'cura' || objective === 'suporte'],
     ['Chance de crítico', pct(ev.ind.com.crit), objective === 'dps'],
     ['Dano crítico', mult(ev.ind.com.critDmg)],

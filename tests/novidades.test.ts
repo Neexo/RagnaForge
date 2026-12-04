@@ -9,12 +9,12 @@ import { loadData } from './helpers';
 import { codeDiff } from '../scripts/sync/code-diff.mjs';
 // @ts-expect-error módulo .mjs sem tipos
 import { parseChangelog, appNovidade } from '../scripts/novidades-app.mjs';
-import { buildDataNote, engineReads, addNovidade, revisarHistorico } from '../scripts/sync/patch-notes';
+import { buildDataNote, engineReads, addNovidade, revisarHistorico, atualizarSuporte } from '../scripts/sync/patch-notes';
 // @ts-expect-error módulo .mjs sem tipos
 import { readAll, periodoDe } from '../scripts/sync/novidades-store.mjs';
 // @ts-expect-error módulo .mjs sem tipos
 import { lerDescricao, descricoesDoBundle } from '../scripts/sync/descricoes.mjs';
-import { naoLidas, popupCandidata, marcarLidas, marcarNaoLida, dataBrasilia, linkNovidade, itemDaUrl, novidadeDaUrl, nomePeriodo, type Novidade, type Indice } from '../src/utils/novidades';
+import { naoLidas, popupCandidata, popupMostrado, setPopupDesligado, LEMBRETE_MS, marcarLidas, marcarNaoLida, dataBrasilia, linkNovidade, itemDaUrl, novidadeDaUrl, nomePeriodo, type Novidade, type Indice } from '../src/utils/novidades';
 
 loadData();
 const ROOT = path.resolve(__dirname, '..');
@@ -142,7 +142,9 @@ describe('notas de atualização dos dados', () => {
   it('propriedade desconhecida e domínio não modelado viram "ainda não suportado"', () => {
     const cand = candidate((d) => { const k = Object.keys(d.items.cards)[0]; d.items.cards.Carta_Nova2 = { ...structuredClone(d.items.cards[k]), name: 'Carta Estranha', fx: { bonusNuncaVisto: 3 } }; });
     const code = { funcoes: {}, mudancas: [{ dominio: 'pet', tipo: 'campo-novo', campo: 'novoPet', aplicadoEm: ['ficha'] }] };
-    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-11T10:00:00Z', dados: 'x', revisado: true, engineSrc, code, origem: 'teste' })!;
+    // motor que ainda não declara o sistema de pets como modelado (o motor atual declara: ver o teste de suporte)
+    const semPets = engineSrc.replace(/SISTEMAS_MODELADOS\s*=\s*\[[^\]]*\]/, 'SISTEMAS_MODELADOS = []');
+    const n = buildDataNote({ oldDir: DATA, newDir: cand, data: '2026-12-11T10:00:00Z', dados: 'x', revisado: true, engineSrc: semPets, code, origem: 'teste' })!;
     expect(n.itens.find((i) => i.titulo.includes('Carta Estranha'))).toMatchObject({ suporte: 'nao-suportado', motivoSuporte: 'o motor ainda não lê: bonusNuncaVisto' });
     const pet = n.itens.find((i) => i.tipo === 'mecanica')!;
     expect(pet).toMatchObject({ suporte: 'nao-suportado', motivoSuporte: 'o RagnaForge ainda não modela este sistema' });
@@ -210,7 +212,7 @@ describe('Patch Notes: conteúdo em cartões, valores e endereço de cada item',
     const it = n.itens.find((i) => i.nome === 'Carta Nova T')!;
     expect(it.chave).toBe('novo-Carta-Nova-T');
     expect(it.conteudo).toEqual({
-      tipo: 'carta', raridade: 'legendary', slot: 'Armadura', imagem: null, fonteEfeitos: 'descricao-do-jogo',
+      tipo: 'carta', raridade: 'legendary', slot: 'Armadura', imagem: 'assets/cards/Poring_Card.png', fonteEfeitos: 'descricao-do-jogo',
       efeitos: ['Dano contra chefes +10%', '5% de chance de lançar Lanças de Gelo nível 5 ao atacar'],
       obtencao: 'Evento: sorteada entre os participantes',
       calculo: ['Lanças de Gelo (ao atacar) entra no DPS calculado pelo RagnaForge: +5,0%'],
@@ -238,17 +240,51 @@ describe('Patch Notes: conteúdo em cartões, valores e endereço de cada item',
     expect(new Set(chaves).size).toBe(chaves.length);
   });
 
-  it('a atualização de 03/12/2026 publicada: duas cartas em cartões próprios, ajustes de mecânica e pets não calculados', () => {
+  it('a atualização de 03/12/2026 publicada: duas cartas em cartões próprios, ajustes de mecânica, pets e alcance agora calculados', () => {
     const d = (readAll(path.join(DATA, 'novidades')) as Novidade[]).find((n) => n.id === 'dados-4d0d2930209a')!;
     const cartas = d.itens.filter((i) => i.tipo === 'novo');
-    expect(cartas.map((c) => [c.nome, c.conteudo?.raridade, c.conteudo?.slot, c.conteudo?.imagem])).toEqual(expect.arrayContaining([
-      ['Carta Hatii de Inverno', 'legendary', 'Armadura', null], ['Carta do Ktullanux Desperto', 'mythic', 'Capa', null],
+    // a interface mostra a imagem original pelo identificador (sistema de ícones do app; anúncio original preservado)
+    expect(cartas.map((c) => [c.nome, c.conteudo?.raridade, c.conteudo?.slot, c.ids?.[0]])).toEqual(expect.arrayContaining([
+      ['Carta Hatii de Inverno', 'legendary', 'Armadura', 'Natal_Hatii_Card'], ['Carta do Ktullanux Desperto', 'mythic', 'Capa', 'Natal_Ktullanux_Card'],
     ]));
     expect(cartas.find((c) => c.nome === 'Carta Hatii de Inverno')!.conteudo!.efeitos).toEqual(['Dano contra chefes +10%', '5% de chance de lançar Lanças de Gelo nível 5 ao atacar', '10% de chance de lançar Nova de Gelo nível 3 ao ser atingido']);
     expect(cartas.every((c) => c.conteudo?.obtencao?.startsWith('Carta do Natal:'))).toBe(true);
     const pet = d.itens.find((i) => i.nome === 'Bônus de pet')!;
-    expect(pet).toMatchObject({ tipo: 'mecanica', suporte: 'nao-suportado', medida: { fora: true } });
+    // anunciado como não calculado; o RagnaForge passou a calcular (v1.3.0-beta.1): o anúncio original fica igual
+    expect(pet).toMatchObject({ tipo: 'mecanica', suporte: 'suportado', medida: { fora: true }, suportadoDesde: { versao: '1.3.0-beta.1' } });
+    expect(pet.titulo).toBe('Bônus de pet: mudança no cálculo do jogo');
+    expect(d.data).toBe('2026-12-03T19:45:25.913Z');
+    expect(d.itens.find((i) => i.nome === 'Alcance')).toMatchObject({ suporte: 'suportado', suportadoDesde: { versao: '1.3.0-beta.1' } });
     expect(d.itens.filter((i) => i.tipo === 'regra' || i.tipo === 'mecanica').map((i) => i.nome)).toEqual(expect.arrayContaining(['teto da soma por status das gemas', 'teto por família das gemas', 'Core principal']));
+  });
+});
+
+describe('estado de suporte atualizado quando o RagnaForge passa a calcular', () => {
+  const base = { id: 'dados-x', tipo: 'dados' as const, data: '2026-12-03T19:45:25.913Z', titulo: 'Atualização do RagnaIdle de 03/12/2026', resumo: 'r', origem: 't', revisao: 'revisada' as const };
+  const pet = { area: 'mecânica', tipo: 'mecanica' as const, nome: 'Bônus de pet', titulo: 'Bônus de pet: mudança no cálculo do jogo', detalhes: ['x'], suporte: 'nao-suportado' as const, medida: { fora: true } };
+  const alc = { area: 'mecânica', tipo: 'mecanica' as const, nome: 'Alcance', titulo: 'Alcance: mudança no cálculo do jogo', detalhes: ['y'], suporte: 'nao-suportado' as const, medida: { dominio: 'alcance', campos: ['alcance'] } };
+  it('só marca como calculado o que o motor validado calcula; data e textos do anúncio ficam iguais', () => {
+    const n = { ...base, itens: [pet, alc] } as Novidade;
+    // motor sem pets declarados e sem ler o campo: nada muda
+    expect(atualizarSuporte(n, 'const x = 1;', '1.3.0-beta.1', '2026-12-05T00:00:00Z')).toBe(n);
+    // motor declara pets e lê o alcance: os dois viram "calculados", com a versão
+    const r = atualizarSuporte(n, "export const SISTEMAS_MODELADOS = ['pet'] as const; const a = s.alcance;", '1.3.0-beta.1', '2026-12-05T00:00:00Z');
+    expect(r.itens.map((i) => [i.suporte, i.suportadoDesde?.versao, i.titulo, i.detalhes])).toEqual([
+      ['suportado', '1.3.0-beta.1', pet.titulo, pet.detalhes], ['suportado', '1.3.0-beta.1', alc.titulo, alc.detalhes],
+    ]);
+    expect([r.id, r.data, r.titulo]).toEqual([n.id, n.data, n.titulo]);
+    // bônus de grupo/economia (XP do passe) não impedem: não fazem parte de uma build
+    const bp = { ...alc, medida: { dominio: 'pet', campos: ['dmgRed', 'bpXp'] } };
+    expect(atualizarSuporte({ ...base, itens: [bp] } as Novidade, "SISTEMAS_MODELADOS = ['pet']; b.dmgRed", '1.3.0-beta.1', 'd').itens[0].suporte).toBe('suportado');
+  });
+  it('revisão do histórico: grava uma vez e não cria anúncio novo do jogo', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'rf-sup-')); tmp.push(dir);
+    addNovidade(dir, { ...base, itens: [alc] } as Novidade);
+    expect(revisarHistorico(dir, 'const a = s.alcance;', '1.3.0-beta.1')).toEqual(['dados-x']);
+    expect(revisarHistorico(dir, 'const a = s.alcance;', '1.4.0')).toEqual([]); // já calculado: a versão não muda
+    const h = readAll(dir) as Novidade[];
+    expect(h).toHaveLength(1);
+    expect(h[0].itens[0].suportadoDesde?.versao).toBe('1.3.0-beta.1');
   });
 });
 
@@ -271,8 +307,8 @@ describe('notas do aplicativo (CHANGELOG)', () => {
     expect(d.itens.map((i) => `${i.suporte}|${i.titulo}`)).toEqual(expect.arrayContaining([
       'suportado|Nova carta: Carta Hatii de Inverno', 'suportado|Nova carta: Carta do Ktullanux Desperto',
       'suportado|Teto da soma por status das gemas: removido pelo jogo', 'suportado|Teto por família das gemas: removido pelo jogo',
-      'nao-suportado|Bônus de pet: mudança no cálculo do jogo', 'suportado|Core principal: mudança no cálculo do jogo',
-      'suportado|Ficha do personagem: mudança no cálculo do jogo', 'nao-suportado|Alcance: mudança no cálculo do jogo',
+      'suportado|Bônus de pet: mudança no cálculo do jogo', 'suportado|Core principal: mudança no cálculo do jogo',
+      'suportado|Ficha do personagem: mudança no cálculo do jogo', 'suportado|Alcance: mudança no cálculo do jogo',
     ]));
     expect(d.itens).toHaveLength(8);
   });
@@ -289,18 +325,34 @@ describe('estado de leitura, popup e endereço próprio (navegador)', () => {
     expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n2']);
     const c = popupCandidata(list, now)!;
     expect(c.id).toBe('n2');
-    store.set('ragnaforge.novidades.popupVisto.v1', c.data); // popup fechado ("ler depois")
+    popupMostrado(c, now); // abriu sozinho uma vez; fechar = "ler depois"
     expect(popupCandidata(list, now)).toBeNull();
     expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n2']); // o histórico anterior não vira notificação
+    // continua não lida: um único lembrete depois de 1 dia, e depois só no sino
+    expect(popupCandidata(list, now + LEMBRETE_MS - 1)).toBeNull();
+    expect(popupCandidata(list, now + LEMBRETE_MS)?.id).toBe('n2');
+    popupMostrado(c, now + LEMBRETE_MS);
+    expect(popupCandidata(list, now + 10 * LEMBRETE_MS)).toBeNull();
+    expect(naoLidas(list, now + 10 * LEMBRETE_MS).map((n) => n.id)).toEqual(['n2']);
   });
   it('quem já usava: as dos últimos 14 dias; fechar o popup não marca como lida', () => {
     store.clear();
     store.set('ragnaforge.novidades.desde.v1', String(now - 14 * 864e5));
     expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n2', 'n1']);
     expect(popupCandidata(list, now)?.id).toBe('n2');
-    store.set('ragnaforge.novidades.popupVisto.v1', '2026-12-09T00:00:00Z'); // popup fechado ("ler depois")
+    popupMostrado({ id: 'n2' }, now); // abriu e foi fechado ("ler depois")
     expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n2', 'n1']); // continua não lida
-    expect(popupCandidata(list, now)).toBeNull(); // e não reabre para a mesma (nem para uma mais antiga)
+    expect(popupCandidata(list, now)).toBeNull(); // não reabre na mesma hora; a mais antiga (n1) nunca abre sozinha
+    // uma atualização NOVA do jogo abre na hora
+    expect(popupCandidata([mk('n3', '2026-12-10T11:00:00Z'), ...list], now)?.id).toBe('n3');
+    // lida: não abre mais; "não abrir automaticamente" desliga tudo
+    marcarLidas(['n3']);
+    expect(popupCandidata([mk('n3', '2026-12-10T11:00:00Z'), ...list], now + LEMBRETE_MS)?.id).toBeUndefined();
+    setPopupDesligado(true);
+    expect(popupCandidata([mk('n4', '2026-12-10T11:30:00Z'), ...list], now)).toBeNull();
+    setPopupDesligado(false);
+    // registro antigo (versão anterior) é descartado e não esconde a atualização do jogo
+    expect(store.has('ragnaforge.novidades.popupVisto.v1')).toBe(false);
     marcarLidas(['n2']);
     expect(naoLidas(list, now).map((n) => n.id)).toEqual(['n1']);
     marcarNaoLida('velha'); // qualquer atualização pode voltar a "não lida", mesmo antiga

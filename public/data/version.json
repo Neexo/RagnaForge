@@ -4,15 +4,15 @@
     "fonte": "https://www.ragnaidle.com.br/wiki/builder",
     "bundle": "gamedata-C5ZncH-F.js",
     "extraidoEm": "2026-12-03T19:45:38.209Z",
-    "id": "4d0d2930209a",
+    "id": "b26617dff0be",
     "arquivos": {
       "items": 572029,
       "skills": 169266,
       "classes": 58133,
-      "game": 127136,
+      "game": 127839,
       "ascension": 6114,
       "foods": 2249,
-      "companions": 8852,
+      "companions": 12410,
       "targets": 11761,
       "sprites": 12083,
       "autocast": 7338,
@@ -20,7 +20,7 @@
       "endgame": 10094
     }
   },
-  "geradoEm": "2026-12-04T00:55:39.831Z",
+  "geradoEm": "2026-12-04T05:09:01.380Z",
   "sincronizacao": {
     "atualizadoEm": "2026-12-03T19:45:25.913Z",
     "origem": "sincronização com revisão manual",

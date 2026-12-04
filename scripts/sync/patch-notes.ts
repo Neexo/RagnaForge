@@ -42,13 +42,23 @@ export const MARKER_RULES: Record<string, string> = {
   __GEMA_SOMA_LINHAS__: 'gems.somaLinhas', __GEMA_SOMA_FAMILIA__: 'gems.familias', __GEMA_TETO_EXTRA__: 'gems.tetoExtra',
 };
 /** domínios que o RagnaForge não modela (o motor não calcula nada deles) */
+/** sistemas que só contam como suportados quando o motor os declara modelados (SISTEMAS_MODELADOS) */
 export const DOMINIOS_FORA = new Set(['pet']);
+/** bônus que não fazem parte de uma build (grupo, economia): não decidem o suporte do simulador */
+export const CAMPOS_FORA_DO_SIMULADOR = new Set(['xp', 'drop', 'zeny', 'mvpSpawn', 'bpXp', 'vigorS']);
+/** o motor declara o sistema como modelado? (declaração explícita no código, coberta pelos testes do motor) */
+export function engineModela(engineSrc: string, dominio: string): boolean {
+  const m = /SISTEMAS_MODELADOS\s*=\s*\[([^\]]*)\]/.exec(engineSrc);
+  return !!m && new RegExp(`['"]${dominio}['"]`).test(m[1]);
+}
+/** domínio de um item antigo pelo nome (anúncios gerados antes de o domínio ficar gravado na medida) */
+const dominioPorNome = (nome?: string) => Object.entries(DOMAIN_LABELS).find(([, l]) => l === nome)?.[0];
 /** título de registro novo por área */
 const AREA_NOVO: Record<string, string> = {
   equipamentos: 'Novo equipamento', cartas: 'Nova carta', habilidades: 'Nova habilidade', gemas: 'Nova gema', 'status de gema': 'Novo status de gema',
   consumíveis: 'Novo consumível', 'monstros e alvos': 'Novo monstro', 'chefes mundiais': 'Novo chefe mundial', 'chefes de guilda': 'Novo chefe de guilda',
   classes: 'Nova tabela de classe', companheiros: 'Novo companheiro', ascensão: 'Novo nó de ascensão', autoconjurações: 'Nova autoconjuração',
-  'habilidades de monstros': 'Nova habilidade de monstro',
+  'habilidades de monstros': 'Nova habilidade de monstro', pets: 'Novo pet',
 };
 const CARD_SLOT: Record<string, string> = { weapon: 'arma', armor: 'armadura', shield: 'escudo', garment: 'capa', shoes: 'botas', headgear: 'cabeça', accessory: 'acessório' };
 /** nome amigável quando conhecido; o nome interno só aparece quando não há outro */
@@ -101,8 +111,9 @@ interface Col { file: string; path: string; key: string; area: string }
 
 /** suporte medido a partir da medida (mesma regra na geração revisada e na revisão de uma B aprovada) */
 export function medirSuporte(m: Medida, engineSrc: string): { suporte: Suporte; motivoSuporte: string } {
-  if (m.fora) return { suporte: 'nao-suportado', motivoSuporte: 'o RagnaForge ainda não modela este sistema' };
-  const faltam = [...(m.desconhecidos ?? []), ...(m.campos ?? [])].filter((c) => !engineReads(engineSrc, c));
+  const fora = m.dominio ? DOMINIOS_FORA.has(m.dominio) && !engineModela(engineSrc, m.dominio) : !!m.fora;
+  if (fora) return { suporte: 'nao-suportado', motivoSuporte: 'o RagnaForge ainda não modela este sistema' };
+  const faltam = [...(m.desconhecidos ?? []), ...(m.campos ?? [])].filter((c) => !CAMPOS_FORA_DO_SIMULADOR.has(c) && !engineReads(engineSrc, c));
   if (faltam.length) return { suporte: 'nao-suportado', motivoSuporte: `o motor ainda não lê: ${[...new Set(faltam)].map((c) => FIELD_LABELS[c] ?? c).join(', ')}` };
   if (m.naoRefletido) return { suporte: 'nao-suportado', motivoSuporte: 'o motor não refletiu a mudança no cálculo' };
   return { suporte: 'suportado', motivoSuporte: m.campos?.length || m.desconhecidos?.length ? 'conferido: o motor lê os valores novos' : 'valores lidos pelo motor' };
@@ -140,21 +151,22 @@ export function resumir(itens: NotaItem[]): string {
 const slug = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 60) || 'item';
 /** pasta de imagens por área (só as que o app tem) */
 const IMG_DIR: Record<string, string> = { cartas: 'cards', equipamentos: 'items', gemas: 'gems' };
-const AREA_TIPO: Record<string, string> = { cartas: 'carta', equipamentos: 'equipamento', habilidades: 'habilidade', gemas: 'gema', consumíveis: 'consumível' };
+const AREA_TIPO: Record<string, string> = { cartas: 'carta', equipamentos: 'equipamento', habilidades: 'habilidade', gemas: 'gema', consumíveis: 'consumível', pets: 'pet' };
 /**
  * Cartão de um conteúdo novo, a partir dos dados reais: raridade, encaixe, efeitos (texto oficial do jogo quando a
- * descrição existe; senão a formatação do RagnaForge), forma de obtenção e imagem PRÓPRIA. Ícone genérico (o mesmo
- * de muitos registros da coleção, como a carta de Poring usada por todas as cartas) não conta como imagem própria.
+ * descrição existe; senão a formatação do RagnaForge), forma de obtenção e a imagem original que o jogo usa (inclusive
+ * a imagem padrão de carta).
  */
 function conteudoDe(area: string, r: Raw, col: Map<string, Raw>, descricoes?: Map<string, string> | null, assetsDir?: string | null): Conteudo {
   const desc = descricoes?.get(r.name ?? r.nome) ?? null;
-  const lida = lerDescricao(desc) as { efeitos: string[]; obtencao?: string } | null;
+  // pets trazem a descrição oficial como lista de efeitos no próprio registro
+  const lida = (area === 'pets' && Array.isArray(r.desc) ? { efeitos: r.desc as string[] } : lerDescricao(desc)) as { efeitos: string[]; obtencao?: string } | null;
   let imagem: string | null = null;
   const dir = IMG_DIR[area];
   if (dir && r.icon && assetsDir) {
-    const usos = [...col.values()].filter((x) => x.icon === r.icon).length;
+    // o ícone que o próprio jogo usa (inclusive a imagem padrão de carta); a interface usa os mesmos manifestos
     const arq = path.join(assetsDir, dir, `${r.icon}.png`);
-    if (usos <= 3 && fs.existsSync(arq)) imagem = `assets/${dir}/${r.icon}.png`;
+    if (fs.existsSync(arq)) imagem = `assets/${dir}/${r.icon}.png`;
   }
   const slot = area === 'cartas' ? CARD_SLOT[r.cardSlot] ?? r.cardSlot : area === 'equipamentos' ? (r.builderSlots ?? []).map((s: string) => SLOT_LABEL[s] ?? s).join(' / ') : undefined;
   const dadosLinhas = recordLines(area, r).filter((l) => !/ · encaixa em | · Nv \d/.test(l));
@@ -282,7 +294,7 @@ export function buildDataNote(opts: { oldDir: string; newDir: string; data: stri
     porDominio.set(x.dominio, [...(porDominio.get(x.dominio) ?? []), x]);
   }
   for (const [dom, list] of porDominio) {
-    const fora = DOMINIOS_FORA.has(dom);
+    const fora = DOMINIOS_FORA.has(dom) && !engineModela(engine, dom);
     const det = list.map((x) => {
       const onde = x.aplicadoEm?.length ? `, aplicado em: ${x.aplicadoEm.map((d) => (DOMAIN_LABELS[d] ?? d).toLowerCase()).join(', ')}` : '';
       if (x.tipo === 'campo-novo') return `campo novo: ${label(x.campo)}${onde}`;
@@ -291,7 +303,8 @@ export function buildDataNote(opts: { oldDir: string; newDir: string; data: stri
       if (x.tipo === 'regra-removida') return `regra removida: ${label(x.campo)}`;
       return `regra nova: ${label(x.campo)}`;
     });
-    const medida: Medida = fora ? { fora: true } : { campos: list.filter((x) => x.tipo === 'campo-novo' || x.tipo === 'passa-a-usar').map((x) => x.campo) };
+    // o domínio fica gravado: quando o RagnaForge passar a modelar o sistema, o suporte é medido de novo
+    const medida: Medida = { dominio: dom, campos: list.filter((x) => x.tipo === 'campo-novo' || x.tipo === 'passa-a-usar').map((x) => x.campo) };
     itens.push({
       area: 'mecânica', tipo: 'mecanica', nome: DOMAIN_LABELS[dom] ?? dom, titulo: `${DOMAIN_LABELS[dom] ?? dom}: mudança no cálculo do jogo`, detalhes: det,
       explicacao: explicarMecanica(dom, list),
@@ -328,14 +341,38 @@ export function revisarNovidade(n: Novidade, engineSrc: string): Novidade {
   return { ...n, itens, resumo: resumir(itens), revisao: 'revisada', origem: `${n.origem.replace(/ \(aguardando revisão\)$/, '')} · revisada e aprovada` };
 }
 
+/**
+ * Mecânica antes "ainda não calculada" que o RagnaForge passou a calcular (motor validado): o item muda para
+ * "calculado", com a versão do RagnaForge em que isso aconteceu. Data, título e textos do anúncio ficam como
+ * estavam; nenhum anúncio novo do jogo é criado (a implementação é melhoria do RagnaForge, no changelog dele).
+ */
+export function atualizarSuporte(n: Novidade, engineSrc: string, versao: string, agora: string): Novidade {
+  let mudou = false;
+  const itens = n.itens.map((i) => {
+    if (i.suporte !== 'nao-suportado' || !i.medida) return i;
+    const m: Medida = { ...i.medida, dominio: i.medida.dominio ?? (i.medida.fora ? dominioPorNome(i.nome) : undefined) };
+    if (medirSuporte(m, engineSrc).suporte !== 'suportado') return i;
+    mudou = true;
+    return { ...i, suporte: 'suportado' as Suporte, motivoSuporte: `agora calculado pelo RagnaForge (v${versao})`, suportadoDesde: { versao, data: agora } };
+  });
+  return mudou ? { ...n, itens, resumo: resumir(itens) } : n;
+}
+
 /** acrescenta (ou substitui pelo id) a novidade no histórico; conteúdo repetido não entra */
 export function addNovidade(dir: string, n: Novidade): { gravada: boolean; duplicadaDe?: string } {
   return upsert(dir, n);
 }
 /** revisa todas as novidades pendentes do histórico (usado na publicação da main) */
-export function revisarHistorico(dir: string, engineSrc: string): string[] {
+export function revisarHistorico(dir: string, engineSrc: string, versao?: string, agora = new Date().toISOString()): string[] {
   const all = readAll(dir) as Novidade[];
-  const ids = all.filter((n) => n.revisao === 'pendente').map((n) => n.id);
-  if (ids.length) writeAll(dir, all.map((n) => revisarNovidade(n, engineSrc)));
+  const ids: string[] = [];
+  const novo = all.map((n) => {
+    let x = revisarNovidade(n, engineSrc);
+    // mecânicas antes não calculadas que o motor validado passou a calcular
+    if (versao && x.tipo === 'dados') x = atualizarSuporte(x, engineSrc, versao, agora);
+    if (x !== n) ids.push(n.id);
+    return x;
+  });
+  if (ids.length) writeAll(dir, novo);
   return ids;
 }

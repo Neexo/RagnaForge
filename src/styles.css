@@ -746,7 +746,9 @@ details.more.inline[open] { display: block; margin-top: 0.35rem; }
 .ro-x { width: 1.6rem; height: 1.6rem; border-radius: 3px; border: 1px solid rgba(255, 255, 255, 0.55); background: rgba(255, 255, 255, 0.12); color: var(--ro-title); cursor: pointer; font-size: 0.8rem; }
 .ro-x:hover { background: rgba(255, 255, 255, 0.25); }
 .ro-x:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
-.ro-body { padding: 0.9rem 1rem; display: grid; gap: 0.9rem; overflow: auto; }
+.ro-body { padding: 0.9rem 1rem; display: grid; gap: 0.9rem; overflow: auto; overscroll-behavior: contain; }
+.ro-modal .ro-body { flex: 1 1 auto; min-height: 0; }
+.ro-modal .ro-title, .ro-modal .ro-foot { flex: none; }
 .ro-foot { display: flex; justify-content: space-between; align-items: center; gap: 0.75rem; flex-wrap: wrap; padding: 0.6rem 1rem; border-top: 1px solid var(--border); background: var(--surface-2); }
 
 /* cabeçalho de uma atualização */
@@ -776,7 +778,10 @@ summary.pn-sec-h { cursor: pointer; }
 .pn-card { display: grid; grid-template-columns: auto 1fr; gap: 0.75rem; padding: 0.75rem; border: 1px solid var(--border); border-top: 3px solid var(--rc, var(--border)); border-radius: 6px; background: var(--surface-2); }
 .pn-art { width: 3.5rem; height: 4.4rem; display: grid; place-items: center; border-radius: 4px; border: 1px solid color-mix(in srgb, var(--rc, var(--border)) 60%, var(--border)); background: var(--surface); }
 .pn-art img { image-rendering: pixelated; }
-.pn-noimg { color: var(--rc, var(--text-muted)); display: grid; place-items: center; }
+.pn-art .icon { width: 3rem; height: 3rem; }
+.pn-art .sk-icon, .pn-art .pn-img { width: 3rem; height: 3rem; }
+.pn-row-ico { display: inline-flex; align-self: center; }
+.pn-row-ico .icon.sm, .pn-row-ico .sk-icon { width: 1.6rem; height: 1.6rem; }
 .pn-card-body { display: grid; gap: 0.3rem; min-width: 0; align-content: start; }
 .pn-card-top { display: flex; align-items: center; gap: 0.5rem; }
 .pn-kind { font-size: 0.78rem; color: var(--text-muted); }
@@ -811,6 +816,7 @@ summary.pn-sec-h { cursor: pointer; }
 .pn-sup.ok { color: var(--success); }
 .pn-sup-chip { flex: none; font-size: 0.7rem; font-weight: 700; padding: 0.08rem 0.45rem; border-radius: 999px; border: 1px solid; white-space: nowrap; }
 .pn-sup-chip.nao-suportado { color: var(--danger); border-color: color-mix(in srgb, var(--danger) 45%, transparent); background: color-mix(in srgb, var(--danger) 9%, transparent); }
+.pn-sup-chip.suportado { color: var(--success); border-color: color-mix(in srgb, var(--success) 45%, transparent); background: color-mix(in srgb, var(--success) 9%, transparent); }
 .pn-sup-chip.em-revisao { color: var(--warning); border-color: color-mix(in srgb, var(--warning) 45%, transparent); background: color-mix(in srgb, var(--warning) 9%, transparent); }
 .pn-row.pn-nao-suportado { border-style: dashed; }
 
@@ -876,3 +882,11 @@ summary.pn-sec-h { cursor: pointer; }
 .news-home { background: none; border: 0; padding: 0; cursor: pointer; display: inline-flex; }
 .news-home:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
 .news-page .ro-body { padding: 1rem 1.1rem; }
+
+/* página de novidades: rolagem normal do documento (o gerador continua com a rolagem por painéis, sem mudança) */
+html.pagina-novidades, html.pagina-novidades body { overflow-y: auto; overflow-x: hidden; height: auto; }
+html.pagina-novidades #root { height: auto; min-height: 100%; }
+
+/* pet (mascote) no painel da forja */
+.pet-field { gap: 0.3rem; }
+.pet-bonus { display: grid; gap: 0.15rem; font-size: 0.82rem; color: var(--text); }

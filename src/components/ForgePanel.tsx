@@ -3,8 +3,8 @@ import { gd } from '../engine/data';
 import { ascensionCost, ascensionNodes, classList, levelRange, limitFoods, skillTree, HOMUN_SKILL } from '../engine/rules';
 import { OBJECTIVES, type GenLocks, type GenOptions, type GenResult, type Objective } from '../engine/optimizer';
 import { emptyBuild, type BuildState, type Evaluation } from '../engine/build';
-import { fmt, PHASE_LABEL } from '../utils/format';
-import { ItemIcon, Modal, SkillIcon, UiIcon } from './common';
+import { fmt, PHASE_LABEL, petLinhas } from '../utils/format';
+import { ItemIcon, LockBtn, Modal, SkillIcon, UiIcon } from './common';
 import type { GemRarity, LoadoutKind } from '../types/game';
 import { gemRarities } from '../engine/gems';
 
@@ -43,11 +43,12 @@ interface Props {
   gen: GenSettings;
   setGen: (fn: (g: GenSettings) => GenSettings) => void;
   locks: Required<GenLocks>;
+  setLocks?: (fn: (l: Required<GenLocks>) => Required<GenLocks>) => void;
   onResult: (r: GenResult) => void;
   result: GenResult | null;
 }
 
-export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }: Props) {
+export function ForgePanel({ b, ev, set, gen, setGen, locks, setLocks, onResult, result }: Props) {
   const classes = useMemo(() => classList(b.gender), [b.gender]);
   const groups = useMemo(() => {
     const g: Record<string, typeof classes> = {};
@@ -131,7 +132,7 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
   const desc = OBJECTIVES.find((o) => o.key === gen.objective)?.desc;
   // cadeado de peça mítica com a geração em "Até lendários": só avisa (o cadeado não é removido)
   const lockedMythic = gen.eqMax === 'legendary' ? locks.slots.map((s) => b.eq[s] && gd().items.equip[b.eq[s]!.aegis]).filter((it) => it && it.rarity === 'mythic').map((it) => it!.name) : [];
-  const nLocks = locks.slots.length + locks.cards.length + locks.skills.length + locks.stats.length + (locks.archetype ? 1 : 0);
+  const nLocks = locks.slots.length + locks.cards.length + locks.skills.length + locks.stats.length + (locks.archetype ? 1 : 0) + (locks.pet ? 1 : 0);
 
   return (
     <div className="frame">
@@ -288,6 +289,26 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
             <span className="faint">Ascensão: {ascSpent ? `${fmt(ascSpent)} Cristais` : 'nenhum nó'}</span>
             <button className="btn sm" onClick={() => setAscOpen(true)}>Ajustar Ascensão</button>
           </div>
+          <div className="field pet-field">
+            <span className="row" style={{ gap: 6 }}>
+              Pet (mascote que o herói carrega)
+              {setLocks && <LockBtn on={locks.pet} onToggle={() => setLocks((l) => ({ ...l, pet: !l.pet }))} label="pet" />}
+            </span>
+            <select className="input" value={b.pet ?? ''} aria-label="Pet carregado pelo herói" onChange={(e) => set((x) => { const n = { ...x }; if (e.target.value) n.pet = e.target.value; else delete n.pet; return n; })}>
+              <option value="">Sem pet</option>
+              {Object.entries(gd().companions.pets ?? {}).map(([k, p]) => <option key={k} value={k}>{p.name}</option>)}
+            </select>
+            {b.pet && gd().companions.pets?.[b.pet] && (() => {
+              const l = petLinhas(gd().companions.pets![b.pet!].buffs as Record<string, number>);
+              return (
+                <div className="pet-bonus">
+                  {l.calculo.length > 0 && <div><b>No cálculo:</b> {l.calculo.join(' · ')}</div>}
+                  {l.fora.length > 0 && <div className="faint">Fora do simulador (grupo, economia): {l.fora.join(' · ')}</div>}
+                </div>
+              );
+            })()}
+            <span className="faint">Não é o companheiro de classe (homúnculo, elemental, torreta). Travado, o gerador mantém o pet; solto, escolhe o que mais rende para o objetivo.</span>
+          </div>
           {hasHomun && (
             <div className="field">
               Homúnculo
@@ -381,4 +402,4 @@ export function ForgePanel({ b, ev, set, gen, setGen, locks, onResult, result }:
   );
 }
 
-export const hasLocks = (l: Required<GenLocks>) => !!(l.slots.length || l.cards.length || l.skills.length || l.stats.length || l.archetype || l.gems?.length);
+export const hasLocks = (l: Required<GenLocks>) => !!(l.slots.length || l.cards.length || l.skills.length || l.stats.length || l.archetype || l.gems?.length || l.pet);

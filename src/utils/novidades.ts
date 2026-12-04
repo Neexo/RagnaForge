@@ -19,7 +19,10 @@ export interface Indice { versao: number; total: number; periodos: { periodo: st
 const LIDAS = 'ragnaforge.novidades.lidas.v1';
 const DESDE = 'ragnaforge.novidades.desde.v1';
 const POPUP_OFF = 'ragnaforge.novidades.semPopup.v1';
-const POPUP_VISTO = 'ragnaforge.novidades.popupVisto.v1';
+/** registro antigo (só a data da última mostrada): escondia a atualização do jogo atrás da do aplicativo; descartado */
+const POPUP_VISTO_ANTIGO = 'ragnaforge.novidades.popupVisto.v1';
+const POPUP_ABERTURAS = 'ragnaforge.novidades.popup.v2';
+try { localStorage.removeItem(POPUP_VISTO_ANTIGO); } catch { /* sem armazenamento */ }
 const NAO_LIDAS = 'ragnaforge.novidades.naoLidas.v1';
 export const JANELA_RECENTE_MS = 14 * 24 * 3600 * 1000;
 
@@ -118,21 +121,31 @@ export function naoLidas<T extends ComData>(list: T[], now = Date.now()): T[] {
 export const isNaoLida = (list: ComData[], id: string) => naoLidas(list).some((n) => n.id === id);
 export const popupDesligado = () => get(POPUP_OFF) === '1';
 export const setPopupDesligado = (off: boolean) => put(POPUP_OFF, off ? '1' : '0');
+/** quantas vezes cada atualização já abriu sozinha neste navegador, e quando foi a última */
+type Aberturas = Record<string, { n: number; t: number }>;
+const aberturas = (): Aberturas => { try { const o = JSON.parse(get(POPUP_ABERTURAS) ?? '{}'); return o && typeof o === 'object' ? o : {}; } catch { return {}; } };
+/** um lembrete: se a atualização continuar não lida, ela abre de novo uma única vez, depois deste intervalo */
+export const LEMBRETE_MS = 24 * 3600 * 1000;
 /**
- * Novidade a mostrar no popup automático: a atualização DO JOGO mais recente não lida, dos últimos 14 dias, mais nova
- * que a última mostrada (as do RagnaForge ficam no sino e na aba própria).
+ * Atualização a abrir sozinha no popup: a atualização DO JOGO mais recente (as do RagnaForge ficam no sino e na aba
+ * própria), se ainda não lida. Abre na primeira visita; se continuar não lida, abre mais uma vez depois de 1 dia;
+ * depois disso fica só no sino e na página. Uma atualização nova do jogo abre na hora. Respeita "não abrir
+ * automaticamente". Visitante novo recebe só a mais recente (nenhum anúncio antigo).
  */
 export function popupCandidata<T extends ComData>(list: T[], now = Date.now()): T | null {
   if (popupDesligado()) return null;
-  const n = naoLidas(list, now).filter((x) => (x.tipo ?? 'dados') === 'dados')[0];
-  if (!n || now - Date.parse(n.data) > JANELA_RECENTE_MS) return null;
-  // depois de fechado, o popup só volta para uma novidade MAIS RECENTE que a já mostrada (as outras ficam no sino)
-  const visto = Date.parse(get(POPUP_VISTO) ?? '');
-  if (Number.isFinite(visto) && Date.parse(n.data) <= visto) return null;
-  return n;
+  const jogo = list.filter((x) => (x.tipo ?? 'dados') === 'dados').sort((a, b) => Date.parse(b.data) - Date.parse(a.data))[0];
+  if (!jogo || !naoLidas(list, now).some((x) => x.id === jogo.id)) return null;
+  const r = aberturas()[jogo.id];
+  if (!r) return jogo;
+  return r.n === 1 && now - r.t >= LEMBRETE_MS ? jogo : null;
 }
-/** registra a data da novidade mostrada no popup (fechar NÃO marca como lida) */
-export const popupMostrado = (n: Pick<Novidade, 'data'>) => put(POPUP_VISTO, n.data);
+/** registra que a atualização abriu sozinha (fechar NÃO marca como lida) */
+export function popupMostrado(n: Pick<Novidade, 'id'>, now = Date.now()) {
+  const a = aberturas();
+  a[n.id] = { n: (a[n.id]?.n ?? 0) + 1, t: now };
+  put(POPUP_ABERTURAS, JSON.stringify(a));
+}
 
 /** endereço próprio de uma atualização (sem o # da build: não interfere nos links de builds e parties) */
 export function linkNovidade(id: string, item?: string | null, origin = typeof location !== 'undefined' ? location.origin : ''): string {
@@ -172,5 +185,5 @@ export const CATEGORIA_LABEL: Record<string, string> = {
   habilidades: 'Habilidades', equipamentos: 'Equipamentos', cartas: 'Cartas', gemas: 'Gemas', 'status de gema': 'Status de gema',
   consumíveis: 'Consumíveis', 'monstros e alvos': 'Monstros', 'chefes mundiais': 'Chefes mundiais', 'chefes de guilda': 'Chefes de guilda',
   classes: 'Classes', companheiros: 'Companheiros', ascensão: 'Ascensão', autoconjurações: 'Autoconjurações', 'habilidades de monstros': 'Habilidades de monstros',
-  regras: 'Regras do jogo', mecânica: 'Mecânicas', aplicativo: 'Aplicativo',
+  regras: 'Regras do jogo', mecânica: 'Mecânicas', aplicativo: 'Aplicativo', pets: 'Pets',
 };

@@ -107,6 +107,8 @@ export interface Skill {
   duration_s_per_lv?: number;
   scope?: 'party' | 'self';
   target?: string;
+  /** alcance próprio da habilidade (o jogo usa este valor no lugar da regra geral, quando existe) */
+  alcance?: number;
   icon?: string;
   [k: string]: unknown;
 }
@@ -239,7 +241,15 @@ export interface CompanionsJson {
   petVitalsDefault: { hpFrac: number; aggro: number; respawnS: number; dmgRed: number };
   turrets: { tipo: string; nome: string; dmg_pct: number; dmg_pct_v2: number; attack_interval_s: number; dmg_type: string; scaling: string }[];
   elementals: { el: string; nome: string }[];
+  /** pets (mascotes): bônus de quem carrega e do grupo, com a descrição oficial */
+  pets?: Record<string, Pet>;
 }
+/** bônus de um pet (frações: 0.1 = 10%; luk/crit em pontos; regenHpS em HP/s; vigorS em segundos) */
+export interface PetBuffs {
+  regenHpS?: number; moveSpeed?: number; archetype?: number; crit?: number; critDmg?: number; buffPotency?: number; aspdPct?: number; luk?: number;
+  dmgRed?: number; maxHpPct?: number; xp?: number; drop?: number; zeny?: number; mvpSpawn?: number; bpXp?: number; vigorS?: number;
+}
+export interface Pet { name: string; mobId: number; buffs: PetBuffs; desc: string[]; auraAegis?: string; sprite?: string }
 
 export interface Mob {
   id: number;
@@ -418,6 +428,8 @@ export interface Hero {
   equip: Partial<Record<EquipSlot, EquipPiece>>;
   loadout: Loadout;
   accFx?: Bonus;
+  /** pet carregado pelo herói (aegis da tabela companions.pets; um por herói). Não é companheiro de classe. */
+  pet?: string | null;
 }
 
 /** Buff aplicado no motor (support próprio/de party ou comida). */

@@ -150,6 +150,34 @@ jobs:
           git push origin HEAD:main
           echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
 
+  suporte:
+    # Central de Novidades: mecânicas antes "ainda não calculadas" que o motor da main (já validado pelos testes da
+    # publicação) passou a calcular viram "calculadas", com a versão do RagnaForge. Grava só o histórico de novidades.
+    name: Atualizar o suporte das novidades
+    needs: [sincronizar, publicar]
+    if: always() && needs.sincronizar.result == 'success' && needs.publicar.result != 'failure' && (github.event_name != 'workflow_dispatch' || inputs.cenario != 'teste-revisao')
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with: { ref: main }
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - name: Revisar e atualizar o suporte
+        run: |
+          npx vite-node scripts/sync/revisar-novidades.ts
+          if git diff --quiet -- public/data/novidades; then echo "nada a atualizar"; exit 0; fi
+          # só o histórico de novidades: este passo nunca toca em código nem nos dados do jogo
+          if git status --porcelain | grep -v ' public/data/novidades/'; then echo "arquivo fora do histórico de novidades"; exit 1; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/novidades
+          git commit -m "Novidades: estado de suporte atualizado" -m "Mecânicas que o RagnaForge passou a calcular (motor validado): $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          git push origin HEAD:main
+
   pages:
     name: GitHub Pages
     needs: publicar

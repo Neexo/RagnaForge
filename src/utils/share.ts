@@ -53,6 +53,7 @@ export function packBuild(a: BuildState): Record<string, unknown> {
   }
   if (a.lv != null) e.lv = a.lv;
   if (a.alvo) e.alvo = a.alvo;
+  if (a.pet) e.pt = a.pet; // pet (extensão do RagnaForge)
   // gemas (extensão do RagnaForge): { slot: [[raridade, [[status, valor], …]], …] }
   const gm: Record<string, [string, [string, number][]][]> = {};
   for (const [h, f] of o) if (f!.gemas?.length) gm[h] = f!.gemas.map((g) => [g.r, g.l.map((l) => [l.s, l.v] as [string, number])]);
@@ -85,6 +86,9 @@ export function unpackBuild(a: any): UnpackReport | null {
   const n = emptyBuild(a.c, gender);
   if (typeof a.lv === 'number') n.lv = Math.round(a.lv);
   if (typeof a.alvo === 'string' && gd().targets.targets.some((t) => t.id === a.alvo)) n.alvo = a.alvo;
+  // pet: só os que existem nos dados atuais (um pet removido do jogo vira aviso, nunca outro pet)
+  const petPerdido = typeof a.pt === 'string' && !gd().companions.pets?.[a.pt] ? a.pt : null;
+  if (typeof a.pt === 'string' && gd().companions.pets?.[a.pt]) n.pet = a.pt;
   const entry = classList(gender).find((v) => v.chave === n.chave)!;
   const hero = createHero(entry, gender, n.lv);
   if (Array.isArray(a.s) && a.s.length === STATS.length) {
@@ -187,6 +191,7 @@ export function unpackBuild(a: any): UnpackReport | null {
     const N = clampInt(g, 0, d.max, 0);
     if (N > 0) n.asc[v] = N;
   }
+  if (petPerdido) perdidos.push(`pet ${petPerdido}`);
   return { build: n, perdidos: [...new Set(perdidos)], vetados, aparadas, desencaixadas };
 }
 

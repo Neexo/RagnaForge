@@ -1,7 +1,7 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { applyTheme, currentTheme, type Theme } from '../utils/theme';
 import { gd } from '../engine/data';
-import { bonusLines, RARITY, skillLines, KIND_LABEL, ELEMENT, ARCHETYPE_LABEL } from '../utils/format';
+import { bonusLines, RARITY, skillLines, skillRangeText, KIND_LABEL, ELEMENT, ARCHETYPE_LABEL } from '../utils/format';
 import { autocastInfo, autocastPct, canEquip, traitScale } from '../engine/rules';
 import type { Gem, Hero } from '../types/game';
 import { gemAegis, gemLineText, gemTypeOfItem } from '../engine/gems';
@@ -193,6 +193,7 @@ export function SkillTip({ id, lv, extra }: { id: string; lv: number; extra?: Re
         {` · Nv ${lv}/${s.max_lv}`}
       </div>
       <ul>{skillLines(s, lv).map((l) => <li key={l}>{l}</li>)}</ul>
+      {skillRangeText(id) && <div className="t-sec faint">{skillRangeText(id)}</div>}
       {s.requires?.length ? <div className="t-sec faint">Requer: {s.requires.map(([r, l]) => `${gd().skillById[r]?.name ?? r} Nv ${l}`).join(', ')}</div> : null}
       {extra}
     </>

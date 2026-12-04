@@ -1,5 +1,6 @@
 // Formatação e rótulos em português para bônus, skills e números.
 import { gd } from '../engine/data';
+import { ALCANCE_CORPO, ALCANCE_LONGO, skillRange } from '../engine/calculator';
 import type { Bonus, Skill, SkillEffect } from '../types/game';
 
 const nf0 = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 0 });
@@ -104,6 +105,43 @@ export const EFFECT: Record<string, [string, boolean]> = {
   str_to_int: ['FOR conta como INT', true], int_to_str: ['INT conta como FOR', true], reproduce_flag: ['Dano elemental', true],
   boss_dmg_por_membro: ['Dano vs Chefe por membro', true], dano_magico_recebido: ['Dano mágico recebido pelo alvo', true],
 };
+
+/**
+ * Bônus de um pet em texto, separados entre os que o RagnaForge calcula (combate de quem carrega; a velocidade de
+ * movimento aparece na ficha) e os que ficam fora do simulador (grupo, economia, regeneração fora de combate).
+ */
+export function petLinhas(b: Record<string, number | undefined>): { calculo: string[]; fora: string[] } {
+  const pc = (v: number) => `${fmt(v * 100)}%`;
+  const calculo: string[] = [], fora: string[] = [];
+  if (b.luk) calculo.push(`SOR +${fmt(b.luk)}`);
+  if (b.crit) calculo.push(`Crítico +${fmt(b.crit)} (inteiro nas classes de crítico, metade nas outras)`);
+  if (b.critDmg) calculo.push(`Dano crítico +${pc(b.critDmg)}`);
+  if (b.aspdPct) calculo.push(`Velocidade de ataque +${pc(b.aspdPct)}`);
+  if (b.dmgRed) calculo.push(`Dano recebido −${pc(b.dmgRed)}`);
+  if (b.maxHpPct) calculo.push(`HP máximo +${pc(b.maxHpPct)}`);
+  if (b.buffPotency) calculo.push(`Potência dos buffs que ele lança +${pc(b.buffPotency)}`);
+  if (b.archetype) calculo.push(`Maestria em todos os arquétipos +${pc(b.archetype)}`);
+  if (b.moveSpeed) calculo.push(`Velocidade de movimento +${pc(b.moveSpeed)} (ficha)`);
+  if (b.regenHpS) fora.push(`Regeneração fora de combate +${fmt(b.regenHpS)} HP/s`);
+  if (b.xp) fora.push(`XP do grupo +${pc(b.xp)}`);
+  if (b.drop) fora.push(`Chance de drop do grupo +${pc(b.drop)}`);
+  if (b.zeny) fora.push(`Zeny do grupo +${pc(b.zeny)}`);
+  if (b.mvpSpawn) fora.push(`Chance de MVP do grupo +${pc(b.mvpSpawn)}`);
+  if (b.bpXp) fora.push(`XP do Passe de Batalha +${pc(b.bpXp)}`);
+  if (b.vigorS) fora.push(`Vigor +${fmt(b.vigorS / 60)} min`);
+  return { calculo, fora };
+}
+
+/** alcance de uma habilidade em texto (com o alcance da ficha, quando conhecido) */
+export function skillRangeText(id: string, fichaRange?: number): string | null {
+  const s = gd().skillById[id];
+  if (!s) return null;
+  const r = skillRange(id, fichaRange ?? ALCANCE_CORPO);
+  if (r === Infinity) return 'Alcance: aliados ou a si mesmo (sem limite)';
+  if (r >= ALCANCE_LONGO) return `Alcance: ${fmtAlc(r)} (longo alcance)`;
+  return fichaRange === undefined ? 'Alcance: o da arma e da classe' : `Alcance: ${fmtAlc(r)} (o da arma e da classe)`;
+}
+const fmtAlc = (n: number) => String(Math.round(n));
 
 export function effectLine(e: SkillEffect, lv = 1, pot = 1): string {
   const elem = /^(\w+)_dmg$/.exec(e.stat);

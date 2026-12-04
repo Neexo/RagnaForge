@@ -73,6 +73,8 @@ async function getBundles() {
 // procura a ÚNICA declaração literal que satisfaça o predicado.
 // ---------------------------------------------------------------------------
 const SHAPES = {
+  // pets: { Aegis_Pet: { name, mobId, buffs: {...}, desc: [...] } }
+  petTable: (v) => v && typeof v === 'object' && !Array.isArray(v) && Object.values(v).length > 0 && Object.values(v).every((p) => p && typeof p.name === 'string' && typeof p.mobId === 'number' && p.buffs && typeof p.buffs === 'object'),
   itemsBase: (v) => isObj(v) && Object.keys(v).length > 1500 && Object.values(v).slice(0, 50).every((x) => isObj(x) && 'aegis' in x && 'rarity' in x),
   itemFx: (v) => isObj(v) && Object.keys(v).length > 500,
   refineTrack: (v) => isObj(v) && Object.values(v).slice(0, 20).every(Array.isArray),
@@ -574,7 +576,11 @@ async function main() {
     rotationPower: g.get('rotationPower'), tierWeight: g.get('tierWeight'), baseCritDmg: g.get('baseCritDmg'),
     partyMods: g.get('partyMods'), gemCaps: g.get('gemCaps'), castToCdr: g.get('castToCdr'), mobAtkMult: g.get('mobAtkMult'),
     mobSkills: g.get('mobSkills'), mobBuffs: g.get('mobBuffs'),
-    conjuntos: Object.fromEntries(['casterJobs', 'rangedWeapons', 'rangedJobs', 'rangedSkills', 'critFullJobs', 'dexComboLines', 'magicReceivedStats'].map((k) => [k, g.setArray(k)])),
+    conjuntos: Object.fromEntries([
+      ...['casterJobs', 'rangedWeapons', 'rangedJobs', 'rangedSkills', 'critFullJobs', 'dexComboLines', 'magicReceivedStats'].map((k) => [k, g.setArray(k)]),
+      // alcance por habilidade (builds a partir de 03/12/2026): longo alcance (≥ 190) e as que usam o alcance da ficha
+      ...['skillRangeLong', 'skillRangeBase'].filter((k) => NAMES[k]).map((k) => [k, g.setArray(k)]),
+    ]),
   });
   write('ascension.json', { nodes: g.get('ascension').map(clean) });
   const foods = g.get('foods');
@@ -593,6 +599,8 @@ async function main() {
   write('companions.json', {
     homunculi: g.get('homunculi'), roles: g.get('homunRoles'), roleDefault: g.get('homunRoleDefault'),
     petVitals: g.get('petVitals'), petVitalsDefault: g.get('petVitalsDefault'), turrets: g.get('turrets'), elementals: g.get('elementals'),
+    // pets: os mascotes que o herói carrega (um por herói), com os bônus e a descrição oficial
+    pets: g.get('petTable'),
   });
   write('targets.json', { targets: buildTargets(g) });
 
